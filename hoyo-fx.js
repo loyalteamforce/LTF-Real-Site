@@ -24,7 +24,9 @@ css.textContent = `
 .hy-w{ position:fixed; inset:0; z-index:90; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 40%,#16203a,#05070d 70%); opacity:0; transition:opacity .35s; cursor:pointer; overflow:hidden; }
 .hy-w.on{ opacity:1; }
 .hy-w canvas{ position:absolute; inset:0; width:100%; height:100%; }
-.hy-w .hy-fl{ position:absolute; inset:0; background:radial-gradient(circle at 50% 45%,#fff,rgba(var(--g),.9) 25%,transparent 65%); opacity:0; pointer-events:none; }
+.hy-w.gl .hy-pil{ display:none; }
+.hy-w.gl .hy-card{ box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 0 90px -4px rgba(var(--g),.95),0 0 220px -40px rgba(var(--g),.8); }
+.hy-w .hy-fl{ position:absolute; inset:0; z-index:1; background:radial-gradient(circle closest-side at 50% 45%,#fff,rgba(var(--g),.9) 30%,rgba(var(--g),.25) 65%,transparent 100%); opacity:0; pointer-events:none; }
 .hy-w.boom .hy-fl{ animation:hyFlash .9s ease-out forwards; }
 @keyframes hyFlash{ 0%{ opacity:0; transform:scale(.2); } 18%{ opacity:1; } 100%{ opacity:0; transform:scale(2.2); } }
 .hy-w.boom{ animation:hyShake .35s ease-out; }
@@ -106,6 +108,10 @@ css.textContent = `
 if (!reduce) document.head.appendChild(css);
 
 /* ============ 1) DİLEK AÇILIŞI ============ */
+// Gerçek 3D sahne (dilek-3d.js + three.js) Mağaza açılınca önden indirilir; hazır değilse 2D sürüm oynar.
+let D3 = null;
+function preload() { if (D3 || reduce) return; import('./dilek-3d.js').then(m => { if (m.supported()) D3 = m; }).catch(() => {}); }
+if (!reduce) { addEventListener('hashchange', () => { if (location.hash === '#magaza') preload(); }); if (location.hash === '#magaza') preload(); }
 function wish(o) {
   if (reduce || !o) return;
   const T = TIER[o.tier || tierOf(o.fiyat || 0)];
@@ -121,7 +127,22 @@ function wish(o) {
   card.querySelectorAll('.hy-stars i').forEach((s, i) => { s.style.animationDelay = (0.45 + i * 0.12) + 's'; });
   w.append(cv, pil, fl, card); document.body.appendChild(w);
 
-  const x = cv.getContext('2d'); let W = 0, H = 0, raf = 0, t0 = performance.now(), done = false;
+  let hitAt = 0, done = false, gl = null, auto = 0;
+  if (D3) {
+    try {
+      cv.remove(); w.classList.add('gl');
+      gl = D3.run({ host: w, color: T.c, tier: tierN, onImpact() { hitAt = performance.now(); w.classList.add('boom'); setTimeout(() => w.classList.add('show'), 260); } });
+    } catch (e) { gl = null; w.classList.remove('gl'); w.prepend(cv); }
+  }
+  if (gl) {
+    const close3 = () => { if (done) return; done = true; clearTimeout(auto); removeEventListener('keydown', key3); w.classList.remove('on'); setTimeout(() => { w.remove(); try { gl.stop(); } catch (e) {} }, 380); };
+    const key3 = e => { if (e.key === 'Escape' || e.key === 'Enter') close3(); };
+    w.addEventListener('click', () => { if (hitAt && performance.now() - hitAt > 500) close3(); });
+    addEventListener('keydown', key3); auto = setTimeout(close3, 12000);
+    requestAnimationFrame(() => w.classList.add('on'));
+    return;
+  }
+  const x = cv.getContext('2d'); let W = 0, H = 0, raf = 0, t0 = performance.now();
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener('resize', size);
