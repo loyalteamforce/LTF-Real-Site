@@ -72,6 +72,7 @@ css.textContent = `
 
 /* ---------- 3) liderlik ---------- */
 .lb-pod.p1{ position:relative; }
+.lb-pod.gl3-on .hy-col,.lb-pod.gl3-on .hy-rain{ display:none; }
 .hy-col{ position:absolute; z-index:0; left:50%; bottom:0; width:70%; height:220%; transform:translateX(-50%); pointer-events:none;
   background:linear-gradient(0deg,rgba(255,211,107,.35),rgba(255,211,107,0) 85%); filter:blur(6px); border-radius:50% 50% 0 0; animation:hyCol 2.4s ease-in-out infinite alternate; }
 @keyframes hyCol{ from{ opacity:.55; } to{ opacity:1; } }
@@ -125,20 +126,19 @@ function wish(o) {
   card.querySelector('h3').textContent = o.ad;
   if (o.art) card.querySelector('.hy-art').appendChild(o.art);
   card.querySelectorAll('.hy-stars i').forEach((s, i) => { s.style.animationDelay = (0.45 + i * 0.12) + 's'; });
-  w.append(cv, pil, fl, card); document.body.appendChild(w);
+  w.append(cv, pil, fl); if (!o.onShow) w.append(card); document.body.appendChild(w);   // onShow: çağıran kendi içeriğini gösterir (kart çekilişi)
 
-  let hitAt = 0, done = false, gl = null, auto = 0;
+  let hitAt = 0, done = false, gl = null, auto = 0, close3 = () => {};
   if (D3) {
     try {
       cv.remove(); w.classList.add('gl');
-      gl = D3.run({ host: w, color: T.c, tier: tierN, onImpact() { hitAt = performance.now(); w.classList.add('boom'); setTimeout(() => w.classList.add('show'), 260); } });
+      gl = D3.run({ host: w, color: T.c, tier: tierN, onImpact() { hitAt = performance.now(); w.classList.add('boom'); setTimeout(() => { w.classList.add('show'); if (o.onShow) o.onShow(w, close3); }, 260); } });
     } catch (e) { gl = null; w.classList.remove('gl'); w.prepend(cv); }
   }
   if (gl) {
-    const close3 = () => { if (done) return; done = true; clearTimeout(auto); removeEventListener('keydown', key3); w.classList.remove('on'); setTimeout(() => { w.remove(); try { gl.stop(); } catch (e) {} }, 380); };
+    close3 = function () { if (done) return; done = true; clearTimeout(auto); removeEventListener('keydown', key3); w.classList.remove('on'); setTimeout(() => { w.remove(); try { gl.stop(); } catch (e) {} }, 380); };
     const key3 = e => { if (e.key === 'Escape' || e.key === 'Enter') close3(); };
-    w.addEventListener('click', () => { if (hitAt && performance.now() - hitAt > 500) close3(); });
-    addEventListener('keydown', key3); auto = setTimeout(close3, 12000);
+    if (!o.onShow) { w.addEventListener('click', () => { if (hitAt && performance.now() - hitAt > 500) close3(); }); addEventListener('keydown', key3); auto = setTimeout(close3, 12000); }
     requestAnimationFrame(() => w.classList.add('on'));
     return;
   }
@@ -166,7 +166,7 @@ function wish(o) {
     } else if (!w.classList.contains('boom')) {   // patlama
       w.classList.add('boom');
       for (let i = 0; i < (tierN === 5 ? 90 : 60); i++) { const a = Math.random() * 6.283, v = 2 + Math.random() * (tierN === 5 ? 7 : 5); sparks.push({ x: W / 2, y: H * .44, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1.4 }); }
-      setTimeout(() => w.classList.add('show'), 180);
+      setTimeout(() => { w.classList.add('show'); if (o.onShow) o.onShow(w, close); }, 180);
     }
     for (let i = sparks.length - 1; i >= 0; i--) {
       const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .985; p.l -= .016;
@@ -174,20 +174,28 @@ function wish(o) {
       x.globalAlpha = Math.min(1, p.l); x.fillStyle = i % 3 ? T.c : '#fff'; x.beginPath(); x.arc(p.x, p.y, 1.8, 0, 6.283); x.fill();
     }
     x.globalAlpha = 1;
-    if (t > 9000) close();
+    if (t > 9000 && !o.onShow) close();
   }
   function close() {
     if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('keydown', key);
     w.classList.remove('on'); setTimeout(() => w.remove(), 380);
   }
   const key = e => { if (e.key === 'Escape' || e.key === 'Enter') close(); };
-  w.addEventListener('click', () => { if (performance.now() - t0 > FALL + 600) close(); });
+  w.addEventListener('click', () => { if (!o.onShow && performance.now() - t0 > FALL + 600) close(); });
   addEventListener('keydown', key);
   requestAnimationFrame(() => w.classList.add('on'));
   raf = requestAnimationFrame(frame);
 }
 window.__lefWish = wish;
+window.__lefWishPreload = preload;
 
+// Profil ve liderlik için gerçek 3D ışık (isik-3d.js); WebGL yoksa CSS sürümü kalır
+let ISIK = null, isikYukleniyor = null;
+function isik() {
+  if (ISIK || reduce) return Promise.resolve(ISIK);
+  if (!isikYukleniyor) isikYukleniyor = import('./dilek-3d.js').then(d => d.supported() ? import('./isik-3d.js') : null).then(m => (ISIK = m)).catch(() => null);
+  return isikYukleniyor;
+}
 if (!reduce) (function () {
   /* ============ 2) PROFİL AÇILIŞI ============ */
   const pv = document.getElementById('v-profil');
@@ -201,6 +209,8 @@ if (!reduce) (function () {
     if (!rings.length) { for (let i = 0; i < 2; i++) { const r = document.createElement('div'); r.className = 'hy-ring' + (i ? ' r2' : ''); r.setAttribute('aria-hidden', 'true'); head.appendChild(r); } rings = head.querySelectorAll('.hy-ring'); }
     rings.forEach(r => { r.style.left = av.offsetLeft + 'px'; r.style.top = av.offsetTop + 'px'; r.style.width = av.offsetWidth + 'px'; r.style.height = av.offsetHeight + 'px'; });
     pv.classList.remove('hy-pf'); void pv.offsetWidth; pv.classList.add('hy-pf');
+    const t0 = performance.now(), col = (getComputedStyle(pv).getPropertyValue('--tm-acc') || '').trim() || '#ffe0a3';
+    isik().then(m => { if (m && pv.classList.contains('on') && performance.now() - t0 < 1200) { try { m.profil(col); } catch (_) {} } });
     clearTimeout(playProfile.t); playProfile.t = setTimeout(() => pv.classList.remove('hy-pf'), 1600);
   }
   window.addEventListener('lef-profile', () => {
@@ -221,6 +231,8 @@ if (!reduce) (function () {
 
   /* ============ 3) LİDERLİK ============ */
   function decorate(root) {
+    const p1 = root.querySelector('.st.on .lb-pod.p1:not(.empty)');
+    if (p1 && !p1.classList.contains('gl3-on')) isik().then(m => { if (m && p1.isConnected) { try { m.lider(p1); } catch (_) {} } });
     root.querySelectorAll('.lb-pod.p1:not(.hy-d)').forEach(p => {
       if (p.classList.contains('empty')) return;
       p.classList.add('hy-d');
