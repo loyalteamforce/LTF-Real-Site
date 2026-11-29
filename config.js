@@ -49,6 +49,8 @@ import('./uc-boyut.js').catch(() => {});
 import('./hareket-3d.js').catch(() => {});
 // Oyun tarzı animasyonlar: satın almada dilek açılışı, profil açılışı, liderlik ışık sütunu, sekme geçişi, hikâye başlık kartı.
 import('./hoyo-fx.js').catch(() => {});
+// Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
+import('./kart-cekilis.js').catch(() => {});
 
 // Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
 import('./kapaklar.js').catch(() => {});
