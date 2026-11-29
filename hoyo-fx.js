@@ -72,6 +72,7 @@ css.textContent = `
 
 /* ---------- 3) liderlik ---------- */
 .lb-pod.p1{ position:relative; }
+.lb-pod.gl3-on .hy-col,.lb-pod.gl3-on .hy-rain{ display:none; }
 .hy-col{ position:absolute; z-index:0; left:50%; bottom:0; width:70%; height:220%; transform:translateX(-50%); pointer-events:none;
   background:linear-gradient(0deg,rgba(255,211,107,.35),rgba(255,211,107,0) 85%); filter:blur(6px); border-radius:50% 50% 0 0; animation:hyCol 2.4s ease-in-out infinite alternate; }
 @keyframes hyCol{ from{ opacity:.55; } to{ opacity:1; } }
@@ -188,6 +189,13 @@ function wish(o) {
 window.__lefWish = wish;
 window.__lefWishPreload = preload;
 
+// Profil ve liderlik için gerçek 3D ışık (isik-3d.js); WebGL yoksa CSS sürümü kalır
+let ISIK = null, isikYukleniyor = null;
+function isik() {
+  if (ISIK || reduce) return Promise.resolve(ISIK);
+  if (!isikYukleniyor) isikYukleniyor = import('./dilek-3d.js').then(d => d.supported() ? import('./isik-3d.js') : null).then(m => (ISIK = m)).catch(() => null);
+  return isikYukleniyor;
+}
 if (!reduce) (function () {
   /* ============ 2) PROFİL AÇILIŞI ============ */
   const pv = document.getElementById('v-profil');
@@ -201,6 +209,8 @@ if (!reduce) (function () {
     if (!rings.length) { for (let i = 0; i < 2; i++) { const r = document.createElement('div'); r.className = 'hy-ring' + (i ? ' r2' : ''); r.setAttribute('aria-hidden', 'true'); head.appendChild(r); } rings = head.querySelectorAll('.hy-ring'); }
     rings.forEach(r => { r.style.left = av.offsetLeft + 'px'; r.style.top = av.offsetTop + 'px'; r.style.width = av.offsetWidth + 'px'; r.style.height = av.offsetHeight + 'px'; });
     pv.classList.remove('hy-pf'); void pv.offsetWidth; pv.classList.add('hy-pf');
+    const t0 = performance.now(), col = (getComputedStyle(pv).getPropertyValue('--tm-acc') || '').trim() || '#ffe0a3';
+    isik().then(m => { if (m && pv.classList.contains('on') && performance.now() - t0 < 1200) { try { m.profil(col); } catch (_) {} } });
     clearTimeout(playProfile.t); playProfile.t = setTimeout(() => pv.classList.remove('hy-pf'), 1600);
   }
   window.addEventListener('lef-profile', () => {
@@ -221,6 +231,8 @@ if (!reduce) (function () {
 
   /* ============ 3) LİDERLİK ============ */
   function decorate(root) {
+    const p1 = root.querySelector('.st.on .lb-pod.p1:not(.empty)');
+    if (p1 && !p1.classList.contains('gl3-on')) isik().then(m => { if (m && p1.isConnected) { try { m.lider(p1); } catch (_) {} } });
     root.querySelectorAll('.lb-pod.p1:not(.hy-d)').forEach(p => {
       if (p.classList.contains('empty')) return;
       p.classList.add('hy-d');

@@ -8,12 +8,13 @@
    - three.js sadece bu dosya ilk kez gerekince indirilir (Mağaza açılınca önden yüklenir).
    ============================================================ */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+export { THREE };
 
 export function supported() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; }
 }
 
-function glowTexture() {
+export function glowTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
   g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.15, 'rgba(255,255,255,.85)');
@@ -30,7 +31,7 @@ void main(){ vec4 t = texture2D(uTex, gl_PointCoord); gl_FragColor = vec4(vC * t
 const QV = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
 
 /* ---------- parçacık havuzu ---------- */
-class Pool {
+export class Pool {
   constructor(n, tex, uPx) {
     this.n = n; this.i = 0;
     this.pos = new Float32Array(n * 3); this.col = new Float32Array(n * 3);
@@ -66,7 +67,7 @@ class Pool {
   }
 }
 
-function quad(frag, uniforms) {
+export function quad(frag, uniforms) {
   const m = new THREE.ShaderMaterial({ uniforms, vertexShader: QV, fragmentShader: frag, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const o = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); o.frustumCulled = false; return o;
 }
