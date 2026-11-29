@@ -207,6 +207,8 @@ import { supabase } from './config.js';
         owned[it.id] = 1; setBal(r.data);
         window.dispatchEvent(new CustomEvent('lef-wallet', { detail: { balance: Number(r.data) } }));
         setMsg(it.ad + ' satın alındı. Takmak için "Tak"a bas.', true); render(); fillSheet(it);
+        // dilek açılışı animasyonu (hoyo-fx.js): fiyata göre mavi / mor / altın yıldız
+        if (window.__lefWish) { try { window.__lefWish({ ad: it.ad, fiyat: it.fiyat, art: artEl(it, true) }); } catch (e) {} }
       } else if (a === 'on' || a === 'off') {
         var v = a === 'on' ? p.k : null, upd = {}; upd[COL[p.tur]] = v;
         var u = await supabase.from('profiles').update(upd).eq('id', uid);
