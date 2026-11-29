@@ -114,6 +114,13 @@ function init() {
 .lb-row:last-child{ border-bottom:0; }
 @media (hover:hover){ .lb-list:hover .lb-row:not(:hover){ opacity:.5; } .lb-row:hover{ background:rgba(255,255,255,.05); } }
 .lb-row.me{ background:rgba(255,255,255,.1); box-shadow:inset 3px 0 0 #fff; }
+.lb-row[data-uid],.lb-pod[data-uid]{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.lb-row[data-uid]:active{ background:rgba(255,255,255,.08); }
+.lb-pod[data-uid]{ border-radius:14px; transition:transform .2s cubic-bezier(.3,1.4,.5,1); }
+.lb-pod[data-uid]:active{ transform:scale(.96); }
+.lb-row[data-uid]:focus-visible,.lb-pod[data-uid]:focus-visible,.lc-pf:focus-visible{ outline:2px solid rgba(255,255,255,.7); outline-offset:-2px; }
+.lc-pf{ display:block; margin:10px 0 2px auto; padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); color:#fff; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.lc-pf:hover{ background:rgba(255,255,255,.12); }
 .lb-rk{ grid-area:rk; font-size:13px; font-weight:600; color:#8b919b; font-variant-numeric:tabular-nums; }
 .lb-row.t1 .lb-rk{ color:#d4af37; } .lb-row.t2 .lb-rk{ color:#c0c4cc; } .lb-row.t3 .lb-rk{ color:#c98a4b; }
 .lb-who{ grid-area:who; min-width:0; display:flex; align-items:center; gap:9px; }
@@ -308,13 +315,13 @@ function init() {
 
   function podium(rows) {
     const slot = (r, pos) => r
-      ? `<div class="lb-pod p${pos}${r.user_id === uid ? ' me' : ''}">${avatar(r)}${nameHtml(r)}<span class="lb-pts">${fmt(r.points)} pt</span><div class="lb-pil"><b>${fmt(r.rank)}</b></div></div>`
+      ? `<div class="lb-pod p${pos}${r.user_id === uid ? ' me' : ''}" data-uid="${A(r.user_id)}" role="button" tabindex="0" aria-label="${A(nameOf(r))} profilini aç">${avatar(r)}${nameHtml(r)}<span class="lb-pts">${fmt(r.points)} pt</span><div class="lb-pil"><b>${fmt(r.rank)}</b></div></div>`
       : `<div class="lb-pod p${pos} empty"></div>`;
     return `<div class="lb-podium">${slot(rows[1], 2)}${slot(rows[0], 1)}${slot(rows[2], 3)}</div>`;
   }
   function rowHTML(r, i) {
     const w = Math.max(2, Math.round(Number(r.points) / maxPts * 100));
-    return `<div class="lb-row${r.user_id === uid ? ' me' : ''}${r.rank <= 3 ? ' t' + r.rank : ''}"><span class="lb-rk">${fmt(r.rank)}</span><span class="lb-who">${avatar(r)}${nameHtml(r)}${r.class ? `<span class="lb-cl">${A(r.class)}</span>` : ''}</span><span class="lb-barw"><span class="lb-track"><i class="lb-fill" style="--w:${w}%;--d:${i * 35}ms"></i></span></span><span class="lb-v">${fmt(r.points)}<small>pt</small></span></div>`;
+    return `<div class="lb-row${r.user_id === uid ? ' me' : ''}${r.rank <= 3 ? ' t' + r.rank : ''}" data-uid="${A(r.user_id)}" role="button" tabindex="0" aria-label="${A(nameOf(r))} profilini aç"><span class="lb-rk">${fmt(r.rank)}</span><span class="lb-who">${avatar(r)}${nameHtml(r)}${r.class ? `<span class="lb-cl">${A(r.class)}</span>` : ''}</span><span class="lb-barw"><span class="lb-track"><i class="lb-fill" style="--w:${w}%;--d:${i * 35}ms"></i></span></span><span class="lb-v">${fmt(r.points)}<small>pt</small></span></div>`;
   }
   function drawList() {
     const pages = Math.ceil(rowsNow.length / PAGE), start = page * PAGE, slice = rowsNow.slice(start, start + PAGE);
@@ -342,7 +349,15 @@ function init() {
       : `<span>${t === 'weekly' ? 'Bu hafta henüz puan kazanmadın.' : 'Henüz sıralamada değilsin.'}</span>`;
   }
   // liste sayfaları, "Sırama git", tekrar dene
+  // bir üyeye dokununca tabloyu kapatıp profilini aç (app.html 'lef-open-profile')
+  function openProfile(id) {
+    if (!id) return;
+    closeCote(); sheet.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true');
+    window.dispatchEvent(new CustomEvent('lef-open-profile', { detail: { id } }));
+  }
   sheet.addEventListener('click', e => {
+    const pf = e.target.closest('[data-uid]');
+    if (pf && !e.target.closest('.lb-go,.lb-pb')) { openProfile(pf.dataset.uid); return; }
     const pb = e.target.closest('.lb-pb');
     if (pb && !pb.disabled) { page = Math.max(0, Math.min(Math.ceil(rowsNow.length / PAGE) - 1, page + Number(pb.dataset.d))); drawList(); return; }
     if (e.target.closest('.lb-go')) {
@@ -356,6 +371,8 @@ function init() {
   });
   sheet.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
+    const pf = e.target.closest && e.target.closest('.lb-row[data-uid],.lb-pod[data-uid]');
+    if (pf && e.target === pf) { e.preventDefault(); openProfile(pf.dataset.uid); return; }
     const cl = e.target.closest && e.target.closest('.lb-cls[data-cls]');
     if (cl && e.target === cl) { e.preventDefault(); openCote(cl.dataset.cls, cl); }
   });
@@ -378,7 +395,7 @@ function init() {
     const detail = none
       ? '<div class="lc-none">Henüz yetenek değerlendirmesi yapılmadı.</div>'
       : `<div class="lc-sdp">${ABIL.map((a, k) => { const g = grade(p[a[0]]); return `<div class="lc-ab" style="--g:${g.c}"><span>${a[1]}</span><span class="lb-track"><i class="lb-fill" style="--w:${Math.max(2, g.v)}%;--d:${k * 70}ms"></i></span><b>${g.t}</b><em>${g.v}</em></div>`; }).join('')}</div>`;
-    return `<div class="lc-st${p.id === uid ? ' me' : ''}"><button type="button" class="lc-sh" aria-expanded="false"><span class="lc-n">${i + 1}</span>${avatar(p)}${nameHtml(p)}${gChip(ov, none)}<span class="lc-p">${fmt(p.points)}<small>pt</small></span></button><div class="lc-sd"><div class="lc-sdi">${detail}</div></div></div>`;
+    return `<div class="lc-st${p.id === uid ? ' me' : ''}"><button type="button" class="lc-sh" aria-expanded="false"><span class="lc-n">${i + 1}</span>${avatar(p)}${nameHtml(p)}${gChip(ov, none)}<span class="lc-p">${fmt(p.points)}<small>pt</small></span></button><div class="lc-sd"><div class="lc-sdi">${detail}<button type="button" class="lc-pf" data-uid="${A(p.id)}">Profili aç</button></div></div></div>`;
   }
   function coteBody(st) {
     const n = st.length || 1, av = {};
