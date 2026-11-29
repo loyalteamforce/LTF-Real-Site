@@ -47,6 +47,8 @@ import('./dolap.js').catch(() => {});
 import('./uc-boyut.js').catch(() => {});
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.
 import('./hareket-3d.js').catch(() => {});
+// Oyun tarzı animasyonlar: satın almada dilek açılışı, profil açılışı, liderlik ışık sütunu, sekme geçişi, hikâye başlık kartı.
+import('./hoyo-fx.js').catch(() => {});
 
 // Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
 import('./kapaklar.js').catch(() => {});
