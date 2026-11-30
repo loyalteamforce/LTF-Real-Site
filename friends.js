@@ -210,7 +210,7 @@ import { supabase, FUNCTIONS_URL } from './config.js';
       var n = incoming().length;
       if (n) b.appendChild(dot(n));
       acts.appendChild(b);
-      var sc = btn('Sohbet', '', function () { window.dispatchEvent(new Event('lef-open-inbox')); });   // chat.js sohbet panelini açar
+      var sc = btn('Sohbet', '', function () { window.dispatchEvent(new Event('lef-open-inbox')); });   // sohbet.js mesaj ekranını açar
       var un = window.__lefUnread | 0;
       if (un) sc.appendChild(dot(un));
       acts.appendChild(sc);
@@ -359,7 +359,7 @@ import { supabase, FUNCTIONS_URL } from './config.js';
   }
 
   function paintAll() {
-    window.dispatchEvent(new Event('lef-rels'));   // chat.js arkadaşlık değişimini buradan duyar
+    window.dispatchEvent(new Event('lef-rels'));   // sohbet.js arkadaşlık değişimini buradan duyar
     paintActs();
     if (sheetOpen) { if (tab === 'add') repaintSearchRows(); else paintSheet(); }
     paintBadgeOnly();
@@ -377,7 +377,7 @@ import { supabase, FUNCTIONS_URL } from './config.js';
     cur = window.__lefProfile || null;
     paintActs();
   });
-  window.addEventListener('lef-unread', function () { if (!sheetOpen) paintActs(); else if (tab === 'friends') paintSheet(); });   // chat.js okunmamış sayısını bildirir
+  window.addEventListener('lef-unread', function () { if (!sheetOpen) paintActs(); else if (tab === 'friends') paintSheet(); });   // sohbet.js okunmamış sayısını bildirir
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) loadRels().then(paintAll);
   });

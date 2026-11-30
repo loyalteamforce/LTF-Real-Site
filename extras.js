@@ -3,7 +3,7 @@
    - Puan, seri, görevler, sıralama, günlük çark, sınav, 3 mini oyun.
    - Puanlar önce cihazda saklanır; eglence-kurulum.sql çalıştırılırsa
      Supabase'e de yazılır ve Sıralama herkes için çalışır.
-   - app.html'de chat.js'ten sonra: <script type="module" src="extras.js"></script>
+   - app.html'de: <script type="module" src="extras.js"></script>
    ============================================================ */
 import { supabase, escapeHtml as E } from './config.js';
 
