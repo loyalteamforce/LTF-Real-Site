@@ -1,6 +1,8 @@
 /* ============================================================
    SES EFEKTLERİ: oyun tarzı (HoYoverse esintili, özgün) arayüz sesleri
-   - Ses dosyası yok: hepsi tarayıcıda Web Audio ile üretilir (yankılı çan, ışıltı, uğultu, patlama).
+   - Ses dosyası yok: hepsi tarayıcıda Web Audio ile üretilir. Gerçek çan / cam / marimba kısmi oranlarıyla
+     çanlar, FM ile metalik ve camsı tınılar, arp gibi teller, koro benzeri akorlar, stereo konum ve
+     zamanla yumuşayan iki katlı salon yankısı.
    - Kullanım: window.__lefSes.play('anahtar'). Anahtarlar:
      tik (düğme), sekme (alt menü), ac / kapat (panel), satin (satın alma),
      kayan (kayan yıldız, ~1,7 sn), patlama (çarpma), yildiz3 / yildiz4 / yildiz5 (nadirlik çanı),
@@ -11,86 +13,167 @@
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 const on = () => { try { return localStorage.getItem('lefChatSnd') !== '0'; } catch (_) { return true; } };
-let ac = null, master = null, verb = null, noiseBuf = null;
+let ac = null, master = null, verbL = null, verbS = null, noiseBuf = null;
 
+/* ---------- ses motoru ---------- */
+// salon yankısı: stereo, gecikmeli başlayan, zamanla yumuşayan (yüksek sesler önce söner) dürtü
+function hall(sec, bright) {
+  const sr = ac.sampleRate, len = Math.floor(sr * sec), ir = ac.createBuffer(2, len, sr), pre = Math.floor(sr * .012);
+  for (let c = 0; c < 2; c++) {
+    const d = ir.getChannelData(c); let lp = 0;
+    for (let i = pre; i < len; i++) {
+      const k = (i - pre) / (len - pre), env = Math.pow(1 - k, 2.6) * (k < .02 ? k / .02 : 1);
+      const a = bright * (1 - k * .9);                              // süzgeç zamanla kapanır
+      lp += a * ((Math.random() * 2 - 1) - lp); d[i] = lp * env * (1.6 - a);
+    }
+  }
+  const cv = ac.createConvolver(); cv.buffer = ir; return cv;
+}
 function ctx() {
-  if (ac) { if (ac.state === 'suspended') ac.resume(); return ac; }
+  if (ac) { if (ac.state === 'suspended' && ac.resume) ac.resume(); return ac; }
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
   ac = new C();
-  const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(ac.destination);
-  master = ac.createGain(); master.gain.value = .55; master.connect(comp);
-  // yankı: kısa, parlak salon yankısı (üretilmiş dürtü)
-  const len = Math.floor(ac.sampleRate * 1.8), ir = ac.createBuffer(2, len, ac.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
-  verb = ac.createConvolver(); verb.buffer = ir;
-  const vg = ac.createGain(); vg.gain.value = .32; verb.connect(vg).connect(master);
+  const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 8; lim.attack.value = .003; lim.release.value = .2;
+  const air = ac.createBiquadFilter(); air.type = 'highshelf'; air.frequency.value = 7000; air.gain.value = 2.5;   // biraz "hava"
+  const low = ac.createBiquadFilter(); low.type = 'highpass'; low.frequency.value = 28;
+  master = ac.createGain(); master.gain.value = .6;
+  master.connect(low).connect(air).connect(lim).connect(ac.destination);
+  verbL = hall(2.6, .55); verbS = hall(.9, .8);                    // uzun salon + kısa oda
+  const gl = ac.createGain(); gl.gain.value = .42; verbL.connect(gl).connect(master);
+  const gs = ac.createGain(); gs.gain.value = .3; verbS.connect(gs).connect(master);
   noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
   const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   return ac;
 }
-const out = (wet) => { const g = ac.createGain(); g.connect(master); if (wet) { const s = ac.createGain(); s.gain.value = wet; g.connect(s).connect(verb); } return g; };
-
-// çan / zil: bir temel ve birkaç kısmi ses, yumuşak saldırı, uzun sönüm
-function bell(f, t, dur, vol, wet, bright) {
-  const o = out(wet == null ? .9 : wet), parts = bright ? [1, 2.01, 3.0, 4.2] : [1, 2.0, 3.01];
-  parts.forEach((m, i) => {
-    const osc = ac.createOscillator(), g = ac.createGain();
-    osc.type = i ? 'sine' : 'triangle'; osc.frequency.value = f * m;
-    const v = vol / (1 + i * 1.6);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur / (1 + i * .5));
-    osc.connect(g).connect(o); osc.start(t); osc.stop(t + dur + .05);
+// çıkış: stereo konum + kuru ses + yankı gönderimleri
+function bus(pan, longWet, shortWet) {
+  const g = ac.createGain();
+  let n = g;
+  if (ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan || 0)); g.connect(p); n = p; }
+  n.connect(master);
+  if (longWet) { const s = ac.createGain(); s.gain.value = longWet; n.connect(s).connect(verbL); }
+  if (shortWet) { const s = ac.createGain(); s.gain.value = shortWet; n.connect(s).connect(verbS); }
+  return g;
+}
+const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); };
+// FM tını: taşıyıcı + çarpan; ratio tam sayı değilse metalik / camsı olur
+function fm(f, t, dur, vol, ratio, idx, o, type) {
+  const c = ac.createOscillator(), m = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain();
+  c.type = type || 'sine'; c.frequency.value = f; m.frequency.value = f * ratio;
+  mg.gain.setValueAtTime(f * idx, t); mg.gain.exponentialRampToValueAtTime(f * idx * .02 + .01, t + dur * .6);   // parlaklık söner
+  m.connect(mg).connect(c.frequency); c.connect(g).connect(o);
+  env(g, t, .004, vol, dur);
+  c.start(t); m.start(t); c.stop(t + dur + .05); m.stop(t + dur + .05);
+}
+// çan / kristal: gerçek çan kısmi oranları + hafif kayık ikinci ses (ışıltı) + FM vuruş
+function bell(f, t, dur, vol, pan, wet, kind) {
+  const o = bus(pan, wet == null ? .9 : wet, .3);
+  const P = kind === 'cam' ? [[1, 1], [2.76, .45], [5.4, .22], [8.93, .1]]        // cam / celesta
+          : kind === 'tuz' ? [[1, 1], [3.93, .3], [9.5, .08]]                     // marimba
+          : [[.5, .25], [1, 1], [1.183, .45], [1.506, .35], [2, .3], [2.514, .2], [3.011, .12]];   // çan
+  P.forEach(([r, a], i) => {
+    [0, 1].forEach(j => {
+      const osc = ac.createOscillator(), g = ac.createGain();
+      osc.type = 'sine'; osc.frequency.value = f * r * (j ? 1.0035 : 1);
+      env(g, t, .002 + i * .001, vol * a * (j ? .45 : 1), dur * (kind === 'tuz' ? .35 : 1) / (1 + i * .55));
+      osc.connect(g).connect(o); osc.start(t); osc.stop(t + dur + .1);
+    });
   });
+  fm(f, t, .12, vol * .35, 3.5, 2.2, o);                                         // vuruş anı
 }
-function blip(f1, f2, t, dur, vol, type) {
-  const o = out(.25), osc = ac.createOscillator(), g = ac.createGain();
-  osc.type = type || 'sine'; osc.frequency.setValueAtTime(f1, t); osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  osc.connect(g).connect(o); osc.start(t); osc.stop(t + dur + .02);
+function pluck(f, t, vol, pan) {   // arp gibi çekilen tel: üçgen dalga + hızlı kapanan süzgeç
+  const o = bus(pan, .7, .3), osc = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
+  osc.type = 'triangle'; osc.frequency.value = f; lp.type = 'lowpass'; lp.Q.value = 2;
+  lp.frequency.setValueAtTime(f * 8, t); lp.frequency.exponentialRampToValueAtTime(f * 1.2, t + .5);
+  osc.connect(lp).connect(g).connect(o); env(g, t, .003, vol, .9); osc.start(t); osc.stop(t + 1);
 }
-// filtreli gürültü: hışırtı, uğultu, patlama
-function swish(t, dur, f1, f2, vol, q, type, wet) {
-  const o = out(wet || .3), src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
-  src.buffer = noiseBuf; src.loop = true;
-  bp.type = type || 'bandpass'; bp.Q.value = q || 1.2; bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + dur);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  src.connect(bp).connect(g).connect(o); src.start(t); src.stop(t + dur + .05);
+function noise(t, dur, f1, f2, vol, opt) {
+  opt = opt || {};
+  const o = bus(opt.pan1 || 0, opt.wet || .3, opt.swet || .2), src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = noiseBuf; src.loop = true; src.playbackRate.value = .9 + Math.random() * .2;
+  f.type = opt.type || 'bandpass'; f.Q.value = opt.q || 1.2;
+  f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * (opt.at || .35)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  if (opt.pan2 != null && o.context && ac.createStereoPanner) {                    // sesi soldan sağa gezdir
+    const p = ac.createStereoPanner(); p.pan.setValueAtTime(opt.pan1 || 0, t); p.pan.linearRampToValueAtTime(opt.pan2, t + dur);
+    src.connect(f).connect(g).connect(p).connect(o);
+  } else src.connect(f).connect(g).connect(o);
+  src.start(t); src.stop(t + dur + .05);
+}
+function pad(freqs, t, dur, vol, cutoff) {   // yumuşak, şişen koro / yaylı benzeri akor
+  const o = bus(0, 1.1, .2), lp = ac.createBiquadFilter(), g = ac.createGain();
+  lp.type = 'lowpass'; lp.Q.value = .7; lp.frequency.setValueAtTime(cutoff * .3, t); lp.frequency.exponentialRampToValueAtTime(cutoff, t + dur * .4);
+  lp.connect(g).connect(o);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + dur * .35); g.gain.setValueAtTime(vol, t + dur * .55); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  freqs.forEach(f => [-7, 0, 7].forEach(cents => {
+    const osc = ac.createOscillator(); osc.type = 'sawtooth'; osc.frequency.value = f; osc.detune.value = cents;
+    const vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 4.5 + Math.random(); vg.gain.value = 4; vib.connect(vg).connect(osc.detune);
+    osc.connect(lp); osc.start(t); vib.start(t); osc.stop(t + dur + .05); vib.stop(t + dur + .05);
+  }));
 }
 const N = n => 440 * Math.pow(2, (n - 69) / 12);   // MIDI nota -> Hz
+const rnd = (a, b) => a + Math.random() * (b - a);
 
 const SFX = {
-  tik(t) { blip(2300, 1500, t, .05, .07); swish(t, .03, 6000, 8000, .03, .8, 'highpass', .05); },
-  sekme(t) { swish(t, .16, 1800, 5200, .05, 1.4); bell(N(88), t + .02, .35, .05, .5, true); bell(N(95), t + .07, .4, .035, .6, true); },
-  ac(t) { swish(t, .22, 900, 3800, .05, 1.1); [76, 83, 88].forEach((n, i) => bell(N(n), t + .03 + i * .04, .7, .05, .8)); },
-  kapat(t) { swish(t, .18, 3200, 900, .04, 1.1); [86, 79].forEach((n, i) => bell(N(n), t + i * .05, .45, .04, .6)); },
-  satin(t) { [2637, 3951].forEach((f, i) => bell(f, t + i * .07, .9, .07, .9, true)); bell(N(84), t + .14, 1.2, .05, 1); },
-  kayan(t) {   // gökyüzünden süzülen yıldız: yükselen uğultu + ışıltı + parıltı tıkırtıları
-    swish(t, 1.75, 500, 4200, .16, 2.2, 'bandpass', .5);
-    const o = out(.6), osc = ac.createOscillator(), g = ac.createGain();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(330, t); osc.frequency.exponentialRampToValueAtTime(1320, t + 1.7);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + 1.2); g.gain.exponentialRampToValueAtTime(.0001, t + 1.8);
-    osc.connect(g).connect(o); osc.start(t); osc.stop(t + 1.85);
-    for (let i = 0; i < 12; i++) bell(2200 + Math.random() * 2600, t + .2 + i * .12 + Math.random() * .05, .25, .02, .7, true);
+  tik(t) { fm(N(96), t, .06, .06, 3.01, 1.4, bus(rnd(-.15, .15), 0, .25)); noise(t, .025, 7000, 9000, .025, { type: 'highpass', q: .7, wet: 0, swet: .1 }); },
+  sekme(t) {
+    noise(t, .2, 1500, 6000, .045, { q: 1.6, pan1: -.4, pan2: .4, wet: .2 });
+    bell(N(88), t + .03, .5, .045, .25, .6, 'cam'); bell(N(93), t + .08, .55, .035, -.25, .7, 'cam');
   },
-  patlama(t) {   // çarpma: derin gümleme + gürültü dalgası + parlak akor
-    const o = out(.5), osc = ac.createOscillator(), g = ac.createGain();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(110, t); osc.frequency.exponentialRampToValueAtTime(38, t + .9);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.5, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
-    osc.connect(g).connect(o); osc.start(t); osc.stop(t + 1.15);
-    swish(t, .9, 2400, 300, .22, .6, 'lowpass', .6);
-    swish(t + .02, 1.4, 6000, 9000, .05, .7, 'highpass', 1.2);
+  ac(t) {
+    noise(t, .3, 700, 4200, .05, { q: 1.1, pan1: -.3, pan2: .3, wet: .4 });
+    [72, 76, 79, 84, 88].forEach((n, i) => pluck(N(n), t + .02 + i * .035, .05 - i * .004, -.4 + i * .2));
+    bell(N(96), t + .2, .9, .025, .3, 1, 'cam');
   },
-  yildiz3(t) { [84, 88, 91].forEach((n, i) => bell(N(n), t + i * .09, 1.4, .07, .9)); },
-  yildiz4(t) { [81, 85, 88, 93].forEach((n, i) => bell(N(n), t + i * .1, 1.9, .075, 1.1, true)); bell(N(69), t, 2.2, .05, 1); },
-  yildiz5(t) {   // altın: geniş akor + yukarı çıkan ışıltı + sürekli parıltı
-    [74, 78, 81, 86, 90, 93, 98].forEach((n, i) => bell(N(n), t + i * .085, 2.8, .08, 1.3, true));
-    bell(N(50), t, 3, .07, 1.2); bell(N(62), t + .05, 3, .05, 1.2);
-    for (let i = 0; i < 16; i++) bell(N(98 + (i % 5) * 2), t + .6 + i * .09, .4, .022, .9, true);
-    swish(t + .1, 2.4, 5000, 10000, .04, .6, 'highpass', 1.5);
+  kapat(t) {
+    noise(t, .22, 3600, 800, .04, { q: 1.1, pan1: .3, pan2: -.3, wet: .3 });
+    [86, 81, 77].forEach((n, i) => pluck(N(n), t + i * .045, .04, .3 - i * .3));
   },
-  kart(t) { swish(t, .14, 4200, 1600, .07, 1.3); blip(1200, 1900, t + .08, .08, .05, 'triangle'); },
-  gonder(t) { blip(520, 1040, t, .09, .07); bell(N(91), t + .05, .3, .03, .4); },
-  mesaj(t) { bell(N(91), t, .7, .07, .7, true); bell(N(98), t + .1, .9, .06, .8, true); },
-  hata(t) { blip(330, 220, t, .18, .07, 'triangle'); blip(260, 180, t + .12, .2, .06, 'triangle'); }
+  satin(t) {   // altın para: metalik FM + parlak çanlar + ışıltı
+    fm(N(100), t, .5, .06, 1.41, 3, bus(-.2, .5, .3)); fm(N(105), t + .06, .6, .05, 1.41, 3, bus(.2, .6, .3));
+    bell(N(88), t + .1, 1.4, .05, 0, 1, 'cam'); bell(N(95), t + .16, 1.6, .035, .2, 1.1, 'cam');
+    for (let i = 0; i < 6; i++) bell(N(100 + [0, 2, 4, 7, 9][i % 5]), t + .25 + i * .06, .5, .012, rnd(-.7, .7), 1, 'cam');
+  },
+  kayan(t) {   // süzülen yıldız: soldan sağa geçen uğultu + yükselen ton + düşen kristal parıltılar + çarpma öncesi gerilim
+    noise(t, 1.8, 400, 3800, .14, { q: 2.4, pan1: .8, pan2: -.1, wet: .7, at: .6 });
+    noise(t, 1.8, 160, 700, .08, { type: 'lowpass', q: .8, wet: .4, at: .7 });
+    const o = bus(0, .8, .2), osc = ac.createOscillator(), osc2 = ac.createOscillator(), g = ac.createGain();
+    osc.type = 'sine'; osc2.type = 'sine';
+    osc.frequency.setValueAtTime(N(64), t); osc.frequency.exponentialRampToValueAtTime(N(88), t + 1.75);
+    osc2.frequency.setValueAtTime(N(71), t); osc2.frequency.exponentialRampToValueAtTime(N(95), t + 1.75);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035, t + 1.4); g.gain.exponentialRampToValueAtTime(.0001, t + 1.85);
+    osc.connect(g); osc2.connect(g); g.connect(o); osc.start(t); osc2.start(t); osc.stop(t + 1.9); osc2.stop(t + 1.9);
+    const pent = [0, 2, 4, 7, 9];
+    for (let i = 0; i < 16; i++) bell(N(88 + pent[i % 5] + 12 * (i % 3 === 0)), t + .15 + i * .1 + rnd(0, .04), .45, .014 + i * .0008, .8 - i * .1, 1, 'cam');
+    noise(t + 1.2, .55, 2000, 9000, .06, { type: 'highpass', q: .5, wet: .9, at: .95 });   // çarpmadan hemen önce yükselen ters yankı
+  },
+  patlama(t) {   // çarpma: alt gümleme + gövde + parlak çatırtı + kristal saçılma
+    const o = bus(0, .6, .3), s = ac.createOscillator(), g = ac.createGain();
+    s.type = 'sine'; s.frequency.setValueAtTime(95, t); s.frequency.exponentialRampToValueAtTime(34, t + .8);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.6, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 1.2);
+    s.connect(g).connect(o); s.start(t); s.stop(t + 1.25);
+    noise(t, .7, 1800, 220, .28, { type: 'lowpass', q: .7, wet: .6, at: .02 });
+    noise(t, .18, 5000, 9000, .12, { type: 'highpass', q: .6, wet: .4, at: .05 });
+    noise(t + .03, 1.8, 7000, 11000, .035, { type: 'highpass', q: .5, wet: 1.4, at: .1 });
+    for (let i = 0; i < 10; i++) bell(N(91 + [0, 3, 5, 7, 10][i % 5] + 12 * (i % 2)), t + .04 + i * .035, .8, .018, rnd(-.9, .9), 1.2, 'cam');
+  },
+  yildiz3(t) { [79, 84, 88, 91].forEach((n, i) => bell(N(n), t + i * .08, 1.6, .06, -.3 + i * .2, 1, 'cam')); },
+  yildiz4(t) {
+    pad([N(57), N(64), N(69)], t, 2.6, .025, 2200);
+    [81, 85, 88, 93, 97].forEach((n, i) => bell(N(n), t + i * .085, 2.2, .065, -.4 + i * .2, 1.1));
+    for (let i = 0; i < 8; i++) bell(N(97 + [0, 4, 7][i % 3]), t + .5 + i * .08, .5, .012, rnd(-.8, .8), 1, 'cam');
+  },
+  yildiz5(t) {   // altın: koro akoru + yükselen çan basamakları + parıltı yağmuru + derin temel çan
+    pad([N(50), N(57), N(62), N(66), N(69)], t, 3.8, .03, 3200);
+    bell(N(38), t, 3.2, .06, 0, 1.3); bell(N(50), t + .02, 3, .05, 0, 1.3);
+    [74, 78, 81, 86, 90, 93, 98, 102].forEach((n, i) => bell(N(n), t + .05 + i * .075, 2.8, .07 - i * .004, -.6 + i * .17, 1.3));
+    for (let i = 0; i < 22; i++) bell(N(98 + [0, 2, 4, 7, 9][i % 5] + 12 * (i % 4 === 0)), t + .7 + i * .07 + rnd(0, .03), .55, .012, rnd(-.9, .9), 1.1, 'cam');
+    noise(t + .1, 3, 6000, 11000, .03, { type: 'highpass', q: .5, wet: 1.5, at: .2 });
+  },
+  kart(t) { noise(t, .16, 4500, 1400, .07, { q: 1.4, pan1: -.3, pan2: .3, wet: .2 }); fm(N(86), t + .09, .18, .04, 2, 1.5, bus(0, .5, .3)); },
+  gonder(t) { bell(N(84), t, .35, .05, .2, .3, 'tuz'); bell(N(91), t + .05, .4, .04, .3, .4, 'tuz'); noise(t, .08, 3000, 6000, .02, { q: 1, wet: 0, swet: .1 }); },
+  mesaj(t) { bell(N(88), t, .9, .055, -.2, .8, 'cam'); bell(N(95), t + .11, 1.1, .05, .2, .9, 'cam'); },
+  hata(t) { fm(N(57), t, .22, .06, 1.5, 1.2, bus(0, .2, .3), 'triangle'); fm(N(52), t + .14, .3, .055, 1.5, 1.2, bus(0, .2, .3), 'triangle'); }
 };
 
 let last = {};
