@@ -53,6 +53,8 @@ import('./hoyo-fx.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
 // Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
 import('./sohbet.js').catch(() => {});
+// Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
+import('./ses.js').catch(() => {});
 
 // Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
 import('./kapaklar.js').catch(() => {});

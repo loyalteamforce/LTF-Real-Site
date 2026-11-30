@@ -1,6 +1,6 @@
 /* ============================================================
    HAREKET 3D: sitenin her yerine ek 3D animasyonlar
-   1) Eğilen kartlar: Keşfet kutuları, duyurular, liderlik kartı, Ana Sayfa kartları ve profil fotoğrafı
+   1) Eğilen kartlar: Keşfet kutuları, duyurular, liderlik kartı ve Ana Sayfa kartları
       imlece / parmağa göre 3D eğilir, üstünde ışık gezer; basınca hafifçe içeri çöker.
    2) Görünürken açılma: kartlar, liderlik satırları ve mağaza rafları ekrana girerken
       aşağıdan 3D dönerek sırayla açılır.
@@ -13,7 +13,7 @@
 const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 if (!reduce) (function () {
-  const TILT = '.x-tile-hub,.dy-card,.dy-it,.lb-mini,.x-card,.pf-av,.ka-it';
+  const TILT = '.x-tile-hub,.dy-card,.dy-it,.lb-mini,.x-card,.ka-it';   // profil fotoğrafı eğilmez
   const REVEAL = '.x-tile-hub,.dy-card,.dy-it,.x-card,.lb-row,.mg2-row,.bio,.ka-it,.lc-st,.lb-cls';
 
   const css = document.createElement('style');
@@ -23,7 +23,7 @@ if (!reduce) (function () {
 .t3d::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
   background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.16),transparent 60%); }
 .t3d.t3-live::after{ opacity:1; }
-.t3d:not(.pf-av){ position:relative; }
+.t3d{ position:relative; }
 .r3:not(.r3-in){ opacity:0; }
 .r3.r3-in{ animation:r3in .6s cubic-bezier(.2,.85,.25,1) var(--r3d,0ms) backwards; }
 @keyframes r3in{ from{ opacity:0; transform:perspective(900px) rotateX(-24deg) translateY(18px) scale(.97); } }
@@ -43,7 +43,7 @@ if (!reduce) (function () {
     if (!el || (e.pointerType === 'touch' && !e.isPrimary)) return;
     cur = el; el.classList.add('t3d', 't3-live');
     const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    const max = el.classList.contains('pf-av') ? 16 : 9;
+    const max = 9;
     el.style.setProperty('--ty', ((px - .5) * 2 * max).toFixed(2) + 'deg');
     el.style.setProperty('--tx', ((.5 - py) * 2 * max).toFixed(2) + 'deg');
     el.style.setProperty('--gx', (px * 100).toFixed(1) + '%'); el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');

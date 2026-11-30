@@ -156,6 +156,7 @@ function reveal(host, list, close, again) {
     i++;
     if (i >= list.length) return summary();
     const k = list[i]; stage.replaceChildren();
+    if (window.__lefSes) { window.__lefSes.play('kart'); if (k.nadirlik >= 4 || i === 0) window.__lefSes.play('yildiz' + k.nadirlik, .12); }
     host.style.setProperty('--c', TIER[k.nadirlik].c);
     const wrap = document.createElement('div'); wrap.className = 'kc-one';
     const b = document.createElement('div'); b.className = 'kc-burst'; b.style.setProperty('--c', TIER[k.nadirlik].c);
@@ -166,6 +167,7 @@ function reveal(host, list, close, again) {
     if (navigator.vibrate && k.nadirlik >= 4) { try { navigator.vibrate(k.nadirlik === 5 ? [30, 40, 60] : 25); } catch (_) {} }
   }
   function summary() {
+    if (window.__lefSes) window.__lefSes.play('ac');
     ended = true; skip.remove(); cnt.remove();
     if (list.length === 1) { finish(); return; }
     stage.replaceChildren();
@@ -213,6 +215,7 @@ async function cek(adet, ui) {
     else { const p = plainHost(); reveal(p.w, list, p.close, adet === 10 ? again : null); }
   } catch (e) {
     const m = (e && e.message) || '';
+    if (window.__lefSes) window.__lefSes.play('hata');
     if (ui) ui.msg.textContent = /insufficient/.test(m) ? 'Yeterli puanın yok.' : /auth/.test(m) ? 'Çekiliş için giriş yapmalısın.' : 'Çekiliş yapılamadı. Biraz sonra tekrar dene.';
   } finally {
     busy = false; if (ui) { ui.b1.disabled = ui.b10.disabled = false; }
