@@ -51,6 +51,8 @@ import('./hareket-3d.js').catch(() => {});
 import('./hoyo-fx.js').catch(() => {});
 // Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
 import('./kart-cekilis.js').catch(() => {});
+// Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
+import('./sohbet.js').catch(() => {});
 
 // Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
 import('./kapaklar.js').catch(() => {});
