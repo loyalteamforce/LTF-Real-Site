@@ -1,6 +1,7 @@
 /* ============================================================
    ÇIKARTMALAR: sohbette gönderilen özgün çıkartma seti (kodla çizilen SVG)
    - Maskotlar: Lefi (krem kedi) ve Kuro (kara kedi). Her çıkartmada yüz ifadesi + küçük süs + yazı.
+   - Okul paketi: 4 resim çıkartma (cikartma/okul-1..4.webp). Resim çıkartma eklemek için LIST'e { k, ad, m, img } yaz.
    - Sohbette mesaj olarak "[[c:ANAHTAR]]" diye saklanır; sohbet.js bunu resim olarak gösterir.
    - Yeni çıkartma: LIST'e { k, ad, m (maskot), g (göz), a (ağız), p (süs), t (yazı) } ekle.
    ============================================================ */
@@ -82,14 +83,20 @@ export const LIST = [
   { k: 'k-parlak', ad: 'Harika', m: 'kuro', g: 'yildiz', a: 'acik', p: 'parilti', t: 'Harika!' },
   { k: 'k-uzgun', ad: 'Üzgün', m: 'kuro', g: 'aglama', a: 'uzgun', p: '', t: 'Üzüldüm' },
   { k: 'k-uyku', ad: 'Uykulu', m: 'kuro', g: 'uykulu', a: 'duz', p: 'zzz', t: 'Uykum var' },
-  { k: 'k-kizgin', ad: 'Kuro kızgın', m: 'kuro', g: 'kizgin', a: 'duz', p: 'ofke', t: 'Hıh!' }
+  { k: 'k-kizgin', ad: 'Kuro kızgın', m: 'kuro', g: 'kizgin', a: 'duz', p: 'ofke', t: 'Hıh!' },
+  // Okul paketi: resim çıkartmalar (cikartma/ klasöründe, arka planı silinmiş)
+  { k: 'okul-1', ad: 'Sinirli', m: 'okul', img: 'cikartma/okul-1.webp' },
+  { k: 'okul-2', ad: 'Küstüm', m: 'okul', img: 'cikartma/okul-2.webp' },
+  { k: 'okul-3', ad: 'Yaşasın', m: 'okul', img: 'cikartma/okul-3.webp' },
+  { k: 'okul-4', ad: 'Hı?', m: 'okul', img: 'cikartma/okul-4.webp' }
 ];
 const CACHE = {};
 export function url(k) {
   if (CACHE[k]) return CACHE[k];
   const s = LIST.find(x => x.k === k); if (!s) return null;
+  if (s.img) return (CACHE[k] = new URL('./' + s.img, import.meta.url).href);   // resim çıkartma
   return (CACHE[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(s)));
 }
-export const PACKS = [{ k: 'lefi', ad: 'Lefi' }, { k: 'kuro', ad: 'Kuro' }];
+export const PACKS = [{ k: 'lefi', ad: 'Lefi' }, { k: 'kuro', ad: 'Kuro' }, { k: 'okul', ad: 'Okul' }];
 export const code = k => '[[c:' + k + ']]';
 export const parse = body => { const m = /^\[\[c:([a-z0-9-]{1,24})\]\]$/.exec(String(body || '').trim()); return m && LIST.some(x => x.k === m[1]) ? m[1] : null; };
