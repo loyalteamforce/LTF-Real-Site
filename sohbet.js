@@ -7,6 +7,7 @@
    - Çıkartmalar: yazı alanının yanındaki düğme "Çıkartmalar" panelini açar; dokununca gönderilir
      (cikartmalar.js; mesaj olarak "[[c:anahtar]]" saklanır, balonsuz resim olarak görünür).
    - Telefonda: önce liste, kişiye dokununca sohbet tam ekran; ‹ ile listeye dönülür.
+   - Sohbette bir kişinin fotoğrafına, adına ya da üstteki adına dokununca sohbet kapanır, o kişinin profili açılır.
    - Açılış: profildeki "Sohbet" düğmesi (lef-open-inbox), arkadaşının profilindeki "Mesaj" düğmesi,
      üstten çıkan "yeni mesaj" bildirimi. window.__lefChat.open(kişiId) ile de açılır.
    - Okunmamışlar bu cihazda tutulur; friends.js'teki rozetler için __lefUnread / __lefUnreadMap ve 'lef-unread' korunur.
@@ -74,6 +75,9 @@ import * as CK from './cikartmalar.js';
 .sh-rh::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:linear-gradient(90deg,transparent,rgba(160,124,40,.6) 20%,rgba(160,124,40,.6) 80%,transparent); }
 .sh-rh .sh-back{ display:none; }
 .sh-rh div{ flex:1; min-width:0; }
+.sh-go{ cursor:pointer; } .sh-who{ border-radius:8px; } .sh-who:hover b{ text-decoration:underline; text-underline-offset:3px; }
+.sh-m .sh-av.sh-go:hover{ box-shadow:0 0 0 2px #d4af37,0 3px 8px rgba(0,0,0,.18); } .sh-m .sh-n.sh-go:hover{ color:#5a4f3a; text-decoration:underline; }
+.sh-go:focus-visible{ outline:2px solid #a07c28; outline-offset:2px; }
 .sh-rh b{ display:block; font-size:19px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-rh small{ display:block; margin-top:2px; font-size:13px; color:#7a7262; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-x{ flex:none; position:relative; width:38px; height:38px; border-radius:50%; border:1px solid rgba(0,0,0,.12); background:rgba(255,255,255,.6); cursor:pointer; color:#3a3428; }
@@ -162,7 +166,7 @@ import * as CK from './cikartmalar.js';
     <aside class="sh-l"><button type="button" class="sh-x" aria-label="Kapat"></button><div class="sh-lh">Mesajlar</div>
       <label class="sh-q"><input type="search" placeholder="Kişi ara" aria-label="Kişi ara" maxlength="30"></label><div class="sh-list" role="list"></div></aside>
     <section class="sh-r" aria-live="polite">
-      <header class="sh-rh"><button type="button" class="sh-back" aria-label="Listeye dön">‹</button><div><b></b><small></small></div><button type="button" class="sh-x" aria-label="Kapat"></button></header>
+      <header class="sh-rh"><button type="button" class="sh-back" aria-label="Listeye dön">‹</button><div class="sh-who sh-go" role="button" tabindex="0" aria-label="Profilini aç"><b></b><small></small></div><button type="button" class="sh-x" aria-label="Kapat"></button></header>
       <div class="sh-log"></div><p class="sh-err" role="status"></p>
       <div class="sh-ck" role="dialog" aria-label="Çıkartmalar"><div class="sh-ckh"><b>Çıkartmalar</b></div><div class="sh-ckg"></div></div>
       <div class="sh-f"><button type="button" class="sh-ib" aria-label="Çıkartmalar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6l8-8V7a4 4 0 0 0-4-4h-3Z"/><path d="M13 21v-4a4 4 0 0 1 4-4h4"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14c1 1 2.2 1.5 3.5 1.5"/></svg></button>
@@ -252,7 +256,11 @@ import * as CK from './cikartmalar.js';
     else col.appendChild(h('span', 'sh-b', m.body));
     col.appendChild(h('time', 'sh-t', m._f ? 'Gönderilemedi · tekrar denemek için dokun' : hhmm(m.created_at)));
     if (m._f) col.addEventListener('click', () => send(m.body, m));
-    d.append(av(p), col);
+    const a = av(p); d.append(a, col);
+    const pid = mine ? uid : m.sender_id, nm = col.querySelector('.sh-n');
+    [a, nm].forEach(el => { el.classList.add('sh-go'); el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', nameOf(p) + ' profilini aç');
+      el.addEventListener('click', e => { e.stopPropagation(); goProfile(pid); });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goProfile(pid); } }); });
     return d;
   }
   function paint(stick) {
@@ -316,6 +324,15 @@ import * as CK from './cikartmalar.js';
   ckh.addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; pack = b.dataset.p; ckh.querySelectorAll('button[data-p]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paintCk(); });
   function closeCk() { ck.classList.remove('on'); ckBtn.setAttribute('aria-expanded', 'false'); }
   ckBtn.addEventListener('click', () => { const on = !ck.classList.contains('on'); if (on) paintCk(); ck.classList.toggle('on', on); ckBtn.setAttribute('aria-expanded', String(on)); });
+
+  // sohbetten bir kişinin profiline git: sohbet kapanır, o profil açılır
+  function goProfile(id) {
+    if (!id) return; close();
+    window.dispatchEvent(new CustomEvent('lef-open-profile', { detail: { id } }));
+  }
+  const who = $('.sh-who');
+  who.addEventListener('click', () => { if (peer) goProfile(peer); });
+  who.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && peer) { e.preventDefault(); goProfile(peer); } });
 
   /* ---------- aç / kapat ---------- */
   let lastFocus = null;
