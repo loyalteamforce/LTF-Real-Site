@@ -209,19 +209,12 @@ import * as CK from './cikartmalar.js';
 
   /* ---------- sesler (Ayarlar > Sesler ile açılıp kapanır) ---------- */
   const sndOn = () => { try { return localStorage.getItem('lefChatSnd') !== '0'; } catch (_) { return true; } };
-  let ac = null;
-  function tone(freqs, vol) {
-    if (!sndOn()) return;
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-      const t = ac.currentTime;
-      freqs.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .09); g.gain.linearRampToValueAtTime(vol, t + i * .09 + .015); g.gain.exponentialRampToValueAtTime(.0001, t + i * .09 + .35); o.connect(g).connect(ac.destination); o.start(t + i * .09); o.stop(t + i * .09 + .4); });
-    } catch (_) {}
-  }
+  // sesler ses.js'ten gelir (tüm sitenin ses efektleri)
+  const ses = n => { if (window.__lefSes) window.__lefSes.play(n); };
   const stSnd = document.getElementById('stSnd');
   if (stSnd) {
     const sync = () => stSnd.setAttribute('aria-checked', sndOn() ? 'true' : 'false'); sync();
-    stSnd.addEventListener('click', () => { const on = !sndOn(); try { localStorage.setItem('lefChatSnd', on ? '1' : '0'); } catch (_) {} sync(); if (on) tone([880, 1320], .05); });
+    stSnd.addEventListener('click', () => { const on = !sndOn(); try { localStorage.setItem('lefChatSnd', on ? '1' : '0'); } catch (_) {} sync(); if (on) ses('mesaj'); });
   }
 
   /* ---------- liste ---------- */
@@ -299,7 +292,7 @@ import * as CK from './cikartmalar.js';
     const to = peer, tmp = retry || { id: 'p' + (++pend), sender_id: uid, receiver_id: to, body, created_at: new Date().toISOString() };
     tmp._p = 1; tmp._f = 0; err.textContent = '';
     if (!retry) msgs.push(tmp);
-    paint(true); tone([660, 990], .035);
+    paint(true); ses('gonder');
     const r = await supabase.from('messages').insert({ sender_id: uid, receiver_id: to, body }).select('id,sender_id,receiver_id,body,created_at').single();
     if (to !== peer) return;
     const i = msgs.indexOf(tmp);
@@ -373,7 +366,7 @@ import * as CK from './cikartmalar.js';
   async function incoming(m) {
     if (!m || known[m.id]) return; known[m.id] = 1;
     await getProfiles([m.sender_id]);
-    tone([988, 1319], .05);
+    ses('mesaj');
     if (sh.classList.contains('on') && peer === m.sender_id && !document.hidden) {
       if (!msgs.some(x => x.id === m.id)) { msgs.push(m); paint(false); }
       markSeen(peer, Date.parse(m.created_at));

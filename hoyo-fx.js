@@ -2,8 +2,8 @@
    HOYO-FX: oyun tarzı (HoYoverse esintili, özgün) arayüz animasyonları
    1) Mağaza satın alma = dilek açılışı: fiyata göre mavi (3★), mor (4★) ya da altın (5★) yıldız
       gökyüzünden kayar, ışık patlar, ürün kartı 3D dönerek açılır. Dokununca kapanır.
-   2) Profil açılışı: banner'dan ışık süpürmesi geçer, profil fotoğrafından ışık halkası yayılır,
-      isim ve bilgiler sırayla kayarak gelir.
+   2) Profil açılışı: banner'dan ışık süpürmesi geçer, isim ve bilgiler sırayla kayarak gelir
+      (profil fotoğrafında animasyon yok).
    3) Liderlik: 1. sıranın arkasında ışık sütunu ve yıldız yağmuru, satırların altında altın çizgi akışı.
    4) Sekme geçişi: ekran bir an bulanıklaşır, ortadan iki ince altın çizgi açılır.
    5) Hikâye açılışı: hikâye adı süslü bir başlık kartıyla belirir.
@@ -61,10 +61,6 @@ css.textContent = `
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),rgba(255,240,200,.25),transparent); }
 #v-profil.hy-pf .hy-sweep::before{ animation:hySweep 1.1s cubic-bezier(.3,.6,.2,1) .15s; }
 @keyframes hySweep{ to{ left:120%; } }
-.hy-ring{ position:absolute; z-index:5; pointer-events:none; border-radius:50%; border:2px solid rgba(255,236,190,.9); box-shadow:0 0 18px rgba(255,220,150,.8); opacity:0; }
-#v-profil.hy-pf .hy-ring{ animation:hyRing .9s ease-out .35s; }
-#v-profil.hy-pf .hy-ring.r2{ animation-delay:.5s; }
-@keyframes hyRing{ 0%{ opacity:.95; transform:scale(.9); } 100%{ opacity:0; transform:scale(1.6); } }
 #v-profil.hy-pf .pf-info > *{ animation:hySlide .6s cubic-bezier(.2,.85,.25,1) backwards; }
 #v-profil.hy-pf .pf-info > :nth-child(1){ animation-delay:.3s } #v-profil.hy-pf .pf-info > :nth-child(2){ animation-delay:.38s }
 #v-profil.hy-pf .pf-info > :nth-child(3){ animation-delay:.46s } #v-profil.hy-pf .pf-info > :nth-child(n+4){ animation-delay:.54s }
@@ -129,10 +125,13 @@ function wish(o) {
   w.append(cv, pil, fl); if (!o.onShow) w.append(card); document.body.appendChild(w);   // onShow: çağıran kendi içeriğini gösterir (kart çekilişi)
 
   let hitAt = 0, done = false, gl = null, auto = 0, close3 = () => {};
+  const S = window.__lefSes, ses = (n, d) => { if (S) S.play(n, d); };
+  ses('kayan', D3 ? .3 : 0);                                         // kayan yıldızın uğultusu
+  const vurus = () => { ses('patlama'); if (!o.onShow) ses('yildiz' + tierN, .25); };   // çarpma + nadirlik çanı
   if (D3) {
     try {
       cv.remove(); w.classList.add('gl');
-      gl = D3.run({ host: w, color: T.c, tier: tierN, onImpact() { hitAt = performance.now(); w.classList.add('boom'); setTimeout(() => { w.classList.add('show'); if (o.onShow) o.onShow(w, close3); }, 260); } });
+      gl = D3.run({ host: w, color: T.c, tier: tierN, onImpact() { hitAt = performance.now(); w.classList.add('boom'); vurus(); setTimeout(() => { w.classList.add('show'); if (o.onShow) o.onShow(w, close3); }, 260); } });
     } catch (e) { gl = null; w.classList.remove('gl'); w.prepend(cv); }
   }
   if (gl) {
@@ -164,7 +163,7 @@ function wish(o) {
       x.fillStyle = hg; x.beginPath(); x.arc(hx, hy, 26, 0, 6.283); x.fill();
       if (Math.random() < .7) sparks.push({ x: hx, y: hy, vx: (Math.random() - .5) * 1.6, vy: (Math.random() - .2) * 1.6, l: 1 });
     } else if (!w.classList.contains('boom')) {   // patlama
-      w.classList.add('boom');
+      w.classList.add('boom'); vurus();
       for (let i = 0; i < (tierN === 5 ? 90 : 60); i++) { const a = Math.random() * 6.283, v = 2 + Math.random() * (tierN === 5 ? 7 : 5); sparks.push({ x: W / 2, y: H * .44, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1.4 }); }
       setTimeout(() => { w.classList.add('show'); if (o.onShow) o.onShow(w, close); }, 180);
     }
@@ -205,12 +204,7 @@ if (!reduce) (function () {
     const bn = document.getElementById('pfBan'), av = document.getElementById('pfAv'), head = document.querySelector('.pf-head');
     if (!bn || !av || !head) return;
     if (!bn.querySelector('.hy-sweep')) { const s = document.createElement('div'); s.className = 'hy-sweep'; s.setAttribute('aria-hidden', 'true'); bn.appendChild(s); }
-    let rings = head.querySelectorAll('.hy-ring');
-    if (!rings.length) { for (let i = 0; i < 2; i++) { const r = document.createElement('div'); r.className = 'hy-ring' + (i ? ' r2' : ''); r.setAttribute('aria-hidden', 'true'); head.appendChild(r); } rings = head.querySelectorAll('.hy-ring'); }
-    rings.forEach(r => { r.style.left = av.offsetLeft + 'px'; r.style.top = av.offsetTop + 'px'; r.style.width = av.offsetWidth + 'px'; r.style.height = av.offsetHeight + 'px'; });
     pv.classList.remove('hy-pf'); void pv.offsetWidth; pv.classList.add('hy-pf');
-    const t0 = performance.now(), col = (getComputedStyle(pv).getPropertyValue('--tm-acc') || '').trim() || '#ffe0a3';
-    isik().then(m => { if (m && pv.classList.contains('on') && performance.now() - t0 < 1200) { try { m.profil(col); } catch (_) {} } });
     clearTimeout(playProfile.t); playProfile.t = setTimeout(() => pv.classList.remove('hy-pf'), 1600);
   }
   window.addEventListener('lef-profile', () => {
