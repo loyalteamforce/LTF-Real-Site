@@ -98,6 +98,7 @@ import * as CK from './cikartmalar.js';
 .sh-m.cont{ margin-top:-6px; } .sh-m.cont .sh-av{ visibility:hidden; height:0; } .sh-m.cont .sh-n{ display:none; }
 .sh-stk{ display:block; width:118px; height:auto; filter:drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
 .sh-m.me .sh-stk{ margin-left:auto; }
+.sh-stk.tall{ width:auto; height:170px; max-width:150px; object-fit:contain; }   /* dikey resim çıkartmalar (Okul paketi) */
 .sh-t{ display:block; margin:3px 10px 0; font-size:10.5px; color:#a49a86; }
 .sh-m.pend .sh-b,.sh-m.pend .sh-stk{ opacity:.55; }
 .sh-m.fail .sh-b{ box-shadow:0 0 0 2px #d33; cursor:pointer; }
@@ -129,7 +130,7 @@ import * as CK from './cikartmalar.js';
 .sh-ckg button{ padding:4px; border-radius:12px; border:1px solid transparent; background:rgba(255,255,255,.04); cursor:pointer; transition:transform .15s,background .15s; }
 .sh-ckg button:hover{ background:rgba(212,175,55,.14); transform:translateY(-2px) scale(1.04); }
 .sh-ckg button:focus-visible{ outline:2px solid #d4af37; }
-.sh-ckg img{ width:100%; display:block; }
+.sh-ckg img{ width:100%; aspect-ratio:1; object-fit:contain; display:block; }
 /* üstten yeni mesaj bildirimi */
 .sh-toast{ position:fixed; z-index:75; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; width:min(360px,calc(100% - 24px)); transform:translate(-50%,-140%);
   display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:16px; background:#16161b; color:#eee; border:1px solid rgba(212,175,55,.4);
@@ -254,7 +255,7 @@ import * as CK from './cikartmalar.js';
     const d = h('div', 'sh-m' + (mine ? ' me' : '') + (cont ? ' cont' : '') + (m._p ? ' pend' : '') + (m._f ? ' fail' : ''));
     const col = h('div'); col.appendChild(h('span', 'sh-n', nameOf(p)));
     const k = CK.parse(m.body);
-    if (k) { const i = h('img', 'sh-stk'); i.src = CK.url(k); i.alt = 'Çıkartma'; col.appendChild(i); }
+    if (k) { const i = h('img', 'sh-stk' + (CK.LIST.some(x => x.k === k && x.img) ? ' tall' : '')); i.src = CK.url(k); i.alt = 'Çıkartma'; col.appendChild(i); }
     else col.appendChild(h('span', 'sh-b', m.body));
     col.appendChild(h('time', 'sh-t', m._f ? 'Gönderilemedi · tekrar denemek için dokun' : hhmm(m.created_at)));
     if (m._f) col.addEventListener('click', () => send(m.body, m));
