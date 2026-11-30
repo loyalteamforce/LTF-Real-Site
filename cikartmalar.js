@@ -1,7 +1,7 @@
 /* ============================================================
    ÇIKARTMALAR: sohbette gönderilen özgün çıkartma seti (kodla çizilen SVG)
    - Maskotlar: Lefi (krem kedi) ve Kuro (kara kedi). Her çıkartmada yüz ifadesi + küçük süs + yazı.
-   - Okul paketi: 4 resim çıkartma (cikartma/okul-1..4.webp). Resim çıkartma eklemek için LIST'e { k, ad, m, img } yaz.
+   - Okul paketi: 7 resim çıkartma (cikartma/okul-1..7.webp). Resim çıkartma eklemek için LIST'e { k, ad, m, img } yaz.
    - Sohbette mesaj olarak "[[c:ANAHTAR]]" diye saklanır; sohbet.js bunu resim olarak gösterir.
    - Yeni çıkartma: LIST'e { k, ad, m (maskot), g (göz), a (ağız), p (süs), t (yazı) } ekle.
    ============================================================ */
@@ -88,7 +88,10 @@ export const LIST = [
   { k: 'okul-1', ad: 'Sinirli', m: 'okul', img: 'cikartma/okul-1.webp' },
   { k: 'okul-2', ad: 'Küstüm', m: 'okul', img: 'cikartma/okul-2.webp' },
   { k: 'okul-3', ad: 'Yaşasın', m: 'okul', img: 'cikartma/okul-3.webp' },
-  { k: 'okul-4', ad: 'Hı?', m: 'okul', img: 'cikartma/okul-4.webp' }
+  { k: 'okul-4', ad: 'Hı?', m: 'okul', img: 'cikartma/okul-4.webp' },
+  { k: 'okul-5', ad: 'Neşeli', m: 'okul', img: 'cikartma/okul-5.webp' },
+  { k: 'okul-6', ad: 'Zafer', m: 'okul', img: 'cikartma/okul-6.webp' },
+  { k: 'okul-7', ad: 'Merhaba', m: 'okul', img: 'cikartma/okul-7.webp' }
 ];
 const CACHE = {};
 export function url(k) {
