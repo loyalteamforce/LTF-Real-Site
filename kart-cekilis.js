@@ -120,6 +120,21 @@ css.textContent = `
 .kc-cg{ flex:1; overflow:auto; padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px)); display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); grid-auto-rows:max-content; gap:10px; align-content:start; }
 .kc-cg .kc-card{ cursor:pointer; } .kc-cg .kc-card em{ display:none; }
 .kc-zoom{ position:fixed; inset:0; z-index:85; display:grid; place-items:center; background:rgba(0,0,0,.8); animation:kcFade .2s both; }
+.kc-gri canvas{ filter:grayscale(1) contrast(1.3) brightness(.8); transition:filter .2s; }
+.kc-ks{ position:absolute; inset:0; z-index:6; overflow:hidden; pointer-events:none; background:rgba(0,0,0,.35); }
+.kc-ring{ position:absolute; left:50%; top:46%; width:120vmin; height:120vmin; margin:-60vmin; border-radius:50%; border:3vmin solid #fff;
+  box-shadow:0 0 40px #fff,inset 0 0 40px #fff; transform:scale(.1); opacity:0; animation:kcRing 1.5s cubic-bezier(.2,.8,.2,1) .15s both; }
+@keyframes kcRing{ 0%{ opacity:0; transform:scale(.1) rotateX(65deg); } 25%{ opacity:1; } 100%{ opacity:.9; transform:scale(1) rotateX(65deg); } }
+.kc-sl{ position:absolute; left:-20%; right:-20%; top:calc(36% + var(--j) * 9%); height:calc(10px + var(--j) * 6px); background:linear-gradient(90deg,transparent,#ff1f3d 15%,#ff6b7d 50%,#ff1f3d 85%,transparent);
+  box-shadow:0 0 18px #ff1f3d,0 0 50px rgba(255,31,61,.6); transform:rotate(-14deg) scaleX(0); transform-origin:100% 50%; animation:kcSl .35s cubic-bezier(.7,0,.2,1) calc(.4s + var(--j) * .14s) both; }
+@keyframes kcSl{ to{ transform:rotate(-14deg) scaleX(1); } }
+.kc-ks em{ position:absolute; left:50%; top:46%; width:18px; height:30px; background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,80,100,.6)); clip-path:polygon(50% 0,100% 40%,60% 100%,0 70%);
+  opacity:0; animation:kcCam .9s cubic-bezier(.1,.8,.3,1) var(--d) both; }
+@keyframes kcCam{ 0%{ opacity:1; transform:translate(0,0) rotate(0); } 100%{ opacity:0; transform:translate(calc(var(--x) * 45vw),calc(var(--y) * 40vh)) rotate(var(--r)); } }
+.kc-dmg{ position:absolute; right:6%; top:calc(14% + env(safe-area-inset-top,0px)); text-align:right; color:#fff; opacity:0; animation:kcFade .3s .5s both reverse; animation-direction:normal; }
+.kc-dmg{ animation:kcDm .3s .5s both; } @keyframes kcDm{ from{ opacity:0; transform:translateX(20px); } to{ opacity:1; } }
+.kc-dmg small{ display:block; padding:2px 10px; font-size:11px; letter-spacing:.14em; background:linear-gradient(90deg,transparent,rgba(0,0,0,.7)); }
+.kc-dmg b{ font-size:44px; font-weight:800; font-style:italic; color:#ffe9a8; text-shadow:0 0 14px rgba(255,190,60,.9),2px 2px 0 #b8620e; }
 .kc-dt{ display:flex; align-items:center; justify-content:center; gap:4%; padding:calc(20px + env(safe-area-inset-top,0px)) 24px 24px; overflow:hidden;
   background:radial-gradient(ellipse at 62% 40%,#3a3170 0%,#141530 38%,#05060d 75%); }
 .kc-dt::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.7;
@@ -144,11 +159,74 @@ css.textContent = `
 .kc-dm{ margin:14px 0 0; min-height:18px; font-size:13px; color:rgba(255,255,255,.75); }
 .kc-dt .kc-dl .kc-card{ width:100%; animation:none; }
 .kc-nd.on span{ text-shadow:0 0 4px #000,0 1px 3px #000; }
+/* koleksiyon: kartın altında seviye şeridi */
+.kc-gi{ display:block; cursor:pointer; border-radius:6px; transition:transform .15s; }
+.kc-gi:hover{ transform:translateY(-3px); } .kc-gi:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+.kc-gi .kc-card{ border-radius:6px 6px 0 0; }
+.kc-lv{ display:block; margin-top:-1px; padding:3px 0; text-align:center; font-size:12px; font-weight:700; color:#e9ecf5; background:#161b2c; border-radius:0 0 6px 6px; box-shadow:inset 0 2px 0 rgba(255,255,255,.08); }
+.kc-gi.yok .kc-lv{ color:#666; }
+/* kart ekranı */
+.kc-ke{ display:flex; align-items:center; justify-content:center; gap:4%; padding:calc(20px + env(safe-area-inset-top,0px)) 28px 24px; overflow:hidden;
+  background:radial-gradient(ellipse at 30% 20%,#2e2a62 0%,transparent 55%),radial-gradient(ellipse at 80% 70%,#1b2a5a 0%,transparent 55%),#06071a; }
+.kc-ke::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.8;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 72%,#cfe0ff,transparent),radial-gradient(1.4px 1.4px at 58% 12%,#fff,transparent),radial-gradient(1px 1px at 76% 44%,#fff,transparent),radial-gradient(1px 1px at 91% 82%,#e8dcff,transparent),radial-gradient(1px 1px at 47% 38%,#fff,transparent),radial-gradient(1px 1px at 22% 50%,#fff,transparent),radial-gradient(1.2px 1.2px at 68% 90%,#fff,transparent); }
+.kc-uf{ position:absolute; left:-20%; right:20%; bottom:-62%; height:90%; border-radius:50%; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(190,200,255,.5),rgba(70,80,160,.25) 30%,transparent 62%);
+  box-shadow:0 -2px 30px rgba(200,210,255,.45); border-top:1px solid rgba(220,225,255,.6); }
+.kc-uf::after{ content:""; position:absolute; left:22%; right:22%; top:-6px; height:22px; border-radius:50%; filter:blur(8px);
+  background:linear-gradient(90deg,transparent,#ff7ab6,#ffd36b,#7cf0c8,#7ab8ff,#c28bff,transparent); opacity:.7; }
+.kc-kl{ position:relative; z-index:1; flex:0 0 min(26%,250px); animation:kcFloat3 5s ease-in-out infinite alternate; }
+@keyframes kcFloat3{ to{ transform:translateY(-8px); } }
+.kc-kl .kc-card{ width:100%; animation:none; }
+.kc-kr{ position:relative; z-index:1; flex:0 1 330px; max-height:100%; overflow:auto; color:#eef0f8; }
+.kc-kt{ display:flex; align-items:center; gap:8px; } .kc-kt b{ flex:1; font-size:24px; font-weight:700; }
+.kc-kk{ width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='11' width='12' height='9' rx='2' fill='%23eee'/%3E%3Cpath d='M8.5 11V8a3.5 3.5 0 0 1 7 0v3' fill='none' stroke='%23eee' stroke-width='2'/%3E%3C/svg%3E") center/13px no-repeat; }
+.kc-yol{ margin-top:6px; padding:4px 10px; font-size:13px; background:linear-gradient(90deg,rgba(255,255,255,.12),transparent); }
+.kc-yol span{ margin-right:6px; color:var(--c); }
+.kc-dia{ display:flex; gap:5px; margin:10px 0 6px 2px; }
+.kc-dia i{ width:9px; height:9px; transform:rotate(45deg); border:1px solid rgba(255,255,255,.45); }
+.kc-dia i.on{ background:var(--c); border-color:var(--c); box-shadow:0 0 6px var(--c); }
+.kc-lvr{ display:flex; align-items:center; justify-content:space-between; font-size:17px; } .kc-lvr small{ color:#7f88b0; }
+.kc-mini{ width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; }
+.kc-bar{ height:3px; margin:6px 0 14px; background:rgba(255,255,255,.18); } .kc-bar i{ display:block; height:100%; background:#fff; transition:width .5s cubic-bezier(.2,.9,.25,1); }
+.kc-st3{ margin:0; } .kc-st3 div{ display:flex; justify-content:space-between; padding:6px 4px; border-bottom:1px solid rgba(255,255,255,.08); }
+.kc-st3 dt{ display:flex; align-items:center; gap:8px; } .kc-st3 svg{ width:15px; height:15px; fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.kc-st3 dd{ margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.kc-kr h4{ display:flex; align-items:center; gap:10px; margin:16px 0 8px; font-size:14px; font-weight:600; color:#c9cde0; }
+.kc-kr h4::after{ content:""; flex:1; height:1px; background:rgba(255,255,255,.3); }
+.kc-yt{ margin:0; font-size:14px; line-height:1.5; color:#aab1cc; } .kc-yt b{ display:block; color:#fff; margin-bottom:2px; }
+.kc-km{ min-height:16px; margin:8px 0 0; font-size:13px; color:#ff9a9a; }
+.kc-kb{ display:flex; gap:10px; margin-top:12px; }
+.kc-btn{ flex:1; min-height:42px; border-radius:21px; border:0; background:#eceef4; color:#15161c; font:inherit; font-size:15px; font-weight:600; cursor:pointer; box-shadow:0 4px 14px -6px rgba(0,0,0,.6); }
+.kc-btn small{ display:block; font-size:11px; font-weight:500; color:#555; } .kc-btn:disabled{ opacity:.55; cursor:default; }
+.kc-btn:hover:not(:disabled){ background:#fff; } .kc-btn:focus-visible,.kc-mini:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+@media (max-width:700px){ .kc-ke{ flex-direction:column; justify-content:flex-start; overflow:auto; gap:22px; padding-top:calc(56px + env(safe-area-inset-top,0px)); }
+  .kc-kl{ flex:none; width:48%; max-width:220px; } .kc-kr{ flex:none; width:100%; max-height:none; overflow:visible; } .kc-uf{ bottom:auto; top:46%; height:60%; left:-40%; right:-40%; } }
+/* seviye atlama */
+.kc-lu{ position:fixed; inset:0; z-index:90; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; background:rgba(8,9,20,.55);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); animation:kcFade .25s both; cursor:pointer; }
+.kc-lub{ position:relative; width:100%; display:flex; align-items:center; gap:6%; padding:22px 8%; background:rgba(0,0,0,.88);
+  border-top:1px solid rgba(110,230,255,.6); border-bottom:1px solid rgba(110,230,255,.6); box-shadow:0 0 0 6px rgba(0,0,0,.35); animation:kcBand .45s cubic-bezier(.2,.9,.25,1) both; }
+@keyframes kcBand{ from{ transform:scaleY(0); } }
+.kc-lua{ position:relative; flex:none; width:min(30vw,170px); aspect-ratio:1; }
+.kc-beam{ position:absolute; left:50%; top:-60vh; bottom:-60vh; width:72%; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(110,230,255,.35),rgba(200,250,255,.55),rgba(110,230,255,.35),transparent); animation:kcBeam .7s ease both; }
+@keyframes kcBeam{ from{ opacity:0; transform:translateX(-50%) scaleX(0); } }
+.kc-lua svg{ position:relative; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 10px #4fe4ff) drop-shadow(0 0 24px rgba(79,228,255,.6)); animation:kcEm .7s cubic-bezier(.2,1.3,.3,1) .1s both; }
+@keyframes kcEm{ from{ opacity:0; transform:scale(.4) rotate(-30deg); } }
+.kc-lua .r1{ fill:rgba(40,190,230,.25); stroke:#7ff0ff; stroke-width:1.5; } .kc-lua .r2{ fill:none; stroke:rgba(160,250,255,.5); stroke-width:.6; stroke-dasharray:2 3; animation:spin 12s linear infinite; transform-origin:50% 50%; }
+.kc-lua .em{ fill:#c8fbff; } .kc-lua .em2{ fill:#2bb7d6; }
+.kc-lut{ color:#fff; cursor:default; } .kc-lut h3{ margin:0 0 12px; font-size:24px; font-weight:600; }
+.kc-luv{ font-size:20px; margin-bottom:12px; } .kc-luv span{ color:#5ee0ff; margin:0 8px; } .kc-luv b{ color:#5ee0ff; font-weight:600; }
+.kc-lut dl{ margin:0; } .kc-lut dl div{ display:grid; grid-template-columns:90px 50px 70px; gap:10px; padding:3px 0; font-size:14px; }
+.kc-lut dd{ margin:0; text-align:right; font-variant-numeric:tabular-nums; } .kc-lut dd.up{ color:#fff; } .kc-lut dd.up::first-letter{ }
+.kc-lut dd.up{ color:#fff; } .kc-lut dd.up{ text-shadow:0 0 6px rgba(94,224,255,.6); }
+.kc-lu > p{ margin:0; font-size:14px; color:rgba(255,255,255,.75); }
+@media (max-width:600px){ .kc-lub{ flex-direction:column; gap:14px; padding:22px 20px; text-align:center; } .kc-lut dl div{ grid-template-columns:80px 50px 70px; } .kc-lua{ width:120px; } }
 .kc-dx{ position:absolute; z-index:2; top:calc(14px + env(safe-area-inset-top,0px)); right:14px; }
 @media (max-width:700px){ .kc-dt{ flex-direction:column; justify-content:flex-start; gap:18px; overflow:auto; } .kc-dl{ flex:none; width:42%; max-width:200px; margin-top:44px; } .kc-dr{ width:100%; } .kc-nd span{ max-width:70px; font-size:10px; } }
 .kc-zoom .kc-card{ width:min(70vw,320px); animation:kcIn .6s cubic-bezier(.2,1.2,.3,1) both; }
 .pf-kc{ display:inline-flex; align-items:center; gap:6px; }
-@media (prefers-reduced-motion:reduce){ .kc-card .kc-holo,.kc-fan .kc-card,.kc-one .kc-card,.kc-grid .kc-card,.kc-zoom .kc-card,.kc-burst{ animation:none !important; } }
+@media (prefers-reduced-motion:reduce){ .kc-kl,.kc-lub,.kc-beam,.kc-lua svg,.kc-lua .r2,.kc-card .kc-holo,.kc-fan .kc-card,.kc-one .kc-card,.kc-grid .kc-card,.kc-zoom .kc-card,.kc-burst{ animation:none !important; } }
 `;
 document.head.appendChild(css);
 
@@ -192,6 +270,7 @@ function reveal(host, list, close, again) {
     i++;
     if (i >= list.length) return summary();
     const k = list[i]; stage.replaceChildren();
+    if (k.nadirlik === 5 && !reduce && !k._kesik) { k._kesik = 1; i--; kesik(host, one); return; }   // 5★: önce kesik sahnesi
     if (window.__lefSes) { window.__lefSes.play('kart'); if (k.nadirlik >= 4 || i === 0) window.__lefSes.play('yildiz' + k.nadirlik, .12); }
     host.style.setProperty('--c', TIER[k.nadirlik].c);
     const wrap = document.createElement('div'); wrap.className = 'kc-one';
@@ -201,6 +280,19 @@ function reveal(host, list, close, again) {
     stage.append(b, wrap);
     cnt.textContent = (i + 1) + ' / ' + list.length;
     if (navigator.vibrate && k.nadirlik >= 4) { try { navigator.vibrate(k.nadirlik === 5 ? [30, 40, 60] : 25); } catch (_) {} }
+  }
+  let kesikte = false;
+  function kesik(h, sonra) {   // siyah-beyaz dünya, beyaz ışık halkası, kırmızı çapraz kesikler, saçılan cam
+    kesikte = true;
+    const o = document.createElement('div'); o.className = 'kc-ks'; o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<i class="kc-ring"></i>' + [0, 1, 2].map(j => `<b class="kc-sl" style="--j:${j}"></b>`).join('') +
+      Array.from({ length: 14 }, (_, j) => `<em style="--x:${(Math.random() * 2 - 1).toFixed(2)};--y:${(Math.random() * 2 - 1).toFixed(2)};--r:${Math.round(Math.random() * 360)}deg;--d:${(.45 + j * .02).toFixed(2)}s"></em>`).join('') +
+      '<span class="kc-dmg"><small>EFSANEVİ</small><b>0</b></span>';
+    h.classList.add('kc-gri'); h.appendChild(o);
+    if (window.__lefSes) { window.__lefSes.play('kart'); window.__lefSes.play('patlama', .45); window.__lefSes.play('patlama', .75); }
+    const sayi = o.querySelector('.kc-dmg b'), hedef = 5000 + Math.floor(Math.random() * 5000), t0 = performance.now();
+    (function say(t) { const k = Math.min(1, (t - t0 - 500) / 700); if (k > 0) sayi.textContent = Math.round(hedef * (1 - Math.pow(1 - k, 3))).toLocaleString('tr-TR'); if (k < 1) requestAnimationFrame(say); })(t0);
+    setTimeout(() => { h.classList.remove('kc-gri'); o.remove(); kesikte = false; sonra(); }, 1600);
   }
   function summary() {
     if (window.__lefSes) window.__lefSes.play('ac');
@@ -219,7 +311,7 @@ function reveal(host, list, close, again) {
     stage.appendChild(s);
   }
   function finish() { host.removeEventListener('click', tap); removeEventListener('keydown', key); close(); }
-  const tap = e => { if (e.target.closest('.kc-skip,.kc-acts')) return; if (!ended) one(); else if (list.length === 1) finish(); };
+  const tap = e => { if (kesikte || e.target.closest('.kc-skip,.kc-acts')) return; if (!ended) one(); else if (list.length === 1) finish(); };
   const key = e => { if (e.key === 'Escape') finish(); else if ((e.key === 'Enter' || e.key === ' ') && !ended) { e.preventDefault(); one(); } };
   skip.addEventListener('click', e => { e.stopPropagation(); summary(); });
   host.addEventListener('click', tap); addEventListener('keydown', key);
@@ -264,8 +356,8 @@ async function koleksiyon(userId, ad) {
   const all = await kartlar();
   let own = koleksiyonCache[userId];
   if (!own) {
-    const r = await supabase.from('kart_sahip').select('kart_id,adet').eq('user_id', userId);
-    own = {}; (r.data || []).forEach(x => { own[x.kart_id] = x.adet; }); koleksiyonCache[userId] = own;
+    const r = await supabase.from('kart_sahip').select('kart_id,adet,seviye').eq('user_id', userId);
+    own = {}; own.__lv = {}; (r.data || []).forEach(x => { own[x.kart_id] = x.adet; own.__lv[x.kart_id] = x.seviye || 1; }); koleksiyonCache[userId] = own;
   }
   const have = all.filter(k => own[k.id]).length;
   const col = document.createElement('div'); col.className = 'kc-col'; col.setAttribute('role', 'dialog'); col.setAttribute('aria-modal', 'true'); col.setAttribute('aria-label', 'Kart koleksiyonu');
@@ -277,17 +369,99 @@ async function koleksiyon(userId, ad) {
     grid.replaceChildren();
     all.filter(k => f === '0' || (f === 'own' ? own[k.id] : String(k.nadirlik) === f))
       .sort((a, b) => (own[b.id] ? 1 : 0) - (own[a.id] ? 1 : 0) || b.nadirlik - a.nadirlik || a.sira - b.sira)
-      .forEach(k => { const c = cardEl(k, { adet: own[k.id], yok: !own[k.id] }); c.tabIndex = 0; c.dataset.id = k.id; grid.appendChild(c); });
+      .forEach(k => { const w = document.createElement('div'); w.className = 'kc-gi' + (own[k.id] ? '' : ' yok'); w.tabIndex = 0; w.dataset.id = k.id; w.setAttribute('role', 'button');
+        w.setAttribute('aria-label', k.ad + (own[k.id] ? ', seviye ' + ((own.__lv || {})[k.id] || 1) : ', sahip değilsin'));
+        w.append(cardEl(k, { adet: own[k.id], yok: !own[k.id] }), Object.assign(document.createElement('span'), { className: 'kc-lv', textContent: own[k.id] ? 'Sv. ' + ((own.__lv || {})[k.id] || 1) : '—' }));
+        grid.appendChild(w); });
   }
   draw('0');
-  col.querySelector('.kc-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; col.querySelectorAll('.kc-chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(b.dataset.f); });
-  const zoom = id => { const k = all.find(x => x.id === id); if (k) col.appendChild(detay(k, own[k.id] || 0)); };
-  grid.addEventListener('click', e => { const c = e.target.closest('.kc-card'); if (c) zoom(c.dataset.id); });
-  grid.addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.kc-card'); if (c) zoom(c.dataset.id); } });
+  col.querySelector('.kc-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; col.querySelectorAll('.kc-chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); curF = b.dataset.f; draw(curF); });
+  const mine = !ad;
+  const zoom = id => { const k = all.find(x => x.id === id); if (k) col.appendChild(kartEkran(k, own, mine, () => draw(curF))); };
+  let curF = '0';
+  grid.addEventListener('click', e => { const c = e.target.closest('.kc-gi'); if (c) zoom(c.dataset.id); });
+  grid.addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.kc-gi'); if (c) zoom(c.dataset.id); } });
   const close = () => { col.remove(); removeEventListener('keydown', key); };
-  const key = e => { if (e.key === 'Escape') { const z = col.querySelector('.kc-zoom'); if (z) z.remove(); else close(); } };
+  const key = e => { if (e.key === 'Escape') { const z = [...col.querySelectorAll('.kc-zoom,.kc-lu')].pop(); if (z) z.remove(); else close(); } };
   col.querySelector('.kc-x').addEventListener('click', close); addEventListener('keydown', key);
   document.body.appendChild(col); col.querySelector('.kc-x').focus();
+}
+
+/* ---------- Kart ekranı: gezegen ufku üstünde eğik cam kart, sağda bilgi paneli, Güçlendir ---------- */
+const YOL = { ask: 'Aşk', intikam: 'İntikam', savas: 'Savaş' };
+const TABAN = { 3: [38, 14, 12], 4: [43, 19, 15], 5: [48, 24, 21] };
+const deger = (n, lv) => TABAN[n].map(v => Math.round(v * (1 + .16 * (lv - 1))));
+const ucret = (n, lv) => 20 * lv * (n - 2);
+function yolOf(k) { const m = (window.MANGALAR || []).find(x => x.t === k.hikaye); return m && m.tur ? m.tur[0] : ''; }
+const YETENEK = { ask: ['Kırmızı İp', 'Sahibinin profil kartında adının yanında küçük bir kalp parlar.'],
+  intikam: ['Soğuk Hesap', 'Liderlik tablosunda sahibinin satırında ince bir buz çizgisi belirir.'],
+  savas: ['Siper Ruhu', 'Sahibinin kart koleksiyonu ekranında bayrak süsü dalgalanır.'] };
+const IKON = { HP: '<svg viewBox="0 0 16 16"><path d="M8 14S2 10 2 5.8A3 3 0 0 1 8 4a3 3 0 0 1 6 1.8C14 10 8 14 8 14Z"/></svg>',
+  ATK: '<svg viewBox="0 0 16 16"><path d="M3 13 12 4M10 3h3v3M2 12l2 2"/></svg>', DEF: '<svg viewBox="0 0 16 16"><path d="M8 2 13 4v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4Z"/></svg>' };
+function kartEkran(k, own, mine, onChange) {
+  const adet = own[k.id] || 0, lvMap = own.__lv || (own.__lv = {});
+  let lv = lvMap[k.id] || 1;
+  const n = k.nadirlik, T = TIER[n], yol = yolOf(k), Y = YETENEK[yol] || YETENEK.savas;
+  const d = document.createElement('div'); d.className = 'kc-zoom kc-ke'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', k.ad + ' kartı');
+  d.style.setProperty('--c', T.c);
+  d.innerHTML = `<div class="kc-uf" aria-hidden="true"></div><div class="kc-kl"></div>
+    <aside class="kc-kr"><div class="kc-kt"><b>${esc(k.ad)}</b>${adet ? '' : '<i class="kc-kk" title="Sahip değilsin"></i>'}</div>
+      <div class="kc-yol"><span>✦</span>${esc(YOL[yol] || 'Hikâye')} · ${esc(k.hikaye)}</div>
+      <div class="kc-dia" aria-label="Takımyıldız"></div>
+      <div class="kc-lvr"><span>Sv. <b class="kc-lvn"></b><small>/20</small></span><button type="button" class="kc-mini kc-tk" aria-label="Takımyıldız">✦</button></div>
+      <div class="kc-bar"><i></i></div>
+      <dl class="kc-st3"></dl>
+      <h4>Kart yeteneği</h4>
+      <p class="kc-yt"><b>${Y[0]}</b>${esc(k.ad)} — ${esc(k.rol)}. ${Y[1]}</p>
+      <p class="kc-km" role="status"></p>
+      <div class="kc-kb"><button type="button" class="kc-btn kc-tkb">Takımyıldız</button><button type="button" class="kc-btn kc-gb">Güçlendir</button></div>
+    </aside><button type="button" class="kc-x kc-dx" aria-label="Kapat">✕</button>`;
+  d.querySelector('.kc-kl').appendChild(cardEl(k, { adet, yok: !adet, cam: true }));
+  const acik = Math.max(0, Math.min(6, adet - 1));
+  d.querySelector('.kc-dia').innerHTML = Array.from({ length: 6 }, (_, i) => `<i class="${i < acik ? 'on' : ''}"></i>`).join('');
+  const gb = d.querySelector('.kc-gb'), km = d.querySelector('.kc-km');
+  function paint() {
+    d.querySelector('.kc-lvn').textContent = lv;
+    d.querySelector('.kc-bar i').style.width = (lv / 20 * 100) + '%';
+    const v = deger(n, lv);
+    d.querySelector('.kc-st3').innerHTML = ['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${v[i]}</dd></div>`).join('');
+    if (!mine || !adet) { gb.disabled = true; gb.textContent = mine ? 'Sahip değilsin' : 'Güçlendir'; }
+    else if (lv >= 20) { gb.disabled = true; gb.textContent = 'En yüksek seviye'; }
+    else { gb.disabled = false; gb.innerHTML = `Güçlendir <small>${fmt(ucret(n, lv))} puan</small>`; }
+  }
+  paint();
+  gb.addEventListener('click', async () => {
+    gb.disabled = true; km.textContent = '';
+    try {
+      const r = await supabase.rpc('kart_guclendir', { p_kart: k.id });
+      if (r.error) throw r.error;
+      const once = lv; lv = Number(r.data.seviye) || lv + 1; lvMap[k.id] = lv;
+      window.dispatchEvent(new CustomEvent('lef-wallet', { detail: { balance: Number(r.data.bakiye) } }));
+      paint(); if (onChange) onChange();
+      d.appendChild(seviyeAtladi(k, once, lv));
+    } catch (e) {
+      const m = (e && e.message) || '';
+      km.textContent = /insufficient/.test(m) ? 'Yeterli puanın yok.' : /max/.test(m) ? 'Bu kart en yüksek seviyede.' : 'Güçlendirilemedi. Biraz sonra tekrar dene.';
+      if (window.__lefSes) window.__lefSes.play('hata'); paint();
+    }
+  });
+  const tk = () => d.appendChild(detay(k, adet));
+  d.querySelector('.kc-tkb').addEventListener('click', tk); d.querySelector('.kc-tk').addEventListener('click', tk);
+  d.querySelector('.kc-dx').addEventListener('click', () => d.remove());
+  if (window.__lefSes) window.__lefSes.play('ac');
+  return d;
+}
+function seviyeAtladi(k, a, b) {
+  const n = k.nadirlik, va = deger(n, a), vb = deger(n, b);
+  const o = document.createElement('div'); o.className = 'kc-lu'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Seviye atladı');
+  o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
+      <path class="em" d="M50 12 L58 34 L76 76 L62 70 L50 46 L38 70 L24 76 L42 34 Z"/><path class="em2" d="M50 30 L55 44 L50 52 L45 44 Z"/></svg></div>
+    <div class="kc-lut"><h3>Seviye atladı</h3><div class="kc-luv">Sv. ${a} <span>››</span> <b>Sv. ${b}</b></div>
+      <dl>${['Can', 'Saldırı', 'Savunma'].map((x, i) => `<div><dt>${x}</dt><dd>${va[i]}</dd><dd class="up">${vb[i]} ▲</dd></div>`).join('')}</dl></div></div>
+    <p>Kapatmak için boş bir yere dokun</p>`;
+  o.addEventListener('click', e => { if (!e.target.closest('.kc-lut')) o.remove(); });
+  if (window.__lefSes) { window.__lefSes.play('satin'); window.__lefSes.play('yildiz4', .15); }
+  return o;
 }
 
 /* ---------- Takımyıldız: aynı kartın her yeni kopyası bir kristal açar (en fazla 6) ---------- */

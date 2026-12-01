@@ -67,7 +67,11 @@ import * as CK from './cikartmalar.js';
 .sh-row em{ display:block; margin-top:2px; font-style:normal; font-size:13px; color:rgba(255,255,255,.5); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-row.on em{ color:rgba(245,236,210,.75); }
 .sh-row .sh-chev{ flex:none; width:8px; height:8px; border-right:2px solid rgba(212,175,55,.8); border-top:2px solid rgba(212,175,55,.8); transform:rotate(45deg); }
-.sh-row .sh-dot{ position:absolute; left:44px; top:7px; width:11px; height:11px; border-radius:50%; background:#d4af37; box-shadow:0 0 0 2px #15151a,0 0 8px rgba(212,175,55,.9); }
+.sh-row .sh-dot{ position:absolute; left:38px; top:3px; width:22px; height:14px; border-radius:7px 7px 7px 2px; background:#d4af37; box-shadow:0 0 0 2px #15151a,0 0 8px rgba(212,175,55,.8); display:grid; place-items:center; }
+.sh-row .sh-dot::before{ content:'•••'; font-size:8px; letter-spacing:-1px; line-height:1; color:#2b2311; }
+.sh-typ{ display:inline-flex; gap:5px; padding:12px 14px; border-radius:16px 16px 16px 4px; background:#fff; box-shadow:0 4px 12px -6px rgba(60,45,10,.25); }
+.sh-typ i{ width:7px; height:7px; border-radius:50%; background:#8a7f69; animation:shTyp 1.2s ease-in-out infinite; } .sh-typ i:nth-child(2){ animation-delay:.2s } .sh-typ i:nth-child(3){ animation-delay:.4s }
+@keyframes shTyp{ 0%,60%,100%{ opacity:.3; transform:translateY(0); } 30%{ opacity:1; transform:translateY(-3px); } }
 .sh-row[aria-expanded="true"] .sh-chev{ transform:rotate(135deg); margin-top:-4px; }
 .sh-grp{ margin-bottom:6px; } .sh-grp .sh-row{ margin-bottom:4px; }
 .sh-sub{ display:flex; flex-direction:column; gap:4px; padding:0 0 4px 10px; animation:shSub .25s ease both; }
@@ -239,7 +243,8 @@ import * as CK from './cikartmalar.js';
     r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = { id: o, last: m, son: [] }; out.push(s[o]); } if (s[o].son.length < 3) s[o].son.push(m); });
     convs = out.slice(0, 40); await getProfiles(convs.map(c => c.id)); recount(); return convs;
   }
-  const preview = m => { const k = CK.parse(m.body); return (m.sender_id === uid ? 'Sen: ' : '') + (k ? '[Çıkartma]' : m.body); };
+  const ckAd = k => { const x = CK.LIST.find(y => y.k === k); return '[' + (x ? x.ad : 'Çıkartma') + ']'; };
+  const preview = m => { const k = CK.parse(m.body); return (m.sender_id === uid ? 'Sen: ' : '') + (k ? ckAd(k) : m.body); };
 
   /* ---------- sesler (Ayarlar > Sesler ile açılıp kapanır) ---------- */
   const sndOn = () => { try { return localStorage.getItem('lefChatSnd') !== '0'; } catch (_) { return true; } };
@@ -375,6 +380,21 @@ import * as CK from './cikartmalar.js';
   }
   const fit = () => { ta.style.height = '40px'; ta.style.height = Math.max(40, Math.min(110, ta.scrollHeight + 2)) + 'px'; sendB.disabled = !ta.value.trim(); };
   ta.addEventListener('input', fit);
+  /* ---------- "yazıyor…" (Supabase yayın kanalı; mesaj kaydedilmez) ---------- */
+  const kanallar = {}; let sonYaz = 0, yazanT = 0;
+  function kanal(id) { if (!kanallar[id]) { try { kanallar[id] = supabase.channel('yaz-' + id); kanallar[id].subscribe(); } catch (_) { kanallar[id] = null; } } return kanallar[id]; }
+  ta.addEventListener('input', () => {
+    if (!peer || !ta.value.trim() || Date.now() - sonYaz < 2000) return; sonYaz = Date.now();
+    const c = kanal(peer); try { if (c && c.send) c.send({ type: 'broadcast', event: 'yaziyor', payload: { from: uid } }); } catch (_) {}
+  });
+  function yaziyorGoster(from) {
+    if (!sh.classList.contains('on') || peer !== from) return;
+    let t = log.querySelector('.sh-m.yaz');
+    if (!t) { const p = people[from]; t = h('div', 'sh-m yaz'); const col = h('div'); col.append(h('span', 'sh-n', nameOf(p)), Object.assign(h('span', 'sh-typ'), { innerHTML: '<i></i><i></i><i></i>' })); t.append(av(p), col); log.appendChild(t); log.scrollTop = log.scrollHeight; }
+    clearTimeout(yazanT); yazanT = setTimeout(() => { const x = log.querySelector('.sh-m.yaz'); if (x) x.remove(); }, 4000);
+  }
+  try { const ben = supabase.channel('yaz-' + uid); if (ben.on) ben.on('broadcast', { event: 'yaziyor' }, p => { if (p && p.payload) yaziyorGoster(p.payload.from); }); ben.subscribe(); } catch (_) {}
+  window.__lefYaziyor = yaziyorGoster;   // test için
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); const v = ta.value; ta.value = ''; fit(); send(v); } });
   sendB.addEventListener('click', () => { const v = ta.value; ta.value = ''; fit(); send(v); ta.focus(); });
   fit();
@@ -440,12 +460,13 @@ import * as CK from './cikartmalar.js';
     const p = people[m.sender_id] || {};
     if (!toast) { toast = h('div', 'sh-toast'); toast.setAttribute('role', 'status'); document.body.appendChild(toast); toast.addEventListener('click', () => { toast.classList.remove('on'); open(toast.dataset.id); }); }
     toast.dataset.id = m.sender_id; toast.replaceChildren();
-    const tx = h('span'); tx.append(h('small', '', 'Gelen mesaj'), h('b', '', nameOf(p)), h('em', '', CK.parse(m.body) ? '[Çıkartma]' : m.body));
+    const tx = h('span'); tx.append(h('small', '', 'Gelen mesaj'), h('b', '', nameOf(p)), h('em', '', CK.parse(m.body) ? ckAd(CK.parse(m.body)) : m.body));
     toast.append(av(p), tx);
     requestAnimationFrame(() => toast.classList.add('on'));
     clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 4500);
   }
   async function incoming(m) {
+    { const y = log.querySelector('.sh-m.yaz'); if (y) y.remove(); }
     if (!m || known[m.id]) return; known[m.id] = 1;
     await getProfiles([m.sender_id]);
     ses('mesaj');

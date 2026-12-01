@@ -215,3 +215,41 @@ insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira) values
   ('zafer-safagi--usta-demirhan', 'Usta Demirhan', 'batarya çavuşu, eski demirci', 'Zafer Şafağı', 3, 292),
   ('zafer-safagi--doktor-aybike', 'Doktor Aybike', 'Kızılay gönüllüsü kadın hekim', 'Zafer Şafağı', 3, 293)
 on conflict (id) do update set ad = excluded.ad, rol = excluded.rol, hikaye = excluded.hikaye, nadirlik = excluded.nadirlik, sira = excluded.sira;
+
+-- ============================================================
+-- KART SEVİYESİ (Güçlendir): her kart 1-20 seviye. Ücret: 20 × seviye × (nadirlik - 2) puan.
+-- ============================================================
+alter table public.kart_sahip add column if not exists seviye int not null default 1;
+alter table public.kart_sahip drop constraint if exists kart_sahip_seviye_chk;
+alter table public.kart_sahip add constraint kart_sahip_seviye_chk check (seviye between 1 and 20);
+
+create or replace function public.kart_guclendir(p_kart text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_sev int; v_nad int; v_ucret int; v_bal bigint;
+begin
+  if v_uid is null then raise exception 'auth'; end if;
+  select s.seviye, k.nadirlik into v_sev, v_nad
+    from public.kart_sahip s join public.kartlar k on k.id = s.kart_id
+   where s.user_id = v_uid and s.kart_id = p_kart for update of s;
+  if not found then raise exception 'not_found'; end if;
+  if v_sev >= 20 then raise exception 'max'; end if;
+  v_ucret := 20 * v_sev * (v_nad - 2);
+  update public.wallets set balance = balance - v_ucret
+   where user_id = v_uid and balance >= v_ucret returning balance into v_bal;
+  if not found then raise exception 'insufficient'; end if;
+  update public.kart_sahip set seviye = seviye + 1 where user_id = v_uid and kart_id = p_kart;
+  begin
+    insert into public.wallet_tx (user_id, kind, amount, note) values (v_uid, 'spend', v_ucret, 'Kart güçlendirme');
+  exception when others then null;
+  end;
+  return jsonb_build_object('seviye', v_sev + 1, 'bakiye', v_bal, 'ucret', v_ucret);
+end;
+$$;
+revoke all on function public.kart_guclendir(text) from public, anon;
+grant execute on function public.kart_guclendir(text) to authenticated;
