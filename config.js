@@ -23,6 +23,9 @@ export function escapeHtml(str){
   return div.innerHTML;
 }
 
+// Açılış ekranı: uzayda kırılan yıldız treni ve LTF arması (oturumda bir kez, dokununca geçilir).
+import('./acilis.js').catch(() => {});
+
 // Ana Sayfa kısayolu (Ardevyl) ve alt menü düzeni. Yüklenemese bile site normal çalışmaya devam eder.
 import('./kisayollar.js').catch(() => {});
 
