@@ -1,7 +1,7 @@
 /* ============================================================
    PROFİL ÇERÇEVELERİ: profil ekranının kenarlarını saran süs (Mağaza'dan alınır)
    - İlk tasarım: Mor Kelebek (mor kelebekler, sarmaşıklar). Resmi cerceveler/pcer-mor.webp, arka planı yok.
-   - Profil açıkken ekranın dört kenarını sarar; köşeler oranını korur, aradaki kenarlar ekran boyuna göre uzar.
+   - Profili sarar: banner'ın üstünden biyografinin altına kadar, sayfayla birlikte kayar; köşeler oranını korur.
    - Tıklamaları engellemez, animasyon yok.
    - Seçim profiles.pf_cerceve sütunundadır; herkes başkasının profil çerçevesini görür.
    - Mağaza ve "Profil tasarımı" paneli önizleme için window.__lefPcer kullanır.
@@ -37,29 +37,35 @@ window.__lefPcer = { PC, preview, name: k => (PC[k] ? PC[k].n : ''), apply() {},
   const pv = document.getElementById('v-profil'); if (!pv) return;
   const css = document.createElement('style');
   css.textContent =
-    '.pcer{position:fixed;inset:0;z-index:30;pointer-events:none;border-style:solid;border-color:transparent;box-sizing:border-box;' +
+    '#v-profil{position:relative}' +
+    '.pcer{position:absolute;left:0;top:0;z-index:6;pointer-events:none;border-style:solid;border-color:transparent;box-sizing:border-box;' +
     'border-width:var(--pc-w);border-image-repeat:stretch;display:none;' +
     // koyu temalarda da seçilsin: hafif parlaklık + açık renkli dış ışık (açık zeminde fark edilmez)
     'filter:brightness(1.22) saturate(1.25) drop-shadow(0 0 3px rgba(255,235,255,.55)) drop-shadow(0 0 10px rgba(200,150,255,.45))}' +
-    '.pcer.on.vis{display:block}';
+    '.pcer.on{display:block}';
   document.head.appendChild(css);
-  const el = document.createElement('div'); el.className = 'pcer'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el);
-  // sadece Profil ekranı açıkken görünür
-  const vis = () => el.classList.toggle('vis', pv.classList.contains('on'));
-  new MutationObserver(vis).observe(pv, { attributes: true, attributeFilter: ['class'] }); vis();
-
-  function size() {   // köşe parçasının ekrandaki boyu: ekranın kısa kenarının ~%38'i
+  const el = document.createElement('div'); el.className = 'pcer'; el.setAttribute('aria-hidden', 'true'); pv.appendChild(el);
+  // Çerçeve profili sarar: banner'ın üstünden biyografinin altına kadar (sayfayla birlikte kayar)
+  function size() {
     const k = el.dataset.k, P = PC[k]; if (!P) return;
-    const w = Math.round(Math.min(innerWidth, innerHeight) * (P.c / P.S) * 1.05);
-    el.style.setProperty('--pc-w', Math.max(90, Math.min(w, 420)) + 'px');
+    const bw = pv.querySelector('.pf-bwrap'), bio = pv.querySelector('#bio') || pv.querySelector('.bio');
+    if (!bw || !bw.offsetWidth) return;
+    const pr = pv.getBoundingClientRect(), r1 = bw.getBoundingClientRect(), r2 = (bio && bio.offsetHeight ? bio : bw).getBoundingClientRect();
+    const pad = 10, L = Math.min(r1.left, r2.left) - pr.left - pad, T = r1.top - pr.top - pad;
+    const Wd = Math.max(r1.right, r2.right) - pr.left + pad - L, Hd = r2.bottom - pr.top + pad + 18 - T;
+    el.style.left = L + 'px'; el.style.top = T + 'px'; el.style.width = Wd + 'px'; el.style.height = Hd + 'px';
+    const w = Math.round(Math.min(Wd, Hd) * (P.c / P.S) * .9);
+    el.style.setProperty('--pc-w', Math.max(70, Math.min(w, 260)) + 'px');
   }
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => size()); ro.observe(pv); }
+  new MutationObserver(() => requestAnimationFrame(size)).observe(pv, { attributes: true, attributeFilter: ['class'] });
   function apply(k) {
     const P = PC[k];
     if (!P) { el.classList.remove('on'); delete el.dataset.k; return; }
     el.dataset.k = k;
     el.style.borderImageSource = 'url(' + url(k) + ')';
     el.style.borderImageSlice = String(P.c);
-    size(); el.classList.add('on');
+    el.classList.add('on'); size(); requestAnimationFrame(size); setTimeout(size, 400);
   }
   window.addEventListener('resize', size);
 
