@@ -54,6 +54,8 @@ import('./kart-resim.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
 // Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
 import('./sohbet.js').catch(() => {});
+// Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
+import('./egitim.js').catch(() => {});
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 
