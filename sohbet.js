@@ -404,7 +404,7 @@ import * as CK from './cikartmalar.js';
   CK.PACKS.forEach(pk => { const b = h('button', '', pk.ad); b.type = 'button'; b.dataset.p = pk.k; b.setAttribute('aria-pressed', String(pk.k === pack)); ckh.appendChild(b); });
   function paintCk() {
     ckg.replaceChildren();
-    CK.LIST.filter(s => s.m === pack).forEach(s => { const b = h('button'); b.type = 'button'; b.setAttribute('aria-label', s.ad); const i = h('img'); i.src = CK.url(s.k); i.alt = ''; b.appendChild(i); b.addEventListener('click', () => { closeCk(); send(CK.code(s.k)); }); ckg.appendChild(b); });
+    CK.LIST.filter(s => s.m === pack && !s.gizli).forEach(s => { const b = h('button'); b.type = 'button'; b.setAttribute('aria-label', s.ad); const i = h('img'); i.src = CK.url(s.k); i.alt = ''; b.appendChild(i); b.addEventListener('click', () => { closeCk(); send(CK.code(s.k)); }); ckg.appendChild(b); });
   }
   ckh.addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; pack = b.dataset.p; ckh.querySelectorAll('button[data-p]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paintCk(); });
   function closeCk() { ck.classList.remove('on'); ckBtn.setAttribute('aria-expanded', 'false'); }
