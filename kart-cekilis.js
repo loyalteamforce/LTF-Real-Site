@@ -310,6 +310,8 @@ function cardEl(k, o) {
   el.insertAdjacentHTML('beforeend', '<i class="kc-sp" aria-hidden="true"></i>');   // 2:3 yüksekliği bu verir (içerik mutlak konumlu)
   const art = document.createElement('div'); art.className = 'kc-art';
   try { const u = window.__kapak && window.__kapak(k.hikaye); if (u) art.style.backgroundImage = `url("${u}")`; } catch (_) {}
+  // özgün kart illüstrasyonu (kart-resim.js) hazır olunca sahnenin yerine geçer
+  try { if (window.__kartResim) window.__kartResim(k).then(u => { if (u) art.style.backgroundImage = `url("${u}")`; }); } catch (_) {}
   el.appendChild(art);
   el.insertAdjacentHTML('beforeend', `<div class="kc-holo"></div><span class="kc-tg">${T.ad}</span><div class="kc-tx"><div class="kc-st"><i class="kc-yi">${yolIkon(k)}</i>${'★'.repeat(n)}</div><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><em>${esc(k.hikaye)}</em></div>`);
   if (o.yeni) el.insertAdjacentHTML('beforeend', '<span class="kc-new">YENİ</span>');
