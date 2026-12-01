@@ -253,3 +253,15 @@ end;
 $$;
 revoke all on function public.kart_guclendir(text) from public, anon;
 grant execute on function public.kart_guclendir(text) to authenticated;
+
+-- ============================================================
+-- KART YÜKSELİŞİ: seviye sınırı 20 + 10 × yükseliş (en fazla 6 yükseliş, Sv. 80).
+-- Yükselt ücreti 150 × (yükseliş + 1) × (nadirlik - 2) puan. Supabase'e uygulandı (migration: kart_yukselis).
+-- ============================================================
+alter table public.kart_sahip add column if not exists yukselis int not null default 0;
+alter table public.kart_sahip drop constraint if exists kart_sahip_seviye_chk;
+alter table public.kart_sahip add constraint kart_sahip_seviye_chk check (seviye between 1 and 80);
+alter table public.kart_sahip drop constraint if exists kart_sahip_yukselis_chk;
+alter table public.kart_sahip add constraint kart_sahip_yukselis_chk check (yukselis between 0 and 6);
+-- kart_guclendir artık 'cap' hatası verir (sınıra ulaşınca); kart_yukselt sınırı yükseltir.
+-- Fonksiyonların tam hâli: Supabase > Database > Functions (kart_guclendir, kart_yukselt).

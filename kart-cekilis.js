@@ -222,6 +222,59 @@ css.textContent = `
 .kc-lut dd.up{ color:#fff; } .kc-lut dd.up{ text-shadow:0 0 6px rgba(94,224,255,.6); }
 .kc-lu > p{ margin:0; font-size:14px; color:rgba(255,255,255,.75); }
 @media (max-width:600px){ .kc-lub{ flex-direction:column; gap:14px; padding:22px 20px; text-align:center; } .kc-lut dl div{ grid-template-columns:80px 50px 70px; } .kc-lua{ width:120px; } }
+.kc-yi{ display:inline-block; width:1.35em; height:1.35em; margin-right:4px; vertical-align:-.3em; }
+.kc-yi svg,.kc-yb svg{ width:100%; height:100%; fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.kc-yi svg circle:first-child{ fill:rgba(0,0,0,.45); stroke:rgba(255,255,255,.7); }
+.kc-yb{ display:inline-block; flex:none; width:44px; height:44px; filter:drop-shadow(0 0 6px rgba(255,255,255,.35)); }
+.kc-yb svg circle:first-child{ fill:rgba(255,255,255,.06); stroke:rgba(255,255,255,.55); }
+/* tek kart açılışı: alttan beyaz, üstte koyu lacivert; solda etiket, sağ altta ek kutu */
+.hy-w.kc-ac::after{ content:""; position:absolute; inset:0; z-index:4; pointer-events:none;
+  background:linear-gradient(0deg,rgba(235,240,255,.9) 0%,rgba(160,180,235,.45) 18%,transparent 45%),linear-gradient(90deg,transparent 46%,rgba(255,255,255,.12) 49%,rgba(255,255,255,.12) 51%,transparent 54%); animation:kcFade .5s both; }
+.kc-ac .kc-one{ width:min(52vw,280px); }
+.kc-ac .kc-one .kc-gw{ transform:rotate(-3deg); }
+.kc-lab{ position:absolute; z-index:6; left:max(4%,16px); top:46%; display:flex; flex-direction:column; align-items:flex-start; gap:6px; animation:kcLab .5s .35s cubic-bezier(.2,.9,.25,1) both; }
+@keyframes kcLab{ from{ opacity:0; transform:translateX(-30px); } }
+.kc-tag{ padding:2px 10px; background:#eef0f5; color:#14151c; font-size:13px; font-weight:700; } .kc-tag small{ margin-left:6px; font-size:9px; font-weight:500; color:#666; }
+.kc-lbn{ display:flex; align-items:center; gap:10px; padding:6px 40px 6px 8px; background:linear-gradient(90deg,rgba(0,0,0,.75),transparent); }
+.kc-lbn b{ display:block; font-size:22px; color:#fff; } .kc-lbn em{ display:block; font-style:normal; font-size:12px; letter-spacing:2px; color:var(--c); }
+.kc-bon{ position:absolute; z-index:6; right:0; bottom:16%; display:flex; align-items:center; gap:10px; padding:10px 18px 10px 10px; background:#eef0f5; color:#14151c; font-size:13px; line-height:1.3;
+  animation:kcBon .5s .6s cubic-bezier(.2,.9,.25,1) both; } .kc-bon b{ font-size:14px; }
+.kc-bon i{ display:grid; place-items:center; width:40px; height:40px; background:linear-gradient(135deg,#6c4cc9,#3a2a80); color:#e0d4ff; font-style:normal; font-size:20px; }
+@keyframes kcBon{ from{ opacity:0; transform:translateX(40px); } }
+.kc-skip{ display:grid; place-items:center; width:42px; height:32px; padding:0; border-radius:4px; }
+.kc-skip svg{ width:18px; height:18px; fill:#fff; stroke:#fff; stroke-width:2; }
+@media (max-width:600px){ .kc-lab{ top:auto; bottom:8%; } .kc-ac .kc-one{ margin-top:-18vh; } .kc-bon{ bottom:auto; top:calc(64px + env(safe-area-inset-top,0px)); } }
+/* çekiliş sonucu: çapraz, basamaklı paneller */
+.kc-sum{ max-height:100%; overflow:auto; padding:calc(56px + env(safe-area-inset-top,0px)) 8px 0; scrollbar-width:none; }
+.kc-sum .kc-acts{ position:sticky; bottom:0; padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px)); background:linear-gradient(0deg,rgba(5,7,13,.95) 60%,transparent); }
+.kc-wr{ padding:20px 10px 30px; }
+.kc-sum h4{ display:flex; align-items:center; gap:8px; justify-content:flex-start; color:#e8e4d8; letter-spacing:.1em; text-transform:none; font-size:16px; }
+.kc-sum h4 i{ font-style:normal; color:#ffd36b; }
+.kc-wr{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px 16px; transform:rotate(-8deg) skewX(-4deg); margin:24px 0; }
+.kc-wr .kc-pn:nth-child(3n+2){ margin-top:22px; } .kc-wr .kc-pn:nth-child(3n){ margin-top:44px; }
+.kc-pn{ --c:#79b8ff; position:relative; display:flex; align-items:center; justify-content:space-between; gap:6px; height:104px; padding:0 10px 0 14px;
+  background:linear-gradient(135deg,#1a1d2c,#0d0f18); border-bottom:3px solid #3f6fe0; box-shadow:0 10px 24px -10px rgba(0,0,0,.8); animation:kcPn .5s cubic-bezier(.2,.9,.25,1) var(--d) both; }
+.kc-pn[data-n="4"]{ --c:#c28bff; background:linear-gradient(135deg,#7b49d6,#3d2192); border-bottom-color:#b88bff; box-shadow:0 0 22px rgba(170,110,255,.6); }
+.kc-pn[data-n="5"]{ --c:#ffd36b; background:linear-gradient(135deg,#c08a2a,#6b4310); border-bottom-color:#ffd36b; box-shadow:0 0 26px rgba(255,200,90,.7); }
+@keyframes kcPn{ from{ opacity:0; transform:translateX(60px); } }
+.kc-pl{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; } .kc-pl .kc-yb{ width:34px; height:34px; }
+.kc-pl em{ font-style:normal; font-size:10px; letter-spacing:1px; color:var(--c); } .kc-pl small{ max-width:70px; font-size:9px; color:rgba(255,255,255,.6); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.kc-pst{ position:relative; flex:none; width:56px; margin-top:-34px; transform:rotate(8deg) skewX(4deg); }
+.kc-pst::before{ content:""; position:absolute; inset:0; transform:translate(5px,-5px); border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.08); }
+.kc-pst .kc-card{ width:100%; } .kc-pst .kc-card .kc-tx,.kc-pst .kc-card .kc-tg{ display:none; }
+.kc-nw{ position:absolute; z-index:3; right:6px; top:-10px; padding:1px 9px; border-radius:8px 8px 8px 0; background:linear-gradient(90deg,#ffb347,#ff8a1f); color:#2b1600; font-size:10px; font-weight:800; transform:rotate(8deg); }
+.kc-cv{ position:absolute; left:0; right:0; bottom:-18px; text-align:center; font-size:9px; color:rgba(255,255,255,.7); transform:rotate(8deg) skewX(4deg); }
+@media (max-width:600px){ .kc-wr{ grid-template-columns:repeat(2,1fr); gap:12px; transform:rotate(-6deg); } .kc-wr .kc-pn:nth-child(3n+2),.kc-wr .kc-pn:nth-child(3n){ margin-top:0; } .kc-wr .kc-pn:nth-child(2n){ margin-top:22px; }
+  .kc-pn{ height:86px; } .kc-pst{ width:46px; } }
+/* yükseliş (altın) */
+.kc-asc .kc-lub{ border-color:rgba(255,205,100,.7); }
+.kc-asc .kc-beam{ background:linear-gradient(90deg,transparent,rgba(255,200,90,.35),rgba(255,240,200,.55),rgba(255,200,90,.35),transparent); }
+.kc-asc .kc-lua svg{ filter:drop-shadow(0 0 10px #ffc94d) drop-shadow(0 0 24px rgba(255,200,80,.6)); }
+.kc-asc .kc-lua .r1{ fill:rgba(230,170,40,.25); stroke:#ffe08a; } .kc-asc .kc-lua .r2{ stroke:rgba(255,230,160,.5); }
+.kc-asc .kc-lua .em{ fill:#fff3c4; } .kc-asc .kc-lua .em2{ fill:#c98a1c; }
+.kc-asc .kc-luv span,.kc-asc .kc-luv b{ color:#ffd36b; }
+.kc-ad2{ display:flex; align-items:center; gap:10px; margin-bottom:8px; } .kc-ad2 .kc-dia{ margin:0; } .kc-ad2 .kc-dia i.on{ background:#ffd36b; border-color:#ffd36b; box-shadow:0 0 6px #ffd36b; }
+.kc-ar{ color:#ffd36b; } .kc-cap2{ margin:-6px 0 10px; font-size:13px; color:rgba(255,255,255,.65); }
 .kc-dx{ position:absolute; z-index:2; top:calc(14px + env(safe-area-inset-top,0px)); right:14px; }
 @media (max-width:700px){ .kc-dt{ flex-direction:column; justify-content:flex-start; gap:18px; overflow:auto; } .kc-dl{ flex:none; width:42%; max-width:200px; margin-top:44px; } .kc-dr{ width:100%; } .kc-nd span{ max-width:70px; font-size:10px; } }
 .kc-zoom .kc-card{ width:min(70vw,320px); animation:kcIn .6s cubic-bezier(.2,1.2,.3,1) both; }
@@ -240,6 +293,14 @@ async function kartlar() {
 }
 async function uid() { try { const s = await supabase.auth.getSession(); return s.data.session ? s.data.session.user.id : null; } catch (_) { return null; } }
 
+/* ---------- yol simgeleri: Aşk / İntikam / Savaş ---------- */
+const YOLSVG = {
+  ask: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5"/><path d="M16 25s-8-5-8-11a4.4 4.4 0 0 1 8-2.6A4.4 4.4 0 0 1 24 14c0 6-8 11-8 11Z"/><path d="M4 16h4M24 16h4" /></svg>',
+  intikam: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5"/><path d="M16 4 19 16 16 28 13 16Z"/><path d="M9 11 16 16 23 11M9 21 16 16 23 21"/></svg>',
+  savas: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5"/><path d="M8 8 24 24M24 8 8 24"/><path d="M6 10 10 6M22 6 26 10M6 22 10 26M26 22 22 26"/><circle cx="16" cy="16" r="3"/></svg>'
+};
+const yolIkon = k => YOLSVG[yolOf(k)] || YOLSVG.savas;
+
 /* ---------- kart görseli ---------- */
 function cardEl(k, o) {
   o = o || {};
@@ -250,7 +311,7 @@ function cardEl(k, o) {
   const art = document.createElement('div'); art.className = 'kc-art';
   try { const u = window.__kapak && window.__kapak(k.hikaye); if (u) art.style.backgroundImage = `url("${u}")`; } catch (_) {}
   el.appendChild(art);
-  el.insertAdjacentHTML('beforeend', `<div class="kc-holo"></div><span class="kc-tg">${T.ad}</span><div class="kc-tx"><div class="kc-st">${'★'.repeat(n)}</div><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><em>${esc(k.hikaye)}</em></div>`);
+  el.insertAdjacentHTML('beforeend', `<div class="kc-holo"></div><span class="kc-tg">${T.ad}</span><div class="kc-tx"><div class="kc-st"><i class="kc-yi">${yolIkon(k)}</i>${'★'.repeat(n)}</div><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><em>${esc(k.hikaye)}</em></div>`);
   if (o.yeni) el.insertAdjacentHTML('beforeend', '<span class="kc-new">YENİ</span>');
   else if (o.adet > 1) el.insertAdjacentHTML('beforeend', `<span class="kc-ad">×${o.adet}</span>`);
   if (o.yok) el.classList.add('kc-yok');
@@ -263,7 +324,7 @@ function cardEl(k, o) {
 function reveal(host, list, close, again) {
   const stage = document.createElement('div'); stage.className = 'kc-stage'; host.appendChild(stage);
   const cnt = document.createElement('div'); cnt.className = 'kc-cnt';
-  const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'kc-skip'; skip.textContent = 'Atla ›';
+  const skip = document.createElement('button'); skip.type = 'button'; skip.className = 'kc-skip'; skip.setAttribute('aria-label', 'Atla'); skip.innerHTML = '<svg viewBox="0 0 20 20"><path d="M4 4l9 6-9 6Z"/><path d="M15 4v12"/></svg>';
   let i = -1, ended = false;
   if (list.length > 1) host.append(cnt, skip);
   function one() {
@@ -275,9 +336,14 @@ function reveal(host, list, close, again) {
     host.style.setProperty('--c', TIER[k.nadirlik].c);
     const wrap = document.createElement('div'); wrap.className = 'kc-one';
     const b = document.createElement('div'); b.className = 'kc-burst'; b.style.setProperty('--c', TIER[k.nadirlik].c);
+    host.classList.add('kc-ac');
     wrap.appendChild(cardEl(k, { yeni: k.yeni, cam: true }));
+    const lab = document.createElement('div'); lab.className = 'kc-lab';
+    lab.innerHTML = `<span class="kc-tag">Kart <small>${esc(k.hikaye)}</small></span><div class="kc-lbn"><i class="kc-yb">${yolIkon(k)}</i><div><b>${esc(k.ad)}</b><em>${'★'.repeat(k.nadirlik)}</em></div></div>`;
+    const ex = document.createElement('div'); ex.className = 'kc-bon';
+    ex.innerHTML = k.yeni ? '<i>✦</i><span>Yeni kart<br><b>Koleksiyona eklendi</b></span>' : '<i>◆</i><span>Kopya kart<br><b>Takımyıldız kristali ×1</b></span>';
     wrap.insertAdjacentHTML('beforeend', `<div class="kc-rl">${list.length > 1 ? 'Devam etmek için dokun' : 'Kapatmak için dokun'}</div>`);
-    stage.append(b, wrap);
+    stage.append(b, lab, wrap, ex);
     cnt.textContent = (i + 1) + ' / ' + list.length;
     if (navigator.vibrate && k.nadirlik >= 4) { try { navigator.vibrate(k.nadirlik === 5 ? [30, 40, 60] : 25); } catch (_) {} }
   }
@@ -296,13 +362,17 @@ function reveal(host, list, close, again) {
   }
   function summary() {
     if (window.__lefSes) window.__lefSes.play('ac');
-    ended = true; skip.remove(); cnt.remove();
+    ended = true; skip.remove(); cnt.remove(); host.classList.remove('kc-ac');
     if (list.length === 1) { finish(); return; }
     stage.replaceChildren();
     const s = document.createElement('div'); s.className = 'kc-sum';
-    s.innerHTML = '<h4>Çekiliş sonucu</h4><div class="kc-grid"></div><div class="kc-acts"></div>';
-    const g = s.querySelector('.kc-grid');
-    [...list].sort((a, b) => b.nadirlik - a.nadirlik).forEach((k, j) => { const c = cardEl(k, { yeni: k.yeni }); c.style.animationDelay = (j * 0.07) + 's'; g.appendChild(c); });
+    s.innerHTML = '<h4><i>✦</i>Çekiliş sonucu</h4><div class="kc-wr"></div><div class="kc-acts"></div>';
+    const g = s.querySelector('.kc-wr');
+    [...list].sort((a, b) => b.nadirlik - a.nadirlik).forEach((k, j) => {
+      const pn = document.createElement('div'); pn.className = 'kc-pn'; pn.dataset.n = k.nadirlik; pn.style.setProperty('--d', (j * 0.06) + 's');
+      pn.innerHTML = `<div class="kc-pl"><i class="kc-yb">${yolIkon(k)}</i><em>${'★'.repeat(k.nadirlik)}</em><small>${esc(k.ad)}</small></div>` + (k.yeni ? '<span class="kc-nw">Yeni</span>' : '<span class="kc-cv">Dönüştürüldü: kristal</span>');
+      const st = document.createElement('div'); st.className = 'kc-pst'; st.appendChild(cardEl(k)); pn.appendChild(st); g.appendChild(pn);
+    });
     const acts = s.querySelector('.kc-acts');
     const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'kc-b'; ok.innerHTML = '<span>Tamam</span>';
     ok.addEventListener('click', e => { e.stopPropagation(); finish(); });
@@ -356,8 +426,8 @@ async function koleksiyon(userId, ad) {
   const all = await kartlar();
   let own = koleksiyonCache[userId];
   if (!own) {
-    const r = await supabase.from('kart_sahip').select('kart_id,adet,seviye').eq('user_id', userId);
-    own = {}; own.__lv = {}; (r.data || []).forEach(x => { own[x.kart_id] = x.adet; own.__lv[x.kart_id] = x.seviye || 1; }); koleksiyonCache[userId] = own;
+    const r = await supabase.from('kart_sahip').select('kart_id,adet,seviye,yukselis').eq('user_id', userId);
+    own = {}; own.__lv = {}; own.__yk = {}; (r.data || []).forEach(x => { own[x.kart_id] = x.adet; own.__lv[x.kart_id] = x.seviye || 1; own.__yk[x.kart_id] = x.yukselis || 0; }); koleksiyonCache[userId] = own;
   }
   const have = all.filter(k => own[k.id]).length;
   const col = document.createElement('div'); col.className = 'kc-col'; col.setAttribute('role', 'dialog'); col.setAttribute('aria-modal', 'true'); col.setAttribute('aria-label', 'Kart koleksiyonu');
@@ -390,7 +460,9 @@ async function koleksiyon(userId, ad) {
 /* ---------- Kart ekranı: gezegen ufku üstünde eğik cam kart, sağda bilgi paneli, Güçlendir ---------- */
 const YOL = { ask: 'Aşk', intikam: 'İntikam', savas: 'Savaş' };
 const TABAN = { 3: [38, 14, 12], 4: [43, 19, 15], 5: [48, 24, 21] };
-const deger = (n, lv) => TABAN[n].map(v => Math.round(v * (1 + .16 * (lv - 1))));
+const deger = (n, lv, yk) => TABAN[n].map(v => Math.round(v * (1 + .16 * (lv - 1)) * (1 + .08 * (yk || 0))));
+const sinir = yk => 20 + 10 * (yk || 0);
+const yucret = (n, yk) => 150 * (yk + 1) * (n - 2);
 const ucret = (n, lv) => 20 * lv * (n - 2);
 function yolOf(k) { const m = (window.MANGALAR || []).find(x => x.t === k.hikaye); return m && m.tur ? m.tur[0] : ''; }
 const YETENEK = { ask: ['Kırmızı İp', 'Sahibinin profil kartında adının yanında küçük bir kalp parlar.'],
@@ -400,15 +472,15 @@ const IKON = { HP: '<svg viewBox="0 0 16 16"><path d="M8 14S2 10 2 5.8A3 3 0 0 1
   ATK: '<svg viewBox="0 0 16 16"><path d="M3 13 12 4M10 3h3v3M2 12l2 2"/></svg>', DEF: '<svg viewBox="0 0 16 16"><path d="M8 2 13 4v4c0 3-2.2 5-5 6-2.8-1-5-3-5-6V4Z"/></svg>' };
 function kartEkran(k, own, mine, onChange) {
   const adet = own[k.id] || 0, lvMap = own.__lv || (own.__lv = {});
-  let lv = lvMap[k.id] || 1;
+  let lv = lvMap[k.id] || 1; const ykMap = own.__yk || (own.__yk = {}); let yk = ykMap[k.id] || 0;
   const n = k.nadirlik, T = TIER[n], yol = yolOf(k), Y = YETENEK[yol] || YETENEK.savas;
   const d = document.createElement('div'); d.className = 'kc-zoom kc-ke'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', k.ad + ' kartı');
   d.style.setProperty('--c', T.c);
   d.innerHTML = `<div class="kc-uf" aria-hidden="true"></div><div class="kc-kl"></div>
     <aside class="kc-kr"><div class="kc-kt"><b>${esc(k.ad)}</b>${adet ? '' : '<i class="kc-kk" title="Sahip değilsin"></i>'}</div>
       <div class="kc-yol"><span>✦</span>${esc(YOL[yol] || 'Hikâye')} · ${esc(k.hikaye)}</div>
-      <div class="kc-dia" aria-label="Takımyıldız"></div>
-      <div class="kc-lvr"><span>Sv. <b class="kc-lvn"></b><small>/20</small></span><button type="button" class="kc-mini kc-tk" aria-label="Takımyıldız">✦</button></div>
+      <div class="kc-dia" aria-label="Yükseliş"></div>
+      <div class="kc-lvr"><span>Sv. <b class="kc-lvn"></b><small class="kc-cap">/20</small></span><button type="button" class="kc-mini kc-tk" aria-label="Takımyıldız">✦</button></div>
       <div class="kc-bar"><i></i></div>
       <dl class="kc-st3"></dl>
       <h4>Kart yeteneği</h4>
@@ -417,31 +489,34 @@ function kartEkran(k, own, mine, onChange) {
       <div class="kc-kb"><button type="button" class="kc-btn kc-tkb">Takımyıldız</button><button type="button" class="kc-btn kc-gb">Güçlendir</button></div>
     </aside><button type="button" class="kc-x kc-dx" aria-label="Kapat">✕</button>`;
   d.querySelector('.kc-kl').appendChild(cardEl(k, { adet, yok: !adet, cam: true }));
-  const acik = Math.max(0, Math.min(6, adet - 1));
-  d.querySelector('.kc-dia').innerHTML = Array.from({ length: 6 }, (_, i) => `<i class="${i < acik ? 'on' : ''}"></i>`).join('');
   const gb = d.querySelector('.kc-gb'), km = d.querySelector('.kc-km');
   function paint() {
-    d.querySelector('.kc-lvn').textContent = lv;
-    d.querySelector('.kc-bar i').style.width = (lv / 20 * 100) + '%';
-    const v = deger(n, lv);
+    const cap = sinir(yk);
+    d.querySelector('.kc-lvn').textContent = lv; d.querySelector('.kc-cap').textContent = '/' + cap;
+    d.querySelector('.kc-dia').innerHTML = Array.from({ length: 6 }, (_, i) => `<i class="${i < yk ? 'on' : ''}"></i>`).join('');
+    d.querySelector('.kc-bar i').style.width = (lv / cap * 100) + '%';
+    const v = deger(n, lv, yk);
     d.querySelector('.kc-st3').innerHTML = ['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${v[i]}</dd></div>`).join('');
     if (!mine || !adet) { gb.disabled = true; gb.textContent = mine ? 'Sahip değilsin' : 'Güçlendir'; }
-    else if (lv >= 20) { gb.disabled = true; gb.textContent = 'En yüksek seviye'; }
-    else { gb.disabled = false; gb.innerHTML = `Güçlendir <small>${fmt(ucret(n, lv))} puan</small>`; }
+    else if (lv >= cap && yk >= 6) { gb.disabled = true; gb.textContent = 'En yüksek seviye'; }
+    else if (lv >= cap) { gb.disabled = false; gb.dataset.y = '1'; gb.innerHTML = `Yükselt <small>${fmt(yucret(n, yk))} puan</small>`; return; }
+    else { gb.disabled = false; delete gb.dataset.y; gb.innerHTML = `Güçlendir <small>${fmt(ucret(n, lv))} puan</small>`; }
   }
   paint();
   gb.addEventListener('click', async () => {
     gb.disabled = true; km.textContent = '';
     try {
-      const r = await supabase.rpc('kart_guclendir', { p_kart: k.id });
+      const yuk = gb.dataset.y === '1';
+      const r = await supabase.rpc(yuk ? 'kart_yukselt' : 'kart_guclendir', { p_kart: k.id });
       if (r.error) throw r.error;
-      const once = lv; lv = Number(r.data.seviye) || lv + 1; lvMap[k.id] = lv;
+      const once = lv, ykOnce = yk;
+      lv = Number(r.data.seviye) || lv; yk = Number(r.data.yukselis != null ? r.data.yukselis : yk); lvMap[k.id] = lv; ykMap[k.id] = yk;
       window.dispatchEvent(new CustomEvent('lef-wallet', { detail: { balance: Number(r.data.bakiye) } }));
       paint(); if (onChange) onChange();
-      d.appendChild(seviyeAtladi(k, once, lv));
+      d.appendChild(yuk ? yukseldi(k, lv, ykOnce, yk) : seviyeAtladi(k, once, lv, yk));
     } catch (e) {
       const m = (e && e.message) || '';
-      km.textContent = /insufficient/.test(m) ? 'Yeterli puanın yok.' : /max/.test(m) ? 'Bu kart en yüksek seviyede.' : 'Güçlendirilemedi. Biraz sonra tekrar dene.';
+      km.textContent = /insufficient/.test(m) ? 'Yeterli puanın yok.' : /cap/.test(m) ? 'Seviye sınırına ulaştın, önce yükselt.' : /max/.test(m) ? 'Bu kart en yüksek seviyede.' : 'Güçlendirilemedi. Biraz sonra tekrar dene.';
       if (window.__lefSes) window.__lefSes.play('hata'); paint();
     }
   });
@@ -451,8 +526,8 @@ function kartEkran(k, own, mine, onChange) {
   if (window.__lefSes) window.__lefSes.play('ac');
   return d;
 }
-function seviyeAtladi(k, a, b) {
-  const n = k.nadirlik, va = deger(n, a), vb = deger(n, b);
+function seviyeAtladi(k, a, b, yk) {
+  const n = k.nadirlik, va = deger(n, a, yk), vb = deger(n, b, yk);
   const o = document.createElement('div'); o.className = 'kc-lu'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Seviye atladı');
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
       <path class="em" d="M50 12 L58 34 L76 76 L62 70 L50 46 L38 70 L24 76 L42 34 Z"/><path class="em2" d="M50 30 L55 44 L50 52 L45 44 Z"/></svg></div>
@@ -461,6 +536,20 @@ function seviyeAtladi(k, a, b) {
     <p>Kapatmak için boş bir yere dokun</p>`;
   o.addEventListener('click', e => { if (!e.target.closest('.kc-lut')) o.remove(); });
   if (window.__lefSes) { window.__lefSes.play('satin'); window.__lefSes.play('yildiz4', .15); }
+  return o;
+}
+
+function yukseldi(k, lv, a, b) {   // altın: seviye sınırı yükseldi
+  const n = k.nadirlik, va = deger(n, lv, a), vb = deger(n, lv, b), dia = y => Array.from({ length: 6 }, (_, i) => `<i class="${i < y ? 'on' : ''}"></i>`).join('');
+  const o = document.createElement('div'); o.className = 'kc-lu kc-asc'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Kart yükseldi');
+  o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
+      <path class="em" d="M50 12 L58 34 L76 76 L62 70 L50 46 L38 70 L24 76 L42 34 Z"/><path class="em2" d="M50 30 L55 44 L50 52 L45 44 Z"/></svg></div>
+    <div class="kc-lut"><h3>Kart yükseldi</h3><div class="kc-ad2"><span class="kc-dia">${dia(a)}</span><span class="kc-ar">››</span><span class="kc-dia">${dia(b)}</span></div>
+      <div class="kc-luv">Sv. ${lv}/${sinir(a)} <span>››</span> Sv. ${lv}/<b>${sinir(b)}</b></div><p class="kc-cap2">Seviye sınırı ${sinir(b)}'a çıktı</p>
+      <dl>${['Can', 'Saldırı', 'Savunma'].map((x, i) => `<div><dt>${x}</dt><dd>${va[i]}</dd><dd class="up">${vb[i]} ▲</dd></div>`).join('')}</dl></div></div>
+    <p>Kapatmak için boş bir yere dokun</p>`;
+  o.addEventListener('click', e => { if (!e.target.closest('.kc-lut')) o.remove(); });
+  if (window.__lefSes) { window.__lefSes.play('satin'); window.__lefSes.play('yildiz5', .15); }
   return o;
 }
 
