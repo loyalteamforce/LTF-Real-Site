@@ -319,6 +319,11 @@ body:has(#v-profil.on) #pfBg.on{ opacity:1; }
   .pf-snd{ top:calc(12px + env(safe-area-inset-top,0px)); }
 }
 }
+/* ---- Mobil: sayfa sağa sola kaymasın, yazı kutusuna dokununca iPhone yakınlaşmasın ---- */
+html,body{ overflow-x:clip; max-width:100%; overscroll-behavior-x:none; }
+@supports not (overflow:clip){ html,body{ overflow-x:hidden; } }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipulation; }
+@media (hover:none) and (pointer:coarse){ input,textarea,select{ font-size:16px !important; } }
 </style>
 </head>
 <body>

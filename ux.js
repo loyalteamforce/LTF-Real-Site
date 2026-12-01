@@ -96,7 +96,7 @@
 
   function blocked(target) {
     if (!target || !target.closest) return true;
-    if (document.querySelector('.st.on, .mg-rd.on, .mg2-sh.on')) return true;      // açık panel / okuyucu / mağaza detayı
+    if (document.querySelector('.st.on, .mg-rd.on, .mg2-sh.on, .sh.on, .kc-col, .hy-w')) return true;      // açık panel / okuyucu / mağaza detayı
     if (target.closest('input,textarea,select,video,canvas,[contenteditable],[draggable="true"],.agc,.ag,.dock,.ch-log,.fr-list,.bio-fonts,.mg-belt,.mg-track,.ux-noswipe')) return true;
     for (var n = target; n && n !== document.body; n = n.parentElement) {          // yatay kayan listeler (türler vb.)
       if (n.scrollWidth > n.clientWidth + 4) {
