@@ -68,6 +68,36 @@ import * as CK from './cikartmalar.js';
 .sh-row.on em{ color:rgba(245,236,210,.75); }
 .sh-row .sh-chev{ flex:none; width:8px; height:8px; border-right:2px solid rgba(212,175,55,.8); border-top:2px solid rgba(212,175,55,.8); transform:rotate(45deg); }
 .sh-row .sh-dot{ position:absolute; left:44px; top:7px; width:11px; height:11px; border-radius:50%; background:#d4af37; box-shadow:0 0 0 2px #15151a,0 0 8px rgba(212,175,55,.9); }
+.sh-row[aria-expanded="true"] .sh-chev{ transform:rotate(135deg); margin-top:-4px; }
+.sh-grp{ margin-bottom:6px; } .sh-grp .sh-row{ margin-bottom:4px; }
+.sh-sub{ display:flex; flex-direction:column; gap:4px; padding:0 0 4px 10px; animation:shSub .25s ease both; }
+@keyframes shSub{ from{ opacity:0; transform:translateY(-6px); } }
+.sh-si{ display:flex; align-items:center; gap:8px; width:100%; padding:8px 12px; border-radius:10px; border:1px solid rgba(212,175,55,.25); background:rgba(255,255,255,.03);
+  color:rgba(255,255,255,.6); font:inherit; font-size:13px; text-align:left; cursor:pointer; }
+.sh-si span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sh-si.on{ background:#f4f0e7; color:#1d1b16; border-color:#f4f0e7; font-weight:600; }
+.sh-si .sh-ok{ flex:none; width:10px; height:6px; border-left:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg) translateY(-2px); }
+.sh-si:focus-visible,.sh-fb:focus-visible,.sh-fo:focus-visible,.sh-fa:focus-visible{ outline:2px solid #d4af37; outline-offset:2px; }
+.sh-m.sh-hl .sh-b{ animation:shHl 1.4s ease; } @keyframes shHl{ 0%,40%{ box-shadow:0 0 0 3px #d4af37; } }
+.sh-fb{ position:relative; display:flex; align-items:center; gap:10px; margin:6px 18px 16px; padding:0; border:0; background:none; color:#f5ecd2; font:inherit; font-size:15px; cursor:pointer; align-self:flex-start; }
+.sh-fb i{ width:34px; height:34px; border-radius:50%; background:#f4f0e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 5h16l-6 8v5l-4 2v-7z' fill='none' stroke='%231d1b16' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.sh-fb.act i{ background-color:#d4af37; box-shadow:0 0 10px rgba(212,175,55,.8); }
+.sh-fd{ position:absolute; inset:0; z-index:6; display:none; place-items:center; padding:16px; background:rgba(6,7,12,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+.sh-fd.on{ display:grid; animation:shIn .2s both; }
+.sh-fc{ width:min(640px,100%); max-height:100%; display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:linear-gradient(180deg,#f4f0e7,#e6dfd0); color:#1d1b16;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(212,175,55,.5); animation:shBox .3s cubic-bezier(.2,.9,.25,1) both; }
+.sh-fc header{ display:flex; align-items:center; margin:16px 20px 0; padding-bottom:10px; border-bottom:1px solid rgba(160,124,40,.5); }
+.sh-fc header b{ flex:1; font-size:20px; }
+.sh-fbody{ overflow:auto; padding:6px 20px 16px; } .sh-fbody p{ margin:14px 0 8px; font-size:14px; font-weight:600; color:#5a4f3a; }
+.sh-fg{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; padding-left:16px; }
+.sh-fo{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:8px; border:1px solid rgba(120,95,40,.2); background:#fffdf8; color:#1d1b16; font:inherit; font-size:14px; cursor:pointer; }
+.sh-fo i{ flex:none; width:16px; height:16px; border-radius:3px; border:1.5px solid #a99c80; background:#f1ece0; }
+.sh-fo[aria-pressed="true"]{ border-color:#b8902f; } .sh-fo[aria-pressed="true"] i{ background:#d4af37 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='%231e1606' stroke-width='2.2'/%3E%3C/svg%3E") center/12px no-repeat; border-color:#b8902f; }
+.sh-fc footer{ display:flex; justify-content:center; gap:14px; padding:14px 20px; background:#16161b; }
+.sh-fa{ flex:0 1 220px; display:flex; align-items:center; justify-content:center; gap:10px; height:42px; border-radius:21px; border:0; background:#f4f0e7; color:#1d1b16; font:inherit; font-size:15px; font-weight:600; cursor:pointer; }
+.sh-fa i{ display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#16161b; color:#f4f0e7; font-style:normal; font-size:12px; }
+.sh-fa[data-a="ok"]{ background:linear-gradient(180deg,#e8c766,#b8902f); color:#1e1606; }
+@media (max-width:700px){ .sh-fg{ grid-template-columns:1fr; padding-left:6px; } }
 .sh-empty{ padding:14px 6px; font-size:13px; color:rgba(255,255,255,.5); line-height:1.5; }
 /* sağ panel: fildişi */
 .sh-r{ position:relative; flex:1; min-width:0; display:flex; flex-direction:column; color:#1d1b16; background:linear-gradient(180deg,#f4f0e7,#e6dfd0); }
@@ -164,7 +194,7 @@ import * as CK from './cikartmalar.js';
   const sh = h('div', 'sh'); sh.setAttribute('aria-hidden', 'true');
   sh.innerHTML = `<div class="sh-box" role="dialog" aria-modal="true" aria-label="Mesajlar">
     <aside class="sh-l"><button type="button" class="sh-x" aria-label="Kapat"></button><div class="sh-lh">Mesajlar</div>
-      <label class="sh-q"><input type="search" placeholder="Kişi ara" aria-label="Kişi ara" maxlength="30"></label><div class="sh-list" role="list"></div></aside>
+      <label class="sh-q"><input type="search" placeholder="Kişi ara" aria-label="Kişi ara" maxlength="30"></label><div class="sh-list" role="list"></div><button type="button" class="sh-fb" aria-haspopup="dialog"><i></i>Filtre</button></aside>
     <section class="sh-r" aria-live="polite">
       <header class="sh-rh"><button type="button" class="sh-back" aria-label="Listeye dön">‹</button><div class="sh-who sh-go" role="button" tabindex="0" aria-label="Profilini aç"><b></b><small></small></div><button type="button" class="sh-x" aria-label="Kapat"></button></header>
       <div class="sh-log"></div><p class="sh-err" role="status"></p>
@@ -181,7 +211,7 @@ import * as CK from './cikartmalar.js';
   const people = {};
   async function getProfiles(ids) {
     const need = ids.filter(id => !people[id]); if (!need.length) return;
-    const r = await supabase.from('profiles').select('id,username,display_name,avatar_url,bio').in('id', need);
+    const r = await supabase.from('profiles').select('id,username,display_name,avatar_url,bio,class').in('id', need);
     (r.data || []).forEach(p => { people[p.id] = p; });
     need.forEach(id => { if (!people[id]) people[id] = { id }; });
   }
@@ -206,7 +236,7 @@ import * as CK from './cikartmalar.js';
     const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at').or('sender_id.eq.' + uid + ',receiver_id.eq.' + uid).order('created_at', { ascending: false }).limit(200);
     if (r.error || !r.data) return convs;
     const s = {}, out = [];
-    r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = 1; out.push({ id: o, last: m }); } });
+    r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = { id: o, last: m, son: [] }; out.push(s[o]); } if (s[o].son.length < 3) s[o].son.push(m); });
     convs = out.slice(0, 40); await getProfiles(convs.map(c => c.id)); recount(); return convs;
   }
   const preview = m => { const k = CK.parse(m.body); return (m.sender_id === uid ? 'Sen: ' : '') + (k ? '[Çıkartma]' : m.body); };
@@ -228,28 +258,63 @@ import * as CK from './cikartmalar.js';
     if (u) { const i = h('img'); i.src = u; i.alt = ''; i.loading = 'lazy'; d.appendChild(i); } else d.textContent = nameOf(p).trim().charAt(0).toLocaleUpperCase('tr');
     return d;
   }
-  function row(id, sub, un) {
-    const p = people[id] || { id }, b = h('button', 'sh-row' + (id === peer ? ' on' : '')); b.type = 'button'; b.setAttribute('role', 'listitem');
-    const tx = h('span', 'sh-tx'); tx.append(h('b', '', nameOf(p)), h('em', '', sub));
+  function row(id, sub, un, son) {
+    const p = people[id] || { id }, open = id === peer, b = h('button', 'sh-row' + (open ? ' on' : '')); b.type = 'button'; b.setAttribute('role', 'listitem');
+    b.setAttribute('aria-expanded', String(open));
+    const tx = h('span', 'sh-tx'); tx.append(h('b', '', nameOf(p)), h('em', '', open && son && son.length ? '' : sub));
     b.append(av(p), tx, h('i', 'sh-chev')); if (un) b.appendChild(h('i', 'sh-dot'));
     b.addEventListener('click', () => openChat(id));
-    return b;
+    if (!open || !son || !son.length) return b;
+    // seçili kişinin altında son mesajları (oyundaki gibi açılır liste)
+    const wrap = h('div', 'sh-grp'); wrap.appendChild(b);
+    const sub2 = h('div', 'sh-sub');
+    son.forEach((m, i) => { const it = h('button', 'sh-si' + (i === 0 ? ' on' : '')); it.type = 'button'; it.append(h('i', 'sh-ok'), h('span', '', preview(m)));
+      it.addEventListener('click', () => { const el = log.querySelector('[data-mid="' + m.id + '"]'); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('sh-hl'); void el.offsetWidth; el.classList.add('sh-hl'); } });
+      sub2.appendChild(it); });
+    wrap.appendChild(sub2); return wrap;
   }
+  const FL = { tur: new Set(), sinif: new Set() };   // filtre: tür (sohbet / arkadaş / okunmamış), sınıf (A-D)
   function paintList() {
     list.replaceChildren();
-    const f = q.value.trim().toLocaleLowerCase('tr'), match = id => !f || (nameOf(people[id]) + ' ' + ((people[id] && people[id].username) || '')).toLocaleLowerCase('tr').includes(f);
-    const cv = convs.filter(c => match(c.id)), rest = friends.filter(id => !convs.some(c => c.id === id) && match(id));
-    cv.forEach(c => list.appendChild(row(c.id, preview(c.last), isUnread(c))));
+    const f = q.value.trim().toLocaleLowerCase('tr');
+    const match = id => (!f || (nameOf(people[id]) + ' ' + ((people[id] && people[id].username) || '')).toLocaleLowerCase('tr').includes(f))
+      && (!FL.sinif.size || FL.sinif.has(String((people[id] && people[id].class) || '').toUpperCase()));
+    const T = FL.tur, all = !T.size;
+    const cv = convs.filter(c => match(c.id) && (all || T.has('sohbet') || (T.has('okunmamis') && isUnread(c))));
+    const rest = (all || T.has('arkadas')) ? friends.filter(id => !convs.some(c => c.id === id) && match(id)) : [];
+    cv.forEach(c => list.appendChild(row(c.id, preview(c.last), isUnread(c), c.son)));
     if (rest.length) { list.appendChild(h('div', 'sh-sec', 'Arkadaşlar')); rest.forEach(id => list.appendChild(row(id, '@' + ((people[id] && people[id].username) || ''), false))); }
-    if (!list.children.length) list.appendChild(h('div', 'sh-empty', f ? 'Eşleşen kişi yok.' : 'Henüz sohbet yok. Arkadaş ekleyince burada görünür ve mesaj yazabilirsin.'));
+    fBtn.classList.toggle('act', FL.tur.size + FL.sinif.size > 0);
+    if (!list.children.length) list.appendChild(h('div', 'sh-empty', (f || FL.tur.size || FL.sinif.size) ? 'Eşleşen kişi yok.' : 'Henüz sohbet yok. Arkadaş ekleyince burada görünür ve mesaj yazabilirsin.'));
   }
   q.addEventListener('input', paintList);
+
+  /* ---------- filtre penceresi ---------- */
+  const fBtn = sh.querySelector('.sh-fb');
+  const fd = h('div', 'sh-fd'); fd.setAttribute('role', 'dialog'); fd.setAttribute('aria-modal', 'true'); fd.setAttribute('aria-label', 'Filtre');
+  const opt = (g, v, t) => `<button type="button" class="sh-fo" data-g="${g}" data-v="${v}" aria-pressed="false"><span>${t}</span><i></i></button>`;
+  fd.innerHTML = `<div class="sh-fc"><header><b>Filtre</b><button type="button" class="sh-x" aria-label="Kapat"></button></header><div class="sh-fbody">
+    <p>• Tür</p><div class="sh-fg">${opt('tur', 'sohbet', 'Sohbetler')}${opt('tur', 'arkadas', 'Arkadaşlar')}${opt('tur', 'okunmamis', 'Okunmamış')}</div>
+    <p>• Sınıf</p><div class="sh-fg">${['A', 'B', 'C', 'D'].map(c => opt('sinif', c, c + ' sınıfı')).join('')}</div></div>
+    <footer><button type="button" class="sh-fa" data-a="sil"><i>✕</i>Hepsini temizle</button><button type="button" class="sh-fa" data-a="ok"><i>✓</i>Onayla</button></footer></div>`;
+  sh.querySelector('.sh-box').appendChild(fd);
+  let draft = null;
+  const syncF = () => fd.querySelectorAll('.sh-fo').forEach(b => b.setAttribute('aria-pressed', String(draft[b.dataset.g].has(b.dataset.v))));
+  fBtn.addEventListener('click', () => { draft = { tur: new Set(FL.tur), sinif: new Set(FL.sinif) }; syncF(); fd.classList.add('on'); fd.querySelector('.sh-fo').focus(); });
+  fd.addEventListener('click', e => {
+    const o = e.target.closest('.sh-fo'), a = e.target.closest('.sh-fa'), x = e.target.closest('.sh-x');
+    if (o) { const S = draft[o.dataset.g]; S.has(o.dataset.v) ? S.delete(o.dataset.v) : S.add(o.dataset.v); syncF(); }
+    else if (a && a.dataset.a === 'sil') { draft.tur.clear(); draft.sinif.clear(); syncF(); }
+    else if (a) { FL.tur = draft.tur; FL.sinif = draft.sinif; fd.classList.remove('on'); paintList(); }
+    else if (x || e.target === fd) fd.classList.remove('on');
+  });
 
   /* ---------- mesajlar ---------- */
   function msgEl(m, prev) {
     const mine = m.sender_id === uid, p = mine ? (people[uid] || { id: uid }) : people[m.sender_id];
     const cont = prev && prev.sender_id === m.sender_id && Date.parse(m.created_at) - Date.parse(prev.created_at) < 3 * 60e3;
     const d = h('div', 'sh-m' + (mine ? ' me' : '') + (cont ? ' cont' : '') + (m._p ? ' pend' : '') + (m._f ? ' fail' : ''));
+    d.dataset.mid = m.id;
     const col = h('div'); col.appendChild(h('span', 'sh-n', nameOf(p)));
     const k = CK.parse(m.body);
     if (k) { const i = h('img', 'sh-stk' + (CK.LIST.some(x => x.k === k && x.img) ? ' tall' : '')); i.src = CK.url(k); i.alt = 'Çıkartma'; col.appendChild(i); }
@@ -351,7 +416,7 @@ import * as CK from './cikartmalar.js';
   sh.querySelectorAll('.sh-x').forEach(b => b.addEventListener('click', close));
   $('.sh-back').addEventListener('click', () => { box.classList.remove('chat'); peer = null; tok++; closeCk(); paintList(); });
   sh.addEventListener('click', e => { if (e.target === sh) close(); if (ck.classList.contains('on') && !e.target.closest('.sh-ck,.sh-ib')) closeCk(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sh.classList.contains('on')) { if (ck.classList.contains('on')) closeCk(); else close(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sh.classList.contains('on')) { const f2 = sh.querySelector('.sh-fd.on'); if (f2) f2.classList.remove('on'); else if (ck.classList.contains('on')) closeCk(); else close(); } });
   window.addEventListener('lef-open-inbox', () => open(null));
   window.addEventListener('lef-open-chat', e => open(e.detail && e.detail.id));
   window.__lefChat = { open };
