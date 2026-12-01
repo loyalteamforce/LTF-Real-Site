@@ -1,0 +1,187 @@
+/* ============================================================
+   EĞİTİM SALONU: oyun menüsü tarzı merkez ekran (özgün tasarım)
+   - Solda bölümler (Gelişim, Kartlar, Hikâyeler, Sınıf, Meydan Okuma), ortada dönen ışık portalı ve
+     yansımalı zemin, sağda seçilen bölümün panelleri; üstte puan bakiyesi.
+   - Paneller sitedeki özelliklere götürür (kart çekilişi, Kartlarım, liderlik, mağaza, hikâyeler...).
+   - Keşfet'te "Eğitim Salonu" kutusundan açılır. window.__lefEgitim.open() ile de açılır.
+   - config.js bu dosyayı kendisi yükler.
+   ============================================================ */
+import { supabase } from './config.js';
+
+const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const fmt = n => Number(n || 0).toLocaleString('tr-TR');
+const ses = n => { try { if (window.__lefSes) window.__lefSes.play(n); } catch (_) {} };
+const git = h => { location.hash = h; };
+const uid = async () => { try { const s = await supabase.auth.getSession(); return s.data.session ? s.data.session.user.id : null; } catch (_) { return null; } };
+const bekle = (sec, fn, n = 40) => { const e = document.querySelector(sec); if (e) return fn(e); if (n) setTimeout(() => bekle(sec, fn, n - 1), 120); };
+const lider = tab => { git('kesfet'); setTimeout(() => bekle('#v-kesfet [data-f="rank"]', b => { b.click(); if (tab) setTimeout(() => bekle('.lb-tab[data-t="' + tab + '"]', t => t.click()), 400); }), 250); };
+
+const IK = {
+  gelisim: '<path d="M16 4 26 10v12l-10 6-10-6V10Z"/><path d="M16 10v12M11 13l5-3 5 3"/>',
+  kart: '<rect x="7" y="5" width="13" height="19" rx="2"/><path d="M23 9v15a2 2 0 0 1-2 2H11"/>',
+  hikaye: '<path d="M6 7c4-2 7-2 10 1 3-3 6-3 10-1v17c-4-2-7-2-10 1-3-3-6-3-10-1Z"/><path d="M16 8v17"/>',
+  sinif: '<circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M4 25c1-5 4-7 7-7s6 2 7 7M18 24c1-3 2-5 4-5s4 2 5 5"/>',
+  meydan: '<path d="M7 25 25 7M20 7h5v5M7 7l6 6M19 19l6 6M25 20v5h-5"/>'
+};
+const BOL = [
+  { k: 'gelisim', ad: 'Gelişim', p: [
+    { ad: 'Yıldız Çekilişi', alt: 'Yeni kartlar topla', ik: '✦', ucret: '160', go: () => { git('magaza'); setTimeout(() => bekle('.kc-hub', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } },
+    { ad: 'Kart Güçlendirme', alt: 'Kartlarını seviye atlat', ik: '▲', ucret: '20+', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: 'Mağaza', alt: 'Çerçeve, tema, rozet', ik: '◆', ucret: '300+', go: () => git('magaza') } ] },
+  { k: 'kart', ad: 'Kartlar', p: [
+    { ad: 'Kartlarım', alt: '120 kartlık koleksiyon', ik: '❖', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: 'Takımyıldız', alt: 'Kopyalarla kristal aç', ik: '✧', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: '10\'lu Çekiliş', alt: '4★ ya da üstü kesin', ik: '✦', ucret: '1.600', go: () => { git('magaza'); setTimeout(() => bekle('.kc-hub', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } } ] },
+  { k: 'hikaye', ad: 'Hikâyeler', p: [
+    { ad: 'Aşk', alt: '10 hikâye', ik: '♥', go: () => git('manga') },
+    { ad: 'İntikam', alt: '10 hikâye', ik: '✕', go: () => git('manga') },
+    { ad: 'Savaş', alt: '10 hikâye', ik: '⚔', go: () => git('manga') } ] },
+  { k: 'sinif', ad: 'Sınıf', p: [
+    { ad: 'Sınıf Sıralaması', alt: 'A, B, C, D sınıfları', ik: '◈', go: () => lider('classes') },
+    { ad: 'Genel Liderlik', alt: 'Tüm zamanlar', ik: '♛', go: () => lider('overall') },
+    { ad: 'Haftalık', alt: 'Bu haftanın en iyileri', ik: '☆', go: () => lider('weekly') } ] },
+  { k: 'meydan', ad: 'Meydan Okuma', p: [
+    { ad: 'Keşfet Oyunları', alt: 'Çark, sınav ve daha fazlası', ik: '✺', go: () => { git('kesfet'); setTimeout(() => bekle('#v-kesfet .x-grid', g => g.scrollIntoView({ behavior: 'smooth' })), 300); } },
+    { ad: 'Arkadaşlarla Sohbet', alt: 'Mesajlar', ik: '✉', go: () => window.dispatchEvent(new Event('lef-open-inbox')) },
+    { ad: 'Profil Tasarımı', alt: 'Profilini süsle', ik: '✿', go: () => { git('profil'); setTimeout(() => bekle('#v-profil .dl-open', b => b.click()), 400); } } ] }
+];
+
+const css = document.createElement('style');
+css.textContent = `
+.eg{ position:fixed; inset:0; z-index:72; display:flex; flex-direction:column; color:#eef3ff; background:#050812; overflow:hidden; animation:egIn .35s ease both; font-family:inherit; }
+@keyframes egIn{ from{ opacity:0; transform:scale(1.03); } }
+.eg canvas{ position:absolute; inset:0; width:100%; height:100%; }
+.eg-top{ position:relative; z-index:2; display:flex; align-items:center; gap:12px; padding:calc(12px + env(safe-area-inset-top,0px)) 18px 8px; }
+.eg-geri{ display:grid; place-items:center; width:46px; height:32px; border-radius:4px; border:1px solid rgba(255,255,255,.7); background:rgba(255,255,255,.92); color:#141824; cursor:pointer; }
+.eg-geri svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; }
+.eg-top h3{ margin:0; font-size:17px; font-weight:600; letter-spacing:.04em; }
+.eg-not{ flex:1; display:flex; align-items:center; justify-content:center; gap:10px; font-size:12px; color:rgba(255,255,255,.75); }
+.eg-not::before,.eg-not::after{ content:""; width:60px; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.6)); } .eg-not::after{ transform:scaleX(-1); }
+.eg-bal{ display:flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.18); font-size:13px; font-variant-numeric:tabular-nums; }
+.eg-bal i{ width:16px; height:16px; border-radius:4px; transform:rotate(45deg) scale(.75); background:linear-gradient(135deg,#9fd0ff,#3a6fd8); box-shadow:0 0 8px #7ab8ff; }
+.eg-body{ position:relative; z-index:2; flex:1; display:flex; gap:16px; padding:6px 18px calc(18px + env(safe-area-inset-bottom,0px)); min-height:0; }
+.eg-sol{ position:relative; flex:0 0 190px; display:flex; flex-direction:column; gap:6px; padding-left:16px; }
+.eg-sol::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1)); }
+.eg-m{ position:relative; display:flex; align-items:center; gap:10px; padding:8px 12px 8px 10px; border:0; border-radius:3px; background:transparent; color:rgba(230,238,255,.8); font:inherit; font-size:15px; text-align:left; cursor:pointer; }
+.eg-m::before{ content:""; position:absolute; left:-15px; top:50%; width:9px; height:9px; margin-top:-5px; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:#050812; }
+.eg-m svg{ flex:none; width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
+.eg-m[aria-selected="true"]{ background:linear-gradient(90deg,rgba(210,225,255,.95),rgba(170,195,240,.75)); color:#0e1424; clip-path:polygon(0 0,100% 0,96% 100%,0 100%); }
+.eg-m[aria-selected="true"]::before{ background:#fff; box-shadow:0 0 8px #bcd6ff; }
+.eg-m:focus-visible,.eg-p:focus-visible,.eg-geri:focus-visible{ outline:2px solid #bcd6ff; outline-offset:2px; }
+.eg-orta{ flex:1; }
+.eg-sag{ flex:0 0 min(360px,38%); display:flex; flex-direction:column; gap:10px; justify-content:flex-start; }
+.eg-p{ position:relative; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; min-height:82px; padding:12px 14px; border-radius:8px; border:1px solid rgba(190,215,255,.55);
+  background:linear-gradient(135deg,rgba(90,130,210,.38),rgba(30,50,110,.28)); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font:inherit; text-align:left; cursor:pointer;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 24px -12px rgba(0,0,0,.6); animation:egP .45s cubic-bezier(.2,.9,.25,1) var(--d) both; transition:transform .15s,background .15s; }
+.eg-p:hover{ transform:translateX(-4px); background:linear-gradient(135deg,rgba(110,150,230,.5),rgba(40,65,130,.38)); }
+@keyframes egP{ from{ opacity:0; transform:translateX(30px); } }
+.eg-p b{ display:block; font-size:16px; font-weight:600; } .eg-p small{ display:block; margin-top:2px; font-size:12px; color:rgba(225,235,255,.75); }
+.eg-p::before{ content:""; position:absolute; left:14px; top:12px; width:40px; height:12px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 4px); opacity:.5; }
+.eg-ik{ display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:6px; font-size:22px; color:#fff5d6;
+  background:linear-gradient(135deg,#d9a644,#7a4a10); box-shadow:inset 0 0 0 1px rgba(255,240,200,.6),0 0 14px rgba(255,200,100,.35); align-self:center; margin-bottom:12px; }
+.eg-p:nth-child(2) .eg-ik{ background:linear-gradient(135deg,#4f78d9,#1d2f78); color:#e5eeff; box-shadow:inset 0 0 0 1px rgba(200,220,255,.6),0 0 14px rgba(120,160,255,.35); }
+.eg-p:nth-child(3) .eg-ik{ background:linear-gradient(135deg,#8a5cd6,#3b1f78); color:#efe5ff; box-shadow:inset 0 0 0 1px rgba(230,210,255,.6),0 0 14px rgba(180,130,255,.35); }
+.eg-uc{ position:absolute; right:12px; bottom:8px; display:flex; align-items:center; gap:4px; font-size:12px; color:#dfe9ff; }
+.eg-uc::before{ content:""; width:10px; height:10px; transform:rotate(45deg); background:linear-gradient(135deg,#9fd0ff,#3a6fd8); }
+.eg-p .eg-tx{ flex:1; min-width:0; padding-top:14px; }
+@media (max-width:760px){
+  .eg-body{ flex-direction:column; gap:10px; overflow:auto; }
+  .eg-sol{ flex:none; flex-direction:row; gap:6px; padding:0; overflow-x:auto; scrollbar-width:none; } .eg-sol::before{ display:none; }
+  .eg-m{ flex:none; flex-direction:column; gap:4px; padding:8px 10px; font-size:12px; } .eg-m::before{ display:none; } .eg-m svg{ width:24px; height:24px; }
+  .eg-m[aria-selected="true"]{ clip-path:none; border-radius:8px; }
+  .eg-orta{ flex:none; height:34vh; } .eg-sag{ flex:none; } .eg-not{ display:none; }
+}
+@media (prefers-reduced-motion:reduce){ .eg,.eg-p{ animation:none; } }
+`;
+document.head.appendChild(css);
+
+/* ---------- portal (canvas) ---------- */
+function portal(cv) {
+  const x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2); let W = 0, H = 0, raf = 0;
+  const boyut = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  boyut(); addEventListener('resize', boyut);
+  const yild = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random() * .7, r: Math.random() * 1.2 + .2, p: Math.random() * 6 }));
+  const toz = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.283, r: Math.random(), v: .002 + Math.random() * .004 }));
+  function kare(ts) {
+    raf = requestAnimationFrame(kare); const t = ts / 1000;
+    const mob = W < 760, cx = mob ? W / 2 : W * .52, cy = mob ? H * .3 : H * .46, R = Math.min(W, H) * (mob ? .16 : .2), ufuk = mob ? H * .44 : H * .74;
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b1430'); bg.addColorStop(.6, '#10204a'); bg.addColorStop(1, '#050812'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    // bulutsu
+    for (let i = 0; i < 4; i++) { const g = x.createRadialGradient(W * (.2 + i * .22), H * (.25 + (i % 2) * .2), 0, W * (.2 + i * .22), H * (.25 + (i % 2) * .2), W * .35); g.addColorStop(0, `rgba(${90 + i * 20},${130 + i * 10},230,.18)`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    for (const s of yild) { x.globalAlpha = .35 + .5 * Math.sin(t * 1.5 + s.p); x.fillStyle = '#dbe6ff'; x.beginPath(); x.arc(s.x * W, s.y * H, s.r, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    // salon: iki yanda eğik ışık sütunları
+    x.save(); x.globalCompositeOperation = 'lighter';
+    for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * R * 2.6, 0); x.lineTo(cx + s * R * 1.9, 0); x.lineTo(cx + s * R * 1.3, ufuk); x.lineTo(cx + s * R * 2.2, ufuk); x.closePath();
+      const g = x.createLinearGradient(0, 0, 0, ufuk); g.addColorStop(0, 'rgba(150,190,255,.0)'); g.addColorStop(1, 'rgba(150,190,255,.18)'); x.fillStyle = g; x.fill(); }
+    x.restore();
+    // tünel halkaları (içe doğru akan)
+    for (let i = 0; i < 14; i++) { const k = ((i / 14) + t * .08) % 1, rr = R * (2.6 - k * 2.2);
+      x.beginPath(); x.arc(cx, cy, rr, 0, 6.283); x.strokeStyle = `rgba(170,200,255,${.06 + k * .12})`; x.lineWidth = 1 + (1 - k) * 2; x.stroke(); }
+    // girdap: dönen ışık kolları
+    x.save(); x.translate(cx, cy); x.globalCompositeOperation = 'lighter';
+    for (let j = 0; j < 3; j++) { x.rotate(t * (.6 + j * .25)); for (let i = 0; i < 6; i++) { x.rotate(6.283 / 6); x.beginPath(); x.arc(0, 0, R * (.9 + j * .12), 0, .9); x.strokeStyle = `rgba(${200 - j * 30},${220 - j * 10},255,${.55 - j * .12})`; x.lineWidth = 3 - j * .6; x.shadowColor = '#bcd6ff'; x.shadowBlur = 12; x.stroke(); } }
+    x.restore();
+    const g = x.createRadialGradient(cx, cy, R * .2, cx, cy, R * 1.05); g.addColorStop(0, '#02030a'); g.addColorStop(.7, '#070b1c'); g.addColorStop(.92, 'rgba(200,220,255,.85)'); g.addColorStop(1, 'rgba(200,220,255,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * 1.05, 0, 6.283); x.fill();
+    // içe çekilen toz
+    for (const p of toz) { p.r -= p.v; p.a += .01; if (p.r < .05) { p.r = 1; p.a = Math.random() * 6.283; } const rr = R * (.95 + p.r * 1.6);
+      x.globalAlpha = Math.min(1, p.r * 1.5); x.fillStyle = '#e6efff'; x.beginPath(); x.arc(cx + Math.cos(p.a) * rr, cy + Math.sin(p.a) * rr, 1.2, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    // yansımalı zemin
+    const z = x.createLinearGradient(0, ufuk, 0, H); z.addColorStop(0, 'rgba(120,160,235,.35)'); z.addColorStop(.25, 'rgba(30,50,100,.65)'); z.addColorStop(1, '#03050c');
+    x.fillStyle = z; x.fillRect(0, ufuk, W, H - ufuk);
+    { const ry = Math.min(2 * ufuk - cy, H) - ufuk, gy = ufuk + Math.max(ry, 0) * .35; x.save(); x.translate(cx, gy); x.scale(1, .28); const rg = x.createRadialGradient(0, 0, 0, 0, 0, R * 1.6); rg.addColorStop(0, 'rgba(200,220,255,.35)'); rg.addColorStop(.6, 'rgba(150,185,255,.12)'); rg.addColorStop(1, 'rgba(150,185,255,0)'); x.fillStyle = rg; x.beginPath(); x.arc(0, 0, R * 1.6, 0, 6.283); x.fill(); x.restore(); }
+    x.fillStyle = 'rgba(220,235,255,.6)'; x.fillRect(0, ufuk, W, 1);
+    if (reduce) cancelAnimationFrame(raf);
+  }
+  raf = requestAnimationFrame(kare);
+  return () => { cancelAnimationFrame(raf); removeEventListener('resize', boyut); };
+}
+
+/* ---------- ekran ---------- */
+let acik = null;
+function open(bolum) {
+  if (acik) return;
+  const e = document.createElement('div'); e.className = 'eg'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Eğitim Salonu');
+  e.innerHTML = `<canvas aria-hidden="true"></canvas>
+    <div class="eg-top"><button type="button" class="eg-geri" aria-label="Geri"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><h3>Eğitim Salonu</h3>
+      <div class="eg-not">Kendini geliştir, puan topla</div><span class="eg-bal"><i></i><b>…</b></span></div>
+    <div class="eg-body"><nav class="eg-sol" role="tablist" aria-label="Bölümler">${BOL.map(b => `<button type="button" class="eg-m" role="tab" data-k="${b.k}" aria-selected="false"><svg viewBox="0 0 32 32">${IK[b.k]}</svg><span>${b.ad}</span></button>`).join('')}</nav>
+      <div class="eg-orta" aria-hidden="true"></div><div class="eg-sag" role="tabpanel"></div></div>`;
+  document.body.appendChild(e); document.body.style.overflow = 'hidden';
+  const dur = portal(e.querySelector('canvas'));
+  const sag = e.querySelector('.eg-sag');
+  function sec(k) {
+    const b = BOL.find(x => x.k === k) || BOL[0];
+    e.querySelectorAll('.eg-m').forEach(m => m.setAttribute('aria-selected', String(m.dataset.k === b.k)));
+    sag.replaceChildren();
+    b.p.forEach((p, i) => {
+      const el = document.createElement('button'); el.type = 'button'; el.className = 'eg-p'; el.style.setProperty('--d', (i * .07) + 's');
+      el.innerHTML = `<div class="eg-tx"><b></b><small></small></div><i class="eg-ik" aria-hidden="true"></i>${p.ucret ? `<span class="eg-uc">${p.ucret}</span>` : ''}`;
+      el.querySelector('b').textContent = p.ad; el.querySelector('small').textContent = p.alt; el.querySelector('.eg-ik').textContent = p.ik;
+      el.addEventListener('click', () => { ses('tik'); kapat(); setTimeout(p.go, 60); });
+      sag.appendChild(el);
+    });
+    ses('sekme');
+  }
+  e.querySelector('.eg-sol').addEventListener('click', ev => { const m = ev.target.closest('.eg-m'); if (m) sec(m.dataset.k); });
+  function kapat() { if (!acik) return; acik = null; dur(); document.body.style.overflow = ''; e.remove(); removeEventListener('keydown', tus); }
+  const tus = ev => { if (ev.key === 'Escape') kapat(); };
+  e.querySelector('.eg-geri').addEventListener('click', kapat); addEventListener('keydown', tus);
+  acik = e; sec(bolum || 'gelisim'); ses('ac');
+  (async () => { try { const r = await supabase.rpc('wallet_get'); if (!r.error) e.querySelector('.eg-bal b').textContent = fmt(r.data) + ' puan'; } catch (_) {} })();
+}
+window.addEventListener('lef-wallet', ev => { if (acik && ev.detail) acik.querySelector('.eg-bal b').textContent = fmt(ev.detail.balance) + ' puan'; });
+window.__lefEgitim = { open };
+
+/* ---------- Keşfet'e "Eğitim Salonu" kutusu ---------- */
+function kutu() {
+  const g = document.querySelector('#v-kesfet .x-grid'); if (!g || g.querySelector('[data-f="egitim"]')) return;
+  const b = document.createElement('button'); b.className = 'x-tile-hub'; b.dataset.f = 'egitim';
+  b.innerHTML = '<b>◎</b><span>Eğitim Salonu</span><small>Kartlar, hikâyeler, sınıf ve daha fazlası</small>';
+  b.addEventListener('click', ev => { ev.stopPropagation(); open(); }, true);
+  g.prepend(b);
+}
+const ex = document.getElementById('v-kesfet');
+if (ex) { kutu(); new MutationObserver(kutu).observe(ex, { childList: true, subtree: true }); }
