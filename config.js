@@ -50,6 +50,7 @@ import('./hareket-3d.js').catch(() => {});
 // Oyun tarzı animasyonlar: satın almada dilek açılışı, profil açılışı, liderlik ışık sütunu, sekme geçişi, hikâye başlık kartı.
 import('./hoyo-fx.js').catch(() => {});
 // Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
+import('./kart-resim.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
 // Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
 import('./sohbet.js').catch(() => {});
