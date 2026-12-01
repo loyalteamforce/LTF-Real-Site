@@ -7,7 +7,8 @@
      -> 10'lu çekilişte hepsi bir arada özet. "Atla" ile doğrudan özete geçilir.
    - Kartlarım: 120 kartlık koleksiyon; sahip olunmayanlar gri. Herkesin profilinde "Kartlar" düğmesi var,
      başkasının koleksiyonu da görülebilir.
-   - Kart resmi, karakterin hikâyesinin kapak sahnesidir (kapaklar.js -> window.__kapak).
+   - Kart adları Eski Mısır ve diğer tarihî dönemlerden gerçek kişiler (kartlar.ad / rol / donem).
+   - Kart resmi kart-resim.js ile çizilir (rengi ve arka planı kartın bağlı olduğu hikâyeden gelir).
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 import { supabase } from './config.js';
@@ -287,7 +288,7 @@ document.head.appendChild(css);
 let KARTLAR = null;
 async function kartlar() {
   if (KARTLAR) return KARTLAR;
-  const r = await supabase.from('kartlar').select('id,ad,rol,hikaye,nadirlik,sira').eq('aktif', true).order('sira');
+  const r = await supabase.from('kartlar').select('id,ad,rol,hikaye,donem,nadirlik,sira').eq('aktif', true).order('sira');
   KARTLAR = r.error ? [] : (r.data || []);
   return KARTLAR;
 }
@@ -306,14 +307,14 @@ function cardEl(k, o) {
   o = o || {};
   const n = Number(k.nadirlik) || 3, T = TIER[n];
   const el = document.createElement('div'); el.className = 'kc-card'; el.dataset.n = n;
-  el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${k.ad}, ${n} yıldız, ${k.hikaye}`);
+  el.setAttribute('role', 'img'); el.setAttribute('aria-label', `${k.ad}, ${n} yıldız, ${k.donem || k.hikaye}`);
   el.insertAdjacentHTML('beforeend', '<i class="kc-sp" aria-hidden="true"></i>');   // 2:3 yüksekliği bu verir (içerik mutlak konumlu)
   const art = document.createElement('div'); art.className = 'kc-art';
   try { const u = window.__kapak && window.__kapak(k.hikaye); if (u) art.style.backgroundImage = `url("${u}")`; } catch (_) {}
   // özgün kart illüstrasyonu (kart-resim.js) hazır olunca sahnenin yerine geçer
   try { if (window.__kartResim) window.__kartResim(k).then(u => { if (u) art.style.backgroundImage = `url("${u}")`; }); } catch (_) {}
   el.appendChild(art);
-  el.insertAdjacentHTML('beforeend', `<div class="kc-holo"></div><span class="kc-tg">${T.ad}</span><div class="kc-tx"><div class="kc-st"><i class="kc-yi">${yolIkon(k)}</i>${'★'.repeat(n)}</div><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><em>${esc(k.hikaye)}</em></div>`);
+  el.insertAdjacentHTML('beforeend', `<div class="kc-holo"></div><span class="kc-tg">${T.ad}</span><div class="kc-tx"><div class="kc-st"><i class="kc-yi">${yolIkon(k)}</i>${'★'.repeat(n)}</div><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><em>${esc(k.donem || k.hikaye)}</em></div>`);
   if (o.yeni) el.insertAdjacentHTML('beforeend', '<span class="kc-new">YENİ</span>');
   else if (o.adet > 1) el.insertAdjacentHTML('beforeend', `<span class="kc-ad">×${o.adet}</span>`);
   if (o.yok) el.classList.add('kc-yok');
@@ -341,7 +342,7 @@ function reveal(host, list, close, again) {
     host.classList.add('kc-ac');
     wrap.appendChild(cardEl(k, { yeni: k.yeni, cam: true }));
     const lab = document.createElement('div'); lab.className = 'kc-lab';
-    lab.innerHTML = `<span class="kc-tag">Kart <small>${esc(k.hikaye)}</small></span><div class="kc-lbn"><i class="kc-yb">${yolIkon(k)}</i><div><b>${esc(k.ad)}</b><em>${'★'.repeat(k.nadirlik)}</em></div></div>`;
+    lab.innerHTML = `<span class="kc-tag">Kart <small>${esc(k.donem || k.hikaye)}</small></span><div class="kc-lbn"><i class="kc-yb">${yolIkon(k)}</i><div><b>${esc(k.ad)}</b><em>${'★'.repeat(k.nadirlik)}</em></div></div>`;
     const ex = document.createElement('div'); ex.className = 'kc-bon';
     ex.innerHTML = k.yeni ? '<i>✦</i><span>Yeni kart<br><b>Koleksiyona eklendi</b></span>' : '<i>◆</i><span>Kopya kart<br><b>Takımyıldız kristali ×1</b></span>';
     wrap.insertAdjacentHTML('beforeend', `<div class="kc-rl">${list.length > 1 ? 'Devam etmek için dokun' : 'Kapatmak için dokun'}</div>`);
@@ -480,7 +481,7 @@ function kartEkran(k, own, mine, onChange) {
   d.style.setProperty('--c', T.c);
   d.innerHTML = `<div class="kc-uf" aria-hidden="true"></div><div class="kc-kl"></div>
     <aside class="kc-kr"><div class="kc-kt"><b>${esc(k.ad)}</b>${adet ? '' : '<i class="kc-kk" title="Sahip değilsin"></i>'}</div>
-      <div class="kc-yol"><span>✦</span>${esc(YOL[yol] || 'Hikâye')} · ${esc(k.hikaye)}</div>
+      <div class="kc-yol"><span>✦</span>${esc(YOL[yol] || 'Hikâye')} · ${esc(k.donem || k.hikaye)}</div>
       <div class="kc-dia" aria-label="Yükseliş"></div>
       <div class="kc-lvr"><span>Sv. <b class="kc-lvn"></b><small class="kc-cap">/20</small></span><button type="button" class="kc-mini kc-tk" aria-label="Takımyıldız">✦</button></div>
       <div class="kc-bar"><i></i></div>
