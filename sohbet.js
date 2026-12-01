@@ -142,6 +142,18 @@ import * as CK from './cikartmalar.js';
 .sh-m.fail .sh-b{ box-shadow:0 0 0 2px #d33; cursor:pointer; }
 .sh-hello{ height:100%; display:grid; place-items:center; text-align:center; color:#8a7f69; font-size:14px; }
 /* alt kısım */
+.sh-m > div{ position:relative; }
+.sh-rb{ position:absolute; top:22px; right:-34px; width:28px; height:28px; border-radius:50%; border:1px solid rgba(120,95,40,.25); background:#fffdf8; color:#5a4f3a; font-size:14px; cursor:pointer; opacity:0; transition:opacity .15s; }
+.sh-m.me .sh-rb{ right:auto; left:-34px; }
+.sh-m:hover .sh-rb,.sh-rb:focus-visible{ opacity:1; } @media (hover:none){ .sh-rb{ display:none; } }
+.sh-al{ display:block; max-width:100%; margin:0 0 4px; padding:6px 10px; border:0; border-left:3px solid #d4af37; border-radius:8px; background:rgba(120,95,40,.12); text-align:left; font:inherit; cursor:pointer; }
+.sh-m.me .sh-al{ margin-left:auto; }
+.sh-al b{ display:block; font-size:12px; color:#8a6d2f; } .sh-al span{ display:block; font-size:13px; color:#5a4f3a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:260px; }
+.sh-rp{ display:flex; align-items:center; gap:10px; margin:0 22px; padding:8px 10px 8px 12px; border-left:3px solid #d4af37; border-radius:10px 10px 0 0; background:rgba(120,95,40,.1); animation:shSub .2s ease both; }
+.sh-rp[hidden]{ display:none; } .sh-rp div{ flex:1; min-width:0; } .sh-rp b{ display:block; font-size:12px; color:#8a6d2f; }
+.sh-rp span{ display:block; font-size:13px; color:#5a4f3a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sh-rx{ flex:none; width:28px; height:28px; border-radius:50%; border:0; background:rgba(0,0,0,.08); cursor:pointer; color:#3a3428; }
+@media (max-width:700px){ .sh-rp{ margin:0 14px; } }
 .sh-f{ position:relative; display:flex; align-items:center; gap:8px; margin:0 22px; padding:12px 0 16px; border-top:1px solid rgba(120,95,40,.2); }
 .sh-f textarea{ flex:1; min-width:0; height:42px; max-height:110px; padding:10px 16px; border-radius:21px; border:1px solid rgba(120,95,40,.25); background:#fffdf8; color:#1d1b16;
   font:inherit; font-size:15px; resize:none; outline:none; }
@@ -243,8 +255,12 @@ import * as CK from './cikartmalar.js';
     r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = { id: o, last: m, son: [] }; out.push(s[o]); } if (s[o].son.length < 3) s[o].son.push(m); });
     convs = out.slice(0, 40); await getProfiles(convs.map(c => c.id)); recount(); return convs;
   }
+  // yanıt: mesaj gövdesinin başında [[y:<id>]] (veritabanında ayrı sütun gerekmez)
+  const YRE = /^\[\[y:([\w-]{1,40})\]\]\n?/;
+  const ayir = body => { const m = YRE.exec(String(body || '')); return m ? { ref: m[1], text: String(body).slice(m[0].length) } : { ref: null, text: String(body || '') }; };
   const ckAd = k => { const x = CK.LIST.find(y => y.k === k); return '[' + (x ? x.ad : 'Çıkartma') + ']'; };
-  const preview = m => { const k = CK.parse(m.body); return (m.sender_id === uid ? 'Sen: ' : '') + (k ? ckAd(k) : m.body); };
+  const ozet = body => { const t = ayir(body).text, k = CK.parse(t); return k ? ckAd(k) : t; };
+  const preview = m => (m.sender_id === uid ? 'Sen: ' : '') + ozet(m.body);
 
   /* ---------- sesler (Ayarlar > Sesler ile açılıp kapanır) ---------- */
   const sndOn = () => { try { return localStorage.getItem('lefChatSnd') !== '0'; } catch (_) { return true; } };
@@ -321,9 +337,19 @@ import * as CK from './cikartmalar.js';
     const d = h('div', 'sh-m' + (mine ? ' me' : '') + (cont ? ' cont' : '') + (m._p ? ' pend' : '') + (m._f ? ' fail' : ''));
     d.dataset.mid = m.id;
     const col = h('div'); col.appendChild(h('span', 'sh-n', nameOf(p)));
-    const k = CK.parse(m.body);
+    const sp = ayir(m.body), k = CK.parse(sp.text);
+    if (sp.ref) {   // yanıtlanan mesajın alıntısı: dokununca o mesaja gider
+      const o = msgs.find(x => String(x.id) === sp.ref), q = h('button', 'sh-al'); q.type = 'button';
+      q.append(h('b', '', o ? nameOf(o.sender_id === uid ? people[uid] : people[o.sender_id]) : 'Mesaj'), h('span', '', o ? ozet(o.body) : 'Eski bir mesaj'));
+      q.addEventListener('click', e => { e.stopPropagation(); git(sp.ref); });
+      col.appendChild(q);
+    }
     if (k) { const i = h('img', 'sh-stk' + (CK.LIST.some(x => x.k === k && x.img) ? ' tall' : '')); i.src = CK.url(k); i.alt = 'Çıkartma'; col.appendChild(i); }
-    else col.appendChild(h('span', 'sh-b', m.body));
+    else col.appendChild(h('span', 'sh-b', sp.text));
+    if (!m._p && !m._f && !String(m.id).startsWith('p')) {
+      const rb = h('button', 'sh-rb', '↩'); rb.type = 'button'; rb.setAttribute('aria-label', 'Yanıtla'); rb.addEventListener('click', e => { e.stopPropagation(); yanitla(m); });
+      col.appendChild(rb); kaydir(d, m);
+    }
     col.appendChild(h('time', 'sh-t', m._f ? 'Gönderilemedi · tekrar denemek için dokun' : hhmm(m.created_at)));
     if (m._f) col.addEventListener('click', () => send(m.body, m));
     const a = av(p); d.append(a, col);
@@ -351,6 +377,7 @@ import * as CK from './cikartmalar.js';
     if (msgs.length) markSeen(peer, Date.parse(msgs[msgs.length - 1].created_at));
   }
   async function openChat(id) {
+    yanitIptal();
     peer = id; tok++; msgs = []; err.textContent = ''; closeCk();
     await getProfiles([id, uid]);
     const p = people[id] || {};
@@ -366,7 +393,9 @@ import * as CK from './cikartmalar.js';
     if (ok && matchMedia('(hover:hover)').matches) ta.focus();
   }
   async function send(body, retry) {
-    body = String(body || '').trim().slice(0, 1000); if (!body || !peer) return;
+    body = String(body || '').trim(); if (!body || !peer) return;
+    if (!retry && yanit) { body = '[[y:' + yanit.id + ']]\n' + body; yanitIptal(); }
+    body = body.slice(0, 1000);
     const to = peer, tmp = retry || { id: 'p' + (++pend), sender_id: uid, receiver_id: to, body, created_at: new Date().toISOString() };
     tmp._p = 1; tmp._f = 0; err.textContent = '';
     if (!retry) msgs.push(tmp);
@@ -378,6 +407,30 @@ import * as CK from './cikartmalar.js';
     if (i > -1) { if (msgs.some(m => m.id === r.data.id)) msgs.splice(i, 1); else msgs[i] = r.data; }
     paint(true); loadConvs().then(paintList);
   }
+  /* ---------- yanıtlama ---------- */
+  let yanit = null;
+  const rp = h('div', 'sh-rp'); rp.hidden = true; rp.setAttribute('role', 'status');
+  sh.querySelector('.sh-f').before(rp);
+  function yanitla(m) {
+    yanit = m; rp.replaceChildren();
+    const t = h('div'); t.append(h('b', '', 'Yanıtlanıyor: ' + nameOf(m.sender_id === uid ? people[uid] : people[m.sender_id])), h('span', '', ozet(m.body)));
+    const x = h('button', 'sh-rx', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Yanıtı iptal et'); x.addEventListener('click', yanitIptal);
+    rp.append(t, x); rp.hidden = false; ta.focus(); ses('tik');
+  }
+  function yanitIptal() { yanit = null; rp.hidden = true; rp.replaceChildren(); }
+  function git(id) { const el = log.querySelector('[data-mid="' + id + '"]'); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('sh-hl'); void el.offsetWidth; el.classList.add('sh-hl'); } }
+  // telefonda: mesajı sağa kaydır ya da basılı tut -> yanıtla
+  function kaydir(d, m) {
+    let x0 = 0, y0 = 0, dx = 0, on = false, uzun = 0;
+    d.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; on = true; uzun = setTimeout(() => { if (on && Math.abs(dx) < 8) { on = false; d.style.transform = ''; if (navigator.vibrate) try { navigator.vibrate(15); } catch (_) {} yanitla(m); } }, 450); }, { passive: true });
+    d.addEventListener('touchmove', e => { if (!on) return; const t = e.touches[0]; dx = t.clientX - x0; const dy = t.clientY - y0;
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { on = false; clearTimeout(uzun); d.style.transform = ''; return; }
+      if (Math.abs(dx) > 8) clearTimeout(uzun);
+      if (dx > 0) d.style.transform = 'translateX(' + Math.min(dx, 70) * .8 + 'px)'; }, { passive: true });
+    const bit = () => { clearTimeout(uzun); if (!on) return; on = false; d.style.transition = 'transform .2s'; d.style.transform = ''; setTimeout(() => { d.style.transition = ''; }, 220); if (dx > 55) yanitla(m); };
+    d.addEventListener('touchend', bit); d.addEventListener('touchcancel', bit);
+  }
+
   const fit = () => { ta.style.height = '40px'; ta.style.height = Math.max(40, Math.min(110, ta.scrollHeight + 2)) + 'px'; sendB.disabled = !ta.value.trim(); };
   ta.addEventListener('input', fit);
   /* ---------- "yazıyor…" (Supabase yayın kanalı; mesaj kaydedilmez) ---------- */
@@ -460,7 +513,7 @@ import * as CK from './cikartmalar.js';
     const p = people[m.sender_id] || {};
     if (!toast) { toast = h('div', 'sh-toast'); toast.setAttribute('role', 'status'); document.body.appendChild(toast); toast.addEventListener('click', () => { toast.classList.remove('on'); open(toast.dataset.id); }); }
     toast.dataset.id = m.sender_id; toast.replaceChildren();
-    const tx = h('span'); tx.append(h('small', '', 'Gelen mesaj'), h('b', '', nameOf(p)), h('em', '', CK.parse(m.body) ? ckAd(CK.parse(m.body)) : m.body));
+    const tx = h('span'); tx.append(h('small', '', 'Gelen mesaj'), h('b', '', nameOf(p)), h('em', '', ozet(m.body)));
     toast.append(av(p), tx);
     requestAnimationFrame(() => toast.classList.add('on'));
     clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 4500);
