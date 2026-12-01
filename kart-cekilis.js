@@ -21,14 +21,22 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const css = document.createElement('style');
 css.textContent = `
 /* ---------- kart ---------- */
-.kc-card{ --c:#79b8ff; position:relative; display:block; border-radius:12px; overflow:hidden; background:#151a2a; color:#fff; isolation:isolate;
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 70%,transparent),0 10px 30px -12px rgba(0,0,0,.8); font-family:inherit; }
+.kc-card{ --c:#79b8ff; position:relative; display:block; border-radius:6px; overflow:hidden; background:#151a2a; color:#fff; isolation:isolate; font-family:inherit; clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px)); }
 .kc-card .kc-sp{ display:block; padding-top:150%; }
-.kc-card[data-n="4"]{ --c:#c28bff } .kc-card[data-n="5"]{ --c:#ffd36b }
+.kc-card[data-n="4"],.kc-gw[data-n="4"]{ --c:#c28bff } .kc-card[data-n="5"],.kc-gw[data-n="5"]{ --c:#ffd36b }
 .kc-card .kc-art{ position:absolute; inset:0; background:linear-gradient(160deg,#2b3557,#10131f) center/cover no-repeat; transform:scale(1.04); }
 .kc-card::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,transparent 28%,transparent 48%,rgba(5,7,14,.92) 82%); }
-.kc-card::after{ content:""; position:absolute; inset:5px; z-index:3; border-radius:8px; border:1px solid color-mix(in srgb,var(--c) 55%,transparent); pointer-events:none;
-  clip-path:polygon(0 0,22% 0,22% 3px,78% 3px,78% 0,100% 0,100% 100%,78% 100%,78% calc(100% - 3px),22% calc(100% - 3px),22% 100%,0 100%); }
+.kc-card::after{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none;   /* açık renk ince çerçeve + nadirlik rengi iç çizgi */
+  box-shadow:inset 0 0 0 3px rgba(238,243,250,.92),inset 0 0 0 4px color-mix(in srgb,var(--c) 70%,transparent); }
+/* büyük kart: HSR tarzı katmanlı cam paneller, hafif eğik */
+.kc-gw{ position:relative; display:block; transform:rotate(-2.5deg); }
+.kc-gw::before,.kc-gw::after{ content:""; position:absolute; pointer-events:none; clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));
+  border:1.5px solid rgba(190,235,255,.55); background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(160,220,255,.12)); }
+.kc-gw::before{ inset:-6% -8% -5% -6%; transform:rotate(4deg); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 40%,rgba(255,255,255,.08)),linear-gradient(90deg,rgba(120,230,255,.6),transparent 6%) ; }
+.kc-gw::after{ inset:-3% -4% -3% -3%; transform:rotate(1.5deg); border-color:rgba(255,255,255,.4); background:none;
+  box-shadow:inset 0 0 0 1px rgba(120,230,255,.25); }
+.kc-gw > .kc-card{ z-index:1; box-shadow:none; filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
 .kc-card[data-n="5"] .kc-holo{ position:absolute; inset:0; z-index:2; mix-blend-mode:color-dodge; opacity:.55; pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,225,150,.55) 45%,rgba(255,255,255,.7) 50%,rgba(255,200,120,.5) 55%,transparent 70%) 0 0/250% 100%; animation:kcHolo 3.2s linear infinite; }
 .kc-card[data-n="4"] .kc-holo{ position:absolute; inset:0; z-index:2; mix-blend-mode:screen; opacity:.35; pointer-events:none;
@@ -80,8 +88,8 @@ css.textContent = `
 /* ---------- açılış sahnesi (dilek ekranının içinde) ---------- */
 .kc-stage{ position:absolute; inset:0; z-index:5; display:grid; place-items:center; }
 .kc-one{ width:min(64vw,300px); perspective:1000px; text-align:center; }
-.kc-one .kc-card{ width:100%; animation:kcIn .9s cubic-bezier(.2,1.2,.3,1) both; box-shadow:0 0 0 1px var(--c),0 0 70px -6px var(--c),0 0 160px -30px var(--c); }
-@keyframes kcIn{ 0%{ opacity:0; transform:rotateY(180deg) scale(.55); filter:brightness(4); } 55%{ opacity:1; filter:brightness(1.6); } 100%{ transform:none; filter:none; } }
+.kc-one .kc-gw{ width:100%; animation:kcIn .9s cubic-bezier(.2,1.2,.3,1) both; filter:drop-shadow(0 0 40px color-mix(in srgb,var(--c) 70%,transparent)); }
+@keyframes kcIn{ 0%{ opacity:0; transform:rotateY(180deg) scale(.55); filter:brightness(4); } 55%{ opacity:1; filter:brightness(1.6); } 100%{ transform:rotate(-2.5deg); filter:none; } }
 .kc-one .kc-card b{ font-size:26px; } .kc-one .kc-card small{ font-size:13px; } .kc-one .kc-card em{ font-size:11px; } .kc-one .kc-card .kc-st{ font-size:18px; } .kc-one .kc-card .kc-tg{ font-size:11px; top:14px; left:14px; }
 .kc-one .kc-card .kc-tx{ left:16px; right:16px; bottom:16px; } .kc-one .kc-card .kc-new{ font-size:11px; top:14px; right:14px; }
 .kc-zoom .kc-card b{ font-size:26px; } .kc-zoom .kc-card small{ font-size:13px; } .kc-zoom .kc-card .kc-st{ font-size:18px; }
@@ -112,6 +120,32 @@ css.textContent = `
 .kc-cg{ flex:1; overflow:auto; padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px)); display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); grid-auto-rows:max-content; gap:10px; align-content:start; }
 .kc-cg .kc-card{ cursor:pointer; } .kc-cg .kc-card em{ display:none; }
 .kc-zoom{ position:fixed; inset:0; z-index:85; display:grid; place-items:center; background:rgba(0,0,0,.8); animation:kcFade .2s both; }
+.kc-dt{ display:flex; align-items:center; justify-content:center; gap:4%; padding:calc(20px + env(safe-area-inset-top,0px)) 24px 24px; overflow:hidden;
+  background:radial-gradient(ellipse at 62% 40%,#3a3170 0%,#141530 38%,#05060d 75%); }
+.kc-dt::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.7;
+  background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 85% 70%,#fff,transparent),radial-gradient(1px 1px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 55% 55%,#e8dcff,transparent),radial-gradient(1px 1px at 10% 65%,#fff,transparent); }
+.kc-dt::after{ content:""; position:absolute; left:40%; top:-10%; width:14%; height:70%; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.55),transparent); filter:blur(18px); transform:rotate(12deg); opacity:.6; }
+.kc-dl{ position:relative; z-index:1; flex:0 0 min(30%,260px); }
+.kc-dr{ position:relative; z-index:1; flex:1; max-width:640px; }
+.kc-dh small{ display:block; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--c); }
+.kc-dh b{ display:block; margin:4px 0 2px; font-size:24px; } .kc-dh span{ font-size:13px; color:rgba(255,255,255,.6); }
+.kc-cr{ display:block; width:100%; margin-top:10px; overflow:visible; }
+.kc-p{ stroke:rgba(255,255,255,.7); stroke-width:.25; opacity:.28; filter:grayscale(1); transform-box:fill-box; transform-origin:center; animation:kcShard .8s cubic-bezier(.2,1,.3,1) calc(var(--i) * 80ms) backwards; }
+.kc-p.on{ opacity:.95; filter:drop-shadow(0 0 1.6px #fff) drop-shadow(0 0 3px var(--c)); }
+@keyframes kcShard{ from{ opacity:0; transform:scale(.6) rotate(-8deg); } }
+.kc-crw{ position:relative; margin-top:10px; } .kc-crw .kc-cr{ margin:0; }
+.kc-nodes{ position:absolute; inset:0; pointer-events:none; }
+.kc-nd{ position:absolute; transform:translate(-50%,-50%); display:flex; align-items:center; gap:6px; padding:0; border:0; background:none; color:#fff; font:inherit; cursor:pointer; pointer-events:auto; text-align:left; }
+.kc-nd i{ flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(10,10,20,.75); border:1.5px solid rgba(255,255,255,.55); font-style:normal; color:var(--c); font-size:15px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='11' width='12' height='9' rx='2' fill='%23ddd'/%3E%3Cpath d='M8.5 11V8a3.5 3.5 0 0 1 7 0v3' fill='none' stroke='%23ddd' stroke-width='2'/%3E%3C/svg%3E"); background-size:15px; background-position:center; background-repeat:no-repeat; }
+.kc-nd.on i{ background-image:none; border-color:var(--c); box-shadow:0 0 12px var(--c); }
+.kc-nd span{ font-size:11px; line-height:1.15; text-shadow:0 1px 3px #000; max-width:90px; } .kc-nd em{ display:block; font-style:normal; font-size:14px; font-weight:700; }
+.kc-nd:focus-visible i{ outline:2px solid #fff; outline-offset:2px; }
+.kc-dm{ margin:14px 0 0; min-height:18px; font-size:13px; color:rgba(255,255,255,.75); }
+.kc-dt .kc-dl .kc-card{ width:100%; animation:none; }
+.kc-nd.on span{ text-shadow:0 0 4px #000,0 1px 3px #000; }
+.kc-dx{ position:absolute; z-index:2; top:calc(14px + env(safe-area-inset-top,0px)); right:14px; }
+@media (max-width:700px){ .kc-dt{ flex-direction:column; justify-content:flex-start; gap:18px; overflow:auto; } .kc-dl{ flex:none; width:42%; max-width:200px; margin-top:44px; } .kc-dr{ width:100%; } .kc-nd span{ max-width:70px; font-size:10px; } }
 .kc-zoom .kc-card{ width:min(70vw,320px); animation:kcIn .6s cubic-bezier(.2,1.2,.3,1) both; }
 .pf-kc{ display:inline-flex; align-items:center; gap:6px; }
 @media (prefers-reduced-motion:reduce){ .kc-card .kc-holo,.kc-fan .kc-card,.kc-one .kc-card,.kc-grid .kc-card,.kc-zoom .kc-card,.kc-burst{ animation:none !important; } }
@@ -142,7 +176,9 @@ function cardEl(k, o) {
   if (o.yeni) el.insertAdjacentHTML('beforeend', '<span class="kc-new">YENİ</span>');
   else if (o.adet > 1) el.insertAdjacentHTML('beforeend', `<span class="kc-ad">×${o.adet}</span>`);
   if (o.yok) el.classList.add('kc-yok');
-  return el;
+  if (!o.cam) return el;
+  const gw = document.createElement('div'); gw.className = 'kc-gw'; gw.dataset.n = n; gw.appendChild(el);
+  return gw;
 }
 
 /* ---------- açılış: kartlar tek tek, sonra özet ---------- */
@@ -160,7 +196,7 @@ function reveal(host, list, close, again) {
     host.style.setProperty('--c', TIER[k.nadirlik].c);
     const wrap = document.createElement('div'); wrap.className = 'kc-one';
     const b = document.createElement('div'); b.className = 'kc-burst'; b.style.setProperty('--c', TIER[k.nadirlik].c);
-    wrap.appendChild(cardEl(k, { yeni: k.yeni }));
+    wrap.appendChild(cardEl(k, { yeni: k.yeni, cam: true }));
     wrap.insertAdjacentHTML('beforeend', `<div class="kc-rl">${list.length > 1 ? 'Devam etmek için dokun' : 'Kapatmak için dokun'}</div>`);
     stage.append(b, wrap);
     cnt.textContent = (i + 1) + ' / ' + list.length;
@@ -245,13 +281,45 @@ async function koleksiyon(userId, ad) {
   }
   draw('0');
   col.querySelector('.kc-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; col.querySelectorAll('.kc-chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(b.dataset.f); });
-  const zoom = id => { const k = all.find(x => x.id === id); if (!k) return; const z = document.createElement('div'); z.className = 'kc-zoom'; z.appendChild(cardEl(k, { adet: own[k.id], yok: !own[k.id] })); z.addEventListener('click', () => z.remove()); col.appendChild(z); };
+  const zoom = id => { const k = all.find(x => x.id === id); if (k) col.appendChild(detay(k, own[k.id] || 0)); };
   grid.addEventListener('click', e => { const c = e.target.closest('.kc-card'); if (c) zoom(c.dataset.id); });
   grid.addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.kc-card'); if (c) zoom(c.dataset.id); } });
   const close = () => { col.remove(); removeEventListener('keydown', key); };
   const key = e => { if (e.key === 'Escape') { const z = col.querySelector('.kc-zoom'); if (z) z.remove(); else close(); } };
   col.querySelector('.kc-x').addEventListener('click', close); addEventListener('keydown', key);
   document.body.appendChild(col); col.querySelector('.kc-x').focus();
+}
+
+/* ---------- Takımyıldız: aynı kartın her yeni kopyası bir kristal açar (en fazla 6) ---------- */
+const KRISTAL = ['İlk Kıvılcım', 'Yankı', 'Bağ', 'Uyanış', 'Ant', 'Tam Işık'];
+// kırık cam parçaları (yüzde koordinat, kutu 100x62): dağınık, HSR'deki gibi
+const PARCA = [
+  [[28, 6], [52, 2], [50, 26], [33, 30]], [[55, 4], [78, 10], [70, 30], [52, 26]], [[72, 33], [96, 30], [92, 54], [70, 52]],
+  [[50, 36], [68, 40], [64, 60], [46, 58]], [[26, 40], [44, 36], [44, 58], [24, 60]], [[4, 28], [26, 24], [22, 46], [2, 48]]];
+function detay(k, adet) {
+  const acik = Math.max(0, Math.min(6, adet - 1)), T = TIER[k.nadirlik];
+  const d = document.createElement('div'); d.className = 'kc-zoom kc-dt'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', k.ad + ' takımyıldızı');
+  d.style.setProperty('--c', T.c);
+  const sol = document.createElement('div'); sol.className = 'kc-dl';
+  sol.appendChild(cardEl(k, { adet, yok: !adet, cam: true }));
+  const sag = document.createElement('div'); sag.className = 'kc-dr';
+  sag.innerHTML = `<div class="kc-dh"><small>Takımyıldız</small><b>${esc(k.ad)}</b><span>${adet ? acik + ' / 6 kristal açık' : 'Bu karta henüz sahip değilsin'}</span></div>
+    <div class="kc-crw"><svg class="kc-cr" viewBox="0 0 100 62" aria-hidden="true"><defs><linearGradient id="kcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#cfd6ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs>
+    ${PARCA.map((pt, i) => `<polygon class="kc-p${i < acik ? ' on' : ''}" style="--i:${i}" points="${pt.map(q => q.join(',')).join(' ')}" fill="url(#kcg)"/>`).join('')}</svg>
+    <div class="kc-nodes">${PARCA.map((pt, i) => { const cx = pt.reduce((a, q) => a + q[0], 0) / 4, cy = pt.reduce((a, q) => a + q[1], 0) / 4;
+      return `<button type="button" class="kc-nd${i < acik ? ' on' : ''}" style="left:${cx}%;top:${cy / .62}%" aria-label="${i + 1}. kristal: ${KRISTAL[i]}${i < acik ? ', açık' : ', kilitli'}"><i>${i < acik ? '✦' : ''}</i><span><em>${i + 1}</em>${KRISTAL[i]}</span></button>`; }).join('')}</div></div>
+    <p class="kc-dm" role="status">Aynı kart tekrar çıktıkça bir kristal açılır.</p>`;
+  const x = document.createElement('button'); x.type = 'button'; x.className = 'kc-x kc-dx'; x.setAttribute('aria-label', 'Kapat'); x.textContent = '✕';
+  d.append(sol, sag, x);
+  const msg = sag.querySelector('.kc-dm');
+  sag.querySelectorAll('.kc-nd').forEach((b, i) => b.addEventListener('click', e => {
+    e.stopPropagation();
+    msg.textContent = i < acik ? `${i + 1}. kristal "${KRISTAL[i]}" açık.` : `${i + 1}. kristal "${KRISTAL[i]}" için bu karttan ${i + 2}. kopya gerekiyor (şu an ${adet}).`;
+    if (window.__lefSes) window.__lefSes.play(i < acik ? 'yildiz3' : 'hata');
+  }));
+  x.addEventListener('click', () => d.remove());
+  if (window.__lefSes) { window.__lefSes.play('ac'); if (acik) window.__lefSes.play('kart', .25); }
+  return d;
 }
 
 /* ---------- mağazadaki çekiliş alanı ---------- */
