@@ -38,7 +38,9 @@ window.__lefPcer = { PC, preview, name: k => (PC[k] ? PC[k].n : ''), apply() {},
   const css = document.createElement('style');
   css.textContent =
     '.pcer{position:fixed;inset:0;z-index:30;pointer-events:none;border-style:solid;border-color:transparent;box-sizing:border-box;' +
-    'border-width:var(--pc-w);border-image-repeat:stretch;display:none}' +
+    'border-width:var(--pc-w);border-image-repeat:stretch;display:none;' +
+    // koyu temalarda da seçilsin: hafif parlaklık + açık renkli dış ışık (açık zeminde fark edilmez)
+    'filter:brightness(1.22) saturate(1.25) drop-shadow(0 0 3px rgba(255,235,255,.55)) drop-shadow(0 0 10px rgba(200,150,255,.45))}' +
     '.pcer.on.vis{display:block}';
   document.head.appendChild(css);
   const el = document.createElement('div'); el.className = 'pcer'; el.setAttribute('aria-hidden', 'true'); document.body.appendChild(el);
