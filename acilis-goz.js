@@ -5,9 +5,11 @@
      kızıl şimşek çakmaları ve hafif sarsıntı. Sonda kamera göz bebeğinin içine dalar, beyaz parlamayla siteye geçilir.
    - ~4,6 sn; dokununca geçilir. acilis.js yükler (oturum başına bir kez).
    ============================================================ */
-const SURE = 4600, TAU = Math.PI * 2, R = Math.random;
+const SURE = 5000, TAU = Math.PI * 2, R = Math.random;
 // görseldeki göz bebeğinin yeri (görsel pikseli, 736x414)
 const GX = 368, GY = 166, GR = 68;
+// gözün beyaz açıklığı (kapaklar bunun üstüne kapanır)
+const EX = 372, EY = 172, ERX = 150, ERY = 104;
 const w = document.createElement('div');
 w.setAttribute('role', 'presentation'); w.setAttribute('aria-hidden', 'true');
 w.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#000;transition:opacity .6s ease;cursor:pointer;overflow:hidden';
@@ -58,6 +60,29 @@ function kare(ts) {
   const dalga = (t * .7) % 1; x.strokeStyle = `rgba(255,235,235,${(1 - dalga) * .5})`; x.lineWidth = 3 * (1 - dalga); x.shadowColor = '#fff';
   x.beginPath(); x.arc(0, 0, er * (1 + dalga * 2.2), 0, TAU); x.stroke();
   x.restore();
+  x.restore();
+  // göz kapakları: kapalı başlar, açılır, bir kez kırpar
+  { const ac = t < .45 ? 0 : t < 1.15 ? ease((t - .45) / .7) : t < 2.45 ? 1 : t < 2.6 ? 1 - ease((t - 2.45) / .15) : t < 2.9 ? ease((t - 2.6) / .3) : 1;
+    if (ac < 1) {
+      const ecx = px + EX / 736 * iw * sc + sars, ecy = py + EY / 414 * ih * sc + sars * .6, rx = ERX / 736 * iw * sc, ry = ERY / 414 * ih * sc, bx = rx * 1.35, by = ry * 1.8;
+      const h = ry * 1.25 * ac;   // açıklığın yarı yüksekliği
+      x.save(); x.globalCompositeOperation = 'source-over'; x.shadowBlur = 0;
+      const kapak = yon => { x.beginPath(); x.moveTo(ecx - bx, ecy);
+        for (let i = 0; i <= 40; i++) { const u = -1 + i / 20, yy = ecy + yon * h * (1 - u * u); x.lineTo(ecx + u * bx, yy); }
+        x.lineTo(ecx + bx, ecy + yon * by); x.lineTo(ecx - bx, ecy + yon * by); x.closePath(); };
+      const dolgu = () => { x.save(); x.translate(ecx, ecy); x.scale(1, by / bx); const g2 = x.createRadialGradient(0, 0, 0, 0, 0, bx);
+        g2.addColorStop(0, '#120a0c'); g2.addColorStop(.78, '#0d0709'); g2.addColorStop(1, 'rgba(10,5,7,0)'); x.fillStyle = g2; x.fillRect(-bx, -bx, bx * 2, bx * 2); x.restore(); };
+      for (const yon of [-1, 1]) { x.save(); kapak(yon); x.clip(); dolgu();
+        // kapak üstünde kıvrık teller
+        x.strokeStyle = 'rgba(120,100,105,.35)'; x.lineWidth = 1.2;
+        for (let j = 1; j < 7; j++) { x.beginPath(); for (let i = 0; i <= 40; i++) { const u = -1 + i / 20, yy = ecy + yon * (h * (1 - u * u) + j * by * .1 * (1 - u * u * .6)); i ? x.lineTo(ecx + u * bx * .95, yy) : x.moveTo(ecx + u * bx * .95, yy); } x.stroke(); }
+        x.restore();
+        // kapak kenarında kızıl parıltı
+        x.beginPath(); for (let i = 0; i <= 40; i++) { const u = -1 + i / 20; const yy = ecy + yon * h * (1 - u * u); i ? x.lineTo(ecx + u * rx * 1.1, yy * 1 + 0) : x.moveTo(ecx + u * rx * 1.1, yy); }
+        x.strokeStyle = 'rgba(255,60,60,.85)'; x.lineWidth = 2; x.shadowColor = '#ff2a2a'; x.shadowBlur = 14; x.stroke(); x.shadowBlur = 0; }
+      x.restore();
+    } }
+  x.save(); x.globalCompositeOperation = 'lighter';
   // kızıl şimşek
   if (!simsek && R() < .025) simsek = { l: 1, p: (() => { let a = R() * W, b = R() * H * .3; const p = [[a, b]]; for (let i = 0; i < 8; i++) { a += (R() - .5) * 60; b += 20 + R() * 40; p.push([a, b]); } return p; })() };
   if (simsek) { x.strokeStyle = `rgba(255,40,40,${simsek.l})`; x.lineWidth = 2; x.shadowColor = '#ff2020'; x.shadowBlur = 18; x.beginPath(); simsek.p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke();
