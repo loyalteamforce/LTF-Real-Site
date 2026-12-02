@@ -4,7 +4,7 @@
      ve LTF kalkanı; önünden ikiye kırılmış bir yıldız treni geçer, parçaları ve kıvılcımları dağılır.
    - Site açılınca ~3,5 sn oynar, sonra solarak Ana Sayfa'ya geçer. Dokununca / tuşa basınca hemen geçilir.
    - Her oturumda bir kez (sessionStorage). "Hareketi azalt" açıksa hiç gösterilmez.
-   - Oturumların yarısında bunun yerine Kızıl Göz açılışı (acilis-goz.js) oynar.
+   - Oturumların yarısında bunun yerine Kızıl Göz görseli (acilis-goz.js) gösterilir.
    - config.js bu dosyayı ilk yükler.
    ============================================================ */
 (function () {
