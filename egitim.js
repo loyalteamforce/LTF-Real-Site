@@ -43,6 +43,7 @@ const BOL = [
     { ad: 'Genel Liderlik', alt: 'Tüm zamanlar', ik: '♛', go: () => lider('overall') },
     { ad: 'Haftalık', alt: 'Bu haftanın en iyileri', ik: '☆', go: () => lider('weekly') } ] },
   { k: 'meydan', ad: 'Meydan Okuma', p: [
+    { ad: 'Görevler', alt: 'Günlük, haftalık, etkinlik', ik: '✦', go: () => window.__lefGorevler && window.__lefGorevler.open() },
     { ad: 'Keşfet Oyunları', alt: 'Çark, sınav ve daha fazlası', ik: '✺', go: () => { git('kesfet'); setTimeout(() => bekle('#v-kesfet .x-grid', g => g.scrollIntoView({ behavior: 'smooth' })), 300); } },
     { ad: 'Arkadaşlarla Sohbet', alt: 'Mesajlar', ik: '✉', go: () => window.dispatchEvent(new Event('lef-open-inbox')) },
     { ad: 'Profil Tasarımı', alt: 'Profilini süsle', ik: '✿', go: () => { git('profil'); setTimeout(() => bekle('#v-profil .dl-open', b => b.click()), 400); } } ] }
@@ -180,7 +181,7 @@ function open(bolum) {
   function kapat() { if (!acik) return; acik = null; dur(); document.body.style.overflow = ''; e.remove(); removeEventListener('keydown', tus); }
   const tus = ev => { if (ev.key === 'Escape') kapat(); };
   e.querySelector('.eg-geri').addEventListener('click', kapat); e.querySelector('.eg-art').addEventListener('click', () => { kapat(); git('magaza'); }); addEventListener('keydown', tus);
-  acik = e; sec(bolum || 'gelisim'); ses('ac');
+  acik = e; sec(bolum || 'gelisim'); ses('ac'); window.dispatchEvent(new Event('lef-egitim'));
   (async () => { try { const r = await supabase.rpc('wallet_get'); if (!r.error) e.querySelector('.eg-bal b').textContent = fmt(r.data) + ' puan'; } catch (_) {} })();
 }
 window.addEventListener('lef-wallet', ev => { if (acik && ev.detail) acik.querySelector('.eg-bal b').textContent = fmt(ev.detail.balance) + ' puan'; });
