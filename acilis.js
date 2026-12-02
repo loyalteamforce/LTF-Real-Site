@@ -4,7 +4,7 @@
      ve LTF kalkanı; önünden ikiye kırılmış bir yıldız treni geçer, parçaları ve kıvılcımları dağılır.
    - Site açılınca ~3,5 sn oynar, sonra solarak Ana Sayfa'ya geçer. Dokununca / tuşa basınca hemen geçilir.
    - Her oturumda bir kez (sessionStorage). "Hareketi azalt" açıksa hiç gösterilmez.
-   - Oturumların yarısında bunun yerine Kızıl Göz görseli (acilis-goz.js) gösterilir.
+   - Artık her açılışta bunun yerine Kızıl Göz görseli (acilis-goz.js) gösterilir; tren kullanılmıyor.
    - config.js bu dosyayı ilk yükler.
    ============================================================ */
 (function () {
@@ -12,8 +12,8 @@
   let goster = true;
   try { if (sessionStorage.getItem('ltfAcilis')) goster = false; sessionStorage.setItem('ltfAcilis', '1'); } catch (_) {}
   if (!goster || reduce || !document.body || !document.getElementById('app')) return;
-  // Her oturumda iki açılıştan biri: yıldız treni ya da Kızıl Göz (acilis-goz.js)
-  if (window.__ACILIS === 'goz' || (window.__ACILIS !== 'tren' && Math.random() < .5)) { import('./acilis-goz.js').catch(() => {}); return; }
+  // Açılış: Kızıl Göz görseli (acilis-goz.js). Aşağıdaki tren animasyonu yalnızca window.__ACILIS = 'tren' ile oynar.
+  if (window.__ACILIS !== 'tren') { import('./acilis-goz.js').catch(() => {}); return; }
 
   const TAU = Math.PI * 2, SURE = 3600;
   const w = document.createElement('div');
