@@ -17,16 +17,16 @@ const cv = document.createElement('canvas'); cv.style.cssText = 'width:100%;heig
 const atla = document.createElement('div'); atla.textContent = 'Geçmek için dokun';
 atla.style.cssText = 'position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));text-align:center;font:500 12px system-ui,sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.55);opacity:0;transition:opacity .6s 1.2s;text-shadow:0 1px 4px #000';
 w.append(cv, atla); document.body.appendChild(w);
-const x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2); let W = 0, H = 0;
-function boyut() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+const x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 3); let W = 0, H = 0;
+function boyut() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; }
 boyut(); addEventListener('resize', boyut);
 const im = new Image(); im.src = new URL('./acilis/kizil-goz.webp', import.meta.url).href;
 const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
-const kiv = Array.from({ length: 90 }, () => ({ x: R(), y: R(), vy: .03 + R() * .08, vx: (R() - .5) * .03, r: .6 + R() * 1.8, p: R() * TAU }));
+const kiv = Array.from({ length: 60 }, () => ({ x: R(), y: R(), vy: .03 + R() * .08, vx: (R() - .5) * .03, r: .6 + R() * 1.8, p: R() * TAU }));
 const yeni = ilk => { const n = 3 + Math.floor(R() * 2); return { a: R() * TAU, d: .3 + R() * .9, z: ilk ? .4 + R() * 1.2 : 1.6, rot: R() * TAU, vr: (R() - .5) * 2, s: 8 + R() * 26, beyaz: R() < .6,
   pts: Array.from({ length: n }, (_, i) => { const a = i / n * TAU + R() * .6, m = .4 + R() * .8; return [Math.cos(a) * m, Math.sin(a) * m]; }) }; };
-const kirik = Array.from({ length: 34 }, () => yeni(true));
+const kirik = Array.from({ length: 18 }, () => yeni(true));
 let simsek = null;
 
 let t0 = 0, raf = 0, bitti = false;
@@ -37,7 +37,7 @@ function kare(ts) {
   const ms = ts - t0, k = ms / SURE, t = ms / 1000;
   const iw = im.naturalWidth, ih = im.naturalHeight, ox = GX / 736 * iw, oy = GY / 414 * ih;
   // kamera: yavaş yaklaşma, sonda göz bebeğine dalış
-  const dalis = ease((k - .82) / .18), zoom = (1 + .14 * ease(k / .8)) * (1 + dalis * 5);
+  const dalis = ease((k - .82) / .18), zoom = (1 + .06 * ease(k / .8)) * (1 + dalis * 5);
   const base = Math.max(W / iw, H / ih), sc = base * zoom;
   const sars = (t > .9 && t < 1.25) || (k > .8 && k < .86) ? (R() - .5) * 8 : 0;
   // göz bebeği ekranın ortasına doğru; görsel ekranı hep kaplasın
