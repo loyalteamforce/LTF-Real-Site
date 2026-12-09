@@ -59,6 +59,8 @@ import('./kart-cekilis.js').catch(() => {});
 import('./sohbet.js').catch(() => {});
 // Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
 import('./egitim.js').catch(() => {});
+// Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.
+import('./gorevler.js').catch(() => {});
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 
