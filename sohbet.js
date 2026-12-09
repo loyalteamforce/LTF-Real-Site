@@ -560,10 +560,28 @@ import * as CK from './cikartmalar.js';
   window.addEventListener('lef-open-chat', e => open(e.detail && e.detail.id));
   window.__lefChat = { open };
 
+  /* ---------- alt menüde Sohbet düğmesi (her sekmeden tek dokunuşla; okunmamış sayısı rozetli) ---------- */
+  (function dockBtn() {
+    const bar = document.getElementById('dockBar'); if (!bar || bar.querySelector('.sh-dock')) return;
+    const st = document.createElement('style');
+    st.textContent = `.sh-dock{ position:relative; } .sh-dock .sh-dn{ position:absolute; top:3px; right:7px; min-width:17px; height:17px; padding:0 4px; border-radius:9px; background:#ff4d6d; color:#fff;
+      font-size:10.5px; font-weight:800; line-height:17px; text-align:center; box-shadow:0 0 0 2px #111; transform:scale(0); transition:transform .25s cubic-bezier(.3,1.6,.5,1); }
+      .sh-dock.var .sh-dn{ transform:scale(1); } .sh-dock.var svg{ color:#f0d27a; }
+      @media (max-width:400px){ .dock-btn{ width:44px; } }`;
+    document.head.appendChild(st);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dock-btn sh-dock'; b.setAttribute('aria-label', 'Sohbet'); b.dataset.label = 'Sohbet';
+    b.innerHTML = '<svg viewBox="0 0 18 18"><path d="M3.5 3.75h11a1.25 1.25 0 0 1 1.25 1.25v6.5a1.25 1.25 0 0 1-1.25 1.25H8l-3.5 2.5v-2.5h-1a1.25 1.25 0 0 1-1.25-1.25V5A1.25 1.25 0 0 1 3.5 3.75Z"/><path d="M6 7.5h6M6 9.75h3.5"/></svg><span class="sh-dn" aria-hidden="true"></span>';
+    const prof = bar.querySelector('.dock-btn[data-view="profil"]'); if (prof) bar.insertBefore(b, prof); else bar.appendChild(b);
+    b.addEventListener('click', () => open(null));
+    const say = () => { const n = window.__lefUnread | 0; b.classList.toggle('var', n > 0); b.querySelector('.sh-dn').textContent = n > 9 ? '9+' : String(n); b.setAttribute('aria-label', n ? 'Sohbet, ' + n + ' okunmamış' : 'Sohbet'); };
+    window.addEventListener('lef-unread', say); say();
+    if (window.__dockInd) try { window.__dockInd(true); } catch (_) {}
+  })();
+
   /* ---------- arkadaşının profilinde "Mesaj" düğmesi ---------- */
   async function profileBtn() {
     const P = window.__lefProfile, info = document.querySelector('#v-profil .pf-info'); if (!info) return;
-    let b = info.querySelector('.pf-sh');
+    let b = document.querySelector('#v-profil .pf-sh') || info.querySelector('.pf-sh');   // profil-duzen.js düğmeyi taşıyabilir
     if (!P || P.mine) { if (b) b.remove(); return; }
     if (!friends.length) await loadFriends();
     if (!friends.includes(P.id)) { if (b) b.remove(); return; }

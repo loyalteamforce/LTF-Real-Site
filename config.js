@@ -59,6 +59,8 @@ import('./kart-cekilis.js').catch(() => {});
 import('./sohbet.js').catch(() => {});
 // Bildirimler: üstten gelen kartlar (arkadaşlık isteği, kabul, puan, mesaj); yukarı kaydırınca silinir.
 import('./bildirim.js').catch(() => {});
+// Profil düğmeleri tek düzenli blokta (Sohbet/Mesaj + Arkadaşlar üstte, Kartlar/Tasarım/Efekt/Puan kutular).
+import('./profil-duzen.js').catch(() => {});
 // Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
 import('./egitim.js').catch(() => {});
 // Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.
