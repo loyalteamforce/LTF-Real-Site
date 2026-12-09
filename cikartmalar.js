@@ -4,11 +4,20 @@
    - Okul paketi: 7 resim çıkartma (cikartma/okul-1..7.webp). Resim çıkartma eklemek için LIST'e { k, ad, m, img } yaz.
      gizli: true olanlar panelde çıkmaz ama eski mesajlarda görünmeye devam eder.
    - Sohbette mesaj olarak "[[c:ANAHTAR]]" diye saklanır; sohbet.js bunu resim olarak gösterir.
+   - Pamuk (tavşan) ve Yüzler paketi; an: 'zipla'|'salla'|'titre'|'nefes' çıkartmayı hareketli yapar.
    - Yeni çıkartma: LIST'e { k, ad, m (maskot), g (göz), a (ağız), p (süs), t (yazı) } ekle.
    ============================================================ */
 const MASKOT = {
   lefi: { f: '#fff3dc', s: '#f6d9a8', in: '#ffb7c5' },
-  kuro: { f: '#3a3546', s: '#2a2633', in: '#ff9fb4' }
+  kuro: { f: '#3a3546', s: '#2a2633', in: '#ff9fb4' },
+  pamuk: { f: '#fdf6ff', s: '#e9d8f5', in: '#ffb3cf' }
+};
+// hareketli süsler (SVG içi animasyon; resim olarak da oynar)
+const ANIM = {
+  zipla: '<animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur=".9s" repeatCount="indefinite"/>',
+  salla: '<animateTransform attributeName="transform" type="rotate" values="-6 100 120;6 100 120;-6 100 120" dur="1.1s" repeatCount="indefinite"/>',
+  titre: '<animateTransform attributeName="transform" type="translate" values="0 0;-2 1;2 -1;-1 0;0 0" dur=".25s" repeatCount="indefinite"/>',
+  nefes: '<animateTransform attributeName="transform" type="scale" values="1;1.035;1" dur="1.6s" repeatCount="indefinite" additive="sum"/>'
 };
 const LINE = '#2b2233';
 
@@ -53,17 +62,42 @@ function prop(p) {
     case 'konfeti': return [['#ff4d6d', 34, 40, 20], ['#ffd54a', 164, 34, -30], ['#4dc3ff', 178, 80, 40], ['#7ee08a', 26, 86, -20], ['#c28bff', 150, 18, 10]].map(([c, x, y, r]) => `<rect x="${x}" y="${y}" width="12" height="6" rx="2" fill="${c}" stroke="${LINE}" stroke-width="2" transform="rotate(${r} ${x} ${y})"/>`).join('');
     case 'soru': return `<text x="148" y="66" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#ffcf3a" stroke="${LINE}" stroke-width="3">?</text>`;
     case 'unlem': return `<text x="152" y="66" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="42" fill="#ff5b5b" stroke="${LINE}" stroke-width="3">!</text>`;
+    case 'pizza': return `<g transform="translate(152 122) rotate(15)"><path d="M0 -24 L20 18 Q0 26 -20 18Z" fill="#ffcf5a" stroke="${LINE}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-20 18 Q0 26 20 18" stroke="#c9862d" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-3" cy="2" r="4" fill="#e3473c"/><circle cx="6" cy="12" r="4" fill="#e3473c"/><circle cx="-8" cy="13" r="3" fill="#e3473c"/></g>`;
+    case 'saat': return `<g transform="translate(156 54)"><circle r="18" fill="#fff" stroke="${LINE}" stroke-width="3.5"/><path d="M0 0 V-11" stroke="${LINE}" stroke-width="3" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/></path><path d="M0 0 H8" stroke="${LINE}" stroke-width="3" stroke-linecap="round"/></g>`;
+    case 'ates': return `<g transform="translate(158 58)"><g><animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur=".6s" repeatCount="indefinite"/><path d="M0 22 C-16 14 -14 -2 -4 -12 C-4 -2 2 0 4 -6 C12 2 16 14 0 22Z" fill="#ff7a2f" stroke="${LINE}" stroke-width="3"/><path d="M0 18 C-6 14 -6 6 0 2 C6 6 6 14 0 18Z" fill="#ffd54a"/></g></g>`;
+    case 'gg': return `<text x="142" y="74" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#7ee08a" stroke="${LINE}" stroke-width="2.5">GG</text>`;
+    case 'kupa': return `<g transform="translate(158 58)"><path d="M-14 -16 h28 v8 q0 18 -14 20 q-14 -2 -14 -20Z" fill="#ffcf3a" stroke="${LINE}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-14 -10 q-10 0 -8 8 q2 6 9 5 M14 -10 q10 0 8 8 q-2 6 -9 5" fill="none" stroke="${LINE}" stroke-width="3"/><path d="M-4 12 h8 v6 h6 v6 h-20 v-6 h6Z" fill="#c99a1d" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/></g>`;
+    case 'muzik': return `<g fill="#c28bff" stroke="${LINE}" stroke-width="2.5"><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="1s" repeatCount="indefinite"/><path d="M152 26 l20 -6 v28 a7 5.5 0 1 1 -4 -5 v-15 l-12 4 v20 a7 5.5 0 1 1 -4 -5Z"/></g>`;
+    case 'yagmur': return `<g transform="translate(150 34)"><path d="M-18 8 q-10 0 -10 -9 q0 -9 10 -9 q4 -10 16 -8 q12 -6 18 6 q10 0 10 10 q0 10 -10 10Z" fill="#c9d6e6" stroke="${LINE}" stroke-width="3"/><path d="M-10 22 v8 M2 24 v8 M14 22 v8" stroke="#4dabff" stroke-width="3.5" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 -4;0 6" dur=".5s" repeatCount="indefinite"/></path></g>`;
+    case 'sarilma': return `<path d="M40 134 q20 26 60 28 q40 -2 60 -28" fill="none" stroke="${LINE}" stroke-width="5" stroke-linecap="round"/><ellipse cx="44" cy="130" rx="13" ry="10" fill="VAR_F" stroke="${LINE}" stroke-width="4"/><ellipse cx="156" cy="130" rx="13" ry="10" fill="VAR_F" stroke="${LINE}" stroke-width="4"/><path transform="translate(100 40) scale(.8)" d="M0 12 C-16 0 -12 -14 0 -6 C12 -14 16 0 0 12Z" fill="#ff4d6d" stroke="${LINE}" stroke-width="3"/>`;
+    case 'gozluk': return `<g><rect x="54" y="84" width="40" height="26" rx="9" fill="#16161b" stroke="${LINE}" stroke-width="3"/><rect x="106" y="84" width="40" height="26" rx="9" fill="#16161b" stroke="${LINE}" stroke-width="3"/><path d="M94 94 h12" stroke="${LINE}" stroke-width="4"/><path d="M62 92 l12 0 M114 92 l12 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>`;
     default: return '';
   }
 }
+function yuz(s) {   // yuvarlak emoji yüzü paketi
+  const c = s.renk || '#ffd23f', d = '#e0a400';
+  let body = `<circle cx="100" cy="104" r="70" fill="${c}" stroke="${LINE}" stroke-width="5"/><ellipse cx="78" cy="66" rx="22" ry="11" fill="#fff" opacity=".45" transform="rotate(-25 78 66)"/>
+    <ellipse cx="62" cy="122" rx="11" ry="7" fill="#ff7b8a" opacity=".55"/><ellipse cx="138" cy="122" rx="11" ry="7" fill="#ff7b8a" opacity=".55"/>`;
+  return body + eyes(s.g, false) + mouth(s.a, false) + prop(s.p).replace(/VAR_F/g, c);
+}
+function tavsan(M) {
+  return `<g><animateTransform attributeName="transform" type="rotate" values="0 70 60;-5 70 60;0 70 60" dur="2s" repeatCount="indefinite"/><ellipse cx="72" cy="40" rx="15" ry="38" fill="${M.f}" stroke="${LINE}" stroke-width="5" transform="rotate(-12 72 40)"/><ellipse cx="72" cy="42" rx="6" ry="26" fill="${M.in}" transform="rotate(-12 72 42)"/></g>
+    <g><animateTransform attributeName="transform" type="rotate" values="0 130 60;6 130 60;0 130 60" dur="2s" repeatCount="indefinite"/><ellipse cx="128" cy="40" rx="15" ry="38" fill="${M.f}" stroke="${LINE}" stroke-width="5" transform="rotate(12 128 40)"/><ellipse cx="128" cy="42" rx="6" ry="26" fill="${M.in}" transform="rotate(12 128 42)"/></g>
+    <path d="M40 104 Q40 66 100 66 Q160 66 160 104 Q164 162 100 162 Q36 162 40 104Z" fill="${M.f}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="142" rx="40" ry="14" fill="${M.s}" opacity=".6"/>
+    <ellipse cx="58" cy="118" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/><ellipse cx="142" cy="118" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/>`;
+}
 function svg(s) {
   const M = MASKOT[s.m] || MASKOT.lefi, dark = s.m === 'kuro';
-  const body = `<path d="M44 74 L50 30 L80 58 Q100 52 120 58 L150 30 L156 74 Q172 96 164 124 Q150 162 100 162 Q50 162 36 124 Q28 96 44 74Z" fill="${M.f}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/>
+  const body = s.m === 'pamuk' ? tavsan(M) : `<path d="M44 74 L50 30 L80 58 Q100 52 120 58 L150 30 L156 74 Q172 96 164 124 Q150 162 100 162 Q50 162 36 124 Q28 96 44 74Z" fill="${M.f}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M54 46 L60 64 L72 56Z M146 46 L140 64 L128 56Z" fill="${M.in}"/>
     <ellipse cx="100" cy="142" rx="40" ry="14" fill="${M.s}" opacity=".6"/>
     <ellipse cx="58" cy="116" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/><ellipse cx="142" cy="116" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/>`;
-  const text = s.t ? `<g transform="translate(100 184)"><rect x="${-Math.max(46, s.t.length * 8.6)}" y="-17" width="${Math.max(92, s.t.length * 17.2)}" height="32" rx="16" fill="#fff" stroke="${LINE}" stroke-width="4"/><text y="7" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="18" fill="${LINE}">${s.t}</text></g>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 206" role="img" aria-label="${s.ad}">${body}${eyes(s.g, dark)}${mouth(s.a, dark)}${prop(s.p).replace(/VAR_F/g, M.f)}${text}</svg>`;
+  const fs = Math.min(18, 300 / Math.max(1, s.t ? s.t.length : 1)), tw = Math.min(190, Math.max(92, (s.t ? s.t.length : 0) * fs * .96));
+  const text = s.t ? `<g transform="translate(100 184)"><rect x="${-tw / 2}" y="-17" width="${tw}" height="32" rx="16" fill="#fff" stroke="${LINE}" stroke-width="4"/><text y="${fs * .38}" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="${fs.toFixed(1)}" fill="${LINE}">${s.t}</text></g>` : '';
+  const ic = s.m === 'yuz' ? yuz(s) : `${body}${eyes(s.g, dark)}${mouth(s.a, dark)}${prop(s.p).replace(/VAR_F/g, M.f)}`;
+  const an = s.an ? ANIM[s.an] || '' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 206" role="img" aria-label="${s.ad}"><g>${an}${ic}</g>${text}</svg>`;
 }
 
 export const LIST = [
@@ -85,6 +119,39 @@ export const LIST = [
   { k: 'k-uzgun', ad: 'Üzgün', m: 'kuro', g: 'aglama', a: 'uzgun', p: '', t: 'Üzüldüm' },
   { k: 'k-uyku', ad: 'Uykulu', m: 'kuro', g: 'uykulu', a: 'duz', p: 'zzz', t: 'Uykum var' },
   { k: 'k-kizgin', ad: 'Kuro kızgın', m: 'kuro', g: 'kizgin', a: 'duz', p: 'ofke', t: 'Hıh!' },
+  // yeni Lefi / Kuro (bazıları hareketli)
+  { k: 'l-bekle', ad: 'Bekliyorum', m: 'lefi', g: 'nokta', a: 'duz', p: 'saat', t: 'Bekliyorum', an: 'titre' },
+  { k: 'l-ac', ad: 'Acıktım', m: 'lefi', g: 'yildiz', a: 'acik', p: 'pizza', t: 'Acıktım!', an: 'zipla' },
+  { k: 'l-gg', ad: 'GG', m: 'lefi', g: 'mutlu', a: 'acik', p: 'gg', t: 'İyi oyun', an: 'zipla' },
+  { k: 'l-saril', ad: 'Sarıl', m: 'lefi', g: 'kapali', a: 'kedi', p: 'sarilma', t: 'Sarıl bana', an: 'nefes' },
+  { k: 'l-dans', ad: 'Dans', m: 'lefi', g: 'kapali', a: 'acik', p: 'muzik', t: 'Lalala', an: 'salla' },
+  { k: 'k-havali', ad: 'Havalı', m: 'kuro', g: 'nokta', a: 'kedi', p: 'gozluk', t: 'Havalıyım', an: 'salla' },
+  { k: 'k-kazandim', ad: 'Kazandım', m: 'kuro', g: 'yildiz', a: 'acik', p: 'kupa', t: 'Kazandım!', an: 'zipla' },
+  { k: 'k-yagmur', ad: 'Moral bozuk', m: 'kuro', g: 'aglama', a: 'uzgun', p: 'yagmur', t: 'Moralim bozuk' },
+  { k: 'k-ates', ad: 'Yanıyor', m: 'kuro', g: 'kizgin', a: 'acik', p: 'ates', t: 'Yanıyor!', an: 'titre' },
+  // Pamuk (tavşan) paketi: kulakları sallanır
+  { k: 'p-selam', ad: 'Pamuk selam', m: 'pamuk', g: 'mutlu', a: 'acik', p: 'el', t: 'Merhaba!' },
+  { k: 'p-ask', ad: 'Pamuk kalp', m: 'pamuk', g: 'kalp', a: 'kedi', p: 'kalpler', t: 'Seni seviyorum', an: 'nefes' },
+  { k: 'p-utanma', ad: 'Utandım', m: 'pamuk', g: 'kapali', a: 'dalga', p: 'ter', t: 'Utandım' },
+  { k: 'p-uyku', ad: 'Pamuk uyku', m: 'pamuk', g: 'uykulu', a: 'o', p: 'zzz', t: 'Uykum geldi', an: 'nefes' },
+  { k: 'p-sok', ad: 'Pamuk şok', m: 'pamuk', g: 'sok', a: 'o', p: 'unlem', t: 'Olamaz!', an: 'titre' },
+  { k: 'p-mutlu', ad: 'Mutlu', m: 'pamuk', g: 'yildiz', a: 'acik', p: 'parilti', t: 'Çok mutluyum', an: 'zipla' },
+  { k: 'p-agla', ad: 'Pamuk ağlıyor', m: 'pamuk', g: 'aglama', a: 'uzgun', p: 'yagmur', t: 'Hüüü' },
+  { k: 'p-cay', ad: 'Pamuk çay', m: 'pamuk', g: 'kapali', a: 'kedi', p: 'cay', t: 'Çay molası' },
+  { k: 'p-dusun', ad: 'Pamuk düşünüyor', m: 'pamuk', g: 'goz', a: 'duz', p: 'soru', t: 'Acaba?' },
+  // Yüzler paketi (yuvarlak, hareketli)
+  { k: 'y-gul', ad: 'Gülen yüz', m: 'yuz', g: 'mutlu', a: 'acik', p: 'ter', an: 'salla' },
+  { k: 'y-ask', ad: 'Aşık yüz', m: 'yuz', g: 'kalp', a: 'kedi', p: 'kalpler', an: 'nefes' },
+  { k: 'y-sok', ad: 'Şaşkın yüz', m: 'yuz', g: 'sok', a: 'o', p: 'unlem', an: 'titre' },
+  { k: 'y-kizgin', ad: 'Kızgın yüz', m: 'yuz', g: 'kizgin', a: 'duz', p: 'ofke', renk: '#ff8a5c', an: 'titre' },
+  { k: 'y-agla', ad: 'Ağlayan yüz', m: 'yuz', g: 'aglama', a: 'dalga', p: '', an: 'nefes' },
+  { k: 'y-havali', ad: 'Havalı yüz', m: 'yuz', g: 'nokta', a: 'kedi', p: 'gozluk', an: 'salla' },
+  { k: 'y-yildiz', ad: 'Yıldız gözlü', m: 'yuz', g: 'yildiz', a: 'acik', p: 'parilti', an: 'zipla' },
+  { k: 'y-uyku', ad: 'Uykulu yüz', m: 'yuz', g: 'uykulu', a: 'o', p: 'zzz', renk: '#bfe3ff', an: 'nefes' },
+  { k: 'y-dusun', ad: 'Düşünen yüz', m: 'yuz', g: 'goz', a: 'duz', p: 'soru' },
+  { k: 'y-parti', ad: 'Parti', m: 'yuz', g: 'kapali', a: 'acik', p: 'konfeti', an: 'zipla' },
+  { k: 'y-ates', ad: 'Ateşli', m: 'yuz', g: 'yildiz', a: 'acik', p: 'ates', renk: '#ffb02e', an: 'titre' },
+  { k: 'y-uzgun', ad: 'Üzgün yüz', m: 'yuz', g: 'nokta', a: 'uzgun', p: 'yagmur', renk: '#cfe0ff' },
   // Okul paketi: resim çıkartmalar (cikartma/ klasöründe, arka planı silinmiş)
   { k: 'okul-1', ad: 'Sinirli', m: 'okul', img: 'cikartma/okul-1.webp' },
   { k: 'okul-2', ad: 'Küstüm', m: 'okul', img: 'cikartma/okul-2.webp' },
@@ -103,6 +170,6 @@ export function url(k) {
   if (s.img) return (CACHE[k] = new URL('./' + s.img, import.meta.url).href);   // resim çıkartma
   return (CACHE[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(s)));
 }
-export const PACKS = [{ k: 'lefi', ad: 'Lefi' }, { k: 'kuro', ad: 'Kuro' }, { k: 'okul', ad: 'Okul' }];
+export const PACKS = [{ k: 'lefi', ad: 'Lefi' }, { k: 'kuro', ad: 'Kuro' }, { k: 'pamuk', ad: 'Pamuk', yeni: true }, { k: 'yuz', ad: 'Yüzler', yeni: true }, { k: 'okul', ad: 'Okul' }];
 export const code = k => '[[c:' + k + ']]';
 export const parse = body => { const m = /^\[\[c:([a-z0-9-]{1,24})\]\]$/.exec(String(body || '').trim()); return m && LIST.some(x => x.k === m[1]) ? m[1] : null; };
