@@ -22,6 +22,7 @@ import * as CK from './cikartmalar.js';
   try { const s = await supabase.auth.getSession(); uid = s.data.session && s.data.session.user.id; } catch (_) {}
   if (!uid) return;
   const BASE = FUNCTIONS_URL.replace('/functions/v1', '') + '/storage/v1/object/public/';
+  const AY = (k, d) => { try { const o = JSON.parse(localStorage.getItem('lefAyar') || '{}'); return o && k in o ? o[k] : d; } catch (_) { return d; } };   // Ayarlar (ayarlar.js)
   const safe = u => (typeof u === 'string' && u.indexOf(BASE) === 0) ? u : null;
   const nameOf = p => (p && (p.display_name || p.username)) || 'Üye';
   const hhmm = t => new Date(t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
@@ -438,6 +439,7 @@ import * as CK from './cikartmalar.js';
   }
   // sadece 1-3 emojiden oluşan mesaj balonsuz ve büyük görünür
   function buyukEmoji(t) {
+    if (!AY('buyukEmoji', true)) return false;
     t = String(t || '').trim(); if (!t || t.length > 40 || !/^[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\ufe0f\s]+$/u.test(t)) return false;
     const n = (t.match(/\p{Extended_Pictographic}/gu) || []).length; return n >= 1 && n <= 3;
   }
@@ -456,7 +458,7 @@ import * as CK from './cikartmalar.js';
   // açık sohbetteki gelen mesajları okundu yap, karşı tarafa haber ver
   let okuT = 0;
   function okundu() {
-    if (!peer || document.hidden || !sh.classList.contains('on')) return;
+    if (!peer || document.hidden || !sh.classList.contains('on') || !AY('goruldu', true)) return;
     const p0 = peer; if (!msgs.some(m => m.sender_id === p0 && !m.read_at)) return;
     clearTimeout(okuT); okuT = setTimeout(async () => {
       let t = new Date().toISOString();
@@ -695,7 +697,7 @@ import * as CK from './cikartmalar.js';
   const kanallar = {}; let sonYaz = 0, yazanT = 0;
   function kanal(id) { if (!kanallar[id]) { try { kanallar[id] = supabase.channel('yaz-' + id); kanallar[id].subscribe(); } catch (_) { kanallar[id] = null; } } return kanallar[id]; }
   ta.addEventListener('input', () => {
-    if (!peer || !ta.value.trim() || Date.now() - sonYaz < 2000) return; sonYaz = Date.now();
+    if (!peer || !ta.value.trim() || Date.now() - sonYaz < 2000 || !AY('yaziyor', true)) return; sonYaz = Date.now();
     const c = kanal(peer); try { if (c && c.send) c.send({ type: 'broadcast', event: 'yaziyor', payload: { from: uid } }); } catch (_) {}
   });
   function yaziyorGoster(from) {
@@ -712,7 +714,7 @@ import * as CK from './cikartmalar.js';
   try { const ben = supabase.channel('yaz-' + uid); if (ben.on) { ben.on('broadcast', { event: 'yaziyor' }, p => { if (p && p.payload) yaziyorGoster(p.payload.from); }); ben.on('broadcast', { event: 'goruldu' }, p => { if (p && p.payload) gorulduGeldi(p.payload.from, p.payload.t); }); ben.on('broadcast', { event: 'degisti' }, p => { if (p && p.payload) { if (peer === p.payload.from && sh.classList.contains('on')) loadMsgs(false); loadConvs().then(paintList); } }); } ben.subscribe(); } catch (_) {}
   window.__lefGoruldu = gorulduGeldi;   // test için
   window.__lefYaziyor = yaziyorGoster;   // test için
-  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); const v = ta.value; ta.value = ''; fit(); send(v); } });
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && AY('enter', true)) { e.preventDefault(); const v = ta.value; ta.value = ''; fit(); send(v); } });
   sendB.addEventListener('click', () => { const v = ta.value; ta.value = ''; fit(); send(v); ta.focus(); });
   fit();
 
@@ -815,7 +817,7 @@ import * as CK from './cikartmalar.js';
   function showToast(m) {
     const p = people[m.sender_id] || {};
     if (window.__lefBildirim) {   // ortak bildirim kartı (bildirim.js): yukarı kaydırınca silinir
-      window.__lefBildirim.goster({ etiket: 'Yeni mesaj', baslik: nameOf(p), metin: ozet(m.body), ikon: av(p), rozet: '✉', renk: '#d4af37', anahtar: 'msg-' + m.sender_id, sessiz: true, tikla: () => open(m.sender_id) });
+      window.__lefBildirim.goster({ etiket: 'Yeni mesaj', baslik: nameOf(p), metin: AY('onizleme', true) ? ozet(m.body) : 'Sana yeni bir mesaj gönderdi', ikon: av(p), rozet: '✉', renk: '#d4af37', anahtar: 'msg-' + m.sender_id, sessiz: true, tikla: () => open(m.sender_id) });
       return;
     }
     if (!toast) {
