@@ -427,12 +427,6 @@ import * as CK from './cikartmalar.js';
     }
     const tm = h('time', 'sh-t', m._f ? 'Gönderilemedi · tekrar denemek için dokun' : hhmm(m.created_at));
     if (m.edited_at && !m._f) tm.appendChild(h('span', 'sh-ed', '· düzenlendi'));
-    if (mine && !m._p && !m._f && !String(m.id).startsWith('p')) {   // tek gri tik: iletildi · çift altın tik: görüldü
-      tm.insertAdjacentHTML('beforeend', m.read_at
-        ? '<svg class="sh-tk ok" viewBox="0 0 18 10" aria-hidden="true"><path d="M1.5 5.2 4.4 8 10 2"/><path d="M7.4 6.9 8.5 8 14.1 2"/></svg>'
-        : '<svg class="sh-tk" viewBox="0 0 18 10" aria-hidden="true"><path d="M4 5.2 6.9 8 12.5 2"/></svg>');
-      tm.title = m.read_at ? 'Görüldü · ' + hhmm(m.read_at) : 'İletildi';
-    }
     col.appendChild(tm);
     if (m._f) col.addEventListener('click', () => send(m.body, m));
     const a = av(p); d.append(a, col);
@@ -448,14 +442,16 @@ import * as CK from './cikartmalar.js';
     const n = (t.match(/\p{Extended_Pictographic}/gu) || []).length; return n >= 1 && n <= 3;
   }
   // gönderdiğim son mesajın altında "İletildi" / "Görüldü"
-  function goruldu() {   // son mesajımın yanında "İletildi"/"Görüldü" + okuduğu son mesajın altında onun küçük fotoğrafı
-    const sonBen = msgs.filter(m => m.sender_id === uid && !m._p && !m._f && !String(m.id).startsWith('p')).slice(-1)[0];
-    if (sonBen) { const t = log.querySelector('[data-mid="' + sonBen.id + '"] .sh-t'); if (t) t.appendChild(h('span', 'sh-tl' + (sonBen.read_at ? ' ok' : ''), sonBen.read_at ? 'Görüldü' : 'İletildi')); }
-    let son = null; for (let i = msgs.length - 1; i >= 0; i--) { const m = msgs[i]; if (m.sender_id === uid && m.read_at) { son = m; break; } if (m.sender_id !== uid) break; }
-    if (!son) return; const el = log.querySelector('[data-mid="' + son.id + '"] > div'); if (!el) return;
-    const g = h('span', 'sh-seen'); g.title = 'Görüldü · ' + hhmm(son.read_at); g.setAttribute('aria-label', g.title);
-    g.appendChild(av(people[peer] || { id: peer })); el.appendChild(g);
+  function goruldu() {   // sadece son mesajımda: tek gri tik "İletildi" · çift altın tik "Görüldü"
+    const son = msgs.filter(m => m.sender_id === uid && !m._p && !m._f && !String(m.id).startsWith('p')).slice(-1)[0];
+    if (!son) return; const t = log.querySelector('[data-mid="' + son.id + '"] .sh-t'); if (!t) return;
+    t.insertAdjacentHTML('beforeend', son.read_at
+      ? '<svg class="sh-tk ok" viewBox="0 0 18 10" aria-hidden="true"><path d="M1.5 5.2 4.4 8 10 2"/><path d="M7.4 6.9 8.5 8 14.1 2"/></svg>'
+      : '<svg class="sh-tk" viewBox="0 0 18 10" aria-hidden="true"><path d="M4 5.2 6.9 8 12.5 2"/></svg>');
+    t.appendChild(h('span', 'sh-tl' + (son.read_at ? ' ok' : ''), son.read_at ? 'Görüldü' : 'İletildi'));
+    t.title = son.read_at ? 'Görüldü · ' + hhmm(son.read_at) : 'İletildi';
   }
+
 
   // açık sohbetteki gelen mesajları okundu yap, karşı tarafa haber ver
   let okuT = 0;
