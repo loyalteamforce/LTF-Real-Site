@@ -181,6 +181,17 @@ import * as CK from './cikartmalar.js';
 .sh-ckg button:hover{ background:rgba(212,175,55,.14); transform:translateY(-2px) scale(1.04); }
 .sh-ckg button:focus-visible{ outline:2px solid #d4af37; }
 .sh-ckg img{ width:100%; aspect-ratio:1; object-fit:contain; display:block; }
+.sh-ckh{ overflow-x:auto; overflow-y:hidden; scrollbar-width:none; padding-top:14px; } .sh-ckh::-webkit-scrollbar{ display:none; } .sh-ckh button{ flex:none; position:relative; }
+.sh-ckh button.yeni::after{ content:"YENİ"; position:absolute; top:-7px; right:-6px; padding:1px 4px; border-radius:6px; background:#ff4d6d; color:#fff; font-size:8px; font-weight:800; letter-spacing:.04em; }
+@media (max-width:700px){ .sh-ckh b{ display:none; } }
+.sh-ckg.emo{ grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:2px; }
+.sh-ckg.emo button{ padding:4px 0; background:none; font-size:27px; line-height:1.25; font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+.sh-ckg.emo button:hover{ background:rgba(212,175,55,.14); transform:scale(1.15); }
+.sh-emt{ grid-column:1/-1; margin:6px 4px 2px; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#d4af37; }
+.sh-b.big{ padding:0 2px; background:none !important; box-shadow:none !important; font-size:46px; line-height:1.15; }
+.sh-seen{ display:block; margin:2px 10px 0; font-size:11px; font-weight:600; color:#a49a86; animation:shM .3s ease both; }
+.sh-seen.ok{ color:#a07c28; }
+.sh-seen i{ font-style:normal; letter-spacing:-3px; margin-right:5px; }
 /* üstten yeni mesaj bildirimi */
 .sh-toast{ position:fixed; z-index:75; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; width:min(360px,calc(100% - 24px)); transform:translate(-50%,-140%);
   display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:16px; background:#16161b; color:#eee; border:1px solid rgba(212,175,55,.4);
@@ -250,7 +261,7 @@ import * as CK from './cikartmalar.js';
   }
   function markSeen(id, ms) { if (!(ms > (seen[id] || INIT))) return; seen[id] = ms; try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (_) {} recount(); if (sh.classList.contains('on')) paintList(); }
   async function loadConvs() {
-    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at').or('sender_id.eq.' + uid + ',receiver_id.eq.' + uid).order('created_at', { ascending: false }).limit(200);
+    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at').or('sender_id.eq.' + uid + ',receiver_id.eq.' + uid).order('created_at', { ascending: false }).limit(200);
     if (r.error || !r.data) return convs;
     const s = {}, out = [];
     r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = { id: o, last: m, son: [] }; out.push(s[o]); } if (s[o].son.length < 3) s[o].son.push(m); });
@@ -346,7 +357,7 @@ import * as CK from './cikartmalar.js';
       col.appendChild(q);
     }
     if (k) { const i = h('img', 'sh-stk' + (CK.LIST.some(x => x.k === k && x.img) ? ' tall' : '')); i.src = CK.url(k); i.alt = 'Çıkartma'; col.appendChild(i); }
-    else col.appendChild(h('span', 'sh-b', sp.text));
+    else col.appendChild(h('span', 'sh-b' + (buyukEmoji(sp.text) ? ' big' : ''), sp.text));
     if (!m._p && !m._f && !String(m.id).startsWith('p')) {
       const rb = h('button', 'sh-rb', '↩'); rb.type = 'button'; rb.setAttribute('aria-label', 'Yanıtla'); rb.addEventListener('click', e => { e.stopPropagation(); yanitla(m); });
       col.appendChild(rb); kaydir(d, m);
@@ -360,22 +371,49 @@ import * as CK from './cikartmalar.js';
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goProfile(pid); } }); });
     return d;
   }
+  // sadece 1-3 emojiden oluşan mesaj balonsuz ve büyük görünür
+  function buyukEmoji(t) {
+    t = String(t || '').trim(); if (!t || t.length > 40 || !/^[\p{Extended_Pictographic}\p{Emoji_Component}\u200d\ufe0f\s]+$/u.test(t)) return false;
+    const n = (t.match(/\p{Extended_Pictographic}/gu) || []).length; return n >= 1 && n <= 3;
+  }
+  // gönderdiğim son mesajın altında "İletildi" / "Görüldü"
+  function goruldu() {
+    let son = null; for (let i = msgs.length - 1; i >= 0; i--) { const m = msgs[i]; if (m.sender_id === uid && !m._p && !m._f && !String(m.id).startsWith('p')) { son = m; break; } if (m.sender_id !== uid) break; }
+    if (!son) return; const el = log.querySelector('[data-mid="' + son.id + '"] > div'); if (!el) return;
+    const g = h('span', 'sh-seen' + (son.read_at ? ' ok' : ''));
+    g.innerHTML = son.read_at ? '<i>✓✓</i>Görüldü · ' + hhmm(son.read_at) : '<i>✓</i>İletildi';
+    el.appendChild(g);
+  }
+  // açık sohbetteki gelen mesajları okundu yap, karşı tarafa haber ver
+  let okuT = 0;
+  function okundu() {
+    if (!peer || document.hidden || !sh.classList.contains('on')) return;
+    const p0 = peer; if (!msgs.some(m => m.sender_id === p0 && !m.read_at)) return;
+    clearTimeout(okuT); okuT = setTimeout(async () => {
+      let t = new Date().toISOString();
+      try { const r = await supabase.rpc('mesaj_goruldu', { p_peer: p0 }); if (r && r.data) t = r.data; } catch (_) {}
+      msgs.forEach(m => { if (m.sender_id === p0 && !m.read_at) m.read_at = t; });
+      const c = kanal(p0); try { if (c && c.send) c.send({ type: 'broadcast', event: 'goruldu', payload: { from: uid, t } }); } catch (_) {}
+    }, 300);
+  }
   function paint(stick) {
     const near = log.scrollHeight - log.scrollTop - log.clientHeight < 140;
     log.replaceChildren();
     if (!msgs.length) { log.appendChild(h('div', 'sh-hello', 'Henüz mesaj yok. İlk mesajı sen yaz ya da bir çıkartma gönder.')); return; }
     let lastDay = '';
     msgs.forEach((m, i) => { const dd = dayOf(m.created_at); if (dd !== lastDay) { log.appendChild(h('div', 'sh-day', dd)); lastDay = dd; } log.appendChild(msgEl(m, i && dayOf(msgs[i - 1].created_at) === dd ? msgs[i - 1] : null)); });
+    goruldu();
     if (stick || near) requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
   }
   async function loadMsgs(stick) {
     if (!peer) return; const me = tok;
     const f = 'and(sender_id.eq.' + uid + ',receiver_id.eq.' + peer + '),and(sender_id.eq.' + peer + ',receiver_id.eq.' + uid + ')';
-    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at').or(f).order('created_at', { ascending: false }).limit(100);
+    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at').or(f).order('created_at', { ascending: false }).limit(100);
     if (me !== tok || r.error) return;
     const keep = msgs.filter(m => m._p || m._f);
     msgs = (r.data || []).slice().sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at)).concat(keep); paint(stick);
     if (msgs.length) markSeen(peer, Date.parse(msgs[msgs.length - 1].created_at));
+    okundu();
   }
   async function openChat(id) {
     yanitIptal();
@@ -401,7 +439,7 @@ import * as CK from './cikartmalar.js';
     tmp._p = 1; tmp._f = 0; err.textContent = '';
     if (!retry) msgs.push(tmp);
     paint(true); ses('gonder');
-    const r = await supabase.from('messages').insert({ sender_id: uid, receiver_id: to, body }).select('id,sender_id,receiver_id,body,created_at').single();
+    const r = await supabase.from('messages').insert({ sender_id: uid, receiver_id: to, body }).select('id,sender_id,receiver_id,body,created_at,read_at').single();
     if (to !== peer) return;
     const i = msgs.indexOf(tmp);
     if (r.error || !r.data) { tmp._p = 0; tmp._f = 1; paint(false); err.textContent = 'Gönderilemedi. Arkadaş olduğunuzdan emin ol.'; return; }
@@ -447,7 +485,13 @@ import * as CK from './cikartmalar.js';
     if (!t) { const p = people[from]; t = h('div', 'sh-m yaz'); const col = h('div'); col.append(h('span', 'sh-n', nameOf(p)), Object.assign(h('span', 'sh-typ'), { innerHTML: '<i></i><i></i><i></i>' })); t.append(av(p), col); log.appendChild(t); log.scrollTop = log.scrollHeight; }
     clearTimeout(yazanT); yazanT = setTimeout(() => { const x = log.querySelector('.sh-m.yaz'); if (x) x.remove(); }, 4000);
   }
-  try { const ben = supabase.channel('yaz-' + uid); if (ben.on) ben.on('broadcast', { event: 'yaziyor' }, p => { if (p && p.payload) yaziyorGoster(p.payload.from); }); ben.subscribe(); } catch (_) {}
+  function gorulduGeldi(from, t) {
+    if (peer !== from) return; let deg = false;
+    msgs.forEach(m => { if (m.sender_id === uid && !m.read_at && !m._p && !m._f) { m.read_at = t || new Date().toISOString(); deg = true; } });
+    if (deg) paint(false);
+  }
+  try { const ben = supabase.channel('yaz-' + uid); if (ben.on) { ben.on('broadcast', { event: 'yaziyor' }, p => { if (p && p.payload) yaziyorGoster(p.payload.from); }); ben.on('broadcast', { event: 'goruldu' }, p => { if (p && p.payload) gorulduGeldi(p.payload.from, p.payload.t); }); } ben.subscribe(); } catch (_) {}
+  window.__lefGoruldu = gorulduGeldi;   // test için
   window.__lefYaziyor = yaziyorGoster;   // test için
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); const v = ta.value; ta.value = ''; fit(); send(v); } });
   sendB.addEventListener('click', () => { const v = ta.value; ta.value = ''; fit(); send(v); ta.focus(); });
@@ -455,9 +499,30 @@ import * as CK from './cikartmalar.js';
 
   /* ---------- çıkartmalar paneli ---------- */
   let pack = 'lefi';
-  CK.PACKS.forEach(pk => { const b = h('button', '', pk.ad); b.type = 'button'; b.dataset.p = pk.k; b.setAttribute('aria-pressed', String(pk.k === pack)); ckh.appendChild(b); });
+  [{ k: 'emoji', ad: '😊 Emoji' }].concat(CK.PACKS).forEach(pk => { const b = h('button', pk.yeni ? 'yeni' : '', pk.ad); b.type = 'button'; b.dataset.p = pk.k; b.setAttribute('aria-pressed', String(pk.k === pack)); ckh.appendChild(b); });
+  const EMOJI = {
+    'Yüzler': '😀 😁 😂 🤣 😊 😍 🥰 😘 😎 🤩 🥳 😏 😌 😴 🤤 😋 😜 🤪 🤗 🤭 🫢 🤔 🫡 🤫 😐 🙄 😬 😮‍💨 😢 😭 😤 😡 🤬 😱 😳 🥺 🥹 😇 🤯 🫠 🥶 🥵 😷 🤒 🤡 👻 💀 😈 🙈 🙉 🙊',
+    'Eller': '👋 👍 👎 👏 🙌 🙏 🤝 💪 ✌️ 🤞 🫶 👌 🤌 🤙 👊 ✊ 🫵 👀 🧠',
+    'Kalpler': '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💖 💗 💓 💞 💕 💘 💝 💔 ❤️‍🔥 ✨ 💫 ⭐ 🌟 🔥 💯',
+    'Eğlence': '🎉 🎊 🎁 🎂 🏆 🥇 🎮 🎧 🎵 📚 ✏️ 📖 ☕ 🍵 🍕 🍔 🍟 🍩 🍫 🍓 🍉 🌸 🌹 🌙 ☀️ 🌈 ❄️ ⚡ 🐱 🐰 🐶 🦊 🐼 🐸 🦋'
+  };
+  const SON_K = 'lefEmojiSon';
+  const sonEmoji = () => { try { return JSON.parse(localStorage.getItem(SON_K) || '[]').slice(0, 16); } catch (_) { return []; } };
+  function emojiKoy(e) {
+    const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? ta.value.length;
+    ta.value = ta.value.slice(0, a) + e + ta.value.slice(b); const c = a + e.length; try { ta.setSelectionRange(c, c); } catch (_) {}
+    fit(); ses('tik');
+    try { const l = [e].concat(sonEmoji().filter(x => x !== e)).slice(0, 16); localStorage.setItem(SON_K, JSON.stringify(l)); } catch (_) {}
+  }
+  function paintEmoji() {
+    ckg.classList.add('emo');
+    const grup = (ad, list) => { if (!list.length) return; ckg.appendChild(h('div', 'sh-emt', ad)); list.forEach(e => { const b = h('button', '', e); b.type = 'button'; b.setAttribute('aria-label', e); b.addEventListener('click', ev => { ev.stopPropagation(); emojiKoy(e); }); ckg.appendChild(b); }); };
+    grup('Son kullanılanlar', sonEmoji());
+    Object.keys(EMOJI).forEach(k => grup(k, EMOJI[k].split(' ')));
+  }
   function paintCk() {
-    ckg.replaceChildren();
+    ckg.replaceChildren(); ckg.classList.remove('emo'); ckg.scrollTop = 0;
+    if (pack === 'emoji') return paintEmoji();
     CK.LIST.filter(s => s.m === pack && !s.gizli).forEach(s => { const b = h('button'); b.type = 'button'; b.setAttribute('aria-label', s.ad); const i = h('img'); i.src = CK.url(s.k); i.alt = ''; b.appendChild(i); b.addEventListener('click', () => { closeCk(); send(CK.code(s.k)); }); ckg.appendChild(b); });
   }
   ckh.addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b) return; pack = b.dataset.p; ckh.querySelectorAll('button[data-p]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); paintCk(); });
@@ -542,13 +607,14 @@ import * as CK from './cikartmalar.js';
     ses('mesaj');
     if (sh.classList.contains('on') && peer === m.sender_id && !document.hidden) {
       if (!msgs.some(x => x.id === m.id)) { msgs.push(m); paint(false); }
-      markSeen(peer, Date.parse(m.created_at));
+      markSeen(peer, Date.parse(m.created_at)); okundu();
     } else showToast(m);
     loadConvs().then(() => { if (sh.classList.contains('on')) paintList(); });
   }
   async function poll() {
     if (document.hidden) return;
-    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at').eq('receiver_id', uid).order('created_at', { ascending: false }).limit(10);
+    if (peer && sh.classList.contains('on')) { const son = msgs.filter(m => !m._p && !m._f).slice(-1)[0]; if (son && son.sender_id === uid && !son.read_at) loadMsgs(false); }
+    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at').eq('receiver_id', uid).order('created_at', { ascending: false }).limit(10);
     if (r.error || !r.data) return;
     if (!seeded) { r.data.forEach(m => { known[m.id] = 1; }); seeded = true; return; }
     const fresh = r.data.filter(m => !known[m.id]).reverse();
