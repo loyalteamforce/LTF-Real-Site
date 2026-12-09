@@ -865,7 +865,7 @@
   function buildMsg(text, view) {
     var x = X(), pre = PERSONA, extras = [
       ' Kullanıcı "' + view + '" sekmesinde.',
-      ' Sitede: Ana Sayfa (görevler), Hikâyeler, Keşfet (çark, sınav, oyunlar, sıralama), Kütüphane, Profil.',
+      ' Sitede: Ana Sayfa (görevler), Hikâyeler, Keşfet (çark, sınav, oyunlar, sıralama), Mağaza, Sohbet (arkadaşlarla mesajlaşma), Profil.',
       x ? ' Puanı ' + x.pts + ', serisi ' + x.streak + ' gün.' : ''
     ];
     for (var i = 0; i < extras.length; i++) {

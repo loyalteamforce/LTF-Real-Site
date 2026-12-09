@@ -42,7 +42,7 @@ async function earn(n, why) {
 }
 
 /* ---------- puan / görev ---------- */
-const TASKS = { checkin: 'Günlük giriş', spin: 'Çarkı çevir', quiz: 'Sınava gir', game: 'Bir oyun oyna', lib: 'Kütüphaneye bir şey ekle' };
+const TASKS = { checkin: 'Günlük giriş', spin: 'Çarkı çevir', quiz: 'Sınava gir', game: 'Bir oyun oyna', mesaj: 'Bir arkadaşına mesaj gönder' };
 function toast(t) {
   let el = $('#xToast'); if (!el) { el = document.createElement('div'); el.id = 'xToast'; document.body.appendChild(el); }
   el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200);
@@ -115,9 +115,9 @@ function home() {
   el.innerHTML = `<div class="x-hero"><small>${g}</small><h2>${E(NAME) || 'Loyal Elite Force'}</h2></div>${bar()}
   <div class="x-card"><h3>Günün sözü</h3><p>${QUOTES[(new Date().getDate() + new Date().getMonth()) % QUOTES.length]}</p></div>
   <div class="x-card" id="xtasks"><h3>Günlük görevler</h3>${tasksHTML()}</div>
-  <div class="x-card"><h3>Hızlı erişim</h3><div class="x-bar"><button class="x-btn pri" data-go="kesfet">Eğlence merkezi</button><button class="x-btn" data-go="manga">Hikâyeler</button><button class="x-btn" data-go="kutuphane">Kütüphane</button></div></div>`;
+  <div class="x-card"><h3>Hızlı erişim</h3><div class="x-bar"><button class="x-btn pri" data-go="kesfet">Eğlence merkezi</button><button class="x-btn" data-go="manga">Hikâyeler</button><button class="x-btn" data-go="sohbet">Sohbet</button></div></div>`;
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'sohbet') { if (window.__lefChat) window.__lefChat.open(); } else location.hash = b.dataset.go; });
 window.addEventListener('lef-profile', () => { if (window.__lefProfile && window.__lefProfile.mine) { const n = $('#pfNick'); if (n && n.textContent) { NAME = n.textContent; home(); } } });
 
 /* ---------- KEŞFET: merkez ---------- */
