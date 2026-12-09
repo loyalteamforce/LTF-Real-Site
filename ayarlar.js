@@ -70,6 +70,15 @@ function kur() {
   card.querySelectorAll('.st-row small[style]').forEach(s => { s.removeAttribute('style'); s.className = 'st-a'; const br = s.previousElementSibling; if (br && br.tagName === 'BR') br.remove(); });
 
   const grup = [];
+  // dil seçimi (dil.js)
+  const dilRow = (() => {
+    const seg = h('div', 'st-seg'); seg.setAttribute('data-dil-yok', '');
+    const cur = window.__lefDil || 'tr';
+    [['tr', '🇹🇷 Türkçe'], ['en', '🇬🇧 English']].forEach(([k, ad]) => { const b = h('button', k === cur ? 'on' : '', ad); b.type = 'button';
+      b.addEventListener('click', () => { if (k === cur) return; if (window.__lefDilSec) window.__lefDilSec(k); else { try { localStorage.setItem('lefDil', k); } catch (_) {} location.reload(); } }); seg.appendChild(b); });
+    return satir('Dil / Language', 'Sayfa yeni dilde yeniden açılır', seg);
+  })();
+  grup.push(baslik('site', 'Dil'), dilRow);
   grup.push(baslik('goz', 'Görünüm'));
   if (fs) grup.push(fs);
   if (vid) grup.push(vid);
@@ -112,10 +121,10 @@ function kur() {
 
   grup.forEach(e => card.insertBefore(e, out));
   // başka modüllerin eklediği satırlar (ör. Tema) başlığın üstünde kalmasın: Görünüm bölümüne al
-  const gorunum = grup[0];
-  const topla = () => { let e = gorunum.previousElementSibling; const L = []; while (e && !e.classList.contains('st-top')) { if (e.classList.contains('st-row')) L.push(e); e = e.previousElementSibling; } L.reverse().forEach(x => gorunum.after(x)); };
+  const gorunum = grup[2];
+  const topla = () => { const ilk = card.querySelector('.st-h'); let e = ilk && ilk.previousElementSibling; const L = []; while (e && !e.classList.contains('st-top')) { if (e.classList.contains('st-row')) L.push(e); e = e.previousElementSibling; } L.reverse().forEach(x => gorunum.after(x)); };
   topla(); new MutationObserver(topla).observe(card, { childList: true });
   const d = new Date(document.lastModified);
-  if (!isNaN(d)) card.appendChild(h('p', 'st-ver', 'LTF · sürüm ' + d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })));
+  if (!isNaN(d)) { const en = window.__lefDil === 'en', loc = en ? 'en-GB' : 'tr-TR'; const v = h('p', 'st-ver', 'LTF · ' + (en ? 'version ' : 'sürüm ') + d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) + ' ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' })); v.setAttribute('data-dil-yok', ''); card.appendChild(v); }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();

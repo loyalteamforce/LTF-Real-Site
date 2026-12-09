@@ -612,6 +612,7 @@
   }
 
   function typeOut(text, o) {
+    if (window.__lefT) text = window.__lefT(text);   // seçili dile çevir (dil.js)
     clearTimeout(tyT);
     el.ty.textContent = '';
     if (reduce) { el.ty.textContent = text; onTyped(o, text); return; }
@@ -901,6 +902,7 @@
       try { var s = await cfg.sb.auth.getSession(); token = s.data.session && s.data.session.access_token; } catch (_) {}
       var view = curView();
       var msg = SERVER_PERSONA ? text : buildMsg(text, view);
+      if (window.__lefDil === 'en') msg = '[Reply in English] ' + msg;
       var r;
       try {
         r = await fetch(cfg.FN + '/ai-chat', {
