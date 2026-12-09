@@ -153,6 +153,8 @@ css.textContent = `
 document.head.appendChild(css);
 
 let acik = null, sekme = 'gun';
+// ödül alma animasyonu (odul.js); yüklenmemişse kısa bildirim
+function odul(o) { o.yildiz = o.puan >= 20 ? 5 : o.puan >= 10 ? 4 : 3; if (window.__lefOdul) window.__lefOdul.show(o); else { ses('yildiz4'); tost(o.alt); } }
 function tost(t) { if (!acik) return; const e = document.createElement('div'); e.className = 'gv-tost'; e.textContent = t; acik.appendChild(e); setTimeout(() => e.remove(), 1700); }
 
 function ciz() {
@@ -170,7 +172,7 @@ function ciz() {
     r.innerHTML = `<div class="gv-ik">${AMB}</div><div class="gv-tx"><b></b><p></p><small>(${n}/${g.h})</small></div><span class="gv-od">+${g.p}</span>${btn}`;
     r.querySelector('b').textContent = g.ad; r.querySelector('p').textContent = g.ac;
     const b = r.querySelector('.gv-b');
-    if (b.classList.contains('al')) b.addEventListener('click', () => { const S2 = durum(); if (alindi(S2, sekme, g)) return; isaretle(S2, sekme, g); G().save(); G().give(g.p, g.ad); ses('yildiz4'); tost('+' + g.p + ' puan'); ciz(); });
+    if (b.classList.contains('al')) b.addEventListener('click', () => { const S2 = durum(); if (alindi(S2, sekme, g)) return; isaretle(S2, sekme, g); G().save(); G().give(g.p, g.ad); ciz(); odul({ ad: g.ad, alt: '+' + g.p + ' puan', puan: g.p }); });
     if (b.classList.contains('git')) b.addEventListener('click', () => { ses('tik'); kapat(); setTimeout(g.git, 60); });
     list.appendChild(r);
   });
@@ -182,7 +184,7 @@ function ciz() {
     const s = document.createElement('button'); s.type = 'button'; const acildi = !!S.d.c[esik], hazir = ak >= esik && !acildi;
     s.className = 'gv-s' + (acildi ? ' acik' : hazir ? ' hazir' : ''); s.setAttribute('aria-label', esik + ' aktiflik sandığı, ' + od + ' puan' + (acildi ? ', açıldı' : hazir ? ', açılabilir' : ''));
     s.innerHTML = `<i>${SAN}</i><span>${esik}</span>`;
-    if (hazir) s.addEventListener('click', () => { const S2 = durum(); if (S2.d.c[esik]) return; S2.d.c[esik] = 1; G().save(); G().give(od, esik + ' aktiflik sandığı'); ses('yildiz5'); tost('Sandık açıldı · +' + od + ' puan'); ciz(); });
+    if (hazir) s.addEventListener('click', () => { const S2 = durum(); if (S2.d.c[esik]) return; S2.d.c[esik] = 1; G().save(); G().give(od, esik + ' aktiflik sandığı'); ciz(); odul({ ad: esik + ' aktiflik sandığı', alt: '+' + od + ' puan', puan: od }); });
     yol.appendChild(s);
   });
 }

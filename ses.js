@@ -6,7 +6,8 @@
    - Kullanım: window.__lefSes.play('anahtar'). Anahtarlar:
      tik (düğme), sekme (alt menü), ac / kapat (panel), satin (satın alma),
      kayan (kayan yıldız, ~1,7 sn), patlama (çarpma), yildiz3 / yildiz4 / yildiz5 (nadirlik çanı),
-     kart (kart dönmesi), gonder / mesaj (sohbet), hata.
+     kart (kart dönmesi), gonder / mesaj (sohbet), hata,
+     odul / halka / esya (ödül alma animasyonu, odul.js).
    - Düğmelere, alt menüye ve açılır panellere kendiliğinden bağlanır; özel sesler ilgili dosyalardan çağrılır.
    - Ayarlar > "Sesler" düğmesi hepsini açıp kapatır (localStorage: lefChatSnd).
    - Telefonda ses, ilk dokunuşta açılır (tarayıcı kuralı).
@@ -156,6 +157,21 @@ const SFX = {
     noise(t, .18, 5000, 9000, .12, { type: 'highpass', q: .6, wet: .4, at: .05 });
     noise(t + .03, 1.8, 7000, 11000, .035, { type: 'highpass', q: .5, wet: 1.4, at: .1 });
     for (let i = 0; i < 10; i++) bell(N(91 + [0, 3, 5, 7, 10][i % 5] + 12 * (i % 2)), t + .04 + i * .035, .8, .018, rnd(-.9, .9), 1.2, 'cam');
+  },
+  odul(t) {   // ödül alma: yükselen hava akımı + patlama + parlak akor ve ışıltı merdiveni
+    noise(t, .55, 400, 7000, .07, { q: .9, pan1: -.5, pan2: .5, wet: .6, at: .8 });
+    fm(N(45), t + .5, .9, .09, .5, 1.2, bus(0, .6, .3)); noise(t + .5, .7, 9000, 1200, .05, { type: 'highpass', q: .6, wet: 1, at: .05 });
+    pad([N(60), N(64), N(67), N(71)], t + .45, 2.4, .028, 2600);
+    [79, 83, 86, 91, 95, 98].forEach((n, i) => bell(N(n), t + .5 + i * .07, 1.8, .055 - i * .005, -.5 + i * .2, 1.2, 'cam'));
+    for (let i = 0; i < 12; i++) bell(N(98 + [0, 3, 7, 10][i % 4]), t + .95 + i * .06, .45, .011, rnd(-.8, .8), 1, 'cam');
+  },
+  halka(t) {   // halka çizilirken: süzülen kristal tını
+    noise(t, .7, 2500, 9000, .03, { q: 2, pan1: .5, pan2: -.5, wet: .8, at: .6 });
+    [86, 90, 93, 98].forEach((n, i) => bell(N(n), t + .1 + i * .12, 1.2, .03, .4 - i * .25, 1.2, 'cam'));
+  },
+  esya(t) {   // "elde edilen eşya" ekranı: iki notalı parlak bildirim
+    bell(N(84), t, 1, .05, -.2, .9, 'cam'); bell(N(91), t + .1, 1.3, .05, .2, 1, 'cam'); bell(N(96), t + .2, 1.4, .03, 0, 1.1, 'cam');
+    noise(t, .25, 5000, 10000, .02, { type: 'highpass', q: .6, wet: .6 });
   },
   yildiz3(t) { [79, 84, 88, 91].forEach((n, i) => bell(N(n), t + i * .08, 1.6, .06, -.3 + i * .2, 1, 'cam')); },
   yildiz4(t) {

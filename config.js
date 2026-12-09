@@ -61,6 +61,8 @@ import('./sohbet.js').catch(() => {});
 import('./egitim.js').catch(() => {});
 // Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.
 import('./gorevler.js').catch(() => {});
+// Ödül alma animasyonu (Görevler'de Al / sandık).
+import('./odul.js').catch(() => {});
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 
