@@ -63,6 +63,8 @@ import('./egitim.js').catch(() => {});
 import('./gorevler.js').catch(() => {});
 // Ödül alma animasyonu (Görevler'de Al / sandık).
 import('./odul.js').catch(() => {});
+// Sınırlı etkinlik paneli (Kış Masalları): etkinlik kartı ödülü.
+import('./etkinlik.js').catch(() => {});
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 

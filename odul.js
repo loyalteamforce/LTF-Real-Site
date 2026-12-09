@@ -17,7 +17,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 
 const css = document.createElement('style');
 css.textContent = `
-.od{ position:fixed; inset:0; z-index:95; overflow:hidden; color:#fff; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.od{ position:fixed; inset:0; z-index:95; background:#1d0f38; overflow:hidden; color:#fff; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .od canvas{ position:absolute; inset:0; width:100%; height:100%; }
 .od-kw{ position:absolute; left:50%; top:44%; width:min(42vw,210px); perspective:900px; transform:translate(-50%,-50%); }
 .od-k{ position:relative; transform-style:preserve-3d; animation:odGel 1s cubic-bezier(.15,.85,.25,1) both; }
@@ -61,6 +61,7 @@ css.textContent = `
 .od-hx i{ position:absolute; width:4px; height:4px; border-radius:50%; background:#fff; box-shadow:0 0 8px #fff; animation:odPr 1.6s ease-in-out infinite; }
 @keyframes odPr{ 50%{ opacity:.2; transform:scale(.5); } }
 .od-es p{ margin:44px 0 0; font-size:12px; letter-spacing:.15em; color:rgba(255,255,255,.5); }
+.od-hx .kc-card .kc-tx,.od-hx .kc-card .kc-tg,.od-hx .kc-card .kc-new{ display:none; }
 .od-hx .od-pk b{ font-size:18px; top:56%; } .od-hx .od-pk small,.od-hx .od-pk i{ display:none; } .od-hx .od-pk img{ width:70%; top:32%; } .od-hx .od-pk::before{ inset:3px; }
 @media (max-width:600px){ .od-kw{ left:63%; width:40vw; } .od-et{ left:14px; max-width:calc(43vw - 14px); } .od-et svg{ width:26px; height:26px; } .od-et b{ font-size:14px; } }
 @media (prefers-reduced-motion:reduce){ .od-k,.od.yuz .od-k,.od-pk::after,.od-hx,.od-hx i,.od-es{ animation:none; } }

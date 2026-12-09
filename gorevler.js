@@ -116,6 +116,7 @@ css.textContent = `
 @keyframes gvAl{ 50%{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px rgba(180,110,255,.9); } }
 .gv-b.dv{ background:transparent; color:#3d3550; cursor:default; }
 .gv-b.ok{ background:transparent; color:#8a8199; cursor:default; }
+.gv-etk{ width:100%; border:0; font:inherit; text-align:left; cursor:pointer; background:linear-gradient(90deg,#dfe9f7,#c9d8ef); }
 .gv-r.bitti{ filter:saturate(.4); opacity:.72; }
 .gv-alt{ grid-column:2; display:flex; align-items:center; gap:18px; padding:10px 22px 10px 10px; border-radius:2px; background:linear-gradient(90deg,#241c38,#2e2448); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }
 .gv-alt .gv-ik{ width:76px; height:76px; background:#3a3050; }
@@ -165,6 +166,12 @@ function ciz() {
   const rows = GOREV[sekme].map(g => { const n = Math.min(g.n(S), g.h), bitti = n >= g.h, al = alindi(S, sekme, g); return { g, n, bitti, al, s: al ? 2 : bitti ? 0 : 1 }; })
     .sort((a, b) => a.s - b.s);
   list.replaceChildren();
+  if (sekme === 'sinirli' && window.__lefEtkinlik) {
+    const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'gv-r gv-etk'; eb.style.setProperty('--d', '0s');
+    eb.innerHTML = '<div class="gv-ik" style="font-size:28px">❄</div><div class="gv-tx"><b>Kış Masalları etkinliği</b><p>3 görevi bitir, Nefertari kartını al</p></div><span class="gv-b git" style="display:grid;place-items:center">Aç</span>';
+    eb.addEventListener('click', () => { kapat(); window.__lefEtkinlik.open(); });
+    list.appendChild(eb);
+  }
   rows.forEach(({ g, n, bitti, al }, i) => {
     const r = document.createElement('div'); r.className = 'gv-r' + (al ? ' bitti' : ''); r.style.setProperty('--d', (i * .05) + 's');
     const btn = al ? '<button type="button" class="gv-b ok" disabled>Alındı ✓</button>' : bitti ? '<button type="button" class="gv-b al">Al</button>'
@@ -206,7 +213,7 @@ function open(tur) {
 const tus = ev2 => { if (ev2.key === 'Escape') kapat(); };
 function kapat() { if (!acik) return; acik.remove(); acik = null; document.body.style.overflow = ''; removeEventListener('keydown', tus); }
 window.addEventListener('lef-gorev', () => { if (acik) ciz(); });
-window.__lefGorevler = { open };
+window.__lefGorevler = { open, durum, GOREV, alindi, isaretle, ciz: () => ciz() };
 
 // girişler: Ana Sayfa'daki görev kartı düğmesi ve Keşfet kutusu
 document.addEventListener('click', e2 => { if (e2.target.closest('[data-gorev]')) { e2.preventDefault(); open('gun'); } });
