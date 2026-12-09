@@ -20,7 +20,7 @@ if (pv) (function () {
   font:inherit; font-size:14.5px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   background:rgba(255,255,255,.07); color:#fff; border:1px solid rgba(255,255,255,.16); box-shadow:none; cursor:pointer; transition:transform .12s,background .15s; }
 .pz-ana button:active{ transform:scale(.97); }
-.pz-ana button[data-pz="sohbet"]{ order:-1; flex-grow:1.3; border:0; color:#1e1606; background:linear-gradient(180deg,#f0d27a,#c29a35); box-shadow:0 6px 18px -8px rgba(212,175,55,.8); }
+.pz-ana button[data-pz="sohbet"]{ order:-1; flex-grow:1.3; color:#fff; background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.28); }
 .pz-ana button[data-pz="pri"]{ background:#fff; color:#111; border-color:#fff; }
 .pz-ana button[data-pz="kucuk"]{ flex:0 0 auto; padding:0 16px; color:rgba(255,255,255,.75); }
 .pz-ana button:disabled{ opacity:1; cursor:default; color:rgba(255,255,255,.8); }
@@ -39,6 +39,8 @@ if (pv) (function () {
   border-radius:17px; border:1px solid rgba(255,255,255,.22); background:rgba(10,10,14,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#fff; font-size:13px; font-weight:600; }
 #pfBack.pz-geri[hidden]{ display:none; }
 .pf-bwrap{ position:relative; }
+/* başkasının profilinde ses butonu sağ üstte: 'Profilim' ile çakışmasın */
+.pf-bwrap:has(#pfBack.pz-geri:not([hidden])) .pf-snd{ left:auto; right:12px; }
 .pf-info > .fx-open,.pf-info > .pf-sh,.pf-info > .pf-kc{ display:none; }   /* taşınmadan önce bir an bile dağınık görünmesin */
 `;
   document.head.appendChild(css);
