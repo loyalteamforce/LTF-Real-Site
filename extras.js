@@ -57,13 +57,16 @@ function give(n, why, game) {
   toast('+' + n + ' puan · ' + why); earn(n, why);
   window.dispatchEvent(new CustomEvent('lef-x', { detail: { n, why, game: !!game } }));
 }
+// Görev tamamlanınca işaretlenir; ödül Görevler ekranında "Al" ile alınır (gorevler.js).
+const hafta = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+function sayac(k) { if (!S.w || S.w.t !== hafta()) S.w = { t: hafta(), n: {}, a: {} }; S.w.n[k] = (S.w.n[k] || 0) + 1; }
 function mark(k) {
-  if (S.d.t !== day()) S.d = { t: day(), k: {} };
-  if (S.d.k[k]) return; S.d.k[k] = 1;
-  give(5, TASKS[k]);
-  if (Object.keys(S.d.k).length === Object.keys(TASKS).length) give(20, 'Tüm görevler tamam!');
-  save();
+  if (S.d.t !== day()) S.d = { t: day(), k: {}, a: {}, c: {} };
+  sayac(k);
+  if (!S.d.k[k]) { S.d.k[k] = 1; toast('Görev tamamlandı · ' + TASKS[k]); }
+  save(); try { paint(); } catch (_) {} window.dispatchEvent(new Event('lef-gorev'));
 }
+window.__lefGorev = { S: () => S, save, give, day, hafta, TASKS, mark, sayac, paint, toast };
 if (S.last !== day()) {
   S.streak = S.last === day(1) ? S.streak + 1 : 1; S.last = day();
   give(10 + Math.min(S.streak, 7) * 2, 'Günlük giriş'); mark('checkin');
@@ -100,7 +103,8 @@ document.head.appendChild(css);
 /* ---------- ortak parçalar ---------- */
 const bar = () => `<div class="x-bar"><span class="x-chip"><b class="xp">${S.pts}</b> puan</span><span class="x-chip">${S.streak} günlük seri</span></div>`;
 const tasksHTML = () => { const k = S.d.t === day() ? S.d.k : {};
-  return Object.keys(TASKS).map(t => `<div class="x-task ${k[t] ? 'ok' : ''}"><i>${k[t] ? '✓' : ''}</i>${TASKS[t]} <small style="margin-left:auto;color:#9ca3af">+5</small></div>`).join(''); };
+  return Object.keys(TASKS).map(t => `<div class="x-task ${k[t] ? 'ok' : ''}"><i>${k[t] ? '✓' : ''}</i>${TASKS[t]} <small style="margin-left:auto;color:#9ca3af">+5</small></div>`).join('') +
+    '<button class="x-btn pri" data-gorev style="margin-top:8px">Görevleri aç · ödülleri al</button>'; };
 const QUOTES = ['Gerçek güç, sessizce çalışanın elindedir.', 'Bugün dünden bir adım ileride ol, yeter.', 'Sınıfın puanı, her üyenin küçük çabasından doğar.', 'Kazanmak için önce vazgeçmemeyi öğren.', 'Bir plan yoksa, kaybetmeyi planlıyorsundur.', 'Sadakat, birlikte yürümektir.', 'Zayıf görünen rakibi hafife alma, güçlü görüneni abartma.'];
 
 /* ---------- ANA SAYFA ---------- */
