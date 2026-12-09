@@ -445,6 +445,7 @@ import * as CK from './cikartmalar.js';
     if (r.error || !r.data) { tmp._p = 0; tmp._f = 1; paint(false); err.textContent = 'Gönderilemedi. Arkadaş olduğunuzdan emin ol.'; return; }
     if (i > -1) { if (msgs.some(m => m.id === r.data.id)) msgs.splice(i, 1); else msgs[i] = r.data; }
     paint(true); loadConvs().then(paintList);
+    try { const G = window.__lefGorev; if (G) { const S = G.S(); S.mesajTop = (S.mesajTop || 0) + 1; G.mark('mesaj'); } } catch (_) {}   // görevler: mesaj gönder
   }
   /* ---------- yanıtlama ---------- */
   let yanit = null;

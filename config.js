@@ -61,6 +61,8 @@ import('./sohbet.js').catch(() => {});
 import('./bildirim.js').catch(() => {});
 // Profil düğmeleri tek düzenli blokta (Sohbet/Mesaj + Arkadaşlar üstte, Kartlar/Tasarım/Efekt/Puan kutular).
 import('./profil-duzen.js').catch(() => {});
+// Otomatik güncelleme: site yeniden yayınlanınca herkeste kendiliğinden en yeni sürüm açılır.
+import('./guncelle.js').catch(() => {});
 // Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
 import('./egitim.js').catch(() => {});
 // Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.

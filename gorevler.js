@@ -36,7 +36,7 @@ const GOREV = {
     { id: 'spin', ad: 'Şansını dene', ac: 'Günlük çarkı 1 kez çevir', h: 1, n: S => S.d.k.spin ? 1 : 0, p: 5, git: kesfet('wheel') },
     { id: 'quiz', ad: 'Bilgi yarışı', ac: 'Sınava 1 kez gir', h: 1, n: S => S.d.k.quiz ? 1 : 0, p: 5, git: kesfet('quiz') },
     { id: 'game', ad: 'Mola zamanı', ac: 'Bir mini oyun oyna', h: 1, n: S => S.d.k.game ? 1 : 0, p: 5, git: kesfet('xo') },
-    { id: 'lib', ad: 'Okuma listesi', ac: 'Kütüphaneye 1 seri ekle', h: 1, n: S => S.d.k.lib ? 1 : 0, p: 5, git: () => { location.hash = 'kutuphane'; } }
+    { id: 'mesaj', ad: 'Sohbet zamanı', ac: 'Bir arkadaşına mesaj gönder', h: 1, n: S => S.d.k.mesaj ? 1 : 0, p: 5, git: () => window.__lefChat && window.__lefChat.open() }
   ],
   hafta: [
     { id: 'giris5', ad: 'Düzenli öğrenci', ac: 'Bu hafta 5 farklı gün giriş yap', h: 5, n: S => S.w.n.checkin || 0, p: 15 },
@@ -47,7 +47,7 @@ const GOREV = {
   meydan: [
     { id: 'seri7', ad: 'Bir hafta durmadan', ac: '7 günlük giriş serisine ulaş', h: 7, n: S => S.streak || 0, p: 30 },
     { id: 'refleks', ad: 'Yıldırım refleksi', ac: 'Refleks oyununda 300 ms altı yap', h: 1, n: S => S.best && S.best < 300 ? 1 : 0, p: 30, git: kesfet('rx') },
-    { id: 'lib5', ad: 'Kitap kurdu', ac: 'Kütüphanende 5 seri olsun', h: 5, n: S => (S.lib || []).length, p: 30, git: () => { location.hash = 'kutuphane'; } },
+    { id: 'mesaj50', ad: 'Sohbet ustası', ac: 'Toplam 50 mesaj gönder', h: 50, n: S => S.mesajTop || 0, p: 30, git: () => window.__lefChat && window.__lefChat.open() },
     { id: 'seri30', ad: 'Sarsılmaz sadakat', ac: '30 günlük giriş serisine ulaş', h: 30, n: S => S.streak || 0, p: 100 }
   ],
   sinirli: [
