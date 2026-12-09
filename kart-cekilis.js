@@ -121,6 +121,11 @@ css.textContent = `
 .kc-cg{ flex:1; overflow:auto; padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px)); display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); grid-auto-rows:max-content; gap:10px; align-content:start; }
 .kc-cg .kc-card{ cursor:pointer; } .kc-cg .kc-card em{ display:none; }
 .kc-zoom{ position:fixed; inset:0; z-index:85; display:grid; place-items:center; background:rgba(0,0,0,.8); animation:kcFade .2s both; }
+/* telefonda kart ekranı sabit: yana kaymaz, arkadaki sayfa kaymaz */
+.kc-col,.kc-cg,.kc-zoom,.kc-lu{ overscroll-behavior:contain; }
+.kc-zoom{ overflow-x:hidden; touch-action:pan-y; }
+html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
+.kc-gi,.kc-zoom .kc-card{ -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .kc-gri canvas{ filter:grayscale(1) contrast(1.3) brightness(.8); transition:filter .2s; }
 .kc-ks{ position:absolute; inset:0; z-index:6; overflow:hidden; pointer-events:none; background:rgba(0,0,0,.35); }
 .kc-ring{ position:absolute; left:50%; top:46%; width:120vmin; height:120vmin; margin:-60vmin; border-radius:50%; border:3vmin solid #fff;
@@ -162,7 +167,7 @@ css.textContent = `
 .kc-nd.on span{ text-shadow:0 0 4px #000,0 1px 3px #000; }
 /* koleksiyon: kartın altında seviye şeridi */
 .kc-gi{ display:block; cursor:pointer; border-radius:6px; transition:transform .15s; }
-.kc-gi:hover{ transform:translateY(-3px); } .kc-gi:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+@media (hover:hover){ .kc-gi:hover{ transform:translateY(-3px); } } .kc-gi:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
 .kc-gi .kc-card{ border-radius:6px 6px 0 0; }
 .kc-lv{ display:block; margin-top:-1px; padding:3px 0; text-align:center; font-size:12px; font-weight:700; color:#e9ecf5; background:#161b2c; border-radius:0 0 6px 6px; box-shadow:inset 0 2px 0 rgba(255,255,255,.08); }
 .kc-gi.yok .kc-lv{ color:#666; }
@@ -201,7 +206,7 @@ css.textContent = `
 .kc-btn{ flex:1; min-height:42px; border-radius:21px; border:0; background:#eceef4; color:#15161c; font:inherit; font-size:15px; font-weight:600; cursor:pointer; box-shadow:0 4px 14px -6px rgba(0,0,0,.6); }
 .kc-btn small{ display:block; font-size:11px; font-weight:500; color:#555; } .kc-btn:disabled{ opacity:.55; cursor:default; }
 .kc-btn:hover:not(:disabled){ background:#fff; } .kc-btn:focus-visible,.kc-mini:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
-@media (max-width:700px){ .kc-ke{ flex-direction:column; justify-content:flex-start; overflow:auto; gap:22px; padding-top:calc(56px + env(safe-area-inset-top,0px)); }
+@media (max-width:700px){ .kc-ke{ flex-direction:column; justify-content:flex-start; overflow-x:hidden; overflow-y:auto; gap:22px; padding-top:calc(56px + env(safe-area-inset-top,0px)); }
   .kc-kl{ flex:none; width:48%; max-width:220px; } .kc-kr{ flex:none; width:100%; max-height:none; overflow:visible; } .kc-uf{ bottom:auto; top:46%; height:60%; left:-40%; right:-40%; } }
 /* seviye atlama */
 .kc-lu{ position:fixed; inset:0; z-index:90; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; background:rgba(8,9,20,.55);
@@ -277,8 +282,13 @@ css.textContent = `
 .kc-ad2{ display:flex; align-items:center; gap:10px; margin-bottom:8px; } .kc-ad2 .kc-dia{ margin:0; } .kc-ad2 .kc-dia i.on{ background:#ffd36b; border-color:#ffd36b; box-shadow:0 0 6px #ffd36b; }
 .kc-ar{ color:#ffd36b; } .kc-cap2{ margin:-6px 0 10px; font-size:13px; color:rgba(255,255,255,.65); }
 .kc-dx{ position:absolute; z-index:2; top:calc(14px + env(safe-area-inset-top,0px)); right:14px; }
-@media (max-width:700px){ .kc-dt{ flex-direction:column; justify-content:flex-start; gap:18px; overflow:auto; } .kc-dl{ flex:none; width:42%; max-width:200px; margin-top:44px; } .kc-dr{ width:100%; } .kc-nd span{ max-width:70px; font-size:10px; } }
+@media (max-width:700px){ .kc-dt{ flex-direction:column; justify-content:flex-start; gap:18px; overflow-x:hidden; overflow-y:auto; } .kc-dl{ flex:none; width:42%; max-width:200px; margin-top:44px; } .kc-dr{ width:100%; } .kc-nd span{ max-width:70px; font-size:10px; } }
 .kc-zoom .kc-card{ width:min(70vw,320px); animation:kcIn .6s cubic-bezier(.2,1.2,.3,1) both; }
+/* kart ekranı / takımyıldız: kart cam çerçevesine oturur, büyüyüp dönmez (telefonda ekran kaymasın) */
+.kc-zoom .kc-kl .kc-card,.kc-zoom .kc-dl .kc-card{ width:100%; animation:none; }
+.kc-zoom .kc-kl .kc-gw,.kc-zoom .kc-dl .kc-gw{ animation:kcGir .45s cubic-bezier(.2,.9,.25,1) both; }
+@keyframes kcGir{ from{ opacity:0; transform:translateY(14px) rotate(-2.5deg) scale(.96); } to{ opacity:1; transform:rotate(-2.5deg); } }
+@media (max-width:700px){ .kc-uf{ left:0; right:0; } }
 .pf-kc{ display:inline-flex; align-items:center; gap:6px; }
 @media (prefers-reduced-motion:reduce){ .kc-kl,.kc-lub,.kc-beam,.kc-lua svg,.kc-lua .r2,.kc-card .kc-holo,.kc-fan .kc-card,.kc-one .kc-card,.kc-grid .kc-card,.kc-zoom .kc-card,.kc-burst{ animation:none !important; } }
 `;
@@ -454,10 +464,11 @@ async function koleksiyon(userId, ad) {
   let curF = '0';
   grid.addEventListener('click', e => { const c = e.target.closest('.kc-gi'); if (c) zoom(c.dataset.id); });
   grid.addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.kc-gi'); if (c) zoom(c.dataset.id); } });
-  const close = () => { col.remove(); removeEventListener('keydown', key); };
+  const close = () => { col.remove(); removeEventListener('keydown', key); if (!document.querySelector('.kc-col')) document.documentElement.classList.remove('kc-kilit'); };
   const key = e => { if (e.key === 'Escape') { const z = [...col.querySelectorAll('.kc-zoom,.kc-lu')].pop(); if (z) z.remove(); else close(); } };
   col.querySelector('.kc-x').addEventListener('click', close); addEventListener('keydown', key);
-  document.body.appendChild(col); col.querySelector('.kc-x').focus();
+  document.documentElement.classList.add('kc-kilit');
+  document.body.appendChild(col); col.querySelector('.kc-x').focus({ preventScroll: true });
 }
 
 /* ---------- Kart ekranı: gezegen ufku üstünde eğik cam kart, sağda bilgi paneli, Güçlendir ---------- */

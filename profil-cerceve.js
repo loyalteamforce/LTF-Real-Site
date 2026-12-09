@@ -78,8 +78,11 @@ window.__lefPcer = { PC, preview, name: k => (PC[k] ? PC[k].n : ''), apply() {},
     } catch (_) { return null; }
   }
   let cur = null;
-  async function onProfile() { const P = window.__lefProfile; if (!P) return; cur = P.id; const k = await load(P.id); if (cur === P.id) apply(k); }
+  async function onProfile() { const P = window.__lefProfile; if (!P) return;
+    if (cur !== P.id && !Object.prototype.hasOwnProperty.call(memo, P.id)) apply(null);
+    cur = P.id; const k = await load(P.id); if (cur === P.id) apply(k); }
   window.addEventListener('lef-profile', onProfile); onProfile();
+  window.addEventListener('lef-profile-temizle', () => { cur = null; apply(null); });
 
   // Profil sekmesine her girişte kendi profilinin takılı seçimini sunucudan yeniden oku:
   // Mağaza'dan / başka sekmeden / başka cihazdan takılan şey yenilemeden görünür.
