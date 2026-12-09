@@ -219,6 +219,64 @@ import * as CK from './cikartmalar.js';
 @media (min-width:701px){ .sh-l .sh-x{ display:none; } }
 @media (prefers-reduced-motion:reduce){ .sh.on,.sh-box,.sh-m,.sh-ck,.sh-r,.sh-toast{ animation:none; transition:none; } }
 `;
+  css.textContent += `
+.sh-tl{ font-weight:600; color:#9a907d; } .sh-tl.ok{ color:#b08a2a; }
+.sh-ed{ font-style:italic; opacity:.85; }
+@media (hover:none){ .sh-b,.sh-stk{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; } }
+.sh-m.sec .sh-b,.sh-m.sec .sh-stk{ visibility:hidden; }
+.sh-mnkl{ position:fixed; z-index:81; pointer-events:none; }
+.sh-mnkl .sh-m{ display:block; margin:0; animation:none; } .sh-mnkl .sh-m > div{ max-width:none; }
+.sh-mnkl .sh-b,.sh-mnkl .sh-stk{ animation:shKl .25s cubic-bezier(.3,1.4,.5,1) both; }
+.sh-mnkl .sh-b{ box-shadow:0 0 0 2px #d4af37,0 14px 30px -8px rgba(0,0,0,.6) !important; }
+@keyframes shKl{ to{ transform:scale(1.04); } }
+.sh-m.silin{ animation:shSilin .28s cubic-bezier(.4,0,.6,1) forwards; overflow:hidden; }
+@keyframes shSilin{ to{ opacity:0; transform:scale(.8); max-height:0; margin:0; } }
+.sh-mb{ position:absolute; top:22px; right:-66px; width:28px; height:28px; border-radius:50%; border:1px solid rgba(120,95,40,.25); background:#fffdf8; color:#5a4f3a; font-size:15px; line-height:1; cursor:pointer; opacity:0; transition:opacity .15s; }
+.sh-m.me .sh-mb{ right:auto; left:-66px; }
+.sh-m:hover .sh-mb,.sh-mb:focus-visible{ opacity:1; } @media (hover:none){ .sh-mb{ display:none; } }
+/* basılı tutunca açılan menü: sohbetin siyah-altın teması */
+.sh-mn{ position:fixed; inset:0; z-index:80; background:rgba(8,8,12,.38); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); animation:shIn .18s ease both; }
+.sh-mnk{ position:fixed; z-index:82; width:228px; padding:6px; border-radius:18px; background:linear-gradient(180deg,#1d1d23,#121216); border:1px solid rgba(212,175,55,.38);
+  box-shadow:0 22px 50px -14px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05); animation:shMn .22s cubic-bezier(.2,1.25,.4,1) both; }
+@keyframes shMn{ from{ opacity:0; transform:scale(.86); } }
+.sh-mnh{ display:flex; align-items:center; gap:6px; padding:8px 12px 9px; margin-bottom:4px; border-bottom:1px solid rgba(212,175,55,.16); font-size:12px; color:#a49a86; }
+.sh-mnh .sh-tk{ width:16px; }
+.sh-mni{ display:flex; align-items:center; gap:12px; width:100%; padding:11px 12px; border:0; border-radius:12px; background:transparent; color:#f5ecd2; font:inherit; font-size:15px; font-weight:600; text-align:left; cursor:pointer; transition:background .12s; }
+.sh-mni svg{ flex:none; width:20px; height:20px; fill:none; stroke:#d4af37; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.sh-mni:hover,.sh-mni:focus-visible{ background:rgba(212,175,55,.13); outline:none; }
+.sh-mni:active{ transform:scale(.98); }
+.sh-mnc{ height:1px; margin:4px 10px; background:rgba(212,175,55,.16); }
+.sh-mni.sil{ color:#ff6b6b; } .sh-mni.sil svg{ stroke:#ff6b6b; } .sh-mni.sil:hover,.sh-mni.sil:focus-visible{ background:rgba(255,90,90,.14); }
+/* silme onayı */
+.sh-on{ position:fixed; left:50%; top:50%; z-index:82; width:min(320px,calc(100% - 40px)); transform:translate(-50%,-50%); padding:22px 20px 16px; border-radius:20px; text-align:center;
+  background:linear-gradient(180deg,#1d1d23,#121216); border:1px solid rgba(212,175,55,.38); color:#f5ecd2; box-shadow:0 30px 70px -20px rgba(0,0,0,.85); animation:shOn .26s cubic-bezier(.2,1.2,.4,1) both; }
+@keyframes shOn{ from{ opacity:0; transform:translate(-50%,-46%) scale(.92); } }
+.sh-oni{ display:grid; place-items:center; width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:rgba(255,90,90,.14); box-shadow:inset 0 0 0 1px rgba(255,107,107,.45); }
+.sh-oni svg{ width:28px; height:28px; fill:none; stroke:#ff6b6b; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.sh-on b{ display:block; font-size:17px; } .sh-on p{ margin:6px 0 16px; font-size:13px; color:#a49a86; }
+.sh-on q{ display:block; margin:-6px 0 16px; padding:8px 12px; border-radius:10px; background:rgba(255,255,255,.05); font-size:13px; color:#d8cfb8; quotes:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sh-onb{ display:flex; gap:10px; } .sh-onb button{ flex:1; height:44px; border-radius:22px; font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+.sh-onb .vz{ border:1px solid rgba(212,175,55,.35); background:transparent; color:#f5ecd2; }
+.sh-onb .sl{ display:flex; align-items:center; justify-content:center; gap:8px; border:0; background:linear-gradient(180deg,#ff6b6b,#d93a3a); color:#fff; box-shadow:0 6px 16px -6px rgba(217,58,58,.8); }
+.sh-onb .sl svg{ width:18px; height:18px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+/* düzenleme şeridi */
+.sh-rp.ed{ border-left-color:#d4af37; background:linear-gradient(90deg,rgba(212,175,55,.2),rgba(212,175,55,.06)); }
+.sh-rp.ed b{ display:flex; align-items:center; gap:6px; }
+.sh-rp.ed b svg{ width:14px; height:14px; fill:none; stroke:#8a6d2f; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+/* küfür uyarısı */
+.sh-uy{ position:absolute; left:22px; right:22px; bottom:80px; z-index:4; display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px;
+  background:linear-gradient(180deg,#1d1d23,#121216); border:1px solid rgba(255,107,107,.55); color:#f5ecd2; box-shadow:0 18px 40px -12px rgba(0,0,0,.6); animation:shUy .32s cubic-bezier(.2,1.3,.4,1) both; }
+.sh-uy.git{ animation:shUyG .25s ease forwards; }
+@keyframes shUy{ from{ opacity:0; transform:translateY(12px) scale(.96); } } @keyframes shUyG{ to{ opacity:0; transform:translateY(8px); } }
+.sh-uyi{ flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:rgba(255,90,90,.16); color:#ff6b6b; font-size:20px; font-weight:900; box-shadow:inset 0 0 0 1px rgba(255,107,107,.5); animation:shUyN 1.1s ease-in-out infinite; }
+@keyframes shUyN{ 50%{ box-shadow:inset 0 0 0 1px rgba(255,107,107,.5),0 0 0 6px rgba(255,107,107,.12); } }
+.sh-uy div{ flex:1; min-width:0; } .sh-uy b{ display:block; font-size:14px; color:#ff8a8a; } .sh-uy div > span{ display:block; margin-top:2px; font-size:12.5px; color:#c9bfa8; }
+.sh-uyd{ display:flex; gap:4px; margin-top:7px; } .sh-uyd i{ width:18px; height:4px; border-radius:2px; background:rgba(255,255,255,.14); } .sh-uyd i.on{ background:#ff6b6b; }
+.sh-f.sal textarea{ animation:shSal .42s ease; border-color:#e5484d; } @keyframes shSal{ 20%,60%{ transform:translateX(-6px); } 40%,80%{ transform:translateX(6px); } }
+.sh-f.sus textarea{ background:#f3eee4; }
+@media (max-width:700px){ .sh-uy{ left:14px; right:14px; } }
+@media (prefers-reduced-motion:reduce){ .sh-mn,.sh-mnk,.sh-on,.sh-uy,.sh-uyi,.sh-m.silin,.sh-f.sal textarea{ animation:none; } }
+`;
   document.head.appendChild(css);
 
   /* ---------- iskelet ---------- */
@@ -264,7 +322,7 @@ import * as CK from './cikartmalar.js';
   }
   function markSeen(id, ms) { if (!(ms > (seen[id] || INIT))) return; seen[id] = ms; try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (_) {} recount(); if (sh.classList.contains('on')) paintList(); }
   async function loadConvs() {
-    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at').or('sender_id.eq.' + uid + ',receiver_id.eq.' + uid).order('created_at', { ascending: false }).limit(200);
+    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at,edited_at').or('sender_id.eq.' + uid + ',receiver_id.eq.' + uid).order('created_at', { ascending: false }).limit(200);
     if (r.error || !r.data) return convs;
     const s = {}, out = [];
     r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = { id: o, last: m, son: [] }; out.push(s[o]); } if (s[o].son.length < 3) s[o].son.push(m); });
@@ -363,9 +421,12 @@ import * as CK from './cikartmalar.js';
     else col.appendChild(h('span', 'sh-b' + (buyukEmoji(sp.text) ? ' big' : ''), sp.text));
     if (!m._p && !m._f && !String(m.id).startsWith('p')) {
       const rb = h('button', 'sh-rb', '↩'); rb.type = 'button'; rb.setAttribute('aria-label', 'Yanıtla'); rb.addEventListener('click', e => { e.stopPropagation(); yanitla(m); });
-      col.appendChild(rb); kaydir(d, m);
+      const mb = h('button', 'sh-mb', '⋯'); mb.type = 'button'; mb.setAttribute('aria-label', 'Mesaj seçenekleri'); mb.addEventListener('click', e => { e.stopPropagation(); menu(m, d); });
+      col.append(rb, mb); kaydir(d, m);
+      d.addEventListener('contextmenu', e => { if (matchMedia('(hover:hover)').matches) { e.preventDefault(); menu(m, d); } });
     }
     const tm = h('time', 'sh-t', m._f ? 'Gönderilemedi · tekrar denemek için dokun' : hhmm(m.created_at));
+    if (m.edited_at && !m._f) tm.appendChild(h('span', 'sh-ed', '· düzenlendi'));
     if (mine && !m._p && !m._f && !String(m.id).startsWith('p')) {   // tek gri tik: iletildi · çift altın tik: görüldü
       tm.insertAdjacentHTML('beforeend', m.read_at
         ? '<svg class="sh-tk ok" viewBox="0 0 18 10" aria-hidden="true"><path d="M1.5 5.2 4.4 8 10 2"/><path d="M7.4 6.9 8.5 8 14.1 2"/></svg>'
@@ -387,7 +448,9 @@ import * as CK from './cikartmalar.js';
     const n = (t.match(/\p{Extended_Pictographic}/gu) || []).length; return n >= 1 && n <= 3;
   }
   // gönderdiğim son mesajın altında "İletildi" / "Görüldü"
-  function goruldu() {   // karşı tarafın okuduğu son mesajımın altında onun küçük fotoğrafı
+  function goruldu() {   // son mesajımın yanında "İletildi"/"Görüldü" + okuduğu son mesajın altında onun küçük fotoğrafı
+    const sonBen = msgs.filter(m => m.sender_id === uid && !m._p && !m._f && !String(m.id).startsWith('p')).slice(-1)[0];
+    if (sonBen) { const t = log.querySelector('[data-mid="' + sonBen.id + '"] .sh-t'); if (t) t.appendChild(h('span', 'sh-tl' + (sonBen.read_at ? ' ok' : ''), sonBen.read_at ? 'Görüldü' : 'İletildi')); }
     let son = null; for (let i = msgs.length - 1; i >= 0; i--) { const m = msgs[i]; if (m.sender_id === uid && m.read_at) { son = m; break; } if (m.sender_id !== uid) break; }
     if (!son) return; const el = log.querySelector('[data-mid="' + son.id + '"] > div'); if (!el) return;
     const g = h('span', 'sh-seen'); g.title = 'Görüldü · ' + hhmm(son.read_at); g.setAttribute('aria-label', g.title);
@@ -413,12 +476,13 @@ import * as CK from './cikartmalar.js';
     let lastDay = '';
     msgs.forEach((m, i) => { const dd = dayOf(m.created_at); if (dd !== lastDay) { log.appendChild(h('div', 'sh-day', dd)); lastDay = dd; } log.appendChild(msgEl(m, i && dayOf(msgs[i - 1].created_at) === dd ? msgs[i - 1] : null)); });
     goruldu();
+    if (mnMid != null) { const x = log.querySelector('[data-mid="' + mnMid + '"]'); if (x) x.classList.add('sec'); }
     if (stick || near) requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
   }
   async function loadMsgs(stick) {
     if (!peer) return; const me = tok;
     const f = 'and(sender_id.eq.' + uid + ',receiver_id.eq.' + peer + '),and(sender_id.eq.' + peer + ',receiver_id.eq.' + uid + ')';
-    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at').or(f).order('created_at', { ascending: false }).limit(100);
+    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at,edited_at').or(f).order('created_at', { ascending: false }).limit(100);
     if (me !== tok || r.error) return;
     const keep = msgs.filter(m => m._p || m._f);
     msgs = (r.data || []).slice().sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at)).concat(keep); paint(stick);
@@ -426,7 +490,7 @@ import * as CK from './cikartmalar.js';
     okundu();
   }
   async function openChat(id) {
-    yanitIptal();
+    menuKapat(); if (duzen) duzenIptal(); yanitIptal(); setTimeout(susSay, 0);
     peer = id; tok++; msgs = []; err.textContent = ''; closeCk();
     await getProfiles([id, uid]);
     const p = people[id] || {};
@@ -443,15 +507,18 @@ import * as CK from './cikartmalar.js';
   }
   async function send(body, retry) {
     body = String(body || '').trim(); if (!body || !peer) return;
+    if (!retry && duzen) return kaydet(body);
+    if (!retry && !CK.parse(body) && !izin(body)) return;
     if (!retry && yanit) { body = '[[y:' + yanit.id + ']]\n' + body; yanitIptal(); }
     body = body.slice(0, 1000);
     const to = peer, tmp = retry || { id: 'p' + (++pend), sender_id: uid, receiver_id: to, body, created_at: new Date().toISOString() };
     tmp._p = 1; tmp._f = 0; err.textContent = '';
     if (!retry) msgs.push(tmp);
     paint(true); ses('gonder');
-    const r = await supabase.from('messages').insert({ sender_id: uid, receiver_id: to, body }).select('id,sender_id,receiver_id,body,created_at,read_at').single();
+    const r = await supabase.from('messages').insert({ sender_id: uid, receiver_id: to, body }).select('id,sender_id,receiver_id,body,created_at,read_at,edited_at').single();
     if (to !== peer) return;
     const i = msgs.indexOf(tmp);
+    if (r.error && /kufur/.test(r.error.message || '')) { const i2 = msgs.indexOf(tmp); if (i2 > -1) msgs.splice(i2, 1); paint(false); ta.value = ayir(body).text; fit(); uyar(); return; }
     if (r.error || !r.data) { tmp._p = 0; tmp._f = 1; paint(false); err.textContent = 'Gönderilemedi. Arkadaş olduğunuzdan emin ol.'; return; }
     if (i > -1) { if (msgs.some(m => m.id === r.data.id)) msgs.splice(i, 1); else msgs[i] = r.data; }
     paint(true); loadConvs().then(paintList);
@@ -462,22 +529,167 @@ import * as CK from './cikartmalar.js';
   const rp = h('div', 'sh-rp'); rp.hidden = true; rp.setAttribute('role', 'status');
   sh.querySelector('.sh-f').before(rp);
   function yanitla(m) {
+    if (duzen) duzenIptal();
     yanit = m; rp.replaceChildren();
     const t = h('div'); t.append(h('b', '', 'Yanıtlanıyor: ' + nameOf(m.sender_id === uid ? people[uid] : people[m.sender_id])), h('span', '', ozet(m.body)));
     const x = h('button', 'sh-rx', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Yanıtı iptal et'); x.addEventListener('click', yanitIptal);
     rp.append(t, x); rp.hidden = false; ta.focus(); ses('tik');
   }
   function yanitIptal() { yanit = null; rp.hidden = true; rp.replaceChildren(); }
+
+  /* ---------- basılı tut menüsü: yanıtla · kopyala · düzenle · sil ---------- */
+  const IK = {
+    yanit: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    kopya: '<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>',
+    kalem: '<path d="M16.9 3.6a2.1 2.1 0 0 1 3 3L8.5 18 4 19.5 5.5 15z"/><path d="m14.5 6 3.5 3.5"/>',
+    cop: '<path d="M4 7h16"/><path d="M9.5 7V4.8c0-.4.4-.8.8-.8h3.4c.4 0 .8.4.8.8V7"/><path d="M6 7l1 12.2c.1 1 .9 1.8 1.9 1.8h6.2c1 0 1.8-.8 1.9-1.8L18 7"/><path d="M10 11v6M14 11v6"/>'
+  };
+  const ikon = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k] + '</svg>';
+  let mnAcik = null, mnMid = null;
+  function menuKapat() { mnMid = null; if (!mnAcik) return; mnAcik.forEach(x => x.remove()); log.querySelectorAll('.sh-m.sec').forEach(x => x.classList.remove('sec')); mnAcik = null; }
+  function menu(m, d) {
+    menuKapat(); closeCk();
+    d = log.querySelector('[data-mid="' + m.id + '"]') || d;   // ekran yenilendiyse güncel mesajı bul
+    const mine = m.sender_id === uid, sp = ayir(m.body), stk = !!CK.parse(sp.text);
+    const ort = h('div', 'sh-mn'), k = h('div', 'sh-mnk'); k.setAttribute('role', 'menu'); k.setAttribute('aria-label', 'Mesaj seçenekleri');
+    if (mine) {
+      const hd = h('div', 'sh-mnh');
+      hd.innerHTML = m.read_at ? '<svg class="sh-tk ok" viewBox="0 0 18 10" aria-hidden="true"><path d="M1.5 5.2 4.4 8 10 2"/><path d="M7.4 6.9 8.5 8 14.1 2"/></svg>' : '<svg class="sh-tk" viewBox="0 0 18 10" aria-hidden="true"><path d="M4 5.2 6.9 8 12.5 2"/></svg>';
+      hd.appendChild(document.createTextNode(m.read_at ? 'Görüldü · ' + hhmm(m.read_at) : 'İletildi · ' + hhmm(m.created_at)));
+      k.appendChild(hd);
+    }
+    const ekle = (cls, ik, ad, fn) => { const b = h('button', 'sh-mni' + (cls ? ' ' + cls : '')); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.innerHTML = ikon(ik); b.appendChild(h('span', '', ad));
+      b.addEventListener('click', e => { e.stopPropagation(); menuKapat(); fn(); }); k.appendChild(b); return b; };
+    ekle('', 'yanit', 'Yanıtla', () => yanitla(m));
+    if (!stk) ekle('', 'kopya', 'Kopyala', () => { try { navigator.clipboard.writeText(sp.text); } catch (_) {} bilgi('Kopyalandı'); });
+    if (mine && !stk) ekle('', 'kalem', 'Düzenle', () => duzenle(m));
+    if (mine) { k.appendChild(h('div', 'sh-mnc')); ekle('sil', 'cop', 'Sil', () => sil(m)); }
+    const t0 = performance.now(); ort.addEventListener('click', () => { if (performance.now() - t0 > 350) menuKapat(); }); ort.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+    const bb = d.querySelector('.sh-b,.sh-stk') || d;
+    const r = bb.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    // seçilen mesajın kopyası bulanık arka planın üstünde net durur
+    const kl = h('div', 'sh-mnkl'), km = h('div', 'sh-m' + (mine ? ' me' : '')), kc = h('div'); kc.appendChild(bb.cloneNode(true)); km.appendChild(kc); kl.appendChild(km);
+    kl.style.left = r.left + 'px'; kl.style.top = r.top + 'px'; kl.style.width = r.width + 'px'; kl.style.transformOrigin = mine ? 'right' : 'left';
+    if (kc.firstChild.style) { kc.firstChild.style.transformOrigin = (mine ? 'right ' : 'left ') + 'center'; kc.firstChild.style.width = r.width + 'px'; }
+    sh.append(ort, kl, k); mnAcik = [ort, kl, k]; d.classList.add('sec'); mnMid = m.id;
+    // konum: mesajın altına (yer yoksa üstüne), kendi mesajımda sağa yaslı
+    const kh = k.offsetHeight, kw = k.offsetWidth;
+    let x = mine ? r.right - kw : r.left; x = Math.max(10, Math.min(W - kw - 10, x));
+    let y = r.bottom + 8, alt = true; if (y + kh > H - 12) { y = r.top - kh - 8; alt = false; } if (y < 12) y = Math.max(12, (H - kh) / 2);
+    k.style.left = x + 'px'; k.style.top = y + 'px'; k.style.transformOrigin = (mine ? 'right ' : 'left ') + (alt ? 'top' : 'bottom');
+    ses('tik'); const ilk = k.querySelector('.sh-mni'); if (ilk && matchMedia('(hover:hover)').matches) ilk.focus();
+  }
+  function bilgi(t) { err.style.color = '#8a6d2f'; err.textContent = t; clearTimeout(bilgi.t); bilgi.t = setTimeout(() => { err.textContent = ''; err.style.color = ''; }, 1600); }
+  function haber() { const c = kanal(peer); try { if (c && c.send) c.send({ type: 'broadcast', event: 'degisti', payload: { from: uid } }); } catch (_) {} }
+
+  // silme: önce temaya uygun onay kartı
+  function onay(m) {
+    return new Promise(res => {
+      menuKapat();
+      const ort = h('div', 'sh-mn'), k = h('div', 'sh-on'); k.setAttribute('role', 'alertdialog'); k.setAttribute('aria-label', 'Mesajı sil');
+      const sp = ayir(m.body), k2 = CK.parse(sp.text);
+      k.innerHTML = '<div class="sh-oni">' + ikon('cop') + '</div><b>Mesaj silinsin mi?</b><p>Mesaj ikiniz için de sohbetten kaldırılır.</p>';
+      k.appendChild(h('q', '', k2 ? ckAd(k2) : sp.text));
+      const bb = h('div', 'sh-onb'), vz = h('button', 'vz', 'Vazgeç'), sl = h('button', 'sl'); vz.type = sl.type = 'button';
+      sl.innerHTML = ikon('cop'); sl.appendChild(h('span', '', 'Sil')); bb.append(vz, sl); k.appendChild(bb);
+      const bit = v => { ort.remove(); k.remove(); document.removeEventListener('keydown', esc, true); res(v); };
+      const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); bit(false); } };
+      ort.addEventListener('click', () => bit(false)); vz.addEventListener('click', () => bit(false)); sl.addEventListener('click', () => bit(true));
+      document.addEventListener('keydown', esc, true);
+      sh.append(ort, k); sl.focus();
+    });
+  }
+  async function sil(m) {
+    if (!(await onay(m))) return;
+    if (duzen === m) duzenIptal();
+    const el = log.querySelector('[data-mid="' + m.id + '"]');
+    if (el) { el.style.maxHeight = el.offsetHeight + 'px'; el.classList.add('silin'); await new Promise(r => setTimeout(r, 270)); }
+    const i = msgs.indexOf(m); if (i > -1) msgs.splice(i, 1); paint(false); ses('tik');
+    let r; try { r = await supabase.rpc('mesaj_sil', { p_id: m.id }); } catch (e) { r = { error: e }; }
+    if (r.error || r.data === false) { msgs.splice(Math.max(0, i), 0, m); paint(false); err.textContent = 'Mesaj silinemedi, tekrar dene.'; return; }
+    bilgi('Mesaj silindi'); haber(); loadConvs().then(paintList);
+  }
+
+  /* ---------- düzenleme ---------- */
+  let duzen = null;
+  function duzenle(m) {
+    yanitIptal(); duzen = m; rp.replaceChildren(); rp.classList.add('ed');
+    const t = h('div'), b = h('b'); b.innerHTML = ikon('kalem'); b.appendChild(document.createTextNode('Mesajı düzenliyorsun'));
+    t.append(b, h('span', '', ayir(m.body).text));
+    const x = h('button', 'sh-rx', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Düzenlemeyi iptal et'); x.addEventListener('click', duzenIptal);
+    rp.append(t, x); rp.hidden = false; sendB.textContent = 'Kaydet';
+    ta.value = ayir(m.body).text; fit(); ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (_) {}
+  }
+  function duzenIptal() { duzen = null; rp.classList.remove('ed'); rp.hidden = true; rp.replaceChildren(); sendB.textContent = 'Gönder'; ta.value = ''; fit(); }
+  async function kaydet(text) {
+    const m = duzen; if (!m) return;
+    if (!izin(text)) { ta.value = text; fit(); return; }
+    const sp = ayir(m.body), body = ((sp.ref ? '[[y:' + sp.ref + ']]\n' : '') + text).slice(0, 1000);
+    duzenIptal(); if (body === m.body) return;
+    const eski = [m.body, m.edited_at]; m.body = body; m.edited_at = new Date().toISOString(); paint(false);
+    let r; try { r = await supabase.rpc('mesaj_duzenle', { p_id: m.id, p_body: body }); } catch (e) { r = { error: e }; }
+    if (r.error) { m.body = eski[0]; m.edited_at = eski[1]; paint(false); if (/kufur/.test(r.error.message || '')) uyar(); else err.textContent = 'Mesaj düzenlenemedi.'; return; }
+    if (r.data) m.edited_at = r.data; bilgi('Mesaj düzenlendi'); haber(); loadConvs().then(paintList);
+  }
+
+  /* ---------- küfür engeli + uyarılar (sunucu da engeller) ---------- */
+  const KF1 = /(^|[^a-zçğıöşü])g+ö+t+(ü+|ler|veren)?($|[^a-zçğıöşü])/;
+  const KF2 = new RegExp('(^|[^a-z])(a+m+k+|a+q+|a+m+i+n+a+|a+m+c+[iu]+k+|o+r+o+s+p+u+|y+a+r+r+a+[gk]+|p+e+z+e+v+e+n+k+|g+o+t+v+e+r+e+n+|g+o+t+l+e+k+|k+a+h+p+e+|y+a+v+s+a+k+|s+e+r+e+f+s+i+z+|'
+    + 's+i+k+(e+y+|i+m+|t+i+r+|e+r+i+m+|i+s+|t+i+g+|i+k+|m+e+k+|e+c+e+k+)|a+n+a+n+i+ *s+i+k+|f+u+c+k+|b+i+t+c+h+|m+o+t+h+e+r+f+'
+    + ')|(^|[^a-z])(o+c+|p+i+c+|p+i+c+l+i+k+|s+h+i+t+|s+i+k+|d+a+l+y+a+r+a+k+)($|[^a-z])');
+  const KFA = 'ışğüöç013457@$!|', KFB = 'isguocoieastasil';
+  function kufurMu(t) {
+    const l = String(t || '').toLocaleLowerCase('tr'); if (KF1.test(l)) return true;
+    let n = ''; for (const c of l) { const i = KFA.indexOf(c); n += i > -1 ? KFB[i] : c; }
+    return KF2.test(n.replace(/[._*\-]+/g, ''));
+  }
+  const KF_K = 'lefKufur:' + uid;
+  const kfOku = () => { try { const o = JSON.parse(localStorage.getItem(KF_K) || '{}'); if (Date.now() - (o.t || 0) > 864e5) return { n: 0, sus: 0, t: 0 }; return o; } catch (_) { return { n: 0, sus: 0, t: 0 }; } };
+  const kfYaz = o => { try { localStorage.setItem(KF_K, JSON.stringify(o)); } catch (_) {} };
+  let uyEl = null, susT = 0;
+  function uyariGoster(baslik, yazi, n, kalici) {
+    if (uyEl) uyEl.remove();
+    uyEl = h('div', 'sh-uy'); uyEl.setAttribute('role', 'alert');
+    const ic = h('span', 'sh-uyi', '!'), t = h('div'); t.append(h('b', '', baslik), h('span', '', yazi));
+    if (n) { const d = h('div', 'sh-uyd'); for (let i = 1; i <= 3; i++) d.appendChild(h('i', i <= n ? 'on' : '')); t.appendChild(d); }
+    uyEl.append(ic, t); sh.querySelector('.sh-r').appendChild(uyEl);
+    const el = uyEl; clearTimeout(uyariGoster.t);
+    if (!kalici) uyariGoster.t = setTimeout(() => { el.classList.add('git'); setTimeout(() => el.remove(), 260); if (uyEl === el) uyEl = null; }, 4200);
+    el.addEventListener('click', () => { el.remove(); if (uyEl === el) uyEl = null; });
+  }
+  function sallaKutu() { const f = sh.querySelector('.sh-f'); f.classList.remove('sal'); void f.offsetWidth; f.classList.add('sal'); if (navigator.vibrate) try { navigator.vibrate([30, 40, 30]); } catch (_) {} }
+  function susSay() {
+    const o = kfOku(), kal = Math.ceil(((o.sus || 0) - Date.now()) / 1000), f = sh.querySelector('.sh-f');
+    clearTimeout(susT);
+    if (kal <= 0) { f.classList.remove('sus'); if (uyEl && uyEl.dataset.sus) { uyEl.remove(); uyEl = null; } return; }
+    f.classList.add('sus');
+    uyariGoster('Geçici olarak susturuldun', 'Küfür nedeniyle ' + Math.floor(kal / 60) + ':' + String(kal % 60).padStart(2, '0') + ' sonra tekrar yazabilirsin.', 3, true); uyEl.dataset.sus = '1';
+    susT = setTimeout(susSay, 1000);
+  }
+  function uyar() {
+    const o = kfOku(); o.n = (o.n || 0) + 1; o.t = Date.now();
+    sallaKutu(); ses('tik');
+    if (o.n >= 3) { o.sus = Date.now() + 60e3 * Math.min(10, o.n - 2); kfYaz(o); susSay(); return; }
+    kfYaz(o);
+    if (o.n === 1) uyariGoster('Bu mesaj gönderilemez', 'Küfür ve hakaret içeren mesajlara izin vermiyoruz. Lütfen kibar ol 🙏', 1);
+    else uyariGoster('Son uyarı!', 'Bir daha küfür edersen bir süre mesaj gönderemeyeceksin.', 2);
+  }
+  // gönderilebilir mi? (susturma + küfür)
+  function izin(text) {
+    const o = kfOku(); if ((o.sus || 0) > Date.now()) { ta.value = ayir(text).text; fit(); sallaKutu(); susSay(); return false; }
+    if (kufurMu(text)) { ta.value = ayir(text).text; fit(); uyar(); return false; }
+    return true;
+  }
   function git(id) { const el = log.querySelector('[data-mid="' + id + '"]'); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('sh-hl'); void el.offsetWidth; el.classList.add('sh-hl'); } }
   // telefonda: mesajı sağa kaydır ya da basılı tut -> yanıtla
   function kaydir(d, m) {
-    let x0 = 0, y0 = 0, dx = 0, on = false, uzun = 0;
-    d.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; on = true; uzun = setTimeout(() => { if (on && Math.abs(dx) < 8) { on = false; d.style.transform = ''; if (navigator.vibrate) try { navigator.vibrate(15); } catch (_) {} yanitla(m); } }, 450); }, { passive: true });
+    let x0 = 0, y0 = 0, dx = 0, on = false, uzun = 0, acti = false;
+    d.addEventListener('touchstart', e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; on = true; acti = false; uzun = setTimeout(() => { if (on && Math.abs(dx) < 8) { on = false; d.style.transform = ''; if (navigator.vibrate) try { navigator.vibrate(15); } catch (_) {} acti = true; menu(m, d); } }, 450); }, { passive: true });
     d.addEventListener('touchmove', e => { if (!on) return; const t = e.touches[0]; dx = t.clientX - x0; const dy = t.clientY - y0;
       if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { on = false; clearTimeout(uzun); d.style.transform = ''; return; }
       if (Math.abs(dx) > 8) clearTimeout(uzun);
       if (dx > 0) d.style.transform = 'translateX(' + Math.min(dx, 70) * .8 + 'px)'; }, { passive: true });
-    const bit = () => { clearTimeout(uzun); if (!on) return; on = false; d.style.transition = 'transform .2s'; d.style.transform = ''; setTimeout(() => { d.style.transition = ''; }, 220); if (dx > 55) yanitla(m); };
+    const bit = e => { clearTimeout(uzun); if (acti) { acti = false; if (e && e.cancelable) e.preventDefault(); } if (!on) return; on = false; d.style.transition = 'transform .2s'; d.style.transform = ''; setTimeout(() => { d.style.transition = ''; }, 220); if (dx > 55) yanitla(m); };
     d.addEventListener('touchend', bit); d.addEventListener('touchcancel', bit);
   }
 
@@ -501,7 +713,7 @@ import * as CK from './cikartmalar.js';
     msgs.forEach(m => { if (m.sender_id === uid && !m.read_at && !m._p && !m._f) { m.read_at = t || new Date().toISOString(); deg = true; } });
     if (deg) paint(false);
   }
-  try { const ben = supabase.channel('yaz-' + uid); if (ben.on) { ben.on('broadcast', { event: 'yaziyor' }, p => { if (p && p.payload) yaziyorGoster(p.payload.from); }); ben.on('broadcast', { event: 'goruldu' }, p => { if (p && p.payload) gorulduGeldi(p.payload.from, p.payload.t); }); } ben.subscribe(); } catch (_) {}
+  try { const ben = supabase.channel('yaz-' + uid); if (ben.on) { ben.on('broadcast', { event: 'yaziyor' }, p => { if (p && p.payload) yaziyorGoster(p.payload.from); }); ben.on('broadcast', { event: 'goruldu' }, p => { if (p && p.payload) gorulduGeldi(p.payload.from, p.payload.t); }); ben.on('broadcast', { event: 'degisti' }, p => { if (p && p.payload) { if (peer === p.payload.from && sh.classList.contains('on')) loadMsgs(false); loadConvs().then(paintList); } }); } ben.subscribe(); } catch (_) {}
   window.__lefGoruldu = gorulduGeldi;   // test için
   window.__lefYaziyor = yaziyorGoster;   // test için
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); const v = ta.value; ta.value = ''; fit(); send(v); } });
@@ -562,11 +774,11 @@ import * as CK from './cikartmalar.js';
     else if (matchMedia('(min-width:701px)').matches && convs.length) openChat(convs[0].id);   // geniş ekranda en son sohbet açık gelsin
     (sh.querySelector('.sh-row') || sh.querySelector('.sh-x')).focus({ preventScroll: true });
   }
-  function close() { sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; closeCk(); peer = null; tok++; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (_) {} }
+  function close() { menuKapat(); if (duzen) duzenIptal(); sh.classList.remove('on'); sh.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; closeCk(); peer = null; tok++; if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (_) {} }
   sh.querySelectorAll('.sh-x').forEach(b => b.addEventListener('click', close));
   $('.sh-back').addEventListener('click', () => { box.classList.remove('chat'); peer = null; tok++; closeCk(); paintList(); });
   sh.addEventListener('click', e => { if (e.target === sh) close(); if (ck.classList.contains('on') && !e.target.closest('.sh-ck,.sh-ib')) closeCk(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sh.classList.contains('on')) { const f2 = sh.querySelector('.sh-fd.on'); if (f2) f2.classList.remove('on'); else if (ck.classList.contains('on')) closeCk(); else close(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sh.classList.contains('on')) { if (mnAcik) { menuKapat(); return; } if (duzen) { duzenIptal(); return; } const f2 = sh.querySelector('.sh-fd.on'); if (f2) f2.classList.remove('on'); else if (ck.classList.contains('on')) closeCk(); else close(); } });
   window.addEventListener('lef-open-inbox', () => open(null));
   window.addEventListener('lef-open-chat', e => open(e.detail && e.detail.id));
   window.__lefChat = { open };
@@ -647,7 +859,7 @@ import * as CK from './cikartmalar.js';
   async function poll() {
     if (document.hidden) return;
     if (peer && sh.classList.contains('on')) { const son = msgs.filter(m => !m._p && !m._f).slice(-1)[0]; if (son && son.sender_id === uid && !son.read_at) loadMsgs(false); }
-    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at').eq('receiver_id', uid).order('created_at', { ascending: false }).limit(10);
+    const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at,edited_at').eq('receiver_id', uid).order('created_at', { ascending: false }).limit(10);
     if (r.error || !r.data) return;
     if (!seeded) { r.data.forEach(m => { known[m.id] = 1; }); seeded = true; return; }
     const fresh = r.data.filter(m => !known[m.id]).reverse();
