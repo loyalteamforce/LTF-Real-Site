@@ -300,6 +300,7 @@ import { supabase } from './config.js';
     var P = window.__lefProfile; if (!P) return;
     btn.hidden = !P.mine;
     var same = curId === P.id; curId = P.id;
+    if (!same && !Object.prototype.hasOwnProperty.call(memo, P.id)) apply(null);   // önceki profilin efekti kalmasın
     var fx = await load(P.id);
     if (curId !== P.id) return;
     if (same && cur && cur.id === fx && raf) return;             // aynı profil yeniden çizildi: efekti baştan başlatma
@@ -358,6 +359,7 @@ import { supabase } from './config.js';
   });
 
   window.addEventListener('lef-profile', onProfile);
+  window.addEventListener('lef-profile-temizle', function () { curId = null; apply(null); });
   resize();
   onProfile();                                                     // fx.js, profil çizildikten sonra yüklendiyse
 })();

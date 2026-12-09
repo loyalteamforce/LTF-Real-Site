@@ -1216,6 +1216,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
   window.addEventListener('lef-open-profile', async e => {
     try {
       $('v-profil').classList.add('pf-loading');
+      window.dispatchEvent(new Event('lef-profile-temizle'));   // önceki profilin tema/çerçeve/efekt/rozeti yeni profilde görünmesin
       const p = await fetchProfile(e.detail && e.detail.id); if(!p){ $('v-profil').classList.remove('pf-loading'); return; }
       d = p; msg(''); render();
       if(location.hash !== '#profil') location.hash = '#profil';

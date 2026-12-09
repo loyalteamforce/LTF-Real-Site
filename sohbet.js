@@ -577,6 +577,10 @@ import * as CK from './cikartmalar.js';
   const known = {}; let seeded = false, toast = null, toastT = 0;
   function showToast(m) {
     const p = people[m.sender_id] || {};
+    if (window.__lefBildirim) {   // ortak bildirim kartı (bildirim.js): yukarı kaydırınca silinir
+      window.__lefBildirim.goster({ etiket: 'Yeni mesaj', baslik: nameOf(p), metin: ozet(m.body), ikon: av(p), rozet: '✉', renk: '#d4af37', anahtar: 'msg-' + m.sender_id, sessiz: true, tikla: () => open(m.sender_id) });
+      return;
+    }
     if (!toast) {
       toast = h('div', 'sh-toast'); toast.setAttribute('role', 'status'); document.body.appendChild(toast);
       // yukarı kaydırınca kapanır (parmağı takip eder); kısa dokunuş sohbeti açar

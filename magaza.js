@@ -237,8 +237,11 @@ import { supabase } from './config.js';
     catch (e) { rozetCache[id] = null; }
     return rozetCache[id];
   }
+  function rozetSil() { var n = document.getElementById('pfNick'); if (n && n.parentNode) n.parentNode.querySelectorAll('.mg-tick').forEach(function (x) { x.remove(); }); }
+  window.addEventListener('lef-profile-temizle', rozetSil);
   async function paintRozet() {
     var P = window.__lefProfile, n = document.getElementById('pfNick'); if (!P || !n) return;
+    if (!Object.prototype.hasOwnProperty.call(rozetCache, P.id)) rozetSil();
     var k = preview !== undefined && P.mine ? preview : await rozetOf(P.id);
     if (window.__lefProfile !== P) return;
     n.parentNode.querySelectorAll('.mg-tick').forEach(function (x) { x.remove(); });

@@ -382,6 +382,7 @@ import { supabase, FUNCTIONS_URL } from './config.js';
     if (!document.hidden) loadRels().then(paintAll);
   });
   setInterval(function () { if (!document.hidden) loadRels().then(paintAll); }, 60000);
+  window.addEventListener('lef-rels-yenile', function () { loadRels().then(paintAll); });   // bildirim.js: istek kabul edildi / yeni istek
 
   await loadRels();
   if (!sheetOpen) paintActs();

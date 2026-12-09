@@ -57,6 +57,8 @@ import('./kart-resim.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
 // Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
 import('./sohbet.js').catch(() => {});
+// Bildirimler: üstten gelen kartlar (arkadaşlık isteği, kabul, puan, mesaj); yukarı kaydırınca silinir.
+import('./bildirim.js').catch(() => {});
 // Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
 import('./egitim.js').catch(() => {});
 // Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.
