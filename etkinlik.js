@@ -38,7 +38,10 @@ css.textContent = `
 .et-al.hazir{ animation:etAl 1.6s ease-in-out infinite; }
 @keyframes etAl{ 50%{ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 26px rgba(255,210,110,.95); } }
 .et-al:disabled{ cursor:default; color:#c8d2e4; background:rgba(255,255,255,.12); box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); animation:none; }
-.et-al:focus-visible,.et-gt:focus-visible,.et-tl:focus-visible,.et-geri:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.et-al.alindi:disabled{ color:#5b6475; background:#f2f4f8; box-shadow:0 4px 14px -6px rgba(0,0,0,.6); }
+.et-inc{ align-self:flex-end; margin:-6px 6px 0 0; display:flex; align-items:center; gap:6px; border:0; background:transparent; color:#e6eefb; font:inherit; font-size:12px; cursor:pointer; }
+.et-inc i{ width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:#fff; color:#162032; font-style:normal; font-size:11px; }
+.et-al:focus-visible,.et-inc:focus-visible,.et-gt:focus-visible,.et-tl:focus-visible,.et-geri:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
 .et-sag{ display:flex; flex-direction:column; border-radius:4px; background:rgba(8,16,28,.62); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); }
 .et-sat{ display:flex; align-items:center; gap:12px; padding:16px 18px; border-bottom:1px solid rgba(255,255,255,.08); }
 .et-sat p{ flex:1; margin:0; font-size:14px; line-height:1.4; } .et-sat p small{ display:block; margin-top:3px; font-size:12px; color:#ff8f8f; }
@@ -96,7 +99,7 @@ function ciz() {
   if (!acik || !GV() || !G()) return;
   const S = GV().durum(), list = GV().GOREV.sinirli, bitenler = list.filter(g => g.n(S) >= g.h).length, hepsi = bitenler === list.length;
   const al = acik.querySelector('.et-al');
-  if (alindiMi) { al.disabled = true; al.className = 'et-al'; al.textContent = 'Alındı'; }
+  if (alindiMi) { al.disabled = true; al.className = 'et-al alindi'; al.textContent = 'Alındı'; }
   else if (!hepsi) { al.disabled = true; al.className = 'et-al'; al.textContent = `Görevleri tamamla (${bitenler}/${list.length})`; }
   else { al.disabled = false; al.className = 'et-al hazir'; al.innerHTML = '<span aria-hidden="true">✦</span> Al'; }
   acik.querySelector('.et-ok').classList.toggle('on', !!alindiMi);
@@ -124,7 +127,7 @@ async function open() {
     <div class="et-ust"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#f6d98a"/><path d="M13 4v18M5 9l16 8M5 17l16-8" stroke="#f6d98a" stroke-width="1.5"/></svg>
       <div><b>${ETK.ad}</b><small class="et-kl">${kalan()}</small></div>
       <button type="button" class="et-geri" aria-label="Geri"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button></div>
-    <div class="et-ic"><div class="et-sol"><div class="et-kw"></div><button type="button" class="et-al" disabled>…</button></div>
+    <div class="et-ic"><div class="et-sol"><div class="et-kw"></div><button type="button" class="et-inc">Kartı incele <i aria-hidden="true">⌕</i></button><button type="button" class="et-al" disabled>…</button></div>
       <div class="et-sag">
         <div class="et-sat"><p></p><span class="et-ok" aria-hidden="true">✓</span></div>
         <div class="et-sat"><p>Etkinlik kartını güçlendirerek yeteneklerini aç</p><button type="button" class="et-gt et-guc">▶ Git</button></div>
@@ -136,6 +139,7 @@ async function open() {
   e.querySelector('.et-geri').addEventListener('click', kapat);
   e.querySelector('.et-guc').addEventListener('click', async () => { kapat(); try { const s = await supabase.auth.getSession(); const u = s.data.session && s.data.session.user.id; if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } catch (_) {} });
   e.querySelector('.et-al').addEventListener('click', al);
+  e.querySelector('.et-inc').addEventListener('click', () => e.querySelector('.et-guc').click());
   addEventListener('keydown', tus); ses('ac');
   await veriler(); if (acik !== e) return;
   const k = kartV || { id: ETK.kart, ad: 'Nefertari', rol: "II. Ramses'in kraliçesi", hikaye: 'Ay Işığında Söz', nadirlik: 4, donem: 'Eski Mısır · MÖ 13. yy' };

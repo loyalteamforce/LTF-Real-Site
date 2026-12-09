@@ -19,11 +19,15 @@ const css = document.createElement('style');
 css.textContent = `
 .od{ position:fixed; inset:0; z-index:95; background:#1d0f38; overflow:hidden; color:#fff; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .od canvas{ position:absolute; inset:0; width:100%; height:100%; }
-.od-kw{ position:absolute; left:50%; top:44%; width:min(42vw,210px); perspective:900px; transform:translate(-50%,-50%); }
-.od-k{ position:relative; transform-style:preserve-3d; animation:odGel 1s cubic-bezier(.15,.85,.25,1) both; }
-.od.yuz .od-k{ animation:odGel 1s cubic-bezier(.15,.85,.25,1) both, odSuz 3.2s ease-in-out 1.6s infinite; }
-@keyframes odGel{ 0%{ transform:translateY(40px) scale(.2) rotateY(-540deg); opacity:0; filter:brightness(4); } 60%{ opacity:1; filter:brightness(2); } 100%{ transform:none; filter:none; } }
-@keyframes odSuz{ 50%{ transform:translateY(-8px) rotateY(6deg); } }
+.od-kw{ position:absolute; left:50%; top:44%; width:min(42vw,210px); perspective:1100px; transform:translate(-50%,-50%); }
+/* kart kameranın dibinden gelir: dev boyuttan küçülerek ortaya oturur, hafif eğik durur */
+.od-k{ position:relative; transform-style:preserve-3d; transform:rotateY(-16deg) rotateZ(-3deg); animation:odGel .75s cubic-bezier(.2,.8,.2,1) both; }
+.od.yuz .od-k{ animation:odGel .75s cubic-bezier(.2,.8,.2,1) both, odSuz 4s ease-in-out 1.6s infinite; }
+@keyframes odGel{ 0%{ transform:translate(18%,-8%) scale(3.4) rotateY(-30deg) rotateZ(-10deg); filter:brightness(1.6) blur(1px); } 100%{ transform:rotateY(-16deg) rotateZ(-3deg); filter:none; } }
+@keyframes odSuz{ 50%{ transform:translateY(-7px) rotateY(-12deg) rotateZ(-2deg); } }
+/* kartın arkasındaki cam levha */
+.od-k::before{ content:""; position:absolute; inset:0; border-radius:6px; transform:translate(9%,6%) translateZ(-30px); background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(255,255,255,.12));
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); }
 .od-k > *{ width:100%; }
 .od-k::after{ content:""; position:absolute; inset:-2px; border-radius:6px; pointer-events:none; box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 26px rgba(200,150,255,.75),0 0 60px rgba(160,90,255,.45); }
 /* puan kartı (sitenin kendi tasarımı) */
@@ -36,10 +40,12 @@ css.textContent = `
 .od-pk small{ position:absolute; left:0; right:0; top:77%; text-align:center; font-size:12px; letter-spacing:.3em; color:#e3d4ff; }
 .od-pk i{ position:absolute; left:0; right:0; bottom:9px; text-align:center; font-style:normal; font-size:11px; color:#f6dc8c; letter-spacing:.15em; }
 /* soldaki isim etiketi */
-.od-et{ position:absolute; left:max(14px,calc(50% - min(42vw,210px)/2 - 210px)); top:44%; display:flex; align-items:center; gap:10px; opacity:0; transform:translateX(-16px); transition:opacity .4s,transform .4s; pointer-events:none; }
-.od.et .od-et{ opacity:1; transform:none; }
+.od-et{ position:absolute; left:max(14px,calc(50% - min(42vw,210px)/2 - 230px)); top:44%; display:flex; align-items:center; gap:10px; padding:8px 40px 8px 10px; opacity:0; transform:translate(-16px,-50%); transition:opacity .45s,transform .45s; pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 70%,transparent); }
+.od.et .od-et{ opacity:1; transform:translate(0,-50%); }
 .od-et svg{ flex:none; width:34px; height:34px; }
-.od-et span{ display:inline-block; padding:1px 8px; background:rgba(255,255,255,.9); color:#2a1a44; font-size:10px; font-weight:700; letter-spacing:.1em; }
+.od-et span{ display:inline-flex; align-items:center; gap:6px; padding:1px 6px; background:rgba(255,255,255,.92); color:#2a1a44; font-size:10px; font-weight:700; letter-spacing:.1em; }
+.od-et span::after{ content:""; width:26px; height:1px; background:#2a1a44; opacity:.5; }
 .od-et b{ display:block; margin-top:4px; font-size:16px; font-weight:600; text-shadow:0 1px 6px rgba(0,0,0,.6); }
 .od-et em{ display:block; font-style:normal; font-size:12px; color:#f3d98a; letter-spacing:.1em; }
 .od-dk{ position:absolute; left:0; right:0; bottom:calc(26px + env(safe-area-inset-bottom,0px)); text-align:center; font-size:12px; letter-spacing:.15em; color:rgba(255,255,255,.55); opacity:0; transition:opacity .5s; pointer-events:none; }
@@ -63,7 +69,7 @@ css.textContent = `
 .od-es p{ margin:44px 0 0; font-size:12px; letter-spacing:.15em; color:rgba(255,255,255,.5); }
 .od-hx .kc-card .kc-tx,.od-hx .kc-card .kc-tg,.od-hx .kc-card .kc-new{ display:none; }
 .od-hx .od-pk b{ font-size:18px; top:56%; } .od-hx .od-pk small,.od-hx .od-pk i{ display:none; } .od-hx .od-pk img{ width:70%; top:32%; } .od-hx .od-pk::before{ inset:3px; }
-@media (max-width:600px){ .od-kw{ left:63%; width:40vw; } .od-et{ left:14px; max-width:calc(43vw - 14px); } .od-et svg{ width:26px; height:26px; } .od-et b{ font-size:14px; } }
+@media (max-width:600px){ .od-kw{ left:66%; width:38vw; } .od-et{ left:0; max-width:calc(47vw - 4px); padding-right:24px; } .od-et svg{ width:26px; height:26px; } .od-et b{ font-size:14px; } }
 @media (prefers-reduced-motion:reduce){ .od-k,.od.yuz .od-k,.od-pk::after,.od-hx,.od-hx i,.od-es{ animation:none; } }
 `;
 document.head.appendChild(css);
@@ -95,51 +101,60 @@ function oynat(o) {
     const cv = d.querySelector('canvas'), x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2); let W = 0, H = 0;
     const boyut = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
     boyut(); addEventListener('resize', boyut);
-    const huzme = Array.from({ length: 34 }, () => ({ a: R() * TAU, w: .02 + R() * .07, l: .6 + R() * .6, p: R() * TAU }));
+    const huzme = Array.from({ length: 46 }, () => ({ a: R() * TAU, w: .008 + R() * .045, l: .6 + R() * .6, p: R() * TAU }));
     const toz = Array.from({ length: 70 }, () => ({ x: R(), y: R(), v: .01 + R() * .03, r: .5 + R() * 1.5, p: R() * TAU }));
     let t0 = 0, raf = 0, asama = 1;
     ses('odul');
-    setTimeout(() => { if (asama === 1) { d.classList.add('et', 'yuz'); ses('halka'); } }, reduce ? 0 : 1000);
+    setTimeout(() => { if (asama === 1) ses('halka'); }, reduce ? 0 : 550);
+    setTimeout(() => { if (asama === 1) d.classList.add('et', 'yuz'); }, reduce ? 0 : 1150);
 
     function kare(ts) {
       raf = requestAnimationFrame(kare); if (!t0) t0 = ts; const t = (ts - t0) / 1000;
       const kw = d.querySelector('.od-kw'), r = kw.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const mor = 1 - Math.min(1, Math.max(0, (t - 1.9) / .9));     // mor patlama → karanlık sahne
-      // zemin rengi: mor ile gece mavisi arası
-      const bg = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .8);
-      bg.addColorStop(0, `rgb(${Math.round(150 * mor + 30)},${Math.round(70 * mor + 26)},${Math.round(220 * mor + 48)})`);
-      bg.addColorStop(.5, `rgb(${Math.round(70 * mor + 14)},${Math.round(25 * mor + 14)},${Math.round(140 * mor + 28)})`);
-      bg.addColorStop(1, `rgb(${Math.round(25 * mor + 6)},${Math.round(8 * mor + 6)},${Math.round(60 * mor + 14)})`);
+      const cl = v => Math.min(1, Math.max(0, v));
+      const gir = cl((t - .25) / .25);                 // mor patlamanın gelişi (kart yaklaşırken önce karanlık)
+      const mor = gir * (1 - cl((t - 1.45) / .9));      // sonra yukarıdan aşağı karanlığa döner
+      // gece zemini
+      const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#07070f'); bg.addColorStop(.6, '#0d0b1e'); bg.addColorStop(1, '#1b1238');
       x.fillStyle = bg; x.fillRect(0, 0, W, H);
-      x.save(); x.globalCompositeOperation = 'lighter';
-      // merkezden patlayan hüzmeler
-      const pat = Math.min(1, t / .45);
+      // mor patlama katmanı (merkezden), sönerken alttan son kalır
       if (mor > 0) {
-        x.save(); x.translate(cx, cy); x.rotate(t * .12);
-        for (const h of huzme) { const L = Math.max(W, H) * h.l * pat, a = h.a; x.beginPath(); x.moveTo(0, 0);
+        const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .75);
+        g.addColorStop(0, `rgba(235,150,255,${mor})`); g.addColorStop(.35, `rgba(150,60,230,${mor})`); g.addColorStop(1, `rgba(60,20,120,${mor})`);
+        x.fillStyle = g; x.fillRect(0, 0, W, H);
+        if (t > 1.45) { const ust = x.createLinearGradient(0, 0, 0, H); ust.addColorStop(0, `rgba(7,7,15,${1 - mor})`); ust.addColorStop(.7, `rgba(13,11,30,${(1 - mor) * .6})`); ust.addColorStop(1, 'rgba(13,11,30,0)'); x.fillStyle = ust; x.fillRect(0, 0, W, H); }
+      }
+      x.save(); x.globalCompositeOperation = 'lighter';
+      // merkezden kenarlara hız çizgileri / hüzmeler (tünel gibi)
+      if (mor > 0) {
+        x.save(); x.translate(cx, cy); x.rotate(t * .08);
+        for (const h of huzme) { const L = Math.max(W, H) * 1.1, a = h.a; x.beginPath(); x.moveTo(0, 0);
           x.arc(0, 0, L, a - h.w, a + h.w); x.closePath();
-          const g = x.createRadialGradient(0, 0, 0, 0, 0, L); g.addColorStop(0, `rgba(255,240,255,${.55 * mor})`); g.addColorStop(.4, `rgba(200,140,255,${(.25 + .15 * Math.sin(t * 6 + h.p)) * mor})`); g.addColorStop(1, 'rgba(150,80,255,0)');
+          const g = x.createRadialGradient(0, 0, 0, 0, 0, L); g.addColorStop(0, `rgba(255,235,255,${.6 * mor})`); g.addColorStop(.25, `rgba(255,190,255,${(.28 + .18 * Math.sin(t * 7 + h.p)) * mor})`); g.addColorStop(1, 'rgba(170,80,255,0)');
           x.fillStyle = g; x.fill(); }
         x.restore();
-        // patlama anındaki beyaz parlama
-        if (t < .8) { const f = 1 - t / .8; const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .6); g.addColorStop(0, `rgba(255,255,255,${f})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+        if (t > .25 && t < .9) { const f = 1 - (t - .25) / .65; const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .5); g.addColorStop(0, `rgba(255,255,255,${f * .9})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
       }
-      // halka: noktalı büyük çember, saat yönünde çizilir
-      const hk = Math.min(1, Math.max(0, (t - 1) / .8)), R1 = Math.min(W, H) * .42;
-      if (hk > 0) {
-        x.save(); x.translate(cx, cy); x.rotate(-Math.PI / 2 + t * .05);
-        x.strokeStyle = `rgba(235,215,255,${.85 * (.4 + .6 * mor)})`; x.lineWidth = 2; x.shadowColor = '#d6b0ff'; x.shadowBlur = 14;
+      // halka: hızla çizilir, sonra büyüyerek ekranın dışına taşar ve söner
+      const hk = cl((t - .55) / .35), buy = cl((t - 1.1) / 1), R1 = Math.min(W, H) * .5 * (1 + buy * buy * 1.2), ha = 1 - buy;
+      if (hk > 0 && ha > 0) {
+        x.save(); x.translate(cx, cy); x.rotate(-Math.PI / 2 + t * .1); x.globalAlpha = ha;
+        x.strokeStyle = 'rgba(250,235,255,.95)'; x.lineWidth = 2.5; x.shadowColor = '#f0c8ff'; x.shadowBlur = 16;
         x.beginPath(); x.arc(0, 0, R1, 0, TAU * hk); x.stroke();
-        x.lineWidth = 1; x.globalAlpha = .5; x.beginPath(); x.arc(0, 0, R1 * 1.06, 0, TAU * hk); x.stroke(); x.globalAlpha = 1;
-        for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; if (a > TAU * hk) break; x.fillStyle = '#fff'; x.beginPath(); x.arc(Math.cos(a) * R1, Math.sin(a) * R1, 4.5, 0, TAU); x.fill();
-          x.strokeStyle = 'rgba(255,255,255,.6)'; x.beginPath(); x.arc(Math.cos(a) * R1, Math.sin(a) * R1, 8, 0, TAU); x.stroke(); }
+        x.setLineDash([3, 9]); x.lineWidth = 1.2; x.beginPath(); x.arc(0, 0, R1 * .9, 0, TAU * hk); x.stroke(); x.setLineDash([]);
+        x.lineWidth = 1; x.beginPath(); x.arc(0, 0, R1 * 1.04, TAU * .1, TAU * hk * .8); x.stroke();
+        for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + .3; if (a > TAU * hk) break; const px = Math.cos(a) * R1, py = Math.sin(a) * R1;
+          x.fillStyle = '#1a0d33'; x.beginPath(); x.arc(px, py, 7, 0, TAU); x.fill(); x.lineWidth = 2; x.beginPath(); x.arc(px, py, 7, 0, TAU); x.stroke();
+          x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, 2.5, 0, TAU); x.fill(); }
         x.restore();
       }
-      // parlayan zemin (ışık söndükten sonra)
-      const zm = Math.min(1, Math.max(0, (t - 1.8) / .8));
-      if (zm > 0) { const zy = H * .74; const g = x.createLinearGradient(0, zy - 60, 0, H); g.addColorStop(0, 'rgba(180,150,255,0)'); g.addColorStop(.35, `rgba(200,180,255,${.35 * zm})`); g.addColorStop(.5, `rgba(240,235,255,${.55 * zm})`); g.addColorStop(1, `rgba(120,90,200,${.25 * zm})`);
-        x.fillStyle = g; x.fillRect(0, zy - 60, W, H - zy + 60);
-        for (let i = 0; i < 9; i++) { const sx = (i + .5) / 9 * W + Math.sin(t + i) * 10; const g2 = x.createLinearGradient(0, zy - 140, 0, zy + 40); g2.addColorStop(0, 'rgba(160,140,255,0)'); g2.addColorStop(1, `rgba(170,150,255,${.12 * zm})`); x.fillStyle = g2; x.fillRect(sx - 6, zy - 140, 12, 180); } }
+      // parlayan zemin: beyaz ufuk çizgisi, mor ışıma, solda ışık sütunları
+      const zm = cl((t - 1.3) / .9);
+      if (zm > 0) { const zy = H * .84;
+        let g = x.createLinearGradient(0, zy - H * .25, 0, H); g.addColorStop(0, 'rgba(140,90,255,0)'); g.addColorStop(.55, `rgba(170,130,255,${.4 * zm})`); g.addColorStop(.72, `rgba(250,245,255,${.85 * zm})`); g.addColorStop(1, `rgba(210,200,255,${.55 * zm})`);
+        x.fillStyle = g; x.fillRect(0, zy - H * .25, W, H);
+        for (let i = 0; i < 6; i++) { const sx = W * (.03 + i * .07) + Math.sin(t * .8 + i) * 4, sw = 6 + (i % 3) * 8, sh = H * (.25 + (i % 2) * .15);
+          g = x.createLinearGradient(0, zy - sh, 0, zy); g.addColorStop(0, 'rgba(180,150,255,0)'); g.addColorStop(1, `rgba(200,180,255,${(.28 - i * .03) * zm})`); x.fillStyle = g; x.fillRect(sx, zy - sh, sw, sh); } }
       // parıltı tozu
       for (const p of toz) { p.y -= p.v / 60; if (p.y < 0) { p.y = 1; p.x = R(); } x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + p.p)); x.fillStyle = '#f2e6ff'; x.beginPath(); x.arc(p.x * W, p.y * H, p.r, 0, TAU); x.fill(); }
       x.restore(); x.globalAlpha = 1;
