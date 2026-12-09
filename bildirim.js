@@ -87,6 +87,7 @@ function sayac(k) {
 
 function goster(o) {
   o = o || {};
+  try { const a = JSON.parse(localStorage.getItem('lefAyar') || '{}'); if (a && a.bildirim === false) return; } catch (_) {}   // Ayarlar > Üstten bildirimler
   // aynı anahtarlı bildirim varsa güncelle (ör. aynı kişiden peş peşe mesaj)
   if (o.anahtar) { const v = kartlar.find(k => k.anahtar === o.anahtar); if (v) { v.n++; kapat(v); o._n = v.n; } }
   const el = document.createElement('div'); el.className = 'bl'; el.setAttribute('role', 'status');

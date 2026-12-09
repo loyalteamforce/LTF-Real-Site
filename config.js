@@ -63,6 +63,8 @@ import('./bildirim.js').catch(() => {});
 import('./profil-duzen.js').catch(() => {});
 // Otomatik güncelleme: site yeniden yayınlanınca herkeste kendiliğinden en yeni sürüm açılır.
 import('./guncelle.js').catch(() => {});
+// Ayarlar: bölümler + yeni tercihler (bildirim, sohbet gizliliği, titreşim, animasyon, güncelleme).
+import('./ayarlar.js').catch(() => {});
 // Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
 import('./egitim.js').catch(() => {});
 // Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.
