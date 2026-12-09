@@ -189,9 +189,12 @@ import * as CK from './cikartmalar.js';
 .sh-ckg.emo button:hover{ background:rgba(212,175,55,.14); transform:scale(1.15); }
 .sh-emt{ grid-column:1/-1; margin:6px 4px 2px; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#d4af37; }
 .sh-b.big{ padding:0 2px; background:none !important; box-shadow:none !important; font-size:46px; line-height:1.15; }
-.sh-seen{ display:block; margin:2px 10px 0; font-size:11px; font-weight:600; color:#a49a86; animation:shM .3s ease both; }
-.sh-seen.ok{ color:#a07c28; }
-.sh-seen i{ font-style:normal; letter-spacing:-3px; margin-right:5px; }
+.sh-t{ display:flex; align-items:center; gap:4px; } .sh-m.me .sh-t{ justify-content:flex-end; }
+.sh-tk{ flex:none; width:17px; height:10px; fill:none; stroke:#b3a993; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:stroke .3s; }
+.sh-tk.ok{ stroke:#c49a2c; }
+.sh-seen{ display:flex; justify-content:flex-end; margin:3px 6px 0; animation:shSeen .35s cubic-bezier(.3,1.5,.5,1) both; }
+.sh-seen .sh-av{ width:16px !important; height:16px !important; font-size:8px; box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(0,0,0,.2) !important; visibility:visible !important; }
+@keyframes shSeen{ from{ opacity:0; transform:translateY(-4px) scale(.6); } }
 /* üstten yeni mesaj bildirimi */
 .sh-toast{ position:fixed; z-index:75; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; width:min(360px,calc(100% - 24px)); transform:translate(-50%,-140%);
   display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:16px; background:#16161b; color:#eee; border:1px solid rgba(212,175,55,.4);
@@ -362,7 +365,14 @@ import * as CK from './cikartmalar.js';
       const rb = h('button', 'sh-rb', '↩'); rb.type = 'button'; rb.setAttribute('aria-label', 'Yanıtla'); rb.addEventListener('click', e => { e.stopPropagation(); yanitla(m); });
       col.appendChild(rb); kaydir(d, m);
     }
-    col.appendChild(h('time', 'sh-t', m._f ? 'Gönderilemedi · tekrar denemek için dokun' : hhmm(m.created_at)));
+    const tm = h('time', 'sh-t', m._f ? 'Gönderilemedi · tekrar denemek için dokun' : hhmm(m.created_at));
+    if (mine && !m._p && !m._f && !String(m.id).startsWith('p')) {   // tek gri tik: iletildi · çift altın tik: görüldü
+      tm.insertAdjacentHTML('beforeend', m.read_at
+        ? '<svg class="sh-tk ok" viewBox="0 0 18 10" aria-hidden="true"><path d="M1.5 5.2 4.4 8 10 2"/><path d="M7.4 6.9 8.5 8 14.1 2"/></svg>'
+        : '<svg class="sh-tk" viewBox="0 0 18 10" aria-hidden="true"><path d="M4 5.2 6.9 8 12.5 2"/></svg>');
+      tm.title = m.read_at ? 'Görüldü · ' + hhmm(m.read_at) : 'İletildi';
+    }
+    col.appendChild(tm);
     if (m._f) col.addEventListener('click', () => send(m.body, m));
     const a = av(p); d.append(a, col);
     const pid = mine ? uid : m.sender_id, nm = col.querySelector('.sh-n');
@@ -377,13 +387,13 @@ import * as CK from './cikartmalar.js';
     const n = (t.match(/\p{Extended_Pictographic}/gu) || []).length; return n >= 1 && n <= 3;
   }
   // gönderdiğim son mesajın altında "İletildi" / "Görüldü"
-  function goruldu() {
-    let son = null; for (let i = msgs.length - 1; i >= 0; i--) { const m = msgs[i]; if (m.sender_id === uid && !m._p && !m._f && !String(m.id).startsWith('p')) { son = m; break; } if (m.sender_id !== uid) break; }
+  function goruldu() {   // karşı tarafın okuduğu son mesajımın altında onun küçük fotoğrafı
+    let son = null; for (let i = msgs.length - 1; i >= 0; i--) { const m = msgs[i]; if (m.sender_id === uid && m.read_at) { son = m; break; } if (m.sender_id !== uid) break; }
     if (!son) return; const el = log.querySelector('[data-mid="' + son.id + '"] > div'); if (!el) return;
-    const g = h('span', 'sh-seen' + (son.read_at ? ' ok' : ''));
-    g.innerHTML = son.read_at ? '<i>✓✓</i>Görüldü · ' + hhmm(son.read_at) : '<i>✓</i>İletildi';
-    el.appendChild(g);
+    const g = h('span', 'sh-seen'); g.title = 'Görüldü · ' + hhmm(son.read_at); g.setAttribute('aria-label', g.title);
+    g.appendChild(av(people[peer] || { id: peer })); el.appendChild(g);
   }
+
   // açık sohbetteki gelen mesajları okundu yap, karşı tarafa haber ver
   let okuT = 0;
   function okundu() {
