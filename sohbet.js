@@ -9,7 +9,7 @@
    - Telefonda: önce liste, kişiye dokununca sohbet tam ekran; ‹ ile listeye dönülür.
    - Sohbette bir kişinin fotoğrafına, adına ya da üstteki adına dokununca sohbet kapanır, o kişinin profili açılır.
    - Açılış: profildeki "Sohbet" düğmesi (lef-open-inbox), arkadaşının profilindeki "Mesaj" düğmesi,
-     üstten çıkan "yeni mesaj" bildirimi. window.__lefChat.open(kişiId) ile de açılır.
+     üstten çıkan "yeni mesaj" bildirimi (yukarı kaydırınca kapanır). window.__lefChat.open(kişiId) ile de açılır.
    - Okunmamışlar bu cihazda tutulur; friends.js'teki rozetler için __lefUnread / __lefUnreadMap ve 'lef-unread' korunur.
    - Mesajları sadece arkadaşlar gönderebilir (veritabanı kuralı, mesajlasma-kurulum.sql).
    - config.js bu dosyayı kendisi yükler.
@@ -186,6 +186,7 @@ import * as CK from './cikartmalar.js';
   display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:16px; background:#16161b; color:#eee; border:1px solid rgba(212,175,55,.4);
   box-shadow:0 18px 40px -14px rgba(0,0,0,.8); cursor:pointer; transition:transform .35s cubic-bezier(.2,.9,.25,1); }
 .sh-toast.on{ transform:translate(-50%,0); }
+.sh-toast{ touch-action:none; -webkit-user-select:none; user-select:none; } .sh-toast.drag{ transition:none; }
 .sh-toast small{ display:block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#d4af37; }
 .sh-toast b{ display:block; font-size:14px; } .sh-toast em{ display:block; font-style:normal; font-size:13px; color:rgba(255,255,255,.6); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:240px; }
 /* telefon */
@@ -511,13 +512,29 @@ import * as CK from './cikartmalar.js';
   const known = {}; let seeded = false, toast = null, toastT = 0;
   function showToast(m) {
     const p = people[m.sender_id] || {};
-    if (!toast) { toast = h('div', 'sh-toast'); toast.setAttribute('role', 'status'); document.body.appendChild(toast); toast.addEventListener('click', () => { toast.classList.remove('on'); open(toast.dataset.id); }); }
+    if (!toast) {
+      toast = h('div', 'sh-toast'); toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+      // yukarı kaydırınca kapanır (parmağı takip eder); kısa dokunuş sohbeti açar
+      let y0 = 0, dy = 0, t0 = 0, surukle = false, kaydi = false;
+      const birak = () => { toast.classList.remove('drag'); toast.style.transform = ''; };
+      toast.addEventListener('pointerdown', e => { surukle = true; kaydi = false; y0 = e.clientY; dy = 0; t0 = performance.now(); clearTimeout(toastT); toast.classList.add('drag'); try { toast.setPointerCapture(e.pointerId); } catch (_) {} });
+      toast.addEventListener('pointermove', e => { if (!surukle) return; dy = e.clientY - y0; if (Math.abs(dy) > 6) kaydi = true;
+        const y = dy < 0 ? dy : dy * .25;   // aşağı çekince direnç
+        toast.style.transform = `translate(-50%,${y}px)`; toast.style.opacity = String(dy < 0 ? Math.max(.2, 1 + dy / 140) : 1); });
+      const bitir = () => { if (!surukle) return; surukle = false; const hiz = dy / Math.max(1, performance.now() - t0);
+        toast.style.opacity = '';
+        if (dy < -35 || (dy < -8 && hiz < -.4)) { toast.classList.remove('drag'); toast.style.transform = ''; toast.classList.remove('on'); }
+        else { birak(); toastT = setTimeout(() => toast.classList.remove('on'), 3000); } };
+      toast.addEventListener('pointerup', bitir); toast.addEventListener('pointercancel', bitir);
+      toast.addEventListener('click', () => { if (kaydi) { kaydi = false; return; } toast.classList.remove('on'); open(toast.dataset.id); });
+    }
     toast.dataset.id = m.sender_id; toast.replaceChildren();
     const tx = h('span'); tx.append(h('small', '', 'Gelen mesaj'), h('b', '', nameOf(p)), h('em', '', ozet(m.body)));
     toast.append(av(p), tx);
     requestAnimationFrame(() => toast.classList.add('on'));
     clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('on'), 4500);
   }
+  window.__lefChat.bildirim = showToast;   // üst bildirimi elle göstermek için (deneme)
   async function incoming(m) {
     { const y = log.querySelector('.sh-m.yaz'); if (y) y.remove(); }
     if (!m || known[m.id]) return; known[m.id] = 1;
