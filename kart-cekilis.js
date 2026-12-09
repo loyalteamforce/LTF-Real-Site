@@ -627,7 +627,7 @@ async function hub() {
 /* ---------- profilde "Kartlar" düğmesi (herkesin profilinde) ---------- */
 function profileBtn() {
   const info = document.querySelector('#v-profil .pf-info'); if (!info) return;
-  let b = info.querySelector('.pf-kc');
+  let b = document.querySelector('#v-profil .pf-kc') || info.querySelector('.pf-kc');   // profil-duzen.js düğmeyi taşıyabilir
   if (!b) {
     b = document.createElement('button'); b.type = 'button'; b.className = 'fx-open pf-kc';
     b.addEventListener('click', () => { const P = window.__lefProfile; if (!P) return; const nick = document.getElementById('pfNick'); koleksiyon(P.id, P.mine ? '' : (nick ? nick.textContent : '')); });
