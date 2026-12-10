@@ -1,5 +1,14 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"Günün şöleni": "Today's festival",
+"Bugün 3 görev bitir": "Finish 3 tasks today",
+"Şölenin bütün görevlerini bitir": "Finish all festival tasks",
+"Bitmedi": "Not done",
+"Bugünkü şölen:": "Today's festival:",
+"Giriş ödülleri, şölen görevleri, takım ödülleri ve daha fazlası": "Login rewards, festival tasks, team rewards and more",
+"yarın yeniden başlar": "restarts tomorrow",
+"Bugün:": "Today:",
+"puan kaldı": "points to go",
 "ÖDÜL ALINDI": "REWARD CLAIMED",
 "Sıradan": "Common",
 "Etkinlikler": "Events",

@@ -7,7 +7,7 @@
      tik (düğme), sekme (alt menü), ac / kapat (panel), satin (satın alma),
      kayan (kayan yıldız, ~1,7 sn), patlama (çarpma), yildiz3 / yildiz4 / yildiz5 (nadirlik çanı),
      kart (kart dönmesi), gonder / mesaj (sohbet), hata,
-     odul / halka / esya (ödül alma animasyonu, odul.js).
+     odul / halka / esya (ödül alma animasyonu, odul.js), sut / darbe / belir / uc (3D ödül sahnesi, odul-3d.js).
    - Düğmelere, alt menüye ve açılır panellere kendiliğinden bağlanır; özel sesler ilgili dosyalardan çağrılır.
    - Ayarlar > "Sesler" düğmesi hepsini açıp kapatır (localStorage: lefChatSnd).
    - Telefonda ses, ilk dokunuşta açılır (tarayıcı kuralı).
@@ -164,6 +164,29 @@ const SFX = {
     pad([N(60), N(64), N(67), N(71)], t + .45, 2.4, .028, 2600);
     [79, 83, 86, 91, 95, 98].forEach((n, i) => bell(N(n), t + .5 + i * .07, 1.8, .055 - i * .005, -.5 + i * .2, 1.2, 'cam'));
     for (let i = 0; i < 12; i++) bell(N(98 + [0, 3, 7, 10][i % 4]), t + .95 + i * .06, .45, .011, rnd(-.8, .8), 1, 'cam');
+  },
+  sut(t) {   // 3D ödül: yukarıdan inen ışık sütunu (yükselen ıslık + aşağı süzülen uğultu)
+    noise(t, 1.1, 9000, 600, .09, { q: 1.6, pan1: .4, pan2: -.4, wet: .9, at: .7 });
+    noise(t, 1.0, 180, 900, .05, { type: 'lowpass', q: 4, wet: .5, at: .9 });
+    pad([N(48), N(55), N(62)], t, 1.6, .02, 1800);
+  },
+  darbe(t) {   // 3D ödül: eşya sunağa çarpar (derin gümleme + metal çınlama + ışıltı yağmuru)
+    const o = bus(0, .5, .3), s = ac.createOscillator(), g = ac.createGain();
+    s.type = 'sine'; s.frequency.setValueAtTime(120, t); s.frequency.exponentialRampToValueAtTime(28, t + .9);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.75, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 1.3);
+    s.connect(g).connect(o); s.start(t); s.stop(t + 1.35);
+    noise(t, .5, 2600, 160, .3, { type: 'lowpass', q: .8, wet: .7, at: .02 });
+    fm(N(76), t, 1.6, .05, 2.76, 3, bus(0, 1, .3)); fm(N(83), t + .01, 1.4, .03, 3.93, 2.4, bus(.3, 1, .3));
+    for (let i = 0; i < 14; i++) bell(N(84 + [0, 2, 4, 7, 9, 12][i % 6]), t + .08 + i * .045, .7, .016, rnd(-.9, .9), 1.3, 'cam');
+  },
+  belir(t) {   // 3D ödül: karakter ışıktan belirir (yükselen tarama + koro)
+    noise(t, 1.2, 300, 6000, .04, { q: 3, wet: 1, at: .9 });
+    pad([N(64), N(68), N(71), N(76)], t + .1, 2.6, .03, 3200);
+    [76, 80, 83, 88, 92].forEach((n, i) => bell(N(n), t + .25 + i * .16, 1.6, .03, -.4 + i * .2, 1.3, 'cam'));
+  },
+  uc(t) {   // 3D ödül: eşya bakiyeye uçar
+    noise(t, .45, 1200, 8000, .06, { q: 1.4, pan1: -.2, pan2: .6, wet: .5, at: .6 });
+    bell(N(88), t + .42, .9, .04, .5, 1, 'cam'); bell(N(95), t + .5, 1, .03, .6, 1.1, 'cam');
   },
   halka(t) {   // halka çizilirken: süzülen kristal tını
     noise(t, .7, 2500, 9000, .03, { q: 2, pan1: .5, pan2: -.5, wet: .8, at: .6 });

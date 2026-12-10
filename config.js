@@ -71,6 +71,7 @@ import('./egitim.js').catch(() => {});
 import('./gorevler.js').catch(() => {});
 // Ödül alma animasyonu (Görevler'de Al / sandık).
 import('./odul.js').catch(() => {});
+import('./odul-3d.js').catch(() => {});
 // Sınırlı etkinlik paneli (Kış Masalları): etkinlik kartı ödülü.
 import('./etkinlik.js').catch(() => {});
 import('./etkinlik-merkezi.js').catch(() => {});
