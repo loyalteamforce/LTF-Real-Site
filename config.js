@@ -73,6 +73,7 @@ import('./gorevler.js').catch(() => {});
 import('./odul.js').catch(() => {});
 // Sınırlı etkinlik paneli (Kış Masalları): etkinlik kartı ödülü.
 import('./etkinlik.js').catch(() => {});
+import('./etkinlik-merkezi.js').catch(() => {});
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 
