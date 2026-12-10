@@ -21,7 +21,7 @@ async function surum() {
 const mesgul = () => {
   const a = document.activeElement;
   if (a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/button|checkbox|radio/.test(a.type)) || a.isContentEditable) && (a.value || a.textContent || '').trim()) return true;
-  return !!document.querySelector('.em,.em-pen,.kp,.od,.kc-zoom,.kc-lu,.od.on,.st.on .st-card,.fx-sh:not([hidden]),.dl-sh.on,.kc-col .kc-ke');
+  return !!document.querySelector('.em,.em-pen,.eo,.kp,.od,.kc-zoom,.kc-lu,.od.on,.st.on .st-card,.fx-sh:not([hidden]),.dl-sh.on,.kc-col .kc-ke');
 };
 async function tazele(v) {
   try { if (sessionStorage.getItem('lefSurum') === v) return; sessionStorage.setItem('lefSurum', v); } catch (_) {}

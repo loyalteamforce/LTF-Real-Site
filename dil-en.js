@@ -1,5 +1,7 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"ÖDÜL ALINDI": "REWARD CLAIMED",
+"Sıradan": "Common",
 "Etkinlikler": "Events",
 "Etkinlik Merkezi": "Event Center",
 "Ödül kayıtları": "Reward log",

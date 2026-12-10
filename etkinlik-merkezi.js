@@ -15,6 +15,7 @@
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 import { supabase } from './config.js';
+import './etkinlik-odul.js';
 
 const BITIS = new Date('2027-01-15T00:00:00+03:00');
 const KEY = 'lefEtkM';
@@ -32,9 +33,13 @@ const kaydet = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } cat
 if (!S.gunler.includes(gun())) { S.gunler.push(gun()); S.gunler = S.gunler.slice(-60); kaydet(); }
 const girisSay = () => S.gunler.length;
 
-function ver(p, ad, yildiz) {
+function ver(p, ad, ik, kaynak) {
+  let once = 0; try { once = Number(window.__lefGorev.S().pts) || 0; } catch (_) {}
   try { window.__lefGorev && window.__lefGorev.give(p, ad); } catch (_) {}
-  if (window.__lefOdul) return window.__lefOdul.show({ ad, alt: '+' + p + ' puan', puan: p, yildiz: yildiz || (p >= 50 ? 5 : p >= 20 ? 4 : 3) });
+  const sonra = once + p;   // cüzdan sunucuda güncellenir (beklemeden göster)
+  ik = ik && IK[ik] ? ik : (p >= 50 ? 'sandik' : p >= 20 ? 'yildiz' : p >= 10 ? 'kristal' : 'para');
+  if (window.__lefEtkOdul) return window.__lefEtkOdul({ ad, p, ik, svg: IK[ik], para: IK.para, kaynak, once, sonra });
+  if (window.__lefOdul) return window.__lefOdul.show({ ad, alt: '+' + p + ' puan', puan: p, yildiz: p >= 50 ? 5 : p >= 20 ? 4 : 3 });
   ses('yildiz4'); return Promise.resolve();
 }
 
@@ -364,7 +369,7 @@ function kazi(sec) {
       const ac = () => {
         bitti = true; const o = kazOdul(i); S.kazi.ac[i] = o; S.kazi.t = gun(); S.kazi.n++; kaydet();
         t.classList.add('kz', 'ac'); try { navigator.vibrate && navigator.vibrate(20); } catch (_) {}
-        setTimeout(() => ver(o[0], 'Şans Kartı: ' + KZ[i]).then(yenile), 450);
+        setTimeout(() => ver(o[0], 'Şans Kartı: ' + KZ[i], o[1], t).then(yenile), 450);
       };
       c.addEventListener('pointerdown', e => { e.preventDefault(); c.setPointerCapture(e.pointerId); son = null; kaz(e); });
       c.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') kaz(e); });
@@ -386,7 +391,7 @@ function uzunyol(sec) {
     <div class="em-iz"><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 30 C60 10 110 38 160 22 S260 6 300 18"/></svg>
       <svg class="tr" viewBox="0 0 44 30" style="left:${10 + Math.min(n, 7) / 7 * 70}%"><path d="M2 18c8-2 14-8 20-14-2 8-1 12 4 13 6 1 12-1 16-4-4 6-10 9-17 9l-6 6 1-6c-6 0-12-1-18-4Z" fill="#f4ead2" stroke="#8a6a2e" stroke-width=".8"/><circle cx="35" cy="14" r="1" fill="#c0392b"/></svg></div>
     <p class="em-soz">“Yol uzun olsa da yoldaşın varsa kısalır; her gün bir adım, sonunda hep birlikte.”</p></div>`;
-  sec.querySelectorAll('.em-pa.hazir').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.i); if (S.g7.includes(i)) return; S.g7.push(i); kaydet(); ver(G7[i][0], 'Uzun Yol: ' + SAYI[i] + '. gün').then(yenile); }));
+  sec.querySelectorAll('.em-pa.hazir').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.i); if (S.g7.includes(i)) return; S.g7.push(i); kaydet(); ver(G7[i][0], 'Uzun Yol: ' + (i + 1) + '. gün', G7[i][1], b.querySelector('.em-es')).then(yenile); }));
   sec.querySelectorAll('.em-pa:not(.hazir)').forEach(b => b.addEventListener('click', () => { if (!b.classList.contains('al')) { ses('hata'); tost('Bu gün henüz açılmadı.'); } }));
 }
 
@@ -401,7 +406,7 @@ async function sekizgun(sec) {
   sec.querySelectorAll('.em-sgd').forEach(b => b.addEventListener('click', () => {
     const i = Number(b.dataset.i); if (S.g8.includes(i)) return;
     if (n <= i) { ses('hata'); tost((i + 1) + '. gün için ' + (i + 1) + ' gün giriş yapmalısın.'); return; }
-    S.g8.push(i); kaydet(); ver(G8[i][0], 'Sekiz Gün: ' + (i + 1) + '. gün').then(yenile);
+    S.g8.push(i); kaydet(); ver(G8[i][0], 'Sekiz Gün: ' + (i + 1) + '. gün', G8[i][1], b.querySelector('.em-es')).then(yenile);
   }));
   const L = await kartlar(); const k = L.filter(x => Number(x.nadirlik) === 5)[hash(hafta()) % Math.max(1, L.filter(x => Number(x.nadirlik) === 5).length)] || L[0];
   if (k && sec.isConnected) { resim(sec.querySelector('.em-sgk'), k); sec.querySelector('.em-sga b').textContent = k.ad; sec.querySelector('.em-sga small').textContent = k.rol || ''; }
@@ -427,9 +432,9 @@ async function isik(sec) {
     sec.querySelectorAll('.em-tar button').forEach(b => b.addEventListener('click', () => { sec2 = S.soleSec = b.dataset.d; ses('tik'); ciz(); resimKoy(); }));
     const q = s => sec.querySelector(s);
     q('[data-kayit]') && q('[data-kayit]').addEventListener('click', () => { S.sole[sec2] = 1; kaydet(); ses('yildiz3'); tost('Kuraya katıldın! Sonuç yarın açıklanır.'); ciz(); resimKoy(); boyaLis(); });
-    q('[data-al]') && q('[data-al]').addEventListener('click', () => { S.sole[sec2] = 2; kaydet(); ver(sonuc[1], 'Işık Şöleni: ' + sonuc[0]).then(yenile); });
-    q('[data-g]') && q('[data-g]').addEventListener('click', () => { S.bag['isik-giris-' + gun()] = 1; kaydet(); ver(5, 'Işık Şöleni: giriş').then(yenile); });
-    q('[data-m]') && q('[data-m]').addEventListener('click', () => { S.bag['isik-magaza-al-' + gun()] = 1; kaydet(); ver(5, 'Işık Şöleni: mağaza').then(yenile); });
+    q('[data-al]') && q('[data-al]').addEventListener('click', () => { S.sole[sec2] = 2; kaydet(); ver(sonuc[1], 'Işık Şöleni: ' + sonuc[0], null, q('[data-al]')).then(yenile); });
+    q('[data-g]') && q('[data-g]').addEventListener('click', () => { S.bag['isik-giris-' + gun()] = 1; kaydet(); ver(5, 'Işık Şöleni: giriş', 'kristal', q('[data-g]').parentNode.querySelector('.em-es')).then(yenile); });
+    q('[data-m]') && q('[data-m]').addEventListener('click', () => { S.bag['isik-magaza-al-' + gun()] = 1; kaydet(); ver(5, 'Işık Şöleni: mağaza', 'parsomen', q('[data-m]').parentNode.querySelector('.em-es')).then(yenile); });
   };
   let K = null;
   const resimKoy = () => { const a = sec.querySelector('.art'); if (a && K) resim(a, K); };
@@ -457,7 +462,7 @@ function takim(sec) {
   sec.querySelectorAll('.so').forEach(b => b.addEventListener('click', () => {
     const e = Number(b.dataset.e); if (S.takim[e + '-' + h]) return;
     if (p < e) { ses('hata'); tost(e + ' takım puanına ulaşınca açılır.'); return; }
-    S.takim[e + '-' + h] = 1; kaydet(); ver(e === 500 ? 20 : 50, 'Takım ödülü').then(yenile);
+    S.takim[e + '-' + h] = 1; kaydet(); ver(e === 500 ? 20 : 50, 'Takım ödülü', e === 500 ? 'yildiz' : 'sandik', b).then(yenile);
   }));
   const k = sec.querySelector('[data-k]'); if (k && S.takim['kura-' + h]) k.disabled = true;
   k && k.addEventListener('click', () => { S.takim['kura-' + h] = 1; kaydet(); ses('yildiz4'); tost('Haftalık kuraya katıldın!'); takim(sec); });
@@ -480,7 +485,7 @@ function donusum(sec) {
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px"><span class="em-kal">Şu anki puanın: <b>${k(p)}</b></span><button class="em-btn sm" data-m>Ödülleri değiştir</button></div>`;
     sec.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; ses('tik'); ciz(); }));
     sec.querySelectorAll('[data-y]').forEach(b => b.addEventListener('click', () => pencere(Number(b.dataset.y))));
-    sec.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.a); if (S.donus.includes(i)) return; S.donus.push(i); kaydet(); ver(KADEME[i][1], 'Puan dönüşümü: ' + (i + 1) + '. kademe').then(yenile); }));
+    sec.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.a); if (S.donus.includes(i)) return; S.donus.push(i); kaydet(); ver(KADEME[i][1], 'Puan dönüşümü: ' + (i + 1) + '. kademe', KADEME[i][2], b.closest('.em-pk').querySelector('.em-pn div:last-child .em-es')).then(yenile); }));
     sec.querySelector('[data-m]').addEventListener('click', () => { kapat(); location.hash = 'magaza'; });
   };
   const pencere = i => {
@@ -498,7 +503,7 @@ async function vitrin(sec) {
     <div class="ets">${V.map((v, i) => { const al = S.vitrin.includes(i), ok = i === 0 || girisSay() >= 3; return `<div>${es(v[1], v[0], al)}<span>${v[2]}</span>${al ? '<em style="opacity:.6">Alındı</em>' : ok ? `<em role="button" tabindex="0" data-v="${i}">Dokun, al</em>` : `<em style="opacity:.6">${girisSay()}/3 gün</em>`}</div>`; }).join('')}</div>
     <div class="ad"><b>…</b><small></small></div>
     <div class="alt"><button class="em-btn" data-k>Kartlarıma git</button><button class="em-btn" data-c>Yıldız Çekilişi</button></div></div>`;
-  sec.querySelectorAll('[data-v]').forEach(b => { const f = () => { const i = Number(b.dataset.v); if (S.vitrin.includes(i)) return; S.vitrin.push(i); kaydet(); ver(V[i][0], 'Kart Vitrini').then(yenile); }; b.addEventListener('click', f); b.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+  sec.querySelectorAll('[data-v]').forEach(b => { const f = () => { const i = Number(b.dataset.v); if (S.vitrin.includes(i)) return; S.vitrin.push(i); kaydet(); ver(V[i][0], 'Kart Vitrini', V[i][1], b.parentNode.querySelector('.em-es')).then(yenile); }; b.addEventListener('click', f); b.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
   sec.querySelector('[data-k]').addEventListener('click', () => { kapat(); location.hash = 'magaza'; });
   sec.querySelector('[data-c]').addEventListener('click', () => { kapat(); location.hash = 'magaza'; });
   const L = await kartlar(); const B = L.filter(x => Number(x.nadirlik) === 5); const k = B[(hash(hafta()) + 3) % Math.max(1, B.length)] || L[0];
