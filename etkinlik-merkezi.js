@@ -3,19 +3,18 @@
    - Solda simge şeridi (Yıldönümü / Yeni / Etkinlik / Öneri), yanında etkinlik listesi, sağda etkinliğin sayfası.
    - Sayfalar:
      Yıldönümü   : ortada dönen altın küp ve yörünge halkası, çevresinde etkinlik bağlantıları, dikey başlık
-     Şans Kartı  : 10 altın kutu, parmakla kazınır (günde 1 hak), altından puan çıkar
      Uzun Yol    : 7 asılı parşömen; her gün giriş yaptıkça biri açılır, ödül alınır; altta uçan turna
      Sekiz Gün   : ortada kart resmi, çevresinde 8 günlük ödül yayı
-     Işık Şöleni : 3 günlük kura (gün seç, kayıt ol, ertesi gün sonuç), ödül sıraları, kurallar
-     Takım Ödülü : haftalık görev puanıyla açılan çember ödülleri
+     Işık Şöleni : günlük şölen görevleri (giriş, mağaza, görevler); her biri kesin ödül verir
+     Takım Ödülü : haftalık takım puanıyla açılan kesin ödüller (şans / kura yok)
      Puan Dönüşümü: toplam kazanılan puan ilerlemesi, kademe ödülleri, kurallar penceresi
      Kart Vitrini: büyük 5★ kart, dikey başlık, alınabilir ödüller
-   - Ödüller extras.js'teki puan sistemiyle verilir (window.__lefGorev.give), durum localStorage 'lefEtkM'.
+   - Şansa dayalı (kumar benzeri) hiçbir şey yok: her ödül görevle ya da girişle kesin kazanılır.
+   - Ödüller extras.js'teki puan sistemiyle verilir (window.__lefGorev.give), 3D ödül sahnesi (odul-3d.js) oynar; durum localStorage 'lefEtkM'.
    - Keşfet'te "Etkinlik Merkezi" kutusu; window.__lefEtkMerkez.open(sayfa) ile de açılır.
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 import { supabase } from './config.js';
-import './etkinlik-odul.js';
 
 const BITIS = new Date('2027-01-15T00:00:00+03:00');
 const KEY = 'lefEtkM';
@@ -38,8 +37,7 @@ function ver(p, ad, ik, kaynak) {
   try { window.__lefGorev && window.__lefGorev.give(p, ad); } catch (_) {}
   const sonra = once + p;   // cüzdan sunucuda güncellenir (beklemeden göster)
   ik = ik && IK[ik] ? ik : (p >= 50 ? 'sandik' : p >= 20 ? 'yildiz' : p >= 10 ? 'kristal' : 'para');
-  if (window.__lefEtkOdul) return window.__lefEtkOdul({ ad, p, ik, svg: IK[ik], para: IK.para, kaynak, once, sonra });
-  if (window.__lefOdul) return window.__lefOdul.show({ ad, alt: '+' + p + ' puan', puan: p, yildiz: p >= 50 ? 5 : p >= 20 ? 4 : 3 });
+  if (window.__lefOdul) return window.__lefOdul.show({ ad, alt: '+' + p + ' puan', puan: p, yildiz: p >= 50 ? 5 : p >= 20 ? 4 : 3, ik, once, sonra });
   ses('yildiz4'); return Promise.resolve();
 }
 
@@ -155,18 +153,6 @@ css.textContent = `
 .em-rozet{ position:absolute; right:4px; bottom:0; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; color:var(--a2); }
 .em-rozet i{ width:62px; height:62px; border-radius:50%; background:radial-gradient(circle at 40% 35%,#fff3c8,#e9c46a 40%,#7a5316); box-shadow:0 0 20px rgba(233,196,106,.6); display:grid; place-items:center; font:italic 900 26px Georgia,serif; color:#3a2604; font-style:italic; }
 @media (max-width:560px){ .em-kw{ top:230px } }
-/* şans kartı (kazı kazan) */
-.em-kz-ust{ text-align:center; margin:8px 0 10px; font-size:12px; color:#d9ccaa; } .em-kz-ust b{ display:block; margin-top:3px; font-size:15px; color:var(--a2); }
-.em-kz{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; padding:10px; border:1px solid rgba(233,196,106,.45); background:linear-gradient(180deg,rgba(30,22,10,.9),rgba(12,9,5,.95)); box-shadow:inset 0 0 0 4px #120d06,inset 0 0 0 5px rgba(233,196,106,.3); }
-.em-kt{ position:relative; aspect-ratio:3/2; overflow:hidden; border-radius:3px; background:linear-gradient(160deg,#fff1cf,#e8cf93); color:#4a2e05; display:grid; place-items:center; text-align:center; touch-action:none; }
-.em-kt .em-od{ display:flex; flex-direction:column; align-items:center; gap:2px; font-weight:800; font-size:13px; }
-.em-kt .em-od svg{ width:30px; height:30px; }
-.em-kt canvas{ position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
-.em-kt.kz canvas{ transition:opacity .4s; opacity:0; pointer-events:none; }
-.em-kt.ac{ box-shadow:0 0 0 2px #ffd36b,0 0 14px rgba(255,211,107,.8); }
-.em-kt.bos::after{ content:""; position:absolute; inset:0; background:rgba(0,0,0,.35); }
-.em-kz-alt{ margin-top:10px; font-size:11.5px; line-height:1.7; color:#cdbf9c; } .em-kz-alt b{ color:var(--a2); font-weight:600; }
-.em-hav{ display:flex; gap:6px; justify-content:center; margin:12px 0 2px; } .em-hav .em-es{ width:40px; height:40px; }
 /* uzun yol: asılı parşömenler */
 .em-uy{ position:relative; padding-bottom:110px; background:radial-gradient(80% 50% at 60% 30%,rgba(233,196,106,.12),transparent 70%); }
 .em-par{ display:flex; gap:7px; margin-top:16px; overflow-x:auto; scrollbar-width:none; padding:6px 2px 10px; scroll-snap-type:x mandatory; }
@@ -265,14 +251,13 @@ document.head.appendChild(css);
 
 /* ---------- sayfalar ---------- */
 const GRUP = [
-  { id: 'yil', ad: 'Yıldönümü', ik: 'yil', sayfa: ['yildonumu', 'kazi', 'uzunyol', 'sekizgun'] },
+  { id: 'yil', ad: 'Yıldönümü', ik: 'yil', sayfa: ['yildonumu', 'uzunyol', 'sekizgun'] },
   { id: 'yeni', ad: 'Yeni', ik: 'yeni', sayfa: ['vitrin', 'sekizgun'] },
-  { id: 'etk', ad: 'Etkinlik', ik: 'etk', sayfa: ['isik', 'takim', 'donusum', 'uzunyol', 'kazi', 'vitrin'] },
+  { id: 'etk', ad: 'Etkinlik', ik: 'etk', sayfa: ['isik', 'takim', 'donusum', 'uzunyol', 'vitrin'] },
   { id: 'oner', ad: 'Öneri', ik: 'oner', sayfa: ['donusum', 'takim'] }
 ];
 const SAYFA = {
   yildonumu: { ad: 'Yıldönümü', ik: 'kup', ciz: yildonumu },
-  kazi: { ad: 'Şans Kartı', ik: 'kart', ciz: kazi },
   uzunyol: { ad: 'Uzun Yol Türküsü', ik: 'yol', ciz: uzunyol },
   sekizgun: { ad: 'Sekiz Gün', ik: 'ay', ciz: sekizgun },
   isik: { ad: 'Işık Şöleni', ik: 'isik', ciz: isik },
@@ -282,11 +267,10 @@ const SAYFA = {
 };
 function kalan() { const ms = Math.max(0, BITIS - Date.now()); const g = Math.floor(ms / 864e5), s = Math.floor(ms / 36e5) % 24, d = Math.floor(ms / 6e4) % 60; return `<b>${g}</b> gün <b>${s}</b> saat <b>${d}</b> dakika`; }
 function hazirVar(id) {
-  if (id === 'kazi') return !(S.kazi.t === gun());
   if (id === 'uzunyol') return S.g7.length < Math.min(7, girisSay());
   if (id === 'sekizgun') return S.g8.length < Math.min(8, girisSay());
-  if (id === 'isik') return !S.sole[gun()] && !S.bag['isik-giris-' + gun()];
-  if (id === 'takim') return takimPuan() >= 500 && !S.takim['500-' + hafta()];
+  if (id === 'isik') return SOLE.some(g => g.ok() && !S.bag['sole-' + g.id + '-' + gun()]);
+  if (id === 'takim') return TAKIM.some(e => takimPuan() >= e[0] && !S.takim[e[0] + '-' + hafta()]);
   if (id === 'vitrin') return S.vitrin.length < 2;
   return false;
 }
@@ -325,7 +309,7 @@ function git(s) { sayfa = s; if (!GRUP.find(g => g.id === grup).sayfa.includes(s
 
 /* Yıldönümü: dönen küp, çevresinde etkinlik bağlantıları */
 function yildonumu(sec) {
-  const L = [['kazi', 'Her gün 1 kazıma'], ['uzunyol', '7 gün giriş ödülü'], ['sekizgun', 'Günlük hediye'], ['isik', 'Günlük kura']], R = [['vitrin', '5★ kart vitrini'], ['takim', 'Haftalık ödül'], ['donusum', 'Puan kademeleri']];
+  const L = [['uzunyol', '7 gün giriş ödülü'], ['sekizgun', 'Günlük hediye'], ['isik', 'Günlük görevler']], R = [['vitrin', '5★ kart vitrini'], ['takim', 'Haftalık ödül'], ['donusum', 'Puan kademeleri']];
   const bitti = id => !hazirVar(id);
   const bl = (a, i, sag) => `<button class="em-bl${bitti(a[0]) ? ' bitti' : ''}" data-s="${a[0]}" style="${sag ? 'right:0' : 'left:0'};top:${sag ? 362 + (i - 4) * 58 : 330 + i * 58}px">${sag ? '' : `<span class="rz">${IK[SAYFA[a[0]].ik]}</span>`}<span${sag ? ' style="text-align:right"' : ''}><em>${a[1]}</em><b>${SAYFA[a[0]].ad}</b></span>${sag ? `<span class="rz">${IK[SAYFA[a[0]].ik]}</span>` : ''}${bitti(a[0]) ? `<span class="ok">${IK.ok}</span>` : ''}</button>`;
   sec.innerHTML = `<div class="em-yd" style="min-height:${330 + 4 * 58 + 20}px"><div class="em-bas" style="font-size:24px">Birlikte<br>nice yıllara</div><div class="em-kal" style="position:static;writing-mode:horizontal-tb;margin-top:4px">Kalan süre: ${kalan()}</div>
@@ -333,49 +317,6 @@ function yildonumu(sec) {
     ${L.map((a, i) => bl(a, i)).join('')}${R.map((a, i) => bl(a, i + 4, true)).join('')}
     <div class="em-rozet" style="top:0;bottom:auto"><i>1</i><span>1. yıl</span></div></div>`;
   sec.querySelectorAll('.em-bl').forEach(b => b.addEventListener('click', () => git(b.dataset.s)));
-}
-
-/* Şans kartı: kazı kazan */
-const KZ = ['Bol kazanç', 'Uğurlu gün', 'Altın kapı', 'Mutlu yol', 'Bereket', 'Güzel haber', 'Yıldızlı gece', 'Şanslı adım', 'Işıklı yol', 'Dolu sandık'];
-function kazOdul(i) { const r = hash(gun() + ':' + i + ':' + (S.uid || '')) % 100; return r < 4 ? [50, 'sandik'] : r < 20 ? [20, 'yildiz'] : r < 55 ? [10, 'kristal'] : [5, 'para']; }
-function kazi(sec) {
-  if (S.kazi.h !== hafta()) S.kazi = { h: hafta(), n: 0, t: '', ac: {} };
-  const bugun = S.kazi.t === gun();
-  sec.innerHTML = `<div class="em-bas" style="font-size:26px">Şans Kartı</div><div class="em-kal">Kalan süre: ${kalan()}</div>
-    <div class="em-kz-ust">Parmağınla bir kutuyu kaz<b>Bugünkü kazıma hakkı: ${bugun ? 0 : 1}</b></div>
-    <div class="em-kz">${KZ.map((t, i) => { const a = S.kazi.ac[i]; const o = a ? a : kazOdul(i); return `<div class="em-kt${a ? ' kz ac' : ''}${!a && bugun ? ' bos' : ''}" data-i="${i}"><div class="em-od">${IK[o[1]].replace('<svg', '<svg aria-hidden="true"')}<span>+${o[0]} puan</span></div>${a ? '' : '<canvas></canvas>'}</div>`; }).join('')}</div>
-    <div class="em-hav" aria-label="Ödül havuzu">${es('sandik', 50)}${es('yildiz', 20)}${es('kristal', 10)}${es('para', 5)}</div>
-    <div class="em-kz-alt">Bu hafta kazınan: <b>${Object.keys(S.kazi.ac).length}/7</b><br>Her gün giriş yap: <b>${bugun ? '1/1' : '0/1'}</b><br>Ödüller: <b>5 / 10 / 20 / 50</b> puan</div>`;
-  sec.querySelectorAll('.em-kt').forEach(t => {
-    const c = t.querySelector('canvas'); if (!c) return;
-    const i = Number(t.dataset.i);
-    requestAnimationFrame(() => {
-      const r = t.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-      c.width = r.width * dpr; c.height = r.height * dpr; const x = c.getContext('2d'); x.scale(dpr, dpr);
-      const g = x.createLinearGradient(0, 0, r.width, r.height); g.addColorStop(0, '#f6dc98'); g.addColorStop(.5, '#d6a443'); g.addColorStop(1, '#9a6b1f');
-      x.fillStyle = g; x.fillRect(0, 0, r.width, r.height);
-      x.strokeStyle = 'rgba(90,60,14,.6)'; x.lineWidth = 1; x.strokeRect(4.5, 4.5, r.width - 9, r.height - 9);
-      x.fillStyle = '#4a2e05'; x.font = '700 14px Georgia,serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(KZ[i], r.width / 2, r.height / 2);
-      x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineWidth = 22;
-      let son = null, bitti = false, say = 0;
-      const nokta = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-      const kaz = e => {
-        if (bitti) return;
-        if (S.kazi.t === gun()) { ses('hata'); tost('Bugünkü kazıma hakkını kullandın. Yarın gel!'); son = null; return; }
-        const p = nokta(e); x.beginPath(); if (son) { x.moveTo(son[0], son[1]); x.lineTo(p[0], p[1]); x.stroke(); } else { x.arc(p[0], p[1], 11, 0, 7); x.fill(); } son = p;
-        if (++say % 6 === 0) { ses('tik'); olc(); }
-      };
-      const olc = () => { if (bitti || S.kazi.t === gun()) return; const d = x.getImageData(0, 0, c.width, c.height).data; let bos = 0; for (let j = 3; j < d.length; j += 64) if (d[j] === 0) bos++; if (bos / (d.length / 64) > .33) ac(); };
-      const ac = () => {
-        bitti = true; const o = kazOdul(i); S.kazi.ac[i] = o; S.kazi.t = gun(); S.kazi.n++; kaydet();
-        t.classList.add('kz', 'ac'); try { navigator.vibrate && navigator.vibrate(20); } catch (_) {}
-        setTimeout(() => ver(o[0], 'Şans Kartı: ' + KZ[i], o[1], t).then(yenile), 450);
-      };
-      c.addEventListener('pointerdown', e => { e.preventDefault(); c.setPointerCapture(e.pointerId); son = null; kaz(e); });
-      c.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') kaz(e); });
-      c.addEventListener('pointerup', () => { son = null; olc(); });
-    });
-  });
 }
 
 /* Uzun Yol Türküsü: 7 asılı parşömen */
@@ -412,60 +353,56 @@ async function sekizgun(sec) {
   if (k && sec.isConnected) { resim(sec.querySelector('.em-sgk'), k); sec.querySelector('.em-sga b').textContent = k.ad; sec.querySelector('.em-sga small').textContent = k.rol || ''; }
 }
 
-/* Işık Şöleni: 3 günlük kura */
-function soleSonuc(d) { const r = hash(d + ':' + (S.uid || 'x')) % 100; return r < 2 ? ['Birinci', 100] : r < 12 ? ['İkinci', 30] : r < 42 ? ['Üçüncü', 10] : ['Katılım', 3]; }
+/* Işık Şöleni: günlük şölen görevleri (kesin ödül, şans yok) */
+const gorevSay = () => { try { const g = window.__lefGorev.S(); return g.d && g.d.t ? Object.keys(g.d.k || {}).length : 0; } catch (_) { return 0; } };
+const SOLE = [
+  { id: 'giris', ad: 'Bugün siteye giriş yap', p: 5, ik: 'kristal', ok: () => true, dur: () => '1/1' },
+  { id: 'magaza', ad: 'Mağazayı ziyaret et', p: 5, ik: 'parsomen', ok: () => !!S.bag['isik-magaza-' + gun()], dur: () => (S.bag['isik-magaza-' + gun()] ? 1 : 0) + '/1' },
+  { id: 'gorev', ad: 'Bugün 3 görev bitir', p: 15, ik: 'yildiz', ok: () => gorevSay() >= 3, dur: () => Math.min(3, gorevSay()) + '/3' },
+  { id: 'hepsi', ad: 'Şölenin bütün görevlerini bitir', p: 30, ik: 'sandik', ok: () => ['giris', 'magaza', 'gorev'].every(x => S.bag['sole-' + x + '-' + gun()]), dur: () => ['giris', 'magaza', 'gorev'].filter(x => S.bag['sole-' + x + '-' + gun()]).length + '/3' }
+];
 async function isik(sec) {
-  const gunler = [gun(-1), gun(), gun(1)]; let sec2 = S.soleSec && gunler.includes(S.soleSec) ? S.soleSec : gun();
   const ciz = () => {
-    const kayit = S.sole[sec2], gecmis = sec2 < gun(), bugun = sec2 === gun();
-    const sonuc = kayit && gecmis ? soleSonuc(sec2) : null, alindi = S.sole[sec2] === 2;
-    sec.innerHTML = `<div class="em-bas">Işık Şöleni</div>
-      <div class="em-tar">${gunler.map(d => `<button type="button" data-d="${d}" aria-pressed="${d === sec2}">${tarih(d)}</button>`).join('')}</div>
-      <div class="em-sah"><div class="art"></div><div class="ates"></div><div class="em-dk">Şölen ödülü</div>
-        <div class="em-sir"><div>${es('sandik')}Birinci: 100 puan</div><div>${es('yildiz')}İkinci: 30 puan</div><div>${es('kristal')}Üçüncü: 10 puan</div><div>${es('para')}Herkese: 3 puan</div></div></div>
-      <div style="display:flex;justify-content:center;margin-top:10px">${sonuc ? (alindi ? `<button class="em-btn" disabled>${sonuc[0]} · Alındı</button>` : `<button class="em-btn" data-al>${sonuc[0]} ödülünü al (+${sonuc[1]})</button>`)
-        : kayit ? `<button class="em-btn" disabled>Kayıtlısın · sonuç ${bugun ? 'yarın' : tarih(gun(1))}</button>` : gecmis ? '<button class="em-btn" disabled>Kayıt kapandı</button>' : `<button class="em-btn" data-kayit>Kuraya katıl</button>`}</div>
-      <div class="em-bil"><h5>Etkinlik zamanı</h5>${tarih(gunler[0])} – ${tarih(gunler[2])}<h5>Etkinlik kuralları</h5>Her gün <b>kuraya katıl</b>. Sonuçlar <b>ertesi gün</b> açıklanır; ödülü buradan alırsın. Kaçırdığın günün ödülü yanmaz, 1 gün içinde alabilirsin.</div>
-      <div class="em-sat">${es('kristal')}<span>Bugün siteye giriş yap</span>${S.bag['isik-giris-' + gun()] ? '<span class="kl">Alındı</span>' : '<button class="em-btn sm" data-g>Al</button>'}</div>
-      <div class="em-sat">${es('parsomen')}<span>Mağazayı ziyaret et</span>${S.bag['isik-magaza-' + gun()] ? (S.bag['isik-magaza-al-' + gun()] ? '<span class="kl">Alındı</span>' : '<button class="em-btn sm" data-m>Al</button>') : `<span class="kl">${IK.kilit}Alınmadı</span>`}</div>
+    const bitti = SOLE.filter(g => S.bag['sole-' + g.id + '-' + gun()]).length;
+    sec.innerHTML = `<div class="em-bas">Işık Şöleni</div><div class="em-kal">Bugün: <b>${tarih(gun())}</b> · yarın yeniden başlar</div>
+      <div class="em-sah"><div class="art"></div><div class="ates"></div><div class="em-dk">Günün şöleni</div>
+        <div class="em-sir">${SOLE.map(g => `<div>${es(g.ik, g.p, !!S.bag['sole-' + g.id + '-' + gun()])}+${g.p} puan</div>`).join('')}</div></div>
+      <div class="em-tbar"><i style="width:${bitti / SOLE.length * 100}%"></i></div><p class="em-tp">Bugünkü şölen: <b>${bitti}/${SOLE.length}</b></p>
+      ${SOLE.map(g => { const al = S.bag['sole-' + g.id + '-' + gun()]; return `<div class="em-sat">${es(g.ik)}<span>${g.ad}<br><small style="color:#a99c80">${g.dur()} · +${g.p} puan</small></span>${al ? '<span class="kl">Alındı</span>' : g.ok() ? `<button class="em-btn sm" data-s="${g.id}">Al</button>` : `<span class="kl">${IK.kilit}Bitmedi</span>`}</div>`; }).join('')}
+      <div class="em-bil"><h5>Etkinlik kuralları</h5>Her gün yeni şölen görevleri açılır. Görevi bitir, <b>ödülünü kesin olarak al</b>. Şans ya da kura yoktur.</div>
       <div class="em-son">✦ Şölen her gün yeniden başlar, yarın yine gel</div>`;
-    sec.querySelectorAll('.em-tar button').forEach(b => b.addEventListener('click', () => { sec2 = S.soleSec = b.dataset.d; ses('tik'); ciz(); resimKoy(); }));
-    const q = s => sec.querySelector(s);
-    q('[data-kayit]') && q('[data-kayit]').addEventListener('click', () => { S.sole[sec2] = 1; kaydet(); ses('yildiz3'); tost('Kuraya katıldın! Sonuç yarın açıklanır.'); ciz(); resimKoy(); boyaLis(); });
-    q('[data-al]') && q('[data-al]').addEventListener('click', () => { S.sole[sec2] = 2; kaydet(); ver(sonuc[1], 'Işık Şöleni: ' + sonuc[0], null, q('[data-al]')).then(yenile); });
-    q('[data-g]') && q('[data-g]').addEventListener('click', () => { S.bag['isik-giris-' + gun()] = 1; kaydet(); ver(5, 'Işık Şöleni: giriş', 'kristal', q('[data-g]').parentNode.querySelector('.em-es')).then(yenile); });
-    q('[data-m]') && q('[data-m]').addEventListener('click', () => { S.bag['isik-magaza-al-' + gun()] = 1; kaydet(); ver(5, 'Işık Şöleni: mağaza', 'parsomen', q('[data-m]').parentNode.querySelector('.em-es')).then(yenile); });
+    sec.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+      const g = SOLE.find(x => x.id === b.dataset.s); const k = 'sole-' + g.id + '-' + gun(); if (S.bag[k] || !g.ok()) return;
+      S.bag[k] = 1; kaydet(); ver(g.p, 'Işık Şöleni: ' + g.ad, g.ik).then(() => { ciz(); resimKoy(); boyaLis(); });
+    }));
   };
   let K = null;
   const resimKoy = () => { const a = sec.querySelector('.art'); if (a && K) resim(a, K); };
   ciz();
-  const L = await kartlar(); K = L.filter(x => Number(x.nadirlik) >= 4)[hash(gun()) % Math.max(1, L.filter(x => Number(x.nadirlik) >= 4).length)] || L[0]; resimKoy();
+  const L = await kartlar(); const B = L.filter(x => Number(x.nadirlik) >= 4); K = B[hash(gun()) % Math.max(1, B.length)] || L[0]; resimKoy();
 }
 function boyaLis() { if (!acik) return; acik.querySelectorAll('.em-lis button').forEach(b => { const v = hazirVar(b.dataset.s); const nk = b.querySelector('.nk'); if (v && !nk) b.insertAdjacentHTML('beforeend', '<i class="nk"></i>'); if (!v && nk) nk.remove(); }); }
 
-/* Takımdan Kopma: haftalık görev puanıyla açılan çember */
+/* Takımdan Kopma: haftalık takım puanıyla açılan kesin ödüller */
 function takimPuan() {
   try { const g = window.__lefGorev && window.__lefGorev.S(); const w = g && g.w && g.w.t ? g.w.n : {}; const gs = S.gunler.filter(d => d >= hafta()).length; return Math.min(1200, gs * 150 + Object.values(w || {}).reduce((a, b) => a + b, 0) * 40); } catch (_) { return 0; }
 }
+const TAKIM = [[250, 10, 'kristal'], [500, 20, 'yildiz'], [1000, 50, 'sandik']];
 function takim(sec) {
   const p = takimPuan(), h = hafta();
-  const so = (e, ad) => { const al = S.takim[e + '-' + h], hz = p >= e && !al; return `<div class="em-tn" style="left:${e === 500 ? 14 : 86}%;top:46%"><button type="button" class="so${hz ? ' hazir' : ''}${al ? ' al' : ''}" data-e="${e}" aria-label="${e} takım puanı ödülü">${al ? '✓' : '?'}</button><span>${e} puanla<br>${al ? 'alındı' : ad}</span></div>`; };
+  const yer = [[24, 66], [76, 66], [50, 14]];
   sec.innerHTML = `<div class="em-bas">Takımdan Kopma</div><div class="em-kal">Bu haftaki takım puanın: <b>${p}</b></div>
     <div class="em-tk"><div class="cem"></div>
-      <div class="em-tn" style="left:50%;top:13%"><div class="em-od">${IK.sandik}</div><span class="ri">Birinci · 1 kişi</span><span>Pazar 21:30<br>kura</span></div>
-      <div class="em-tn b" style="left:30%;top:66%"><div class="em-od">${IK.yildiz}</div><span class="ri">İkinci · 10</span><span>Pazar 21:15<br>kura</span></div>
-      <div class="em-tn b" style="left:70%;top:66%"><div class="em-od">${IK.kristal}</div><span class="ri">Üçüncü · 100</span><span>Pazar 21:00<br>kura</span></div>
-      ${so(500, 'sürpriz ödül')}${so(1000, 'büyük sürpriz')}</div>
+      ${TAKIM.map((e, i) => { const al = S.takim[e[0] + '-' + h], hz = p >= e[0] && !al; return `<div class="em-tn${i < 2 ? ' b' : ''}" style="left:${yer[i][0]}%;top:${yer[i][1]}%"><span class="ri">${e[0]} puan</span>
+        <button type="button" class="em-od${hz ? ' hazir' : ''}" data-e="${e[0]}" aria-label="${e[0]} takım puanı ödülü" style="cursor:pointer;${hz ? 'box-shadow:0 0 26px rgba(255,211,107,1);border-color:#fff3c8' : al ? 'opacity:.55' : ''}">${IK[e[2]]}</button>
+        <span>+${e[1]} puan<br>${al ? 'Alındı' : hz ? 'Dokun, al' : (e[0] - p) + ' puan kaldı'}</span></div>`; }).join('')}</div>
     <div class="em-tbar"><i style="width:${Math.min(100, p / 10)}%"></i></div>
-    <p class="em-tp">Giriş yap ve görev bitir: takım puanı toplanır. <b>1000</b> puana ulaşan kuraya katılır.</p>
-    <div style="display:flex;justify-content:center;margin-top:10px"><button class="em-btn" ${p >= 1000 ? '' : 'disabled'} data-k>${S.takim['kura-' + h] ? 'Kuraya katıldın' : 'Kuraya katıl'}</button></div>`;
-  sec.querySelectorAll('.so').forEach(b => b.addEventListener('click', () => {
-    const e = Number(b.dataset.e); if (S.takim[e + '-' + h]) return;
-    if (p < e) { ses('hata'); tost(e + ' takım puanına ulaşınca açılır.'); return; }
-    S.takim[e + '-' + h] = 1; kaydet(); ver(e === 500 ? 20 : 50, 'Takım ödülü', e === 500 ? 'yildiz' : 'sandik', b).then(yenile);
+    <p class="em-tp">Her giriş günü <b>150</b>, her görev <b>40</b> takım puanı verir. Puan yetince ödül kesin açılır; her pazartesi sıfırlanır.</p>`;
+  sec.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => {
+    const e = TAKIM.find(x => x[0] === Number(b.dataset.e)); if (S.takim[e[0] + '-' + h]) return;
+    if (p < e[0]) { ses('hata'); tost(e[0] + ' takım puanına ulaşınca açılır.'); return; }
+    S.takim[e[0] + '-' + h] = 1; kaydet(); ver(e[1], 'Takım ödülü: ' + e[0] + ' puan', e[2]).then(yenile);
   }));
-  const k = sec.querySelector('[data-k]'); if (k && S.takim['kura-' + h]) k.disabled = true;
-  k && k.addEventListener('click', () => { S.takim['kura-' + h] = 1; kaydet(); ses('yildiz4'); tost('Haftalık kuraya katıldın!'); takim(sec); });
 }
 
 /* Puan Dönüşümü */
@@ -515,10 +452,10 @@ function kayitlar() {
   const L = [];
   S.g7.forEach(i => L.push('Uzun Yol: ' + SAYI[i] + '. gün · +' + G7[i][0]));
   S.g8.forEach(i => L.push('Sekiz Gün: ' + (i + 1) + '. gün · +' + G8[i][0]));
-  Object.values(S.kazi.ac || {}).forEach(o => L.push('Şans Kartı · +' + o[0]));
   S.donus.forEach(i => L.push('Puan dönüşümü: ' + (i + 1) + '. kademe · +' + KADEME[i][1]));
   S.vitrin.forEach(() => L.push('Kart Vitrini'));
-  Object.keys(S.sole).filter(d => S.sole[d] === 2).forEach(d => L.push('Işık Şöleni ' + tarih(d) + ' · ' + soleSonuc(d)[0]));
+  Object.keys(S.bag).filter(k => /^sole-/.test(k)).forEach(k => { const g = SOLE.find(x => k.startsWith('sole-' + x.id + '-')); if (g) L.push('Işık Şöleni: ' + g.ad + ' · +' + g.p); });
+  Object.keys(S.takim).forEach(k => { const e = TAKIM.find(x => k.startsWith(x[0] + '-')); if (e) L.push('Takım ödülü: ' + e[0] + ' · +' + e[1]); });
   const d = document.createElement('div'); d.className = 'em-pen';
   d.innerHTML = `<div role="dialog" aria-label="Ödül kayıtları"><h6>Ödül kayıtları</h6>${L.length ? L.map(esc).join('<br>') : 'Henüz ödül almadın.'}</div>`;
   d.addEventListener('click', () => d.remove()); acik.appendChild(d); ses('ac');
@@ -533,7 +470,7 @@ window.__lefEtkMerkez = { open, close: kapat };
 function kutu() {
   const g = document.querySelector('#v-kesfet .x-grid'); if (!g || g.querySelector('[data-f="etk-merkez"]')) return;
   const b = document.createElement('button'); b.className = 'x-tile-hub'; b.dataset.f = 'etk-merkez';
-  b.innerHTML = '<b>✧</b><span>Etkinlik Merkezi</span><small>Şans kartı, giriş ödülleri, şölen ve daha fazlası</small>';
+  b.innerHTML = '<b>✧</b><span>Etkinlik Merkezi</span><small>Giriş ödülleri, şölen görevleri, takım ödülleri ve daha fazlası</small>';
   b.addEventListener('click', ev => { ev.stopPropagation(); open(); }, true);
   g.prepend(b);
 }
