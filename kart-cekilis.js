@@ -3,8 +3,8 @@
    - Mağaza'nın en üstünde "Yıldız Çekilişi": 1 çekiliş 160 puan, 10 çekiliş 1.600 puan.
    - Çekiliş sunucuda yapılır (kart-kurulum.sql -> kart_cek). Tarayıcı sonucu değiştiremez.
      5★ %0,6 (74'ten sonra artar, en geç 90. çekilişte kesin), 4★ %5,1 (en geç her 10 çekilişte bir).
-   - Açılış: 3D kayan yıldız (rengi çıkan en nadir kartın rengi) -> kartlar tek tek 3D dönerek açılır
-     -> 10'lu çekilişte hepsi bir arada özet. "Atla" ile doğrudan özete geçilir.
+   - Açılış: kart-kapsul.js (bulutlu gökyüzünde dönen kapsüller, UR için altın ışın ve alev) -> kartlar tek tek
+     -> 10'lu çekilişte kapsüller yan yana özet. "Atla" ile doğrudan özete geçilir.
    - Kartlarım: 120 kartlık koleksiyon; sahip olunmayanlar gri. Herkesin profilinde "Kartlar" düğmesi var,
      başkasının koleksiyonu da görülebilir.
    - Kart adları Eski Mısır ve diğer tarihî dönemlerden gerçek kişiler (kartlar.ad / rol / donem).
@@ -12,6 +12,7 @@
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 import { supabase } from './config.js';
+import './kart-kapsul.js';
 
 const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const FIYAT = 160;
@@ -422,7 +423,10 @@ async function cek(adet, ui) {
     koleksiyonCache = {};
     const top = Math.max(...list.map(k => k.nadirlik));
     const again = n => cek(n, ui);
-    if (window.__lefWish && !reduce) window.__lefWish({ ad: 'Yıldız Çekilişi', tier: top, onShow: (w, close) => reveal(w, list, close, adet === 10 ? again : null) });
+    const azH = document.documentElement.classList.contains('lef-az');
+    if (adet === 10) again.fiyat = fmt(FIYAT * 10) + ' puan';
+    if (window.__lefKapsul && !reduce && !azH) window.__lefKapsul({ list, cardEl, again: adet === 10 ? again : null });
+    else if (window.__lefWish && !reduce && !azH) window.__lefWish({ ad: 'Yıldız Çekilişi', tier: top, onShow: (w, close) => reveal(w, list, close, adet === 10 ? again : null) });
     else { const p = plainHost(); reveal(p.w, list, p.close, adet === 10 ? again : null); }
   } catch (e) {
     const m = (e && e.message) || '';

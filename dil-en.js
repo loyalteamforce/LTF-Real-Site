@@ -1279,6 +1279,7 @@ export default {
 "Kaydedilemedi. profil-tasarim.sql çalıştırıldı mı?": "Couldn't save.",
 "Sunucu bu ürünü henüz tanımıyor: profil-cerceve-kurulum.sql çalıştırılmalı.": "The server doesn't recognize this item yet.",
 "Kapatmak için dokun": "Tap to close",
+"Kartı görmek için dokun": "Tap a card to view it",
 "Bu karta henüz sahip değilsin": "You don't own this card yet",
 "Sınıf sıralaması": "Class ranking",
 "Bu hafta henüz puan kazanmadın.": "You haven't earned points this week yet.",
