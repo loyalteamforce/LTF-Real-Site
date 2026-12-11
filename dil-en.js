@@ -1,5 +1,9 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"Mesaj istekleri": "Message requests",
+"Gönderilemedi. Tekrar dene.": "Couldn't send. Try again.",
+"Gönderilemedi. Yanıt gelene kadar en fazla 3 mesaj gönderebilirsin.": "Couldn't send. You can send up to 3 messages until they reply.",
+"Arkadaş değilsiniz. Mesajın istek olarak gider; yanıt gelene kadar en fazla 3 mesaj gönderebilirsin.": "You're not friends. Your message goes as a request; you can send up to 3 messages until they reply.",
 "Arkadaşsınız": "Friends",
 "Favorilere ekle": "Add to favorites",
 "Favorilerden çıkar": "Remove from favorites",

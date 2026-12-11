@@ -13,7 +13,8 @@
    - Açılış: profildeki "Sohbet" düğmesi (lef-open-inbox), arkadaşının profilindeki "Mesaj" düğmesi,
      üstten çıkan "yeni mesaj" bildirimi (yukarı kaydırınca kapanır). window.__lefChat.open(kişiId) ile de açılır.
    - Okunmamışlar bu cihazda tutulur; friends.js'teki rozetler için __lefUnread / __lefUnreadMap ve 'lef-unread' korunur.
-   - Mesajları sadece arkadaşlar gönderebilir (veritabanı kuralı, mesajlasma-kurulum.sql).
+   - Herkes herkese yazabilir. Arkadaşın olmayan birinden gelen ve henüz yanıtlamadığın sohbetler "Mesaj istekleri" bölümünde durur
+     (yanıtlarsan normal sohbete geçer, "Sil" bu cihazda gizler). Arkadaş olmayana, o yanıtlayana kadar en fazla 3 mesaj (veritabanı: mesaj_izinli).
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 import { supabase, FUNCTIONS_URL } from './config.js';
@@ -255,6 +256,14 @@ import * as CK from './cikartmalar.js';
 .sh-row.uzun{ transform:scale(.98); background:rgba(212,175,55,.1); transition:transform .15s,background .15s; }
 .sh-pb{ display:flex; align-items:center; gap:10px; margin:8px 22px 0; padding:7px 8px 7px 12px; border-radius:12px; border:1px solid rgba(212,175,55,.3); background:rgba(212,175,55,.08); cursor:pointer; min-height:0; }
 .sh-pb[hidden]{ display:none; }
+.sh-row,.sh-row *,.sh-ist,.sh-pb,.sh-mn,.sh-mnk{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+@media (hover:none){ .sh-m,.sh-m *{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; } }
+.sh-ist{ display:flex; align-items:center; gap:12px; width:calc(100% - 16px); margin:4px 8px 6px; padding:12px 14px; border:1px solid rgba(212,175,55,.25); border-radius:14px; background:rgba(212,175,55,.07); color:inherit; font:inherit; font-size:14px; font-weight:600; cursor:pointer; text-align:left; }
+.sh-ist svg{ flex:none; width:20px; height:20px; fill:none; stroke:#d4af37; stroke-width:1.8; stroke-linejoin:round; }
+.sh-ist span{ flex:1; } .sh-ist b{ min-width:22px; height:22px; padding:0 6px; border-radius:11px; background:#d4af37; color:#111; font-size:12px; line-height:22px; text-align:center; }
+.sh-ist i{ width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); opacity:.6; transition:transform .2s; margin:0 4px 4px; } .sh-ist.acik i{ transform:rotate(-135deg); margin:4px 4px 0; }
+.sh-inot{ display:flex; align-items:center; gap:10px; } .sh-inot span{ flex:1; }
+.sh-isil{ flex:none; padding:6px 14px; border-radius:999px; border:1px solid rgba(255,77,109,.5); background:none; color:#ff4d6d; font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
 .sh-pb svg{ flex:none; width:16px; height:16px; fill:none; stroke:#d4af37; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .sh-pb span{ flex:1; min-width:0; font-size:13px; color:inherit; opacity:.9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .sh-pb span b{ color:#d4af37; font-weight:600; margin-right:6px; }
 .sh-pb button{ flex:none; width:28px; height:28px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:none; color:inherit; opacity:.6; font-size:16px; cursor:pointer; } .sh-pb button:hover{ background:rgba(127,127,127,.15); opacity:1; }
@@ -330,7 +339,7 @@ import * as CK from './cikartmalar.js';
   let convs = [];
   const isUnread = cv => cv.last.sender_id !== uid && Date.parse(cv.last.created_at) > (seen[cv.id] || INIT);
   function recount() {
-    const um = {}; convs.forEach(cv => { if (isUnread(cv)) um[cv.id] = 1; });
+    const um = {}, g = JS('lefGizliIstek', {}) || {}; convs.forEach(cv => { if (isUnread(cv) && !(g[cv.id] && Date.parse(cv.last.created_at) <= g[cv.id])) um[cv.id] = 1; });
     window.__lefUnreadMap = um; window.__lefUnread = Object.keys(um).length;
     window.dispatchEvent(new Event('lef-unread'));
   }
@@ -339,7 +348,7 @@ import * as CK from './cikartmalar.js';
     const r = await supabase.from('messages').select('id,sender_id,receiver_id,body,created_at,read_at,edited_at').or('sender_id.eq.' + uid + ',receiver_id.eq.' + uid).order('created_at', { ascending: false }).limit(200);
     if (r.error || !r.data) return convs;
     const s = {}, out = [];
-    r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = { id: o, last: m, son: [] }; out.push(s[o]); } if (s[o].son.length < 3) s[o].son.push(m); });
+    r.data.forEach(m => { const o = m.sender_id === uid ? m.receiver_id : m.sender_id; if (!s[o]) { s[o] = { id: o, last: m, son: [] }; out.push(s[o]); } if (s[o].son.length < 3) s[o].son.push(m); if (m.sender_id === uid) s[o].ben = 1; else s[o].o = 1; });
     convs = out.slice(0, 40); await getProfiles(convs.map(c => c.id)); recount(); return convs;
   }
   // yanıt: mesaj gövdesinin başında [[y:<id>]] (veritabanında ayrı sütun gerekmez)
@@ -391,6 +400,12 @@ import * as CK from './cikartmalar.js';
     wrap.appendChild(sub2); return wrap;
   }
   const FL = { tur: new Set(), sinif: new Set() };   // filtre: tür (sohbet / arkadaş / okunmamış), sınıf (A-D)
+  // mesaj istekleri: arkadaşın olmayan biri yazdı, sen henüz yanıtlamadın (Instagram gibi ayrı bölümde)
+  const gizli = () => JS('lefGizliIstek', {}) || {};
+  const istekMi = c => c && !friends.includes(c.id) && !c.ben && c.o;
+  const gizliMi = c => { const g = gizli()[c.id]; return g && Date.parse(c.last.created_at) <= g; };
+  function istekSil(id) { const g = gizli(), c = convs.find(x => x.id === id); g[id] = c ? Date.parse(c.last.created_at) : Date.now(); JY('lefGizliIstek', g); if (peer === id) { box.classList.remove('chat'); peer = null; tok++; } recount(); paintList(); }
+  let istekAcik = false;
   function paintList() {
     list.replaceChildren();
     const f = q.value.trim().toLocaleLowerCase('tr');
@@ -400,7 +415,16 @@ import * as CK from './cikartmalar.js';
     const sbA = sabitler(), fvA = favlar(), sira = id => { const i = sbA.indexOf(id); return i > -1 ? i : fvA.includes(id) ? 100 : 1000; };
     const cv = convs.filter(c => match(c.id) && (all || T.has('sohbet') || (T.has('okunmamis') && isUnread(c)))).map((c, i) => [c, i]).sort((a, b) => sira(a[0].id) - sira(b[0].id) || a[1] - b[1]).map(x => x[0]);
     const rest = (all || T.has('arkadas')) ? friends.filter(id => !convs.some(c => c.id === id) && match(id)).map((id, i) => [id, i]).sort((a, b) => sira(a[0]) - sira(b[0]) || a[1] - b[1]).map(x => x[0]) : [];
-    cv.forEach(c => list.appendChild(row(c.id, preview(c.last), isUnread(c), c.son)));
+    const ist = cv.filter(istekMi).filter(c => !gizliMi(c));
+    if (ist.length) {
+      const ib = h('button', 'sh-ist' + (istekAcik ? ' acik' : '')); ib.type = 'button'; ib.setAttribute('aria-expanded', String(istekAcik));
+      ib.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>';
+      ib.append(h('span', '', 'Mesaj istekleri'), h('b', '', String(ist.length)), h('i'));
+      ib.addEventListener('click', () => { istekAcik = !istekAcik; paintList(); });
+      list.appendChild(ib);
+      if (istekAcik) ist.forEach(c => list.appendChild(row(c.id, preview(c.last), isUnread(c), c.son)));
+    }
+    cv.filter(c => !istekMi(c)).forEach(c => list.appendChild(row(c.id, preview(c.last), isUnread(c), c.son)));
     if (rest.length) { list.appendChild(h('div', 'sh-sec', 'Arkadaşlar')); rest.forEach(id => list.appendChild(row(id, '@' + ((people[id] && people[id].username) || ''), false))); }
     fBtn.classList.toggle('act', FL.tur.size + FL.sinif.size > 0);
     if (!list.children.length) list.appendChild(h('div', 'sh-empty', (f || FL.tur.size || FL.sinif.size) ? 'Eşleşen kişi yok.' : 'Henüz sohbet yok. Arkadaş ekleyince burada görünür ve mesaj yazabilirsin.'));
@@ -518,10 +542,16 @@ import * as CK from './cikartmalar.js';
     rb.textContent = nameOf(p);
     rs.textContent = (p.bio ? String(p.bio).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) : '') || (p.username ? '@' + p.username : '');
     box.classList.add('chat'); paintList();
-    const ok = friends.includes(id);
-    foot.hidden = !ok; ckBtn.disabled = !ok;
+    const ok = true, ark = friends.includes(id), c = convs.find(x => x.id === id);
+    foot.hidden = false; ckBtn.disabled = false;
     let note = sh.querySelector('.sh-note'); if (note) note.remove();
-    if (!ok) { note = h('p', 'sh-note', 'Bu kişiyle mesajlaşmak için önce arkadaş olmalısınız.'); foot.after(note); }
+    if (!ark && istekMi(c)) {   // gelen istek: yanıtlarsan sohbet açılır, istemezsen sil
+      note = h('div', 'sh-note sh-inot'); note.append(h('span', '', nameOf(p) + ' arkadaşın değil. Yanıtlarsan sohbet açılır.'));
+      const sil = h('button', 'sh-isil', 'Sil'); sil.type = 'button'; sil.addEventListener('click', () => istekSil(id)); note.appendChild(sil);
+      foot.before(note);
+    } else if (!ark && !(c && c.o)) {   // sen başlatıyorsun
+      note = h('p', 'sh-note', 'Arkadaş değilsiniz. Mesajın istek olarak gider; yanıt gelene kadar en fazla 3 mesaj gönderebilirsin.'); foot.before(note);
+    }
     mSabitCiz();
     log.replaceChildren(h('div', 'sh-hello', 'Yükleniyor…'));
     await loadMsgs(true);
@@ -541,9 +571,9 @@ import * as CK from './cikartmalar.js';
     if (to !== peer) return;
     const i = msgs.indexOf(tmp);
     if (r.error && /kufur/.test(r.error.message || '')) { const i2 = msgs.indexOf(tmp); if (i2 > -1) msgs.splice(i2, 1); paint(false); ta.value = ayir(body).text; fit(); uyar(); return; }
-    if (r.error || !r.data) { tmp._p = 0; tmp._f = 1; paint(false); err.textContent = 'Gönderilemedi. Arkadaş olduğunuzdan emin ol.'; return; }
+    if (r.error || !r.data) { tmp._p = 0; tmp._f = 1; paint(false); err.textContent = friends.includes(to) ? 'Gönderilemedi. Tekrar dene.' : 'Gönderilemedi. Yanıt gelene kadar en fazla 3 mesaj gönderebilirsin.'; return; }
     if (i > -1) { if (msgs.some(m => m.id === r.data.id)) msgs.splice(i, 1); else msgs[i] = r.data; }
-    paint(true); loadConvs().then(paintList);
+    paint(true); loadConvs().then(paintList); { const n2 = sh.querySelector('.sh-inot'); if (n2) n2.remove(); }
     try { const G = window.__lefGorev; if (G) { const S = G.S(); S.mesajTop = (S.mesajTop || 0) + 1; G.mark('mesaj'); } } catch (_) {}   // görevler: mesaj gönder
   }
   /* ---------- yanıtlama ---------- */
@@ -872,8 +902,6 @@ import * as CK from './cikartmalar.js';
     const P = window.__lefProfile, info = document.querySelector('#v-profil .pf-info'); if (!info) return;
     let b = document.querySelector('#v-profil .pf-sh') || info.querySelector('.pf-sh');   // profil-duzen.js düğmeyi taşıyabilir
     if (!P || P.mine) { if (b) b.remove(); return; }
-    if (!friends.length) await loadFriends();
-    if (!friends.includes(P.id)) { if (b) b.remove(); return; }
     if (!b) { b = h('button', 'fx-open pf-sh'); b.type = 'button'; b.textContent = 'Mesaj'; b.addEventListener('click', () => { const p = window.__lefProfile; if (p) open(p.id); }); info.appendChild(b); }
   }
   window.addEventListener('lef-profile', profileBtn);
