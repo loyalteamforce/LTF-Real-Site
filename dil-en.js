@@ -1439,6 +1439,8 @@ export default {
 "Giriş takvimi": "Login calendar",
 "Gün": "Day",
 "Okumaya devam et": "Continue reading",
+"dk kaldı": "min left",
+"bitti": "finished",
 "Başarımlar": "Achievements",
 "İlk adım": "First step",
 "100 puan topla": "Collect 100 points",
