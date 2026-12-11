@@ -1480,5 +1480,7 @@ export default {
 "Kâğıt": "Paper",
 "Okundu": "Read",
 "Çevrimdışısın · kayıtlı sürüm açık": "You're offline · showing saved version",
-"Bağlantı geri geldi": "Back online"
+"Bağlantı geri geldi": "Back online",
+"Profili paylaş": "Share profile",
+"Bağlantı kopyalandı": "Link copied"
 };
