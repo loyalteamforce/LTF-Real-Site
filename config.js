@@ -33,6 +33,8 @@ import('./ana-vitrin.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
+// Güncelleme notları kartı (sürüm değişince bir kez)
+import('./yenilikler.js').catch(() => {});
 
 // Duyurular: Ana Sayfa'da son duyurular (Supabase > announcements tablosundan eklenir).
 import('./duyurular.js').catch(() => {});
