@@ -1470,5 +1470,13 @@ export default {
 "Refleks testinde 300 ms altı": "Under 300 ms in the reflex test",
 "Zirve": "Summit",
 "Sıralamada ilk 3'e gir": "Reach the top 3",
-"Profil istatistikleri": "Profile stats"
+"Profil istatistikleri": "Profile stats",
+"Okuma ayarları": "Reading settings",
+"Yazı boyutu": "Text size",
+"Satır aralığı": "Line spacing",
+"Geniş": "Wide",
+"Sayfa": "Page",
+"Sepya": "Sepia",
+"Kâğıt": "Paper",
+"Okundu": "Read"
 };
