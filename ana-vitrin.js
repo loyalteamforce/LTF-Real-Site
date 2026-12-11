@@ -121,6 +121,7 @@
       const max = rdB.scrollHeight - rdB.clientHeight; if (max < 50) return;
       const p = Math.max(0, Math.min(1, rdB.scrollTop / max));
       yaz({ t, p: +p.toFixed(4), at: Date.now() }); dev();
+      if (p > .97) { try { const b = JSON.parse(localStorage.getItem('lefBitti') || '[]'); if (b.indexOf(t) === -1) { b.push(t); localStorage.setItem('lefBitti', JSON.stringify(b)); } } catch (_) {} }
     }, 300);
   }, { passive: true });
 
