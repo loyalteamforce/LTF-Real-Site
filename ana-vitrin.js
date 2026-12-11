@@ -125,6 +125,26 @@
     }, 300);
   }, { passive: true });
 
+  /* ---------- okuyucu: üstte ilerleme çizgisi + kalan süre ---------- */
+  const rdBar = document.querySelector('#mgRd .mg-rd-bar');
+  if (rdB && rdBar) {
+    const st = document.createElement('style');
+    st.textContent = '.mg-rd-bar{position:relative}.av-rp{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;pointer-events:none}.av-rp i{display:block;height:100%;width:0;background:#C9A43A;transition:width .12s linear}';
+    document.head.appendChild(st);
+    const rp = document.createElement('div'); rp.className = 'av-rp'; rp.innerHTML = '<i></i>'; rdBar.appendChild(rp);
+    const ri = rp.firstChild; let kel = 0;
+    const kalan = () => {
+      const max = rdB.scrollHeight - rdB.clientHeight, p = max > 0 ? Math.max(0, Math.min(1, rdB.scrollTop / max)) : 0;
+      ri.style.width = (p * 100).toFixed(1) + '%';
+      const sm = rdT && rdT.querySelector('small'); if (!sm || !kel) return;
+      const dk = Math.max(0, Math.ceil(kel * (1 - p) / 200));
+      sm.textContent = '8 ' + T('bölüm') + ' · ' + (dk ? dk + ' ' + T('dk kaldı') : T('bitti'));
+    };
+    rdB.addEventListener('scroll', () => requestAnimationFrame(kalan), { passive: true });
+    new MutationObserver(() => { if (!document.getElementById('mgRd').classList.contains('on')) return; setTimeout(() => { kel = (rdB.innerText || '').split(/\s+/).length; kalan(); }, 60); })
+      .observe(document.getElementById('mgRd'), { attributes: true, attributeFilter: ['class'] });
+  }
+
   const dv = document.createElement('button'); dv.type = 'button'; dv.className = 'av-dev';
   function dev() {
     const o = oku();
