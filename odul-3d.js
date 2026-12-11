@@ -3,15 +3,14 @@
    - Modeller Blender'da yapıldı (odul-modeller.json): altın sikke, kristal, yıldız, parşömen,
      kapağı açılan sandık ve sekizgen taş sunak. Işıklar fiziksel (PBR), yansımalar sahneden üretilir.
    - Akış: karanlık mor salon -> yukarıdan ışık sütunu iner -> eşya dönerek sütunun içinden düşer ->
-     sunağa çarpar (şok dalgası, kıvılcım patlaması, kamera sarsıntısı) -> arkada karakter ışıktan
-     taranarak belirir (karakterler/k1..k9) -> "+N PUAN" sayarak artar -> dokununca eşya bakiyeye uçar.
+     sunağa çarpar (şok dalgası, kıvılcım patlaması, kamera sarsıntısı)
+     -> "+N PUAN" sayarak artar -> dokununca eşya bakiyeye uçar.
    - Sandıkta kapak menteşesinden açılır ve içinden ışık yükselir. Kart ödülünde kartın kendisi 3D döner.
    - window.__lefOdul.show({...}) çağrılarını üstlenir; WebGL yoksa, "hareketi azalt" açıksa ya da bir
      hata olursa eski ekran (odul.js) çalışır.
    ============================================================ */
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const MODEL_URL = new URL('./odul-modeller.json', import.meta.url).href;
-const KARAKTER = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8', 'k9'].map(n => new URL('./karakterler/' + n + '.webp', import.meta.url).href);
 const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const ses = (n, d) => { try { window.__lefSes && window.__lefSes.play(n, d); } catch (_) {} };
 const titre = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
@@ -27,7 +26,6 @@ function yukle() {
   return yuk;
 }
 function webgl() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; } }
-let sira = 0;
 
 const css = document.createElement('style');
 css.textContent = `
@@ -144,21 +142,6 @@ function sahne(o) {
     const parlama = new T.Sprite(new T.SpriteMaterial({ map: nokta(), color: 0xd8b8ff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); parlama.scale.setScalar(4); parlama.renderOrder = -1; S.add(parlama);
     const hedefY = ad3 === 'sandik' ? .73 : 1.95, sandik = ad3 === 'sandik';
 
-    // karakter (ışıktan taranarak belirir)
-    const kurl = KARAKTER[(sira++ + Math.floor(Math.random() * 3)) % KARAKTER.length];
-    const kesit = new T.Plane(new T.Vector3(0, -1, 0), 0);
-    const krk = new T.Group(); krk.position.set(0, 0, -1.7); S.add(krk);
-    const krkMat = new T.MeshBasicMaterial({ transparent: true, alphaTest: .05, clippingPlanes: [kesit], color: 0xffffff, depthWrite: true, side: T.DoubleSide, fog: false, toneMapped: false });
-    const halo = new T.MeshBasicMaterial({ transparent: true, color: 0x8a55ff, blending: T.AdditiveBlending, depthWrite: false, opacity: .5, clippingPlanes: [kesit], fog: false });
-    let krkH = 4.3, tarama = null;
-    new T.TextureLoader().load(kurl, tx => {
-      tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4; const w = krkH * tx.image.width / tx.image.height;
-      const g = new T.PlaneGeometry(w, krkH).translate(0, krkH / 2, 0); krkMat.map = tx; halo.map = tx; halo.alphaMap = null;
-      const h = new T.Mesh(g, halo); h.scale.setScalar(1.035); h.position.z = -.02; h.position.y = -.05; krk.add(h, new T.Mesh(g, krkMat));
-      krkMat.needsUpdate = halo.needsUpdate = true;
-    });
-    tarama = new T.Mesh(new T.PlaneGeometry(4.2, .07), new T.MeshBasicMaterial({ color: 0xe9d8ff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); tarama.position.z = -1.65; S.add(tarama);
-    const taramaIsik = new T.Sprite(new T.SpriteMaterial({ map: nokta(), color: 0xb48cff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); taramaIsik.scale.set(5, .9, 1); taramaIsik.position.z = -1.6; S.add(taramaIsik);
 
     // parçacıklar: yükselen toz + çarpma kıvılcımları
     const nt = nokta();
@@ -231,11 +214,8 @@ function sahne(o) {
       if (kiv.material.opacity > 0) { for (let i = 0; i < KV; i++) { kv[i * 3 + 1] -= .0042; kv[i * 3] *= .985; kv[i * 3 + 2] *= .985; kv[i * 3 + 1] *= .985; kp[i * 3] += kv[i * 3]; kp[i * 3 + 1] += kv[i * 3 + 1]; kp[i * 3 + 2] += kv[i * 3 + 2]; if (kp[i * 3 + 1] < .05) { kp[i * 3 + 1] = .05; kv[i * 3 + 1] *= -.35; } } kg.attributes.position.needsUpdate = true; kiv.material.opacity = Math.max(0, kiv.material.opacity - dt * .45); }
       // toz
       toz.material.opacity = .85 * cl((t - .2) / 1); for (let i = 0; i < TOZ; i++) { tp[i * 3 + 1] += tv[i]; const a = tv[i] * .6; const x = tp[i * 3], z = tp[i * 3 + 2] + .5; tp[i * 3] = x * Math.cos(a) - z * Math.sin(a); tp[i * 3 + 2] = x * Math.sin(a) + z * Math.cos(a) - .5; if (tp[i * 3 + 1] > 7.5) tp[i * 3 + 1] = 0; } tg.attributes.position.needsUpdate = true;
-      // karakter taranarak belirir
-      const kb = cl((t - 1.05) / 1.3); kesit.constant = -.05 + kb * (krkH + .3);
+      // ses: belirme
       if (!belirdi && t > 1.05) { belirdi = true; ses('belir', .05); if (yildiz >= 4) ses('yildiz' + yildiz, .5); }
-      tarama.position.y = taramaIsik.position.y = kesit.constant; tarama.material.opacity = kb > 0 && kb < 1 ? .95 : 0; taramaIsik.material.opacity = kb > 0 && kb < 1 ? .8 : 0;
-      krk.rotation.y = Math.sin(t * .5) * .1; krk.scale.y = 1 + Math.sin(t * 2.1) * .006; halo.opacity = .45 + .2 * Math.sin(t * 2);
       // yazılar
       if (!yazi && t > 1.9) { yazi = true; d.classList.add('yazi'); ses('esya'); if (mik) say(mik, 0, puan, 900, v => '+' + fmt(v)); }
       R.render(S, K);
