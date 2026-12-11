@@ -1,5 +1,13 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"Kaydır": "Reposition",
+"Banner konumu": "Banner position",
+"Fotoğrafı ayarla": "Adjust photo",
+"Fotoğrafı parmağınla kaydır": "Drag the photo with your finger",
+"Fotoğrafı parmağınla kaydır, yakınlaştırmak için çubuğu kullan": "Drag the photo with your finger, use the slider to zoom",
+"Izgara": "Grid",
+"Ortala": "Center",
+"Konum kaydedilemedi: ": "Could not save position: ",
 "Dokun": "Tap",
 "Günün şöleni": "Today's festival",
 "Bugün 3 görev bitir": "Finish 3 tasks today",
