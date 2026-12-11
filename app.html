@@ -162,6 +162,7 @@ body:has(#v-profil.on) #pfBg.on{ opacity:1; }
 .pf-glow.on{ opacity:.85; animation:glowPulse 5s ease-in-out infinite; }
 .pf-glow img,.pf-glow canvas{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 .pf-glow[hidden]{ display:none; }
+html{ overflow-x:clip; }
 @keyframes glowPulse{ 0%,100%{ opacity:.7; } 50%{ opacity:.95; } }
 .pf-banner{ position:relative; z-index:1; width:100%; aspect-ratio:2.2/1; min-height:170px; max-height:440px; border-radius:20px; overflow:hidden; display:grid; place-items:center;
   background:linear-gradient(135deg,#1f1f23,#2a1520); border:1px dashed rgba(255,255,255,.18); }
@@ -371,7 +372,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
       <button type="button" class="pf-btn pf-snd" id="pfSnd" hidden aria-label="Videonun sesini aç" aria-pressed="false"><svg class="i-off" viewBox="0 0 18 18"><path d="M3 7h3l4-3.5v11L6 11H3z"/><path d="m12.5 7 4 4M16.5 7l-4 4"/></svg><svg class="i-on" viewBox="0 0 18 18"><path d="M3 7h3l4-3.5v11L6 11H3z"/><path d="M12.5 6.5a3.5 3.5 0 0 1 0 5"/><path d="M14.5 4.5a6.4 6.4 0 0 1 0 9"/></svg><span>Sesi aç</span></button>
       <button type="button" class="pf-btn" id="pfAdd"><svg viewBox="0 0 18 18"><rect x="2" y="4" width="10" height="10" rx="2"/><path d="m12 8 4-2.5v7L12 10"/></svg>Banner ekle (foto / video)</button>
       <div class="pf-tools" id="pfTools" hidden>
-        <button type="button" class="pf-btn pf-edb" id="pfEd" aria-label="Banneri düzenle" aria-expanded="false"><svg viewBox="0 0 18 18"><path d="M12.2 3.3a1.6 1.6 0 0 1 2.3 2.3L6.4 13.7 3 14.6l.9-3.4z"/></svg>Banner</button>
+        <button type="button" class="pf-btn pf-edb" id="pfBanEd" aria-label="Banneri düzenle" aria-expanded="false"><svg viewBox="0 0 18 18"><path d="M12.2 3.3a1.6 1.6 0 0 1 2.3 2.3L6.4 13.7 3 14.6l.9-3.4z"/></svg>Banner</button>
         <div class="pf-menu" id="pfMenu">
         <button type="button" class="pf-btn" id="pfPos" aria-label="Banner konumunu ayarla"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14M9 2 7 4M9 2l2 2M9 16l-2-2M9 16l2-2M2 9l2-2M2 9l2 2M16 9l-2-2M16 9l-2 2"/></svg>Kaydır</button>
         <button type="button" class="pf-btn" id="pfChg">Değiştir</button>
@@ -1216,7 +1217,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
     const op = a.x + '% ' + a.y + '%'; $('pfBanImg').style.objectPosition = op; $('pfVid').style.objectPosition = op;
   });
   (function(){
-    const t = $('pfTools'), b = $('pfEd');
+    const t = $('pfTools'), b = $('pfBanEd');
     const kapat = () => { t.classList.remove('ac'); b.setAttribute('aria-expanded', 'false'); };
     b.addEventListener('click', e => { e.stopPropagation(); const ac = t.classList.toggle('ac'); b.setAttribute('aria-expanded', ac ? 'true' : 'false'); });
     $('pfMenu').addEventListener('click', e => { if(e.target.closest('button')) kapat(); });
