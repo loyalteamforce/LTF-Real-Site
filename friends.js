@@ -4,7 +4,8 @@
      1) arkadaslik-kurulum.sql dosyasını Supabase > SQL Editor'da çalıştır.
      2) app.html içinde <script type="module" src="friends.js"></script> satırı var (ardevyl.js'ten önce).
    Ne yapar:
-     - Başkasının profilinde: Arkadaş ekle / İstek gönderildi / Kabul et / Arkadaşsınız
+     - Başkasının profilinde: Arkadaş ekle / İstek gönderildi / Kabul et / Arkadaşsınız ▾
+       (Arkadaşsınız'a dokununca menü: Favorilere ekle · Mesaj gönder · Arkadaşlıktan çıkar)
      - Kendi profilinde: "Arkadaşlar" düğmesi (bekleyen istek sayısı rozetiyle)
      - Panelde: Arkadaşlar, İstekler (gelen/giden), Ekle (üye arama) sekmeleri
    ============================================================ */
@@ -36,6 +37,14 @@ import { supabase, FUNCTIONS_URL } from './config.js';
     '.fr-btn.pri{background:#fff;color:#111;border-color:#fff;font-weight:600}.fr-btn.pri:hover{background:#e6e6e6}' +
     '.fr-btn.dng:hover{background:rgba(255,77,109,.16);border-color:rgba(255,77,109,.6);color:#ff9aae}' +
     '.fr-btn:disabled{opacity:.55;cursor:default;background:transparent}' +
+    '.fr-btn.dost{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08)}.fr-btn.dost svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .2s}.fr-btn.dost[aria-expanded="true"] svg{transform:rotate(180deg)}.fr-btn.dost .st{color:#ffd36b}' +
+    '.fr-pop{position:fixed;z-index:90;min-width:220px;padding:6px;border-radius:16px;background:linear-gradient(180deg,#1d1d23,#121216);border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 50px -14px rgba(0,0,0,.8);animation:frPop .2s cubic-bezier(.2,1.25,.4,1) both}' +
+    '@keyframes frPop{from{opacity:0;transform:translateY(-6px) scale(.94)}}' +
+    '.fr-pop button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:11px;background:none;color:#fff;font:inherit;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer}' +
+    '.fr-pop button:hover,.fr-pop button:focus-visible{background:rgba(255,255,255,.08);outline:none}' +
+    '.fr-pop button svg{flex:none;width:19px;height:19px;fill:none;stroke:#cfd3dc;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+    '.fr-pop button.fav svg{stroke:#ffd36b}.fr-pop button.fav.on svg{fill:#ffd36b}' +
+    '.fr-pop button.dng{color:#ff7b8f}.fr-pop button.dng svg{stroke:#ff7b8f}.fr-pop hr{height:1px;margin:4px 8px;border:0;background:rgba(255,255,255,.1)}' +
     '.fr-dot{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:8px;padding:0 5px;border-radius:999px;background:#ff4d6d;color:#fff;font-size:11px;font-weight:700}' +
     '.fr-msg{font-size:12.5px;color:#9ca3af}.fr-msg.err{color:#ffb3b3}' +
     '#frBox .st-card{background:#0e0e11;border-color:rgba(255,255,255,.09);box-shadow:0 -10px 40px -10px rgba(0,0,0,.8)}' +
@@ -137,13 +146,59 @@ import { supabase, FUNCTIONS_URL } from './config.js';
     return res.data;
   }
 
+  /* ---------- favoriler (bu cihazda; sohbet listesinde en üstte ve yıldızlı görünür) ---------- */
+  var FAV_K = 'lefFav';
+  function favList() { try { var a = JSON.parse(localStorage.getItem(FAV_K) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+  function isFav(id) { return favList().indexOf(id) > -1; }
+  function favToggle(id) {
+    var a = favList(), i = a.indexOf(id);
+    if (i > -1) a.splice(i, 1); else a.unshift(id);
+    try { localStorage.setItem(FAV_K, JSON.stringify(a.slice(0, 50))); } catch (_) {}
+    window.dispatchEvent(new Event('lef-fav')); return i < 0;
+  }
+  window.__lefFav = { list: favList, has: isFav, toggle: favToggle };
+  var IKF = {
+    yildiz: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    mesaj: '<path d="M4 5.5h16v10.5H9l-5 4z"/>',
+    cik: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5c.6-3 3.3-4.8 6.5-4.8 1.6 0 3 .4 4.1 1.1"/><path d="M16 17.5h5"/>'
+  };
+  var pop = null;
+  function popKapat() { if (!pop) return; pop.el.remove(); if (pop.btn) pop.btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', pop.dis, true); removeEventListener('keydown', pop.tus); pop = null; }
+  function dostMenu(b, id) {
+    if (pop && pop.btn === b) return popKapat();
+    popKapat();
+    var el = document.createElement('div'); el.className = 'fr-pop'; el.setAttribute('role', 'menu');
+    function oge(cls, ik, ad, fn) {
+      var x = document.createElement('button'); x.type = 'button'; x.className = cls; x.setAttribute('role', 'menuitem');
+      x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + IKF[ik] + '</svg>'; var sp = document.createElement('span'); sp.textContent = ad; x.appendChild(sp);
+      x.addEventListener('click', function (e) { e.stopPropagation(); popKapat(); fn(); }); el.appendChild(x);
+    }
+    var fv = isFav(id);
+    oge('fav' + (fv ? ' on' : ''), 'yildiz', fv ? 'Favorilerden çıkar' : 'Favorilere ekle', function () { var on = favToggle(id); flash(on ? 'Favorilere eklendi.' : 'Favorilerden çıkarıldı.'); paintAll(); });
+    oge('', 'mesaj', 'Mesaj gönder', function () { window.dispatchEvent(new CustomEvent('lef-sohbet-ac', { detail: { id: id } })); });
+    el.appendChild(document.createElement('hr'));
+    oge('dng', 'cik', 'Arkadaşlıktan çıkar', function () { if (confirm('Arkadaşlıktan çıkarılsın mı?')) act('remove_friendship', { other: id }); });
+    document.body.appendChild(el);
+    var r = b.getBoundingClientRect(), w = el.offsetWidth, hgt = el.offsetHeight;
+    var x = Math.max(10, Math.min(innerWidth - w - 10, r.left)), y = r.bottom + 8; if (y + hgt > innerHeight - 10) y = Math.max(10, r.top - hgt - 8);
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    b.setAttribute('aria-expanded', 'true');
+    pop = { el: el, btn: b, dis: function (e) { if (!el.contains(e.target) && e.target !== b && !b.contains(e.target)) popKapat(); }, tus: function (e) { if (e.key === 'Escape') { popKapat(); b.focus(); } } };
+    document.addEventListener('pointerdown', pop.dis, true); addEventListener('keydown', pop.tus);
+    var ilk = el.querySelector('button'); if (ilk && matchMedia('(hover:hover)').matches) ilk.focus();
+  }
+
   /* bir kişiyle ilişkiye göre düğmeler (profilde ve aramada ortak) */
   function relButtons(id) {
     var r = relOf(id);
     if (!r) return [btn('Arkadaş ekle', 'pri', function () { act('send_friend_request', { target: id }); })];
     if (r.status === 'accepted') return [
-      btn('✓ Arkadaşsınız', '', null),
-      btn('Çıkar', '', function () { if (confirm('Arkadaşlıktan çıkarılsın mı?')) act('remove_friendship', { other: id }); })
+      (function () {
+        var b = btn('', 'dost', function () { dostMenu(b, id); });
+        b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false');
+        b.innerHTML = (isFav(id) ? '<span class="st" aria-label="Favori">★</span>' : '') + '<span>Arkadaşsınız</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>';
+        return b;
+      })()
     ];
     if (r.requester_id === uid) return [
       btn('İstek gönderildi', '', null),
