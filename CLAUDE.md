@@ -31,3 +31,5 @@ Bu dosya her oturumda okunur. Site sahibinin zevkine ve çalışma biçimine gö
 - Statik ES modül site, GitHub Pages. `config.js` modülleri yükler. Veritabanı Supabase.
 - Yeni metinleri `dil-en.js` sözlüğüne İngilizceleriyle ekle.
 - Commit / PR'lara model adı yazma.
+- Yeni id eklerken sayfada aynı id olmadığını kontrol et (bir kez banner düğmesi isim kalemiyle çakıştı).
+- Değişiklikten sonra telefon ölçüsünde Playwright ile dene, konsol hatası olmasın.
