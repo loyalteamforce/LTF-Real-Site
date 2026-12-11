@@ -5,17 +5,15 @@
    Dosya tek başına çalışır, sitenin mevcut kodunu değiştirmez.
 
    AYARLAR
-   SERVER_PERSONA = false -> kişilik bilgisi her mesajla birlikte gönderilir.
-   ai-chat fonksiyonu mesajı en fazla 1000 karaktere izin verir; bu yüzden
-   kişilik metni kısa tutulur ve toplam uzunluk buildMsg() ile 1000'in altında kalır.
+   Sohbet 'ardevyl' fonksiyonuna gider (Supabase Edge Function): kişilik, topluluk bilgisi ve canlı
+   site verisi sunucuda eklenir. Mesaj 4000 karaktere kadar, son 20 mesaj hafızada, "Derin" düğmesi
+   düşünen modeli açar. Cevaplar markdown olarak biçimlenir; sohbet bu cihazda saklanır.
    ============================================================ */
 (function () {
   'use strict';
   if (window.__ardevyl) return;
   window.__ardevyl = 1;
 
-  var SERVER_PERSONA = false;
-  var MAXMSG = 1000;   // ai-chat fonksiyonundaki MAX_INPUT_CHARS ile aynı olmalı
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- yardımcılar ---------- */
@@ -451,8 +449,26 @@
     '.agc-comp{padding:8px 10px 10px}' +
     '.agc-fld{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);transition:border-color .15s}' +
     '.agc-fld:focus-within{border-color:rgba(255,255,255,.5)}' +
-    '.agc-fld input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:16px}' +
-    '.agc-fld input::placeholder{color:rgba(255,255,255,.5)}' +
+    '.agc-fld textarea{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:16px;line-height:1.4;resize:none;max-height:160px;padding:9px 0;scrollbar-width:thin}' +
+    '.agc-fld textarea::placeholder{color:rgba(255,255,255,.5)}' +
+    '.agc-fld{border-radius:24px!important;align-items:flex-end!important;padding:4px 4px 4px 6px!important}' +
+    '.agc-deep{flex:none;display:flex;align-items:center;gap:5px;height:40px;padding:0 11px;border-radius:20px;border:1px solid rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.7);font:600 12.5px system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}' +
+    '.agc-deep[aria-pressed="true"]{background:rgba(120,170,255,.28);border-color:rgba(160,200,255,.7);color:#fff}' +
+    '@media (max-width:420px){.agc-deep span{display:none}.agc-deep{padding:0 10px}}' +
+    '.agc-send .agc-stop{display:none}.agc.busy .agc-send .agc-up{display:none}.agc.busy .agc-send .agc-stop{display:block}.agc.busy .agc-send{background:#fff;color:#111}' +
+    '.agc-b.md{white-space:normal}.agc-b.md>*{margin:0 0 .55em}.agc-b.md>*:last-child{margin-bottom:0}' +
+    '.agc-b.md h4{font-size:16px;margin-top:.3em}.agc-b.md ul,.agc-b.md ol{padding-left:1.3em}.agc-b.md li{margin:.15em 0}' +
+    '.agc-b.md code{font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:5px}' +
+    '.agc-b.md a{color:#9cc6ff}.agc-b.md hr{border:0;border-top:1px solid rgba(255,255,255,.2)}.agc-b.md blockquote{border-left:3px solid rgba(255,255,255,.35);padding-left:10px;opacity:.9}' +
+    '.agc-code{border-radius:12px;overflow:hidden;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14)}' +
+    '.agc-codeh{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;font-size:12px;opacity:.85;border-bottom:1px solid rgba(255,255,255,.1)}' +
+    '.agc-codeh button,.agc-ey button{border:0;background:transparent;color:inherit;font:600 12px system-ui,sans-serif;cursor:pointer;padding:4px 8px;border-radius:8px;opacity:.8}.agc-codeh button:hover,.agc-ey button:hover{background:rgba(255,255,255,.15);opacity:1}' +
+    '.agc-code pre{margin:0;padding:10px 12px;overflow-x:auto}.agc-code pre code{background:none!important;padding:0!important;white-space:pre}' +
+    '.agc-tw{overflow-x:auto}.agc-b.md table{border-collapse:collapse;font-size:13.5px}.agc-b.md th,.agc-b.md td{border:1px solid rgba(255,255,255,.2);padding:5px 9px;text-align:left}.agc-b.md th{background:rgba(255,255,255,.1)}' +
+    '.agc-ey{align-self:flex-start;display:flex;gap:2px;margin:-4px 0 2px 4px;color:#fff}' +
+    '.agc-dus{align-self:flex-start;max-width:92%;font-size:13px;opacity:.75;border-left:2px solid rgba(255,255,255,.3);padding:2px 0 2px 10px}' +
+    '.agc-dus summary{cursor:pointer;font-weight:600;list-style:none}.agc-dus summary::-webkit-details-marker{display:none}.agc-dus summary::before{content:"\\25B8 ";}.agc-dus[open] summary::before{content:"\\25BE ";}' +
+    '.agc-dus div{white-space:pre-wrap;margin-top:4px;max-height:220px;overflow-y:auto;font-style:italic}' +
     '.agc-send{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#111;cursor:pointer;transition:transform .2s,background .2s,color .2s}' +
     '.agc-send:disabled{background:rgba(255,255,255,.2);color:rgba(255,255,255,.55);cursor:not-allowed}' +
     '.agc-send:enabled:active{transform:scale(.94)}' +
@@ -508,8 +524,9 @@
     '<div class="agc-msgs" id="agMsgs"></div>' +
     '<div class="agc-reco" id="agReco"></div>' +
     '<div class="agc-comp"><div class="agc-chips" id="agChips"></div><form class="agc-fld" id="agForm">' +
-      '<input id="agIn" type="text" maxlength="400" autocomplete="off" placeholder="Ardevyl\'e bir şey yaz..." aria-label="Ardevyl\'e mesaj">' +
-      '<button type="submit" class="agc-send" id="agSend" disabled aria-label="Gönder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>' +
+      '<button type="button" class="agc-deep" id="agDeep" aria-pressed="false" title="Derin düşün: daha yavaş ama daha dikkatli cevap"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7V16h5.6v-.5c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3z"/></svg><span>Derin</span></button>' +
+      '<textarea id="agIn" rows="1" maxlength="4000" autocomplete="off" placeholder="Ardevyl\'e bir şey sor..." aria-label="Ardevyl\'e mesaj"></textarea>' +
+      '<button type="submit" class="agc-send" id="agSend" disabled aria-label="Gönder"><svg class="agc-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><svg class="agc-stop" width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg></button>' +
     '</form><div class="agc-info" id="agInfo"></div></div>';
   document.body.appendChild(chat);
   var msgs = $('#agMsgs'), recoBox = $('#agReco'), inp = $('#agIn'), sendBtn = $('#agSend'), info = $('#agInfo');
@@ -731,7 +748,7 @@
     msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
   }
   function setInfo(t, err) { info.textContent = t || ''; info.classList.toggle('err', !!err); }
-  function syncSend() { sendBtn.disabled = busy || !inp.value.trim(); }
+  function syncSend() { sendBtn.disabled = !busy && !inp.value.trim(); }
 
   function openChat() {
     if (chatOpen) return;
@@ -741,7 +758,7 @@
     chat.classList.add('on');
     dockBtn.setAttribute('aria-expanded', 'true');
     if (window.__dockInd) window.__dockInd(false);
-    if (!msgs.children.length) {
+    if (!msgs.children.length && !geriYukle()) {
       var h = pick('chatHello', P.chatHello);
       setMood(h[0]);
       addMsg('a', h[1]);
@@ -777,7 +794,7 @@
   /* yeni sohbet: konuşmayı temizler, baştan başlar */
   $('.agc-new', chat).addEventListener('click', function () {
     if (busy) { setInfo('Cevap yazılırken yeni sohbet açılamaz.', true); return; }
-    history = []; msgs.innerHTML = ''; setInfo('');
+    history = []; kaydet(); msgs.innerHTML = ''; setInfo('');
     $$('.agc-tabs button', chat)[0].click();           // Sohbet sekmesine dön
     var h = pick('chatHello', P.chatHello);
     setMood(h[0]); addMsg('a', h[1]);
@@ -829,7 +846,8 @@
 
   /* ---------- sohbet: hızlı düğmeler + yerel komutlar (sunucuya gitmez) ---------- */
   var chipBox = $('#agChips');
-  ['Hikâye öner', 'Yeni ne var?', 'Oyun öner', 'Puanım kaç?', 'Görevlerim', 'Motivasyon ver', 'Şaka yap', 'Fal bak', 'Yazı tura', 'Kim gürültücü?', "Taha'ya takıl", "Quartex'e takıl", "Narancia'ya takıl", "Kemal'e takıl", "Rai'ye takıl", "Thoya'ya takıl"].forEach(function (t) {
+  var CHIPS = ['Hikâye öner', 'Yeni ne var?', 'Oyun öner', 'Puanım kaç?', 'Görevlerim', 'Motivasyon ver', 'Şaka yap', 'Fal bak', 'Yazı tura', 'Kim gürültücü?', "Taha'ya takıl", "Quartex'e takıl", "Narancia'ya takıl", "Kemal'e takıl", "Rai'ye takıl", "Thoya'ya takıl"];
+  CHIPS.forEach(function (t) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
     b.addEventListener('click', function () { send(t); });
     chipBox.appendChild(b);
@@ -857,82 +875,206 @@
     return null;
   }
 
-  inp.addEventListener('input', syncSend);
-  $('#agForm').addEventListener('submit', function (e) { e.preventDefault(); send(inp.value); });
+  /* ---------- mesaj kutusu: çok satırlı, Enter gönderir, Shift+Enter yeni satır ---------- */
+  function fitInp() { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 160) + 'px'; }
+  inp.addEventListener('input', function () { syncSend(); fitInp(); });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !matchMedia('(hover:none)').matches) { e.preventDefault(); send(inp.value); }
+  });
+  $('#agForm').addEventListener('submit', function (e) { e.preventDefault(); if (busy) { durdur(); return; } send(inp.value); });
 
-  /* Sunucuya giden mesaj en fazla MAXMSG karakter olabilir. Kişilik metni kısa tutulur,
-     ek bilgiler (sekme, site, puan) yalnızca sığıyorsa eklenir. */
-  var PERSONA = "[Sen Ardevyl'sin (Naphiel AI değil): LTF sitesinin kalkan şeklindeki kahraman maskotu. Destanlardaki kahramanlar gibi konuş: onurlu, sakin, cesaret verici, biraz şiirsel; kullanıcıya 'yolcu' ya da 'yoldaş' de. Türkçe, en çok 4 cümle, yardımcı ol. Taha, Quartex, Narancia, Kemal, Rai, Thoya hakkında sadece dostça espri yap, hakaret etme.";
-  function buildMsg(text, view) {
-    var x = X(), pre = PERSONA, extras = [
-      ' Kullanıcı "' + view + '" sekmesinde.',
-      ' Sitede: Ana Sayfa (görevler), Hikâyeler, Keşfet (çark, sınav, oyunlar, sıralama), Mağaza, Sohbet (arkadaşlarla mesajlaşma), Profil.',
-      x ? ' Puanı ' + x.pts + ', serisi ' + x.streak + ' gün.' : ''
-    ];
-    for (var i = 0; i < extras.length; i++) {
-      if ((pre + extras[i] + '] ' + text).length <= MAXMSG) pre += extras[i];
+  /* ---------- derin düşün ---------- */
+  var deepBtn = $('#agDeep');
+  function deepOn() { return store('ardevyl_deep') === '1'; }
+  function deepSync() { deepBtn.setAttribute('aria-pressed', deepOn() ? 'true' : 'false'); }
+  deepBtn.addEventListener('click', function () { store('ardevyl_deep', deepOn() ? '0' : '1'); deepSync(); setInfo(deepOn() ? 'Derin düşün açık: daha yavaş ama daha dikkatli cevap (2 hak sayar).' : ''); });
+  deepSync();
+
+  /* ---------- güvenli, küçük markdown (kalın, italik, kod, liste, başlık, tablo, bağlantı) ---------- */
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function inl(t) {
+    var codes = [];
+    t = t.replace(/`([^`\n]+)`/g, function (_, c) { codes.push(c); return '\u0000' + (codes.length - 1) + '\u0000'; });
+    t = esc(t)
+      .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>')
+      .replace(/~~([^~\n]+)~~/g, '<s>$1</s>')
+      .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    return t.replace(/\u0000(\d+)\u0000/g, function (_, i) { return '<code>' + esc(codes[+i]) + '</code>'; });
+  }
+  function md(src) {
+    var out = [], lines = String(src).replace(/\r/g, '').split('\n'), i = 0, list = null, para = [];
+    function flushP() { if (para.length) { out.push('<p>' + para.map(inl).join('<br>') + '</p>'); para = []; } }
+    function flushL() { if (list) { out.push('<' + list.t + '>' + list.i.map(function (x) { return '<li>' + inl(x) + '</li>'; }).join('') + '</' + list.t + '>'); list = null; } }
+    while (i < lines.length) {
+      var ln = lines[i], m;
+      if ((m = /^\s*```\s*([\w+#.-]*)/.exec(ln))) {
+        flushP(); flushL();
+        var lang = m[1], buf = []; i++;
+        while (i < lines.length && !/^\s*```/.test(lines[i])) { buf.push(lines[i]); i++; }
+        i++;
+        out.push('<div class="agc-code"><div class="agc-codeh"><span>' + esc(lang || 'kod') + '</span><button type="button" class="agc-kopy">Kopyala</button></div><pre><code>' + esc(buf.join('\n')) + '</code></pre></div>');
+        continue;
+      }
+      if (/^\s*\|.*\|\s*$/.test(ln) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
+        flushP(); flushL();
+        var row = function (r) { return r.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }); };
+        var hd = row(ln), body = []; i += 2;
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { body.push(row(lines[i])); i++; }
+        out.push('<div class="agc-tw"><table><thead><tr>' + hd.map(function (c) { return '<th>' + inl(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          body.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + inl(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
+        continue;
+      }
+      if ((m = /^(#{1,4})\s+(.*)$/.exec(ln))) { flushP(); flushL(); out.push('<h4>' + inl(m[2]) + '</h4>'); i++; continue; }
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(ln)) { flushP(); flushL(); out.push('<hr>'); i++; continue; }
+      if ((m = /^\s*>\s?(.*)$/.exec(ln))) { flushP(); flushL(); out.push('<blockquote>' + inl(m[1]) + '</blockquote>'); i++; continue; }
+      if ((m = /^\s*[-*•]\s+(.*)$/.exec(ln))) { flushP(); if (!list || list.t !== 'ul') { flushL(); list = { t: 'ul', i: [] }; } list.i.push(m[1]); i++; continue; }
+      if ((m = /^\s*\d+[.)]\s+(.*)$/.exec(ln))) { flushP(); if (!list || list.t !== 'ol') { flushL(); list = { t: 'ol', i: [] }; } list.i.push(m[1]); i++; continue; }
+      if (!ln.trim()) { flushP(); flushL(); i++; continue; }
+      flushL(); para.push(ln); i++;
     }
-    var out = pre + '] ' + text;
-    return out.length > MAXMSG ? text.slice(0, MAXMSG) : out;   // en kötü ihtimalle kişiliksiz gönder
+    flushP(); flushL();
+    return out.join('');
+  }
+  msgs.addEventListener('click', function (e) {
+    var k = e.target.closest('.agc-kopy'); if (!k) return;
+    var code = k.closest('.agc-code').querySelector('code').textContent;
+    kopyala(code, k);
+  });
+  function kopyala(t, btn) {
+    var ok = function () { var o = btn.textContent; btn.textContent = 'Kopyalandı'; setTimeout(function () { btn.textContent = o; }, 1300); };
+    try { navigator.clipboard.writeText(t).then(ok, function () {}); } catch (_) {}
+  }
+
+  /* ---------- sohbet bu cihazda saklanır (sayfa yenilense de kaybolmaz); "+ Yeni" siler ---------- */
+  function kaydet() { try { localStorage.setItem('ardevyl_hist', JSON.stringify(history.slice(-40))); } catch (_) {} }
+  function geriYukle() {
+    var h = []; try { h = JSON.parse(localStorage.getItem('ardevyl_hist') || '[]') || []; } catch (_) {}
+    if (!Array.isArray(h) || !h.length) return false;
+    history = h.filter(function (m) { return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string'; });
+    msgs.innerHTML = '';
+    history.forEach(function (m, i) { if (m.role === 'user') addMsg('u', m.content); else cevapBalonu(m.content, i === history.length - 1); });
+    return history.length > 0;
+  }
+
+  function cevapBalonu(text, son) {
+    var d = document.createElement('div'); d.className = 'agc-b a md';
+    d.innerHTML = md(text); msgs.appendChild(d);
+    eylemler(d, text, son);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+  function eylemler(d, text, son) {
+    $$('.agc-ey .agc-yy', msgs).forEach(function (b) { b.remove(); });   // "yeniden yaz" sadece son cevapta
+    var ey = document.createElement('div'); ey.className = 'agc-ey';
+    var k = document.createElement('button'); k.type = 'button'; k.textContent = 'Kopyala';
+    k.addEventListener('click', function () { kopyala(text, k); });
+    ey.appendChild(k);
+    if (son) {
+      var y = document.createElement('button'); y.type = 'button'; y.className = 'agc-yy'; y.textContent = 'Yeniden yaz';
+      y.addEventListener('click', function () {
+        if (busy || history.length < 2) return;
+        var last = history[history.length - 2]; if (!last || last.role !== 'user') return;
+        history.splice(-2, 2); kaydet();
+        var bubs = $$('.agc-b', msgs); var lastA = bubs[bubs.length - 1], lastU = bubs[bubs.length - 2];
+        var eyEl = lastA && lastA.nextElementSibling; if (eyEl && eyEl.classList.contains('agc-ey')) eyEl.remove();
+        if (lastA) lastA.remove(); if (lastU) lastU.remove();
+        send(last.content);
+      });
+      ey.appendChild(y);
+    }
+    d.after(ey);
+  }
+
+  var ctrl = null;
+  function durdur() { if (ctrl) try { ctrl.abort(); } catch (_) {} }
+  function busySet(v) {
+    busy = v; chat.classList.toggle('busy', v);
+    sendBtn.setAttribute('aria-label', v ? 'Durdur' : 'Gönder');
+    syncSend();
   }
 
   async function send(text) {
     text = (text || '').trim();
     if (!text || busy) return;
-    busy = true; setInfo('');
-    inp.value = ''; syncSend();
+    setInfo('');
+    inp.value = ''; fitInp();
     addMsg('u', text);
-    var lc = local(text);
+    // hızlı düğmeler ve yazı-tura/zar yerelde cevaplanır; geri kalan her şey yapay zekâya gider
+    var lc = (CHIPS.indexOf(text) > -1 || /^(yaz[ıi] ?tura|zar( at)?)[.!?]*$/i.test(text)) ? local(text) : null;
     if (lc) {
+      busySet(true);
       var lb = addMsg('a w', 'Yazıyor...');
       setTimeout(function () {
         lb.className = 'agc-b a'; lb.textContent = lc.t; setMood(lc.m || 's');
         if (lc.btn) { var gb = document.createElement('button'); gb.type = 'button'; gb.className = 'agc-go'; gb.textContent = lc.btn.t; gb.addEventListener('click', lc.btn.f); lb.appendChild(gb); }
-        history.push({ role: 'user', content: text }, { role: 'assistant', content: lc.t });
-        msgs.scrollTop = msgs.scrollHeight; busy = false; syncSend();
-      }, 400 + rnd(500));
+        history.push({ role: 'user', content: text }, { role: 'assistant', content: lc.t }); kaydet();
+        msgs.scrollTop = msgs.scrollHeight; busySet(false);
+      }, 300 + rnd(400));
       return;
     }
-    var bub = addMsg('a w', 'Yazıyor...');
+    busySet(true);
+    var derin = deepOn();
+    var bub = addMsg('a w', derin ? 'Düşünüyor...' : 'Yazıyor...');
+    var dus = null, dusIc = null, t0 = Date.now();
     setMood('n');
+    ctrl = window.AbortController ? new AbortController() : null;
+    var out = '', durduruldu = false;
     try {
       var cfg = await getCfg();
       if (!cfg.FN) throw new Error('Sunucuya ulaşılamıyor.');
       var token = null;
       try { var s = await cfg.sb.auth.getSession(); token = s.data.session && s.data.session.access_token; } catch (_) {}
-      var view = curView();
-      var msg = SERVER_PERSONA ? text : buildMsg(text, view);
-      if (window.__lefDil === 'en') msg = '[Reply in English] ' + msg;
       var r;
       try {
-        r = await fetch(cfg.FN + '/ai-chat', {
-          method: 'POST',
+        r = await fetch(cfg.FN + '/ardevyl', {
+          method: 'POST', signal: ctrl ? ctrl.signal : undefined,
           headers: { 'Content-Type': 'application/json', apikey: cfg.KEY, Authorization: 'Bearer ' + (token || cfg.KEY) },
-          body: JSON.stringify({ message: msg, history: history.slice(-6), persona: 'aegis', view: view })
+          body: JSON.stringify({ message: text, history: history.slice(-20), deep: derin, view: curView(), lang: window.__lefDil === 'en' ? 'en' : 'tr' })
         });
-      } catch (_) { throw new Error('net'); }
+      } catch (e0) { if (e0 && e0.name === 'AbortError') { durduruldu = true; throw e0; } throw new Error('net'); }
       if (!r.ok) { var j = {}; try { j = await r.json(); } catch (_) {} throw new Error(j.error || 'srv'); }
       var rem = r.headers.get('X-Remaining');
-      var rd = r.body.getReader(), dec = new TextDecoder(), out = '';
+      var rd = r.body.getReader(), dec = new TextDecoder(), ham = '', ciz = 0;
+      var boya = function () {
+        var a = ham.indexOf('\u0001'), b2 = ham.indexOf('\u0002'), dusMetin = '';
+        if (a > -1) { dusMetin = ham.slice(a + 1, b2 > -1 ? b2 : undefined); out = b2 > -1 ? ham.slice(b2 + 1) : ''; } else out = ham;
+        if (dusMetin && !dus) {
+          dus = document.createElement('details'); dus.className = 'agc-dus'; dus.open = true;
+          var sm = document.createElement('summary'); sm.textContent = 'Düşünüyor...'; dus.appendChild(sm);
+          dusIc = document.createElement('div'); dus.appendChild(dusIc);
+          bub.before(dus);
+        }
+        if (dus) { dusIc.textContent = dusMetin; if (out) { dus.open = false; dus.firstChild.textContent = 'Düşündü (' + Math.max(1, Math.round((Date.now() - t0) / 1000)) + ' sn)'; } }
+        if (out) { bub.className = 'agc-b a md'; bub.innerHTML = md(out); }
+        msgs.scrollTop = msgs.scrollHeight;
+      };
       while (true) {
         var chunk = await rd.read();
         if (chunk.done) break;
-        out += dec.decode(chunk.value, { stream: true });
-        bub.className = 'agc-b a'; bub.textContent = out;
-        msgs.scrollTop = msgs.scrollHeight;
+        ham += dec.decode(chunk.value, { stream: true });
+        var now = Date.now(); if (now - ciz > 60) { ciz = now; boya(); }
       }
+      boya();
       if (!out.trim()) throw new Error('empty');
-      history.push({ role: 'user', content: text }, { role: 'assistant', content: out.trim() });
+      history.push({ role: 'user', content: text }, { role: 'assistant', content: out.trim() }); kaydet();
+      eylemler(bub, out.trim(), true);
       setMood(pick('chatMood', ['n', 's', 'b', 'h', 'a']));
       if (rem !== null) setInfo('Bugün kalan hakkın: ' + rem);
     } catch (err) {
-      bub.remove();
-      var f = pick('chatErr', P.chatErr);
-      setMood(f[0]);
-      addMsg('a', f[1]);
-      setInfo(err && err.message && err.message.length < 80 && !/^(net|srv|empty)$/.test(err.message) ? err.message : 'Bağlantı hatası.', true);
+      if (durduruldu || (err && err.name === 'AbortError')) {
+        if (out.trim()) { history.push({ role: 'user', content: text }, { role: 'assistant', content: out.trim() }); kaydet(); eylemler(bub, out.trim(), true); }
+        else { bub.remove(); if (dus) dus.remove(); }
+        setInfo('Durduruldu.');
+      } else {
+        bub.remove(); if (dus) dus.remove();
+        var f = pick('chatErr', P.chatErr);
+        setMood(f[0]);
+        addMsg('a', f[1]);
+        setInfo(err && err.message && err.message.length < 80 && !/^(net|srv|empty)$/.test(err.message) ? err.message : 'Bağlantı hatası.', true);
+      }
     }
-    busy = false; syncSend();
+    ctrl = null; busySet(false);
   }
 
   /* ---------- olaylar ---------- */
