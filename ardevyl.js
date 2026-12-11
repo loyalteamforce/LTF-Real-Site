@@ -529,6 +529,95 @@
       '<button type="submit" class="agc-send" id="agSend" disabled aria-label="Gönder"><svg class="agc-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><svg class="agc-stop" width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg></button>' +
     '</form><div class="agc-info" id="agInfo"></div></div>';
   document.body.appendChild(chat);
+
+  /* ---------- Ardevyl'e özel ekran: logo, açılış (büyüyüp küçülen) animasyonu, tam ekran ---------- */
+  var LOGO = function (id) {
+    return '<svg viewBox="0 0 120 142" class="adl" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + id + 'r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#d4af37"/><stop offset="1" stop-color="#7a5a14"/></linearGradient>' +
+      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3550c8"/><stop offset=".55" stop-color="#1a1f5c"/><stop offset="1" stop-color="#0a0b22"/></linearGradient>' +
+      '<radialGradient id="' + id + 'g" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".9"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient></defs>' +
+      '<path d="M60 2l3 6.4 7 .8-5.2 4.8 1.4 7L60 17.6 53.8 21l1.4-7L50 9.2l7-.8z" fill="url(#' + id + 'r)"/>' +
+      '<path d="M60 20 L110 33 V70 C110 104 86 128 60 140 C34 128 10 104 10 70 V33 Z" fill="url(#' + id + 'r)"/>' +
+      '<path d="M60 28 L102 39 V70 C102 99 82 120 60 131 C38 120 18 99 18 70 V39 Z" fill="url(#' + id + 'b)"/>' +
+      '<path d="M60 28 L18 39 V70 C18 99 38 120 60 131 Z" fill="#fff" opacity=".07"/>' +
+      '<circle cx="60" cy="70" r="34" fill="url(#' + id + 'g)" opacity=".55"/>' +
+      '<path d="M60 44 L39 108 M60 44 L81 108" stroke="url(#' + id + 'r)" stroke-width="7.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M47.5 86 H72.5" stroke="url(#' + id + 'r)" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M60 60 l5 7 -5 7 -5 -7z" fill="#e9f5ff"/>' +
+      '</svg>';
+  };
+  var st2 = document.createElement('style');
+  st2.textContent =
+    /* tam ekran Ardevyl ekranı */
+    '.agc.agc{position:fixed;z-index:95;inset:0;left:0;bottom:0;width:100%;height:100%;border-radius:0;border:0;transform:scale(.985);opacity:0;' +
+      'background:radial-gradient(90% 55% at 50% -5%,rgba(70,100,255,.28),transparent 60%),radial-gradient(70% 45% at 100% 100%,rgba(212,175,55,.12),transparent 60%),#06071a;' +
+      '-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}' +
+    '.agc.agc.on{transform:none;opacity:1}' +
+    '.agc.agc::before{background:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 78% 14%,rgba(255,255,255,.55),transparent),radial-gradient(1.5px 1.5px at 64% 38%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 30% 64%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 88% 72%,rgba(255,255,255,.4),transparent)}' +
+    '@media (min-width:900px){.agc.agc{left:72px;width:calc(100% - 72px)}.agc.agc .agc-msgs,.agc.agc .agc-comp,.agc.agc .agc-reco{width:100%;max-width:820px;margin:0 auto}}' +
+    '.agc.agc .agc-h{padding:10px 14px;border-bottom:1px solid rgba(212,175,55,.18)}' +
+    '.agc-av2{width:34px;height:40px;flex:none}.agc-ad{display:flex;flex-direction:column;line-height:1.15;margin-right:6px}.agc-ad b{font-size:16px;letter-spacing:.02em}.agc-ad small{font-size:11.5px;opacity:.65;display:flex;align-items:center;gap:5px}' +
+    '.agc-ad small i{width:7px;height:7px;border-radius:50%;background:#53e08a;box-shadow:0 0 8px #53e08a}' +
+    '.agc.agc .agc-id .agc-av{display:none}' +
+    '@media (max-width:520px){.agc.agc .agc-tabs{display:none}}' +
+    /* açılış */
+    '.adl{display:block;width:100%;height:100%;overflow:visible}' +
+    '.agc-spl{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(60% 40% at 50% 45%,rgba(60,90,230,.35),transparent 70%),#06071a;transition:opacity .45s ease}' +
+    '.agc-spl .lgw{position:relative;width:124px;height:146px;display:grid;place-items:center}' +
+    '.agc-spl .lgw .adl{animation:adNefes 1.05s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 0 22px rgba(120,160,255,.55)) drop-shadow(0 0 40px rgba(212,175,55,.25))}' +
+    '.agc-spl .lgw i{position:absolute;left:50%;top:52%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(212,175,55,.55);animation:adHalka 1.6s ease-out infinite}' +
+    '.agc-spl .lgw i+i{animation-delay:.8s;border-color:rgba(130,170,255,.5)}' +
+    '.agc-spl b{font:800 22px/1 system-ui,sans-serif;letter-spacing:.42em;padding-left:.42em;background:linear-gradient(90deg,#fff1b8,#d4af37,#fff1b8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:adParla 1.6s linear infinite}' +
+    '.agc-spl .yb{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.agc-spl .yb::after{content:"";display:block;width:40%;height:100%;border-radius:3px;background:linear-gradient(90deg,transparent,#d4af37,transparent);animation:adYuk 1s ease-in-out infinite}' +
+    '.agc-spl.bitti{opacity:0;pointer-events:none}.agc-spl.bitti .lgw{transform:scale(1.25);transition:transform .45s cubic-bezier(.3,0,.2,1)}' +
+    '@keyframes adNefes{0%,100%{transform:scale(.84)}50%{transform:scale(1.08)}}' +
+    '@keyframes adHalka{0%{transform:scale(.55);opacity:.9}100%{transform:scale(2.3);opacity:0}}' +
+    '@keyframes adParla{to{background-position:-200% 0}}' +
+    '@keyframes adYuk{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}' +
+    /* hoş geldin */
+    '.agc-hos{margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 6px}' +
+    '.agc-hos .lgw{width:84px;height:100px;animation:adNefes 3.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(120,160,255,.45))}' +
+    '.agc-hos h3{margin:6px 0 0;font-size:22px;font-weight:700}.agc-hos p{margin:0;opacity:.7;font-size:14px;max-width:340px}' +
+    '.agc-hos .kt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:480px;margin-top:12px}' +
+    '.agc-hos .kt button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}' +
+    '.agc-hos .kt button:hover{background:rgba(255,255,255,.1);border-color:rgba(212,175,55,.45)}.agc-hos .kt b{font-size:13.5px}.agc-hos .kt small{font-size:12px;opacity:.6}' +
+    /* yazıyor: küçük nefes alan logo */
+    '.agc-b.w{display:flex;align-items:center;gap:10px;font-style:normal;opacity:1}.agc-b.w .lgw{width:22px;height:26px;flex:none;animation:adNefes .9s ease-in-out infinite}.agc-b.w span{opacity:.7;font-style:italic}' +
+    '@media (prefers-reduced-motion:reduce){.agc-spl .lgw .adl,.agc-spl .lgw i,.agc-hos .lgw,.agc-b.w .lgw,.agc-spl b,.agc-spl .yb::after{animation:none}}';
+  document.head.appendChild(st2);
+  // başlık: küçük logo + ad + durum
+  (function () {
+    var idb = $('.agc-id', chat);
+    var w = document.createElement('span'); w.className = 'agc-av2'; w.innerHTML = LOGO('adh');
+    var ad = document.createElement('span'); ad.className = 'agc-ad'; ad.innerHTML = '<b>Ardevyl</b><small><i></i>Kalkan asistanın</small>';
+    idb.insertBefore(ad, idb.firstChild); idb.insertBefore(w, idb.firstChild);
+  })();
+  var spl = document.createElement('div'); spl.className = 'agc-spl'; spl.setAttribute('aria-hidden', 'true');
+  spl.innerHTML = '<div class="lgw">' + LOGO('ads') + '<i></i><i></i></div><b>ARDEVYL</b><div class="yb"></div>';
+  chat.appendChild(spl);
+  var splT = 0;
+  function acilis() {
+    clearTimeout(splT); spl.classList.remove('bitti');
+    var t = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 250 : 1150;
+    Promise.all([getCfg().catch(function () {}), new Promise(function (r) { setTimeout(r, t); })]).then(function () {
+      if (!chatOpen) return; spl.classList.add('bitti'); splT = setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (_) {} }, 300);
+    });
+  }
+  function hosGeldin() {
+    msgs.innerHTML = '';
+    var x = document.createElement('div'); x.className = 'agc-hos';
+    x.innerHTML = '<div class="lgw">' + LOGO('adw') + '</div><h3>Ben Ardevyl.</h3><p>Ödev, kod, fikir, hikâye ya da sadece sohbet. Ne istersen sor, yolcu.</p><div class="kt"></div>';
+    [['Ödevime yardım et', 'Adım adım anlatayım', 'Ödevimde bana yardım eder misin? Önce konuyu söyleyeyim.'],
+     ['Kod yaz', 'Çalışan, açıklamalı kod', 'Bana basit bir kod örneği yazıp satır satır açıklar mısın?'],
+     ['Bugün ne yapsam?', 'Sitede seni bekleyenler', 'Bugün sitede ne yapsam? Puanıma ve görevlere göre öner.'],
+     ['Bir hikâye anlat', 'Kısa ve sürükleyici', 'Bana kısa, sürükleyici bir fantastik hikâye anlat.']].forEach(function (k) {
+      var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<b></b><small></small>';
+      b.firstChild.textContent = k[0]; b.lastChild.textContent = k[1];
+      b.addEventListener('click', function () { send(k[2]); });
+      x.querySelector('.kt').appendChild(b);
+    });
+    msgs.appendChild(x);
+  }
   var msgs = $('#agMsgs'), recoBox = $('#agReco'), inp = $('#agIn'), sendBtn = $('#agSend'), info = $('#agInfo');
   var modeBtn = $('.agc-mode:not(.agc-new)', chat);
 
@@ -734,10 +823,13 @@
     }
     return cfgP;
   }
+  var wSay = 0;
   function addMsg(cls, text) {
     var d = document.createElement('div');
     d.className = 'agc-b ' + cls;
-    d.textContent = text;
+    var hz = msgs.querySelector('.agc-hos'); if (hz) hz.remove();
+    if (/(^| )w( |$)/.test(cls)) { d.innerHTML = '<span class="lgw">' + LOGO('adk' + (++wSay)) + '</span><span></span>'; d.lastChild.textContent = text; }
+    else d.textContent = text;
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
@@ -758,12 +850,8 @@
     chat.classList.add('on');
     dockBtn.setAttribute('aria-expanded', 'true');
     if (window.__dockInd) window.__dockInd(false);
-    if (!msgs.children.length && !geriYukle()) {
-      var h = pick('chatHello', P.chatHello);
-      setMood(h[0]);
-      addMsg('a', h[1]);
-    }
-    setTimeout(function () { inp.focus(); }, 250);
+    acilis();
+    if (!msgs.children.length && !geriYukle()) hosGeldin();
   }
   function closeChat() {
     if (!chatOpen) return;
@@ -796,8 +884,7 @@
     if (busy) { setInfo('Cevap yazılırken yeni sohbet açılamaz.', true); return; }
     history = []; kaydet(); msgs.innerHTML = ''; setInfo('');
     $$('.agc-tabs button', chat)[0].click();           // Sohbet sekmesine dön
-    var h = pick('chatHello', P.chatHello);
-    setMood(h[0]); addMsg('a', h[1]);
+    hosGeldin();
     setTimeout(function () { inp.focus(); }, 50);
   });
 
