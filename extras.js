@@ -134,8 +134,7 @@ function home() {
   const h = new Date().getHours(), g = h < 6 ? 'İyi geceler' : h < 12 ? 'Günaydın' : h < 18 ? 'İyi günler' : 'İyi akşamlar';
   el.innerHTML = `<div class="x-hero"><small>${g}</small><h2>${E(NAME) || 'Loyal Elite Force'}</h2></div>${bar()}
   <div class="x-card"><h3>Günün sözü</h3><p>${QUOTES[(new Date().getDate() + new Date().getMonth()) % QUOTES.length]}</p></div>
-  <div class="x-card" id="xtasks"><h3>Günlük görevler</h3>${tasksHTML()}</div>
-  <div class="x-card"><h3>Hızlı erişim</h3><div class="x-bar"><button class="x-btn pri" data-go="kesfet">Eğlence merkezi</button><button class="x-btn" data-go="manga">Hikâyeler</button><button class="x-btn" data-go="sohbet">Sohbet</button></div></div>`;
+  <div class="x-card" id="xtasks"><h3>Günlük görevler</h3>${tasksHTML()}</div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.go === 'sohbet') { if (window.__lefChat) window.__lefChat.open(); } else location.hash = b.dataset.go; });
 window.addEventListener('lef-profile', () => { if (window.__lefProfile && window.__lefProfile.mine) { const n = $('#pfNick'); if (n && n.textContent) { NAME = n.textContent; home(); } } });
