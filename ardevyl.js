@@ -535,8 +535,7 @@
   var LOGO = function (id) {
     return '<svg viewBox="0 0 100 112" class="adl" aria-hidden="true"><defs><mask id="' + id + 'm"><rect width="100" height="112" fill="#fff"/>' +
       '<path d="M30 92 L50 34 L70 92" fill="none" stroke="#000" stroke-width="9" stroke-miterlimit="10"/><rect x="41" y="70" width="18" height="6" fill="#000"/></mask></defs>' +
-      '<g mask="url(#' + id + 'm)"><path d="M50 3 L7 15 V52 H50Z" fill="#F7DC86"/><path d="M50 3 L93 15 V52 H50Z" fill="#E6BE45"/>' +
-      '<path d="M7 52 C7 81 25 99 50 109 V52Z" fill="#D4A82C"/><path d="M93 52 C93 81 75 99 50 109 V52Z" fill="#B88C17"/></g></svg>';
+      '<path mask="url(#' + id + 'm)" d="M50 3 L93 15 V52 C93 81 75 99 50 109 C25 99 7 81 7 52 V15Z" fill="#C9A43A"/></svg>';
   };
   var st2 = document.createElement('style');
   st2.textContent =
@@ -546,10 +545,10 @@
       '-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}' +
     '.agc.agc.on{transform:none;opacity:1}' +
     '.agc.agc::before{display:none}' +
-    '.agc.agc .agc-b.u{background:#E6BE45;border-color:#E6BE45;color:#14110a}.agc.agc .agc-b.a{background:#17171c;border-color:#26262d}' +
-    '.agc.agc .agc-deep[aria-pressed="true"]{background:#E6BE45;border-color:#E6BE45;color:#14110a}.agc.agc .agc-send:enabled{background:#E6BE45;color:#14110a}' +
+    '.agc.agc .agc-b.u{background:#C9A43A;border-color:#C9A43A;color:#14110a}.agc.agc .agc-b.a{background:#17171c;border-color:#26262d}' +
+    '.agc.agc .agc-deep[aria-pressed="true"]{background:#C9A43A;border-color:#C9A43A;color:#14110a}.agc.agc .agc-send:enabled{background:#C9A43A;color:#14110a}' +
     '.agc.agc .agc-h{border-bottom:1px solid #1f1f25}.agc.agc .agc-fld{background:#141418;border-color:#26262d}' +
-    '.agc-hos .kt button{background:#141418!important;border-color:#24242b!important}.agc-hos .kt button:hover{border-color:#E6BE45!important}' +
+    '.agc-hos .kt button{background:#141418!important;border-color:#24242b!important}.agc-hos .kt button:hover{border-color:#C9A43A!important}' +
     '.agc.agc .agc-chips{display:none}.agc.agc .agc-ad small{display:none}' +
     '@media (min-width:900px){.agc.agc{left:72px;width:calc(100% - 72px)}.agc.agc .agc-msgs,.agc.agc .agc-comp,.agc.agc .agc-reco{width:100%;max-width:820px;margin:0 auto}}' +
     '.agc.agc .agc-h{padding:10px 14px;border-bottom:1px solid rgba(212,175,55,.18)}' +
@@ -579,8 +578,8 @@
     '.agc-hos .kt button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}' +
     '.agc-hos .kt button:hover{background:rgba(255,255,255,.1);border-color:rgba(212,175,55,.45)}.agc-hos .kt b{font-size:13.5px}.agc-hos .kt small{font-size:12px;opacity:.6}' +
     /* yazıyor: küçük nefes alan logo */
-    '.agc-b.w{display:flex;align-items:center;gap:10px;font-style:normal;opacity:1}.agc-b.w .lgw{width:22px;height:26px;flex:none;animation:adNefes .9s ease-in-out infinite}.agc-b.w span{opacity:.7;font-style:italic}' +
-    '@media (prefers-reduced-motion:reduce){.agc-spl .lgw .adl,.agc-spl .lgw i,.agc-hos .lgw,.agc-b.w .lgw,.agc-spl b,.agc-spl .yb::after{animation:none}}';
+    '.agc-b.w{display:flex;align-items:center;gap:10px;font-style:normal;opacity:1}.agc-b.w .nk{display:flex;gap:4px;flex:none}.agc-b.w .nk i{width:6px;height:6px;border-radius:50%;background:#8a8a94;animation:adNk 1.2s ease-in-out infinite}.agc-b.w .nk i:nth-child(2){animation-delay:.15s}.agc-b.w .nk i:nth-child(3){animation-delay:.3s}@keyframes adNk{0%,60%,100%{opacity:.35}30%{opacity:1}}.agc-b.w span{opacity:.7;font-style:italic}' +
+    '@media (prefers-reduced-motion:reduce){.agc-spl .lgw .adl,.agc-spl .lgw i,.agc-hos .lgw,.agc-b.w .nk i,.agc-spl b,.agc-spl .yb::after{animation:none}}';
   document.head.appendChild(st2);
   // başlık: küçük logo + ad + durum
   (function () {
@@ -825,7 +824,7 @@
     var d = document.createElement('div');
     d.className = 'agc-b ' + cls;
     var hz = msgs.querySelector('.agc-hos'); if (hz) hz.remove();
-    if (/(^| )w( |$)/.test(cls)) { d.innerHTML = '<span class="lgw">' + LOGO('adk' + (++wSay)) + '</span><span></span>'; d.lastChild.textContent = text; }
+    if (/(^| )w( |$)/.test(cls)) { d.innerHTML = '<span class="nk"><i></i><i></i><i></i></span><span></span>'; d.lastChild.textContent = text; }
     else d.textContent = text;
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
