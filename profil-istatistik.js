@@ -22,13 +22,65 @@ import { supabase } from './config.js';
     '.ps small{font-size:11.5px;color:#9ca3af}' +
     '.ps .gd b{color:#C9A43A}' +
     '.ps button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:10px}' +
-    '.ps.yuk b{color:transparent;background:rgba(255,255,255,.08);border-radius:6px;min-width:34px}';
+    '.ps.yuk b{color:transparent;background:rgba(255,255,255,.08);border-radius:6px;min-width:34px}' +
+    '#v-profil.pf-loading .ba{display:none}.ba{margin:14px 14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
+    '.ba-h{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}' +
+    '.ba-h span{font-size:14px;font-weight:600;color:#9ca3af}.ba-h em{font-style:normal;font-size:12.5px;color:#C9A43A;font-weight:600}' +
+    '.ba-h i{display:inline-block;margin-left:8px;width:8px;height:8px;border-right:2px solid #9ca3af;border-bottom:2px solid #9ca3af;transform:rotate(45deg) translateY(-2px);transition:transform .2s}' +
+    '.ba.ac .ba-h i{transform:rotate(-135deg)}' +
+    '.ba-l{display:none;flex-direction:column;gap:8px;margin-top:12px}.ba.ac .ba-l{display:flex}' +
+    '.ba-it{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#141418;border:1px solid #24242b}' +
+    '.ba-it.ok{border-color:rgba(201,164,58,.4);background:rgba(201,164,58,.07)}' +
+    '.ba-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#1d1d23;color:#5b5b66}' +
+    '.ba-it.ok .ba-ic{background:#C9A43A;color:#15120a}' +
+    '.ba-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}' +
+    '.ba-tx{flex:1;min-width:0}.ba-tx b{display:block;font-size:14px;font-weight:600}.ba-tx small{display:block;font-size:12px;color:#9ca3af}' +
+    '.ba-pb{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}.ba-pb i{display:block;height:100%;background:#C9A43A}' +
+    '.ba-n{flex:none;font-size:12px;color:#9ca3af;font-variant-numeric:tabular-nums}.ba-it.ok .ba-n{color:#C9A43A}';
   document.head.appendChild(css);
 
   const el = document.createElement('div'); el.className = 'ps yuk'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', T('Profil istatistikleri'));
   const K = [['puan', 'Puan'], ['sira', 'Sıra'], ['kart', 'Kart'], ['arkadas', 'Arkadaş']];
   el.innerHTML = K.map(k => `<button type="button" data-k="${k[0]}"${k[0] === 'sira' ? ' class="gd"' : ''}><b>0</b><small>${T(k[1])}</small></button>`).join('');
   head.after(el);
+
+  /* ---------- başarımlar (sadece kendi profilinde) ---------- */
+  const IC = {
+    puan: '<svg viewBox="0 0 24 24"><path d="M12 3 20 12 12 21 4 12Z"/><path d="M4 12h16"/></svg>',
+    kart: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m12 8 1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 14.2l-2.5 1.4.6-2.8L8 10.9l2.8-.3Z"/></svg>',
+    arkadas: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3 3-4.6 6-4.6s5.4 1.6 6 4.6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6 0 4.4 1.4 5 4"/></svg>',
+    seri: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9 15 2 2 4-4"/></svg>',
+    hikaye: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
+    refleks: '<svg viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8Z"/></svg>',
+    sira: '<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg>'
+  };
+  const LISTE = [
+    ['puan', 'İlk adım', '100 puan topla', 100], ['puan', 'Birikim', '1.000 puan topla', 1000], ['puan', 'Hazine', '5.000 puan topla', 5000],
+    ['kart', 'Koleksiyoncu', 'İlk kartını al', 1], ['kart', 'Arşiv', '10 farklı kart topla', 10], ['kart', 'Kütüphane', '30 farklı kart topla', 30],
+    ['arkadas', 'Yoldaş', 'İlk arkadaşını ekle', 1], ['arkadas', 'Birlik', '5 arkadaş edin', 5],
+    ['seri', 'Sadık', '3 gün üst üste gir', 3], ['seri', 'Nöbetçi', '7 gün üst üste gir', 7], ['seri', 'Demir irade', '30 gün üst üste gir', 30],
+    ['hikaye', 'Okur', 'Bir hikâyeyi bitir', 1], ['hikaye', 'Kitap kurdu', '5 hikâye bitir', 5],
+    ['refleks', 'Şimşek', 'Refleks testinde 300 ms altı', 1], ['sira', 'Zirve', 'Sıralamada ilk 3\'e gir', 1]
+  ];
+  const ba = document.createElement('section'); ba.className = 'ba'; ba.hidden = true;
+  el.after(ba);
+  let son = null;
+  function basarim() {
+    const P = window.__lefProfile || {};
+    if (!P.mine || !son) { ba.hidden = true; return; }
+    const G = window.__lefGorev, S = G && G.S ? G.S() : {};
+    let bitti = 0; try { bitti = JSON.parse(localStorage.getItem('lefBitti') || '[]').length; } catch (_) {}
+    const deger = { puan: son.puan, kart: son.kart, arkadas: son.arkadas, seri: S.streak || 0, hikaye: bitti, refleks: S.best && S.best < 300 ? 1 : 0, sira: son.sira && son.sira <= 3 ? 1 : 0 };
+    let ok = 0;
+    const satir = LISTE.map(([k, ad, ac, hedef]) => {
+      const v = Math.min(deger[k] || 0, hedef), tam = v >= hedef; if (tam) ok++;
+      return `<div class="ba-it${tam ? ' ok' : ''}"><span class="ba-ic">${IC[k]}</span><span class="ba-tx"><b>${T(ad)}</b><small>${T(ac)}</small>${tam || hedef === 1 ? '' : `<span class="ba-pb"><i style="width:${Math.round(v / hedef * 100)}%"></i></span>`}</span><span class="ba-n">${tam ? '✓' : fmt(v) + '/' + fmt(hedef)}</span></div>`;
+    }).join('');
+    const acik = ba.classList.contains('ac');
+    ba.innerHTML = `<button type="button" class="ba-h" aria-expanded="${acik}"><span>${T('Başarımlar')}</span><em>${ok}/${LISTE.length}<i></i></em></button><div class="ba-l">${satir}</div>`;
+    ba.hidden = false;
+  }
+  ba.addEventListener('click', e => { if (!e.target.closest('.ba-h')) return; const a = ba.classList.toggle('ac'); e.target.closest('.ba-h').setAttribute('aria-expanded', a); });
 
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-k]'); if (!b) return;
@@ -48,10 +100,11 @@ import { supabase } from './config.js';
     try {
       const { data, error } = await supabase.rpc('profil_ozet', { p: P.id });
       if (my !== tok) return;
-      if (error || !data) { el.hidden = true; return; }
+      if (error || !data) { el.hidden = true; ba.hidden = true; return; }
       el.hidden = false;
       K.forEach(([k]) => { const b = el.querySelector(`[data-k="${k}"] b`); b.textContent = k === 'sira' ? '#' + fmt(data[k]) : fmt(data[k]); });
       el.classList.remove('yuk');
+      son = data; basarim();
     } catch (_) { if (my === tok) el.hidden = true; }
   }
   window.addEventListener('lef-profile', yukle);
