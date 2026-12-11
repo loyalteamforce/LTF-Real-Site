@@ -38,10 +38,10 @@
     '.ks-b{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}' +
     '.ks-b:hover{background:rgba(255,255,255,.12)}' +
     '.ks-b svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}' +
-    '.ks-b .ks-dot{fill:currentColor;stroke:none}';
+    '.ks-b .ks-dot{fill:currentColor;stroke:none}.ks-b svg.ks-lg{width:20px;height:22px;stroke:none}';
   document.head.appendChild(css);
 
-  var ARD = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2 14.5 3.8v4.6c0 3.3-2.4 5.6-5.5 7.2-3.1-1.6-5.5-3.9-5.5-7.2V3.8z"/><circle class="ks-dot" cx="6.9" cy="8" r=".9"/><circle class="ks-dot" cx="11.1" cy="8" r=".9"/><path d="M7.6 10.8q1.4 1 2.8 0"/></svg>';
+  var ARD = '<svg class="ks-lg" viewBox="0 0 100 112" aria-hidden="true"><defs><mask id="ksM"><rect width="100" height="112" fill="#fff"/><path d="M30 92 L50 34 L70 92" fill="none" stroke="#000" stroke-width="9" stroke-linejoin="miter"/><rect x="41" y="70" width="18" height="6" fill="#000"/></mask></defs><path mask="url(#ksM)" d="M50 3 L93 15 V52 C93 81 75 99 50 109 C25 99 7 81 7 52 V15Z" fill="#C9A43A"/></svg>';
 
   var row = document.createElement('div');
   row.className = 'ks-row';
