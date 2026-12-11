@@ -1478,5 +1478,7 @@ export default {
 "Sayfa": "Page",
 "Sepya": "Sepia",
 "Kâğıt": "Paper",
-"Okundu": "Read"
+"Okundu": "Read",
+"Çevrimdışısın · kayıtlı sürüm açık": "You're offline · showing saved version",
+"Bağlantı geri geldi": "Back online"
 };

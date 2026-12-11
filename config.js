@@ -86,3 +86,26 @@ import('./ses.js').catch(() => {});
 
 // Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
 import('./kapaklar.js').catch(() => {});
+
+// Çevrimdışı destek (sw.js: önce ağ, bağlantı yoksa kayıtlı sürüm) + bağlantı durumu bildirimi.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+(() => {
+  const T = s => (window.__lefT ? window.__lefT(s) : s);
+  let el = null, t = 0;
+  const goster = (yaz, kal) => {
+    if (!el) {
+      el = document.createElement('div');
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:9999;transform:translate(-50%,-140%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:8px 14px;border-radius:999px;background:#17171b;border:1px solid rgba(255,255,255,.12);color:#e5e7eb;font:600 12.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap';
+      document.body.appendChild(el);
+    }
+    el.textContent = T(yaz);
+    requestAnimationFrame(() => { el.style.transform = 'translate(-50%,0)'; });
+    clearTimeout(t);
+    if (!kal) t = setTimeout(() => { el.style.transform = 'translate(-50%,-140%)'; }, 2600);
+  };
+  window.addEventListener('offline', () => goster('Çevrimdışısın · kayıtlı sürüm açık', true));
+  window.addEventListener('online', () => goster('Bağlantı geri geldi'));
+})();
