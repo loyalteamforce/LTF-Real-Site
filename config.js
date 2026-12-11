@@ -28,6 +28,8 @@ import('./acilis.js').catch(() => {});
 
 // Ana Sayfa kısayolu (Ardevyl) ve alt menü düzeni. Yüklenemese bile site normal çalışmaya devam eder.
 import('./kisayollar.js').catch(() => {});
+// Ana sayfa vitrini: öne çıkan afişler, giriş takvimi, okumaya devam et
+import('./ana-vitrin.js').catch(() => {});
 
 // Duyurular: Ana Sayfa'da son duyurular (Supabase > announcements tablosundan eklenir).
 import('./duyurular.js').catch(() => {});
