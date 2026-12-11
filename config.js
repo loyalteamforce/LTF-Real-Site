@@ -30,6 +30,8 @@ import('./acilis.js').catch(() => {});
 import('./kisayollar.js').catch(() => {});
 // Ana sayfa vitrini: öne çıkan afişler, giriş takvimi, okumaya devam et
 import('./ana-vitrin.js').catch(() => {});
+// Profil istatistik şeridi (puan, sıra, kart, arkadaş)
+import('./profil-istatistik.js').catch(() => {});
 
 // Duyurular: Ana Sayfa'da son duyurular (Supabase > announcements tablosundan eklenir).
 import('./duyurular.js').catch(() => {});
