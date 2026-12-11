@@ -246,6 +246,24 @@ css.textContent = `
 html.em-kilit,html.em-kilit body{ overflow:hidden !important; }
 @media (prefers-reduced-motion:reduce){ .em *,.em::before{ animation:none !important; } }
 @keyframes emDisli{ to{ background-position:-60px calc(100% + 60px),calc(100% + 50px) calc(100% + 30px) } }
+/* ---- Telefon: üç sütun yerine üstte sekmeler, altında kayan etkinlik çipleri, içerik tam genişlik ---- */
+@media (max-width:700px){
+  .em-gov{ flex-direction:column; }
+  .em-ray{ flex-direction:row; width:auto; gap:6px; padding:2px 12px 8px; }
+  .em-ray button{ flex:1; flex-direction:row; justify-content:center; gap:5px; width:auto; min-width:0; height:38px; padding:0 4px; border-radius:999px; border:1px solid rgba(233,196,106,.28); font-size:12px; white-space:nowrap; }
+  .em-ray button svg{ width:20px; height:20px; flex:none; }
+  .em-ray .nk{ top:3px; right:6px; }
+  .em-lis{ width:auto; display:flex; gap:8px; overflow-x:auto; overflow-y:hidden; padding:2px 12px 10px; border-right:0; border-bottom:1px solid rgba(233,196,106,.18); scroll-snap-type:x proximity; -webkit-mask:linear-gradient(90deg,#000 88%,transparent); mask:linear-gradient(90deg,#000 88%,transparent); }
+  .em-lis button{ flex:none; width:auto; padding:8px 14px; border:1px solid rgba(233,196,106,.3); border-radius:999px; background:rgba(0,0,0,.35); font-size:13px; white-space:nowrap; scroll-snap-align:start; }
+  .em-lis button br{ display:none; }
+  .em-lis button[aria-current="true"]{ background:linear-gradient(180deg,#f4dfa6,#c99a3e); border-color:#ffe7a8; color:#2b1d05; text-shadow:none; }
+  .em-lis button[aria-current="true"]::before{ display:none; }
+  .em-sy{ padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px)); }
+  .em-bas{ font-size:28px; }
+  .em-sah{ height:260px; margin:6px 0 0; }
+  .em-sat{ padding:10px 12px; font-size:13px; }
+  .em-sat .em-btn.sm{ min-height:34px; padding:0 18px; }
+}
 `;
 document.head.appendChild(css);
 

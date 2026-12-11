@@ -358,6 +358,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
       <button type="button" class="pf-btn pf-snd" id="pfSnd" hidden aria-label="Videonun sesini aç" aria-pressed="false"><svg class="i-off" viewBox="0 0 18 18"><path d="M3 7h3l4-3.5v11L6 11H3z"/><path d="m12.5 7 4 4M16.5 7l-4 4"/></svg><svg class="i-on" viewBox="0 0 18 18"><path d="M3 7h3l4-3.5v11L6 11H3z"/><path d="M12.5 6.5a3.5 3.5 0 0 1 0 5"/><path d="M14.5 4.5a6.4 6.4 0 0 1 0 9"/></svg><span>Sesi aç</span></button>
       <button type="button" class="pf-btn" id="pfAdd"><svg viewBox="0 0 18 18"><rect x="2" y="4" width="10" height="10" rx="2"/><path d="m12 8 4-2.5v7L12 10"/></svg>Banner ekle (foto / video)</button>
       <div class="pf-tools" id="pfTools" hidden>
+        <button type="button" class="pf-btn" id="pfPos" aria-label="Banner konumunu ayarla"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14M9 2 7 4M9 2l2 2M9 16l-2-2M9 16l2-2M2 9l2-2M2 9l2 2M16 9l-2-2M16 9l-2 2"/></svg>Kaydır</button>
         <button type="button" class="pf-btn" id="pfChg">Değiştir</button>
         <button type="button" class="pf-btn" id="pfDel">Kaldır</button>
       </div>
@@ -878,6 +879,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
   const FS = { s: '15px', m: '17px', l: '20px' };
   const applyFs = () => document.documentElement.style.setProperty('--mg-fs', FS[ST.get('fs', 'm')] || FS.m);
   applyFs();
+  const banPos = u => { const m = /#pos=([\d.]+),([\d.]+)/.exec(String(u || '')); return m ? { x: +m[1], y: +m[2] } : null; };
   const safeUrl = u => (typeof u === 'string' && u.indexOf(BASE + '/storage/v1/object/public/') === 0) ? u : null;
 
   let uid = null, uname = '';
@@ -1093,6 +1095,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
     v.pause(); v.removeAttribute('src'); v.load(); v.hidden = true; v.muted = true; sndSync();
     im.removeAttribute('src'); im.hidden = true;
     glowStop();
+    { const bp = banPos(bu), op = bp ? bp.x + '% ' + bp.y + '%' : ''; im.style.objectPosition = op; v.style.objectPosition = op; }
     if(bu && d.banner_type === 'video'){ $('pfBan').classList.add('pf-ld'); const auto = ST.get('vid', '1') === '1'; v.autoplay = auto; v.crossOrigin = 'anonymous'; v.src = bu; v.hidden = false; if(auto) v.play().catch(() => {}); glowVideo(v); $('pfSnd').hidden = false; }
     else if(bu){ $('pfBan').classList.add('pf-ld'); im.src = bu; im.hidden = false; glowImage(bu); }
     else $('pfBan').classList.remove('pf-ld');
@@ -1159,9 +1162,15 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
   $('pfFImg').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if(!f || !isMe()) return; msg('');
     try {
-      const bmp = await createImageBitmap(f), S = 256, c = document.createElement('canvas'); c.width = c.height = S;
-      const m = Math.min(bmp.width, bmp.height);
-      c.getContext('2d').drawImage(bmp, (bmp.width - m) / 2, (bmp.height - m) / 2, m, m, 0, 0, S, S);
+      const u0 = URL.createObjectURL(f);
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('bu dosya açılamadı')); i.src = u0; });
+      let k = null;
+      if(window.__lefFotoAyar){ const a = await window.__lefFotoAyar({ src: u0, tur: 'avatar' }); if(!a){ URL.revokeObjectURL(u0); return; } k = a.kes; }
+      const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+      const m = Math.min(img.naturalWidth, img.naturalHeight);
+      if(!k) k = { sx: (img.naturalWidth - m) / 2, sy: (img.naturalHeight - m) / 2, sw: m, sh: m };
+      c.getContext('2d').drawImage(img, k.sx, k.sy, k.sw, k.sh, 0, 0, S, S);
+      URL.revokeObjectURL(u0);
       const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.85));
       msg('Fotoğraf yükleniyor...');
       const path = uid + '/avatar.jpg';
@@ -1175,9 +1184,19 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
   });
 
   // ---------- Banner: foto veya video -> Storage 'banners' ----------
-  const bannerPath = u => { const m = String(u || '').split('/banners/')[1]; return m ? decodeURIComponent(m.split('?')[0]) : null; };
+  const bannerPath = u => { const m = String(u || '').split('/banners/')[1]; return m ? decodeURIComponent(m.split(/[?#]/)[0]) : null; };
   const pick = () => { if(isMe()) $('pfFVid').click(); };
   $('pfAdd').addEventListener('click', pick); $('pfChg').addEventListener('click', pick);
+  $('pfPos').addEventListener('click', async () => {
+    if(!isMe() || !d.banner_url || !window.__lefFotoAyar) return; msg('');
+    const p0 = banPos(d.banner_url) || { x: 50, y: 50 }, temiz = String(d.banner_url).split('#')[0];
+    const a = await window.__lefFotoAyar({ src: temiz, video: d.banner_type === 'video', tur: 'banner', x: p0.x, y: p0.y });
+    if(!a) return;
+    const url = temiz + '#pos=' + a.x + ',' + a.y;
+    const { error } = await supabase.from('profiles').update({ banner_url: url }).eq('id', uid);
+    if(error){ msg('Konum kaydedilemedi: ' + error.message); return; }
+    d.banner_url = url; if(me) me.banner_url = url; render();
+  });
   $('pfDel').addEventListener('click', async () => {
     if(!isMe()) return; msg('');
     const old = bannerPath(d.banner_url);
@@ -1193,11 +1212,17 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
     if(f.size > MAX_VID) return msg('Dosya en fazla 100 MB olabilir.');
     const ext = ({ 'video/webm': 'webm', 'video/quicktime': 'mov', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/jpeg': 'jpg' })[f.type] || (vid ? 'mp4' : 'jpg');
     const path = uid + '/banner-' + Date.now() + '.' + ext, old = bannerPath(d.banner_url);
+    let pos = '';
+    if(window.__lefFotoAyar){
+      const u0 = URL.createObjectURL(f), a = await window.__lefFotoAyar({ src: u0, video: vid, tur: 'banner' });
+      URL.revokeObjectURL(u0); if(!a) return;
+      pos = '#pos=' + a.x + ',' + a.y;
+    }
     try {
       msg('Yükleniyor, lütfen bekle...'); $('pfBan').classList.add('busy');
       const up = await supabase.storage.from('banners').upload(path, f, { contentType: f.type, cacheControl: '3600' });
       if(up.error) throw up.error;
-      const url = supabase.storage.from('banners').getPublicUrl(path).data.publicUrl;
+      const url = supabase.storage.from('banners').getPublicUrl(path).data.publicUrl + pos;
       const type = vid ? 'video' : 'image';
       const { error } = await supabase.from('profiles').update({ banner_url: url, banner_type: type }).eq('id', uid);
       if(error) throw error;
