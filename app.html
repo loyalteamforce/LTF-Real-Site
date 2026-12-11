@@ -1195,7 +1195,9 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
     const url = temiz + '#pos=' + a.x + ',' + a.y;
     const { error } = await supabase.from('profiles').update({ banner_url: url }).eq('id', uid);
     if(error){ msg('Konum kaydedilemedi: ' + error.message); return; }
-    d.banner_url = url; if(me) me.banner_url = url; render();
+    // sadece konumu değiştir: render() videoyu yeniden yükler, tema/efekt açılışlarını baştan oynatır ve bannerdakiler kaybolurdu
+    d.banner_url = url; if(me) me.banner_url = url;
+    const op = a.x + '% ' + a.y + '%'; $('pfBanImg').style.objectPosition = op; $('pfVid').style.objectPosition = op;
   });
   $('pfDel').addEventListener('click', async () => {
     if(!isMe()) return; msg('');
