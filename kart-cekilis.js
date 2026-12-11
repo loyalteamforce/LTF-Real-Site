@@ -3,7 +3,7 @@
    - Mağaza'nın en üstünde "Yıldız Çekilişi": 1 çekiliş 160 puan, 10 çekiliş 1.600 puan.
    - Çekiliş sunucuda yapılır (kart-kurulum.sql -> kart_cek). Tarayıcı sonucu değiştiremez.
      5★ %0,6 (74'ten sonra artar, en geç 90. çekilişte kesin), 4★ %5,1 (en geç her 10 çekilişte bir).
-   - Açılış: kart-kapsul.js (bulutlu gökyüzünde dönen kapsüller, UR için altın ışın ve alev) -> kartlar tek tek
+   - Açılış: kart-kapsul-3d.js (3D gece göğü, ışık hızı geçişi, derinlikte dolan kapsüller, UR için altın ışın ve alev; WebGL yoksa kart-kapsul.js) -> kartlar tek tek
      -> 10'lu çekilişte kapsüller yan yana özet. "Atla" ile doğrudan özete geçilir.
    - Kartlarım: 120 kartlık koleksiyon; sahip olunmayanlar gri. Herkesin profilinde "Kartlar" düğmesi var,
      başkasının koleksiyonu da görülebilir.
@@ -13,6 +13,7 @@
    ============================================================ */
 import { supabase } from './config.js';
 import './kart-kapsul.js';
+import './kart-kapsul-3d.js';
 
 const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const FIYAT = 160;

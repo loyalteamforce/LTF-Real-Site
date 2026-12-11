@@ -1,5 +1,6 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"Dokun": "Tap",
 "Günün şöleni": "Today's festival",
 "Bugün 3 görev bitir": "Finish 3 tasks today",
 "Şölenin bütün görevlerini bitir": "Finish all festival tasks",
