@@ -40,7 +40,11 @@ import { supabase } from './config.js';
     '.ka-sr .x{flex:none;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#9ca3af;cursor:pointer}.ka-sr .x:hover{background:rgba(255,255,255,.08);color:#fff}' +
     '.ka-sr .x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}' +
     '.ka-sr .ac:focus-visible,.ka-sr .x:focus-visible,.ka-sh button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
-    '@media (max-width:600px){.ka-list{grid-template-columns:1fr;gap:2px;margin:0 -6px}.ka-it{border:0;background:none;padding:7px 6px;gap:12px}.ka-it img,.ka-it i{width:46px;height:46px;font-size:17px}.ka-it b{font-size:14.5px}.ka-it small{font-size:13px}}';
+    '.ka-list.yatay{display:flex;gap:4px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scroll-padding:0 16px;scrollbar-width:none;scroll-snap-type:x proximity}.ka-list.yatay::-webkit-scrollbar{display:none}' +
+    '.ka-list.yatay .ka-it{flex:none;width:74px;flex-direction:column;gap:6px;padding:4px 2px;border:0;background:none;text-align:center;scroll-snap-align:start}' +
+    '.ka-list.yatay .ka-it img,.ka-list.yatay .ka-it i{width:58px;height:58px;font-size:20px;box-shadow:0 0 0 2px #121212,0 0 0 3px rgba(255,255,255,.14)}' +
+    '.ka-list.yatay .ka-it span{width:100%}.ka-list.yatay .ka-it b{font-size:12px;font-weight:500}.ka-list.yatay .ka-it small{display:none}' +
+    '@media (max-width:600px){.ka-list:not(.yatay){grid-template-columns:1fr;gap:2px;margin:0 -6px}.ka-it{border:0;background:none;padding:7px 6px;gap:12px}.ka-it img,.ka-it i{width:46px;height:46px;font-size:17px}.ka-it b{font-size:14.5px}.ka-it small{font-size:13px}}';
   document.head.appendChild(css);
 
   const box = document.createElement('div');
@@ -103,7 +107,7 @@ import { supabase } from './config.js';
     return b;
   }
   function show(rows, title, emptyText) {
-    head.textContent = title; list.replaceChildren();
+    head.textContent = title; list.replaceChildren(); list.classList.toggle('yatay', title === 'Yeni üyeler');
     if (!rows || !rows.length) { const p = document.createElement('p'); p.className = 'ka-empty'; p.textContent = emptyText; list.appendChild(p); return; }
     rows.forEach(u => list.appendChild(row(u)));
   }
@@ -111,7 +115,7 @@ import { supabase } from './config.js';
   let recent = null, tok = 0, timer = 0;
   async function loadRecent() {
     if (recent) { show(recent, 'Yeni üyeler', 'Henüz üye yok.'); return; }
-    try { const r = await supabase.from('profiles').select(COLS).order('created_at', { ascending: false }).limit(6); recent = r.data || []; }
+    try { const r = await supabase.from('profiles').select(COLS).order('created_at', { ascending: false }).limit(12); recent = r.data || []; }
     catch (_) { recent = []; }
     if (!q.value.trim()) show(recent, 'Yeni üyeler', 'Üyeler yüklenemedi.');
   }

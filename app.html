@@ -164,7 +164,13 @@ body:has(#v-profil.on) #pfBg.on{ opacity:1; }
 .pf-btn{ position:relative; z-index:1; display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border:none; border-radius:999px; font:inherit; font-size:13px; color:#fff; cursor:pointer; background:rgba(0,0,0,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.2); }
 .pf-btn:hover{ background:rgba(0,0,0,.75); }
 .pf-btn svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-.pf-tools{ position:absolute; right:12px; top:12px; z-index:3; display:flex; gap:8px; }
+.pf-tools{ position:absolute; right:12px; top:12px; z-index:3; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+.pf-menu{ display:none; flex-direction:column; min-width:150px; padding:5px; border-radius:14px; background:rgba(16,16,20,.92); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.1); box-shadow:0 12px 30px -10px rgba(0,0,0,.7); }
+.pf-tools.ac .pf-menu{ display:flex; animation:pfMn .16s ease-out; }
+@keyframes pfMn{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
+.pf-menu .pf-btn{ background:transparent!important; border:0!important; box-shadow:none!important; width:100%; border-radius:10px; justify-content:flex-start; padding:10px 12px; }
+.pf-menu .pf-btn:hover{ background:rgba(255,255,255,.08); }
+.pf-menu #pfDel{ color:#ff8a8a; }
 .pf-snd{ position:absolute; left:14px; top:14px; z-index:3; padding:8px 12px; }
 .pf-snd .i-on,.pf-snd.on .i-off{ display:none; } .pf-snd.on .i-on{ display:block; }
 .pf-head{ display:flex; align-items:flex-start; gap:16px; padding:0 14px; margin-top:-66px; position:relative; z-index:2; pointer-events:none; }
@@ -358,9 +364,12 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
       <button type="button" class="pf-btn pf-snd" id="pfSnd" hidden aria-label="Videonun sesini aç" aria-pressed="false"><svg class="i-off" viewBox="0 0 18 18"><path d="M3 7h3l4-3.5v11L6 11H3z"/><path d="m12.5 7 4 4M16.5 7l-4 4"/></svg><svg class="i-on" viewBox="0 0 18 18"><path d="M3 7h3l4-3.5v11L6 11H3z"/><path d="M12.5 6.5a3.5 3.5 0 0 1 0 5"/><path d="M14.5 4.5a6.4 6.4 0 0 1 0 9"/></svg><span>Sesi aç</span></button>
       <button type="button" class="pf-btn" id="pfAdd"><svg viewBox="0 0 18 18"><rect x="2" y="4" width="10" height="10" rx="2"/><path d="m12 8 4-2.5v7L12 10"/></svg>Banner ekle (foto / video)</button>
       <div class="pf-tools" id="pfTools" hidden>
+        <button type="button" class="pf-btn pf-edb" id="pfEd" aria-label="Banneri düzenle" aria-expanded="false"><svg viewBox="0 0 18 18"><path d="M12.2 3.3a1.6 1.6 0 0 1 2.3 2.3L6.4 13.7 3 14.6l.9-3.4z"/></svg>Banner</button>
+        <div class="pf-menu" id="pfMenu">
         <button type="button" class="pf-btn" id="pfPos" aria-label="Banner konumunu ayarla"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14M9 2 7 4M9 2l2 2M9 16l-2-2M9 16l2-2M2 9l2-2M2 9l2 2M16 9l-2-2M16 9l-2 2"/></svg>Kaydır</button>
         <button type="button" class="pf-btn" id="pfChg">Değiştir</button>
         <button type="button" class="pf-btn" id="pfDel">Kaldır</button>
+        </div>
       </div>
     </div>
     </div>
@@ -1199,8 +1208,17 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
     d.banner_url = url; if(me) me.banner_url = url;
     const op = a.x + '% ' + a.y + '%'; $('pfBanImg').style.objectPosition = op; $('pfVid').style.objectPosition = op;
   });
+  (function(){
+    const t = $('pfTools'), b = $('pfEd');
+    const kapat = () => { t.classList.remove('ac'); b.setAttribute('aria-expanded', 'false'); };
+    b.addEventListener('click', e => { e.stopPropagation(); const ac = t.classList.toggle('ac'); b.setAttribute('aria-expanded', ac ? 'true' : 'false'); });
+    $('pfMenu').addEventListener('click', e => { if(e.target.closest('button')) kapat(); });
+    document.addEventListener('pointerdown', e => { if(!t.contains(e.target)) kapat(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') kapat(); });
+  })();
   $('pfDel').addEventListener('click', async () => {
     if(!isMe()) return; msg('');
+    if(!confirm('Banner kaldırılsın mı?')) return;
     const old = bannerPath(d.banner_url);
     const { error } = await supabase.from('profiles').update({ banner_url: null, banner_type: null }).eq('id', uid);
     if(error){ msg('Banner kaldırılamadı: ' + error.message); return; }

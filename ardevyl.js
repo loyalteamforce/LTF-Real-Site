@@ -579,6 +579,14 @@
     '.agc-hos .kt button:hover{background:rgba(255,255,255,.1);border-color:rgba(212,175,55,.45)}.agc-hos .kt b{font-size:13.5px}.agc-hos .kt small{font-size:12px;opacity:.6}' +
     /* yazıyor: küçük nefes alan logo */
     '.agc-b.w{display:flex;align-items:center;gap:10px;font-style:normal;opacity:1}.agc-b.w .nk{display:flex;gap:4px;flex:none}.agc-b.w .nk i{width:6px;height:6px;border-radius:50%;background:#8a8a94;animation:adNk 1.2s ease-in-out infinite}.agc-b.w .nk i:nth-child(2){animation-delay:.15s}.agc-b.w .nk i:nth-child(3){animation-delay:.3s}@keyframes adNk{0%,60%,100%{opacity:.35}30%{opacity:1}}.agc-b.w span{opacity:.7;font-style:italic}' +
+    /* maskot: düz logo, koyu kart balon, sağ alt köşe */
+    '.ag .ag-body{width:44px;height:50px;animation:none;rotate:none!important;margin:0!important}.ag .ag-body .adl{width:100%;height:100%;display:block}' +
+    '.ag[data-pos]{left:auto;top:auto;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));flex-direction:row;align-items:flex-end;transform:translateY(16px)}.ag.on{transform:none}' +
+    '@media (min-width:900px){.ag[data-pos]{bottom:24px;right:24px}}' +
+    '.ag .ag-bub{background:#17171c;border:1px solid #26262d;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);border-radius:14px;margin:0 10px 6px 0;font-weight:450}' +
+    '.ag .ag-bub::before{display:none}.ag .ag-bub::after{display:none}' +
+    '.ag.talk .ag-bub{animation:agUp .22s ease-out both}@keyframes agUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
+    '.ag .ag-acts button{background:#24242b;border-color:#2f2f37}.ag .ag-acts button:hover{background:#2f2f37}' +
     '@media (prefers-reduced-motion:reduce){.agc-spl .lgw .adl,.agc-spl .lgw i,.agc-hos .lgw,.agc-b.w .nk i,.agc-spl b,.agc-spl .yb::after{animation:none}}';
   document.head.appendChild(st2);
   // başlık: küçük logo + ad + durum
@@ -590,6 +598,7 @@
   })();
   var spl = document.createElement('div'); spl.className = 'agc-spl'; spl.setAttribute('aria-hidden', 'true');
   spl.innerHTML = '<div class="lgw">' + LOGO('ads') + '</div>';
+  el.body.innerHTML = LOGO('adm');
   chat.appendChild(spl);
   var splT = 0;
   function acilis() {
@@ -639,7 +648,7 @@
   var rdState = { fired: {}, chap: -1, last: 0, lastScroll: 0, lastTop: 0, lastT: 0, fastN: 0, fastAt: 0, idleAt: 0, prog: 0 };
   var activityAt = Date.now(), idleSaid = false;
 
-  function mode() { return store('ardevyl_mode') || 'on'; }
+  function mode() { return store('ardevyl_mode') || 'low'; }
   /* enabled() = MASKOT açık mı. Sohbet (yapay zekâ) bundan bağımsız, her zaman açık. */
   function enabled() {
     var m = store('lef_mascot');
@@ -658,7 +667,7 @@
   }
   window.addEventListener('ardevyl-toggle', function () { applyEnabled(); if (enabled()) setTimeout(function () { sayPool('greet', { force: true, prio: 3 }); }, 500); });
   window.addEventListener('storage', function (e) { if (e.key === 'lef_mascot' || e.key === 'lef_ardevyl') applyEnabled(); });
-  function modeLabel() { return { on: 'Sık', low: 'Az', off: 'Sus' }[mode()] || 'Sık'; }
+  function modeLabel() { return { on: 'Sık', low: 'Az', off: 'Sus' }[mode()] || 'Az'; }
   modeBtn.textContent = modeLabel();
 
   function curView() {
@@ -717,7 +726,7 @@
     if (window.__lefT) text = window.__lefT(text);   // seçili dile çevir (dil.js)
     clearTimeout(tyT);
     el.ty.textContent = '';
-    if (reduce) { el.ty.textContent = text; onTyped(o, text); return; }
+    { el.ty.textContent = text; onTyped(o, text); return; }
     var i = 0;
     (function step() {
       i++;

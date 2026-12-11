@@ -1423,5 +1423,8 @@ export default {
 "Hikâye metinleri Türkçe kalır": "Story texts stay in Turkish",
 "Arkadaşlık": "Friendship",
 "Gizlilik": "Privacy",
-"Sohbet ayarları": "Chat settings"
+"Sohbet ayarları": "Chat settings",
+"Banner": "Banner",
+"Banneri düzenle": "Edit banner",
+"Banner kaldırılsın mı?": "Remove the banner?"
 };
