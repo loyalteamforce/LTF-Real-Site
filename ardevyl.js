@@ -535,18 +535,22 @@
   var LOGO = function (id) {
     return '<svg viewBox="0 0 100 112" class="adl" aria-hidden="true"><defs><mask id="' + id + 'm"><rect width="100" height="112" fill="#fff"/>' +
       '<path d="M30 92 L50 34 L70 92" fill="none" stroke="#000" stroke-width="9" stroke-miterlimit="10"/><rect x="41" y="70" width="18" height="6" fill="#000"/></mask></defs>' +
-      '<g mask="url(#' + id + 'm)"><path d="M50 3 L7 15 V52 H50Z" fill="#F0D27C"/><path d="M50 3 L93 15 V52 H50Z" fill="#C99F2E"/>' +
-      '<path d="M7 52 C7 81 25 99 50 109 V52Z" fill="#B08A24"/><path d="M93 52 C93 81 75 99 50 109 V52Z" fill="#8A6A1A"/></g></svg>';
+      '<g mask="url(#' + id + 'm)"><path d="M50 3 L7 15 V52 H50Z" fill="#F7DC86"/><path d="M50 3 L93 15 V52 H50Z" fill="#E6BE45"/>' +
+      '<path d="M7 52 C7 81 25 99 50 109 V52Z" fill="#D4A82C"/><path d="M93 52 C93 81 75 99 50 109 V52Z" fill="#B88C17"/></g></svg>';
   };
   var st2 = document.createElement('style');
   st2.textContent =
     /* tam ekran Ardevyl ekranı */
     '.agc.agc{position:fixed;z-index:95;inset:0;left:0;bottom:0;width:100%;height:100%;border-radius:0;border:0;transform:scale(.985);opacity:0;' +
-      'background:radial-gradient(80% 50% at 50% -10%,rgba(212,175,55,.16),transparent 60%),#07070b;' +
+      'background:#0b0b0e;' +
       '-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}' +
     '.agc.agc.on{transform:none;opacity:1}' +
     '.agc.agc::before{display:none}' +
-    '.agc.agc .agc-b.u{background:#2a2312;border-color:rgba(212,175,55,.45)}.agc.agc .agc-b.a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}.agc.agc .agc-deep[aria-pressed="true"]{background:rgba(212,175,55,.2);border-color:rgba(212,175,55,.7)}' +
+    '.agc.agc .agc-b.u{background:#E6BE45;border-color:#E6BE45;color:#14110a}.agc.agc .agc-b.a{background:#17171c;border-color:#26262d}' +
+    '.agc.agc .agc-deep[aria-pressed="true"]{background:#E6BE45;border-color:#E6BE45;color:#14110a}.agc.agc .agc-send:enabled{background:#E6BE45;color:#14110a}' +
+    '.agc.agc .agc-h{border-bottom:1px solid #1f1f25}.agc.agc .agc-fld{background:#141418;border-color:#26262d}' +
+    '.agc-hos .kt button{background:#141418!important;border-color:#24242b!important}.agc-hos .kt button:hover{border-color:#E6BE45!important}' +
+    '.agc.agc .agc-chips{display:none}.agc.agc .agc-ad small{display:none}' +
     '@media (min-width:900px){.agc.agc{left:72px;width:calc(100% - 72px)}.agc.agc .agc-msgs,.agc.agc .agc-comp,.agc.agc .agc-reco{width:100%;max-width:820px;margin:0 auto}}' +
     '.agc.agc .agc-h{padding:10px 14px;border-bottom:1px solid rgba(212,175,55,.18)}' +
     '.agc-av2{width:30px;height:34px;flex:none}.agc-ad{display:flex;flex-direction:column;line-height:1.15;margin-right:6px}.agc-ad b{font-size:16px;letter-spacing:.02em}.agc-ad small{font-size:11.5px;opacity:.65;display:flex;align-items:center;gap:5px}' +
@@ -555,9 +559,9 @@
     '@media (max-width:520px){.agc.agc .agc-tabs{display:none}}' +
     /* açılış */
     '.adl{display:block;width:100%;height:100%;overflow:visible}' +
-    '.agc-spl{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(50% 35% at 50% 45%,rgba(212,175,55,.14),transparent 70%),#07070b;transition:opacity .45s ease}' +
+    '.agc-spl{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#0b0b0e;transition:opacity .45s ease}' +
     '.agc-spl .lgw{position:relative;width:112px;height:126px;display:grid;place-items:center}' +
-    '.agc-spl .lgw .adl{animation:adNefes 1.05s cubic-bezier(.45,0,.55,1) infinite;filter:drop-shadow(0 10px 30px rgba(212,175,55,.28))}' +
+    '.agc-spl .lgw .adl{animation:adNefes 1.05s cubic-bezier(.45,0,.55,1) infinite;filter:none}' +
     '.agc-spl .lgw i{position:absolute;left:50%;top:52%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(212,175,55,.55);animation:adHalka 1.6s ease-out infinite}' +
     '.agc-spl .lgw i+i{animation-delay:.8s;border-color:rgba(212,175,55,.3)}' +
     '.agc-spl b{font:700 22px/1 "Inter",system-ui,sans-serif;letter-spacing:.34em;padding-left:.34em;color:#e9e4d6}' +
@@ -569,7 +573,7 @@
     '@keyframes adYuk{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}' +
     /* hoş geldin */
     '.agc-hos{margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 6px}' +
-    '.agc-hos .lgw{width:84px;height:100px;animation:adNefes 3.2s ease-in-out infinite;filter:drop-shadow(0 8px 22px rgba(212,175,55,.22))}' +
+    '.agc-hos .lgw{width:84px;height:100px;animation:adNefes 3.2s ease-in-out infinite;filter:none}' +
     '.agc-hos h3{margin:6px 0 0;font-size:22px;font-weight:700}.agc-hos p{margin:0;opacity:.7;font-size:14px;max-width:340px}' +
     '.agc-hos .kt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:480px;margin-top:12px}' +
     '.agc-hos .kt button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}' +
@@ -582,11 +586,11 @@
   (function () {
     var idb = $('.agc-id', chat);
     var w = document.createElement('span'); w.className = 'agc-av2'; w.innerHTML = LOGO('adh');
-    var ad = document.createElement('span'); ad.className = 'agc-ad'; ad.innerHTML = '<b>Ardevyl</b><small><i></i>Kalkan asistanın</small>';
+    var ad = document.createElement('span'); ad.className = 'agc-ad'; ad.innerHTML = '<b>Ardevyl</b>';
     idb.insertBefore(ad, idb.firstChild); idb.insertBefore(w, idb.firstChild);
   })();
   var spl = document.createElement('div'); spl.className = 'agc-spl'; spl.setAttribute('aria-hidden', 'true');
-  spl.innerHTML = '<div class="lgw">' + LOGO('ads') + '<i></i><i></i></div><b>ARDEVYL</b><div class="yb"></div>';
+  spl.innerHTML = '<div class="lgw">' + LOGO('ads') + '</div>';
   chat.appendChild(spl);
   var splT = 0;
   function acilis() {
