@@ -110,4 +110,49 @@ import { supabase } from './config.js';
   window.addEventListener('lef-profile', yukle);
   window.addEventListener('lef-wallet', yukle);
   yukle();
+
+  /* ---------- profili paylaş: telefonda paylaşım sayfası, yoksa bağlantıyı kopyala ---------- */
+  const pc = document.createElement('style');
+  pc.textContent = '.pf-share{position:absolute;right:60px;top:76px;width:38px;height:38px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#9ca3af;cursor:pointer;transition:background .2s,color .2s}' +
+    '.pf-share:hover{background:rgba(255,255,255,.14);color:#fff}.pf-share.yalniz{right:14px}#v-profil.pf-loading .pf-share{display:none}' +
+    '.pf-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}' +
+    '.pf-share.ok{color:#C9A43A;border-color:rgba(201,164,58,.5)}.pf-head:has(.pf-share:not(.yalniz)) .pf-info{padding-right:98px}';
+  document.head.appendChild(pc);
+  const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'pf-share';
+  sb.setAttribute('aria-label', T('Profili paylaş'));
+  const IKON = '<svg viewBox="0 0 18 18"><path d="M9 11.5V2.5M5.8 5.6 9 2.4l3.2 3.2"/><path d="M5.5 8H4.2A1.2 1.2 0 0 0 3 9.2v5.1a1.2 1.2 0 0 0 1.2 1.2h9.6a1.2 1.2 0 0 0 1.2-1.2V9.2A1.2 1.2 0 0 0 13.8 8h-1.3"/></svg>';
+  const TIK = '<svg viewBox="0 0 18 18"><path d="m4 9.5 3 3 7-7.5"/></svg>';
+  sb.innerHTML = IKON; head.appendChild(sb);
+  const yerlestir = () => { const g = document.getElementById('pfGear'); sb.classList.toggle('yalniz', !g || g.hidden); };
+  window.addEventListener('lef-profile', yerlestir); yerlestir();
+  sb.addEventListener('click', async () => {
+    const p = window.__lefProfile; if (!p || !p.id) return;
+    const url = location.origin + location.pathname + '?u=' + encodeURIComponent(p.id);
+    const ad = (document.getElementById('pfNick') || {}).textContent || 'LTF';
+    try { window.__lefSes && window.__lefSes.play('tik'); } catch (_) {}
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+      try { await navigator.share({ title: ad + ' · Loyal Elite Force', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); } catch (_) {
+      const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (_) {} t.remove();
+    }
+    sb.classList.add('ok'); sb.innerHTML = TIK; sb.setAttribute('aria-label', T('Bağlantı kopyalandı'));
+    setTimeout(() => { sb.classList.remove('ok'); sb.innerHTML = IKON; sb.setAttribute('aria-label', T('Profili paylaş')); }, 1600);
+  });
+
+  /* ---------- paylaşılan bağlantıyla gelindiyse (?u=...) o profili aç ---------- */
+  try {
+    const q = new URLSearchParams(location.search), u = q.get('u');
+    if (u && /^[0-9a-f-]{36}$/i.test(u)) {
+      q.delete('u'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#profil');
+      let n = 0;
+      const dene = () => {
+        // kendi profilim yüklenince (ilk lef-profile) paylaşılan profile geç
+        if (window.__lefProfile || ++n > 40) { window.dispatchEvent(new CustomEvent('lef-open-profile', { detail: { id: u } })); return; }
+        setTimeout(dene, 250);
+      };
+      dene();
+    }
+  } catch (_) {}
 })();
