@@ -1482,5 +1482,17 @@ export default {
 "Çevrimdışısın · kayıtlı sürüm açık": "You're offline · showing saved version",
 "Bağlantı geri geldi": "Back online",
 "Profili paylaş": "Share profile",
-"Bağlantı kopyalandı": "Link copied"
+"Bağlantı kopyalandı": "Link copied",
+"GÜNCELLEME": "UPDATE",
+"Yenilikler": "What's new",
+"Okuyucu yenilendi": "New reader",
+"Yazı boyutu, satır aralığı, Sepya ve Kâğıt sayfa, bölüm listesi, kalan süre.": "Text size, line spacing, Sepia and Paper pages, chapter list, time left.",
+"7 günlük seri; her gün ödül biraz daha büyür.": "7-day streak; the reward grows every day.",
+"Profilinde 15 hedef ve istatistik şeridi.": "15 goals and a stats strip on your profile.",
+"Profilini paylaş": "Share your profile",
+"Bağlantıyı gönder, açan doğrudan profiline gelsin.": "Send the link; whoever opens it lands on your profile.",
+"Çevrimdışı açılış": "Works offline",
+"Bağlantı koptuğunda site son kaydedilen hâliyle açılır.": "When the connection drops, the site opens from the last saved version.",
+"Yeni arayüz sesleri": "New interface sounds",
+"Daha kısa, daha temiz dokunuş sesleri.": "Shorter, cleaner tap sounds."
 };
