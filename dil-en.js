@@ -1426,5 +1426,17 @@ export default {
 "Sohbet ayarları": "Chat settings",
 "Banner": "Banner",
 "Banneri düzenle": "Edit banner",
-"Banner kaldırılsın mı?": "Remove the banner?"
+"Banner kaldırılsın mı?": "Remove the banner?",
+"ETKİNLİK": "EVENT",
+"ETKİNLİK MERKEZİ": "EVENT HUB",
+"KART ÇEKİLİŞİ": "CARD DRAW",
+"EĞİTİM SALONU": "TRAINING HALL",
+"Görevleri bitir, Nefertari kartını al.": "Finish the quests and get the Nefertari card.",
+"Birlikte Nice Yıllara": "Many More Years Together",
+"Giriş ödülleri, şölen görevleri ve takım ödülleri.": "Login rewards, festival quests and team rewards.",
+"Hikâyelerin karakterlerini topla. 5★ en geç 90 çekilişte.": "Collect characters from the stories. A 5★ within 90 draws.",
+"Kartlar, hikâyeler, sınıf ve meydan okumalar.": "Cards, stories, classes and challenges.",
+"Giriş takvimi": "Login calendar",
+"Gün": "Day",
+"Okumaya devam et": "Continue reading"
 };
