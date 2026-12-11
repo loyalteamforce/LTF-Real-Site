@@ -8,6 +8,8 @@
      (cikartmalar.js; mesaj olarak "[[c:anahtar]]" saklanır, balonsuz resim olarak görünür).
    - Telefonda: önce liste, kişiye dokununca sohbet tam ekran; ‹ ile listeye dönülür.
    - Sohbette bir kişinin fotoğrafına, adına ya da üstteki adına dokununca sohbet kapanır, o kişinin profili açılır.
+   - Sohbet listesinde bir kişiye basılı tut: Sohbeti sabitle · Favorilere ekle · Profili gör (sabitlenenler ve favoriler en üstte).
+   - Mesaja basılı tut > Sabitle: sohbetin üstünde ince bir şerit olarak durur (dokununca mesaja gider, × ile kalkar).
    - Açılış: profildeki "Sohbet" düğmesi (lef-open-inbox), arkadaşının profilindeki "Mesaj" düğmesi,
      üstten çıkan "yeni mesaj" bildirimi (yukarı kaydırınca kapanır). window.__lefChat.open(kişiId) ile de açılır.
    - Okunmamışlar bu cihazda tutulur; friends.js'teki rozetler için __lefUnread / __lefUnreadMap ve 'lef-unread' korunur.
@@ -247,6 +249,16 @@ import * as CK from './cikartmalar.js';
 .sh-mni:hover,.sh-mni:focus-visible{ background:rgba(212,175,55,.13); outline:none; }
 .sh-mni:active{ transform:scale(.98); }
 .sh-mnc{ height:1px; margin:4px 10px; background:rgba(212,175,55,.16); }
+.sh-row .sh-ri{ flex:none; display:flex; align-items:center; gap:4px; margin-left:auto; color:#d4af37; }
+.sh-row .sh-ri svg{ width:14px; height:14px; fill:none; stroke:#d4af37; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.sh-row .sh-ri .fv{ fill:#d4af37; }
+.sh-row.uzun{ transform:scale(.98); background:rgba(212,175,55,.1); transition:transform .15s,background .15s; }
+.sh-pb{ display:flex; align-items:center; gap:10px; margin:8px 22px 0; padding:7px 8px 7px 12px; border-radius:12px; border:1px solid rgba(212,175,55,.3); background:rgba(212,175,55,.08); cursor:pointer; min-height:0; }
+.sh-pb[hidden]{ display:none; }
+.sh-pb svg{ flex:none; width:16px; height:16px; fill:none; stroke:#d4af37; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.sh-pb span{ flex:1; min-width:0; font-size:13px; color:inherit; opacity:.9; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .sh-pb span b{ color:#d4af37; font-weight:600; margin-right:6px; }
+.sh-pb button{ flex:none; width:28px; height:28px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:none; color:inherit; opacity:.6; font-size:16px; cursor:pointer; } .sh-pb button:hover{ background:rgba(127,127,127,.15); opacity:1; }
+@media (max-width:700px){ .sh-pb{ margin:8px 14px 0; } }
 .sh-mni.sil{ color:#ff6b6b; } .sh-mni.sil svg{ stroke:#ff6b6b; } .sh-mni.sil:hover,.sh-mni.sil:focus-visible{ background:rgba(255,90,90,.14); }
 /* silme onayı */
 .sh-on{ position:fixed; left:50%; top:50%; z-index:82; width:min(320px,calc(100% - 40px)); transform:translate(-50%,-50%); padding:22px 20px 16px; border-radius:20px; text-align:center;
@@ -287,6 +299,7 @@ import * as CK from './cikartmalar.js';
       <label class="sh-q"><input type="search" placeholder="Kişi ara" aria-label="Kişi ara" maxlength="30"></label><div class="sh-list" role="list"></div><button type="button" class="sh-fb" aria-haspopup="dialog"><i></i>Filtre</button></aside>
     <section class="sh-r" aria-live="polite">
       <header class="sh-rh"><button type="button" class="sh-back" aria-label="Listeye dön">‹</button><div class="sh-who sh-go" role="button" tabindex="0" aria-label="Profilini aç"><b></b><small></small></div><button type="button" class="sh-x" aria-label="Kapat"></button></header>
+      <div class="sh-pb" hidden role="button" tabindex="0" aria-label="Sabitlenen mesaja git"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 15v5"/></svg><span></span><button type="button" aria-label="Sabitlemeyi kaldır">×</button></div>
       <div class="sh-log"></div><p class="sh-err" role="status"></p>
       <div class="sh-ck" role="dialog" aria-label="Çıkartmalar"><div class="sh-ckh"><b>Çıkartmalar</b></div><div class="sh-ckg"></div></div>
       <div class="sh-f"><button type="button" class="sh-ib" aria-label="Çıkartmalar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6l8-8V7a4 4 0 0 0-4-4h-3Z"/><path d="M13 21v-4a4 4 0 0 1 4-4h4"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14c1 1 2.2 1.5 3.5 1.5"/></svg></button>
@@ -357,8 +370,17 @@ import * as CK from './cikartmalar.js';
     const p = people[id] || { id }, open = id === peer, b = h('button', 'sh-row' + (open ? ' on' : '')); b.type = 'button'; b.setAttribute('role', 'listitem');
     b.setAttribute('aria-expanded', String(open));
     const tx = h('span', 'sh-tx'); tx.append(h('b', '', nameOf(p)), h('em', '', open && son && son.length ? '' : sub));
-    b.append(av(p), tx, h('i', 'sh-chev')); if (un) b.appendChild(h('i', 'sh-dot'));
-    b.addEventListener('click', () => openChat(id));
+    b.append(av(p), tx);
+    const sb = sabitler().includes(id), fv = favlar().includes(id);
+    if (sb || fv) { const ri = h('span', 'sh-ri'); ri.innerHTML = (fv ? '<svg viewBox="0 0 24 24" aria-label="Favori"><path class="fv" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>' : '') + (sb ? '<svg viewBox="0 0 24 24" aria-label="Sabitlendi"><path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 15v5"/></svg>' : ''); b.appendChild(ri); }
+    b.appendChild(h('i', 'sh-chev')); if (un) b.appendChild(h('i', 'sh-dot'));
+    // basılı tut (ya da sağ tık): sabitle · favori · profil — ekranda yer kaplamaz
+    let lpT = 0, lpOldu = false, lpX = 0, lpY = 0;
+    b.addEventListener('pointerdown', e => { lpOldu = false; lpX = e.clientX; lpY = e.clientY; clearTimeout(lpT); lpT = setTimeout(() => { lpOldu = true; b.classList.add('uzun'); setTimeout(() => b.classList.remove('uzun'), 220); satirMenu(id, lpX, lpY); }, 480); });
+    b.addEventListener('pointermove', e => { if (Math.abs(e.clientX - lpX) + Math.abs(e.clientY - lpY) > 10) clearTimeout(lpT); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, () => clearTimeout(lpT)));
+    b.addEventListener('contextmenu', e => { e.preventDefault(); clearTimeout(lpT); lpOldu = true; satirMenu(id, e.clientX, e.clientY); });
+    b.addEventListener('click', e => { if (lpOldu) { lpOldu = false; e.preventDefault(); return; } openChat(id); });
     if (!open || !son || !son.length) return b;
     // seçili kişinin altında son mesajları (oyundaki gibi açılır liste)
     const wrap = h('div', 'sh-grp'); wrap.appendChild(b);
@@ -375,8 +397,9 @@ import * as CK from './cikartmalar.js';
     const match = id => (!f || (nameOf(people[id]) + ' ' + ((people[id] && people[id].username) || '')).toLocaleLowerCase('tr').includes(f))
       && (!FL.sinif.size || FL.sinif.has(String((people[id] && people[id].class) || '').toUpperCase()));
     const T = FL.tur, all = !T.size;
-    const cv = convs.filter(c => match(c.id) && (all || T.has('sohbet') || (T.has('okunmamis') && isUnread(c))));
-    const rest = (all || T.has('arkadas')) ? friends.filter(id => !convs.some(c => c.id === id) && match(id)) : [];
+    const sbA = sabitler(), fvA = favlar(), sira = id => { const i = sbA.indexOf(id); return i > -1 ? i : fvA.includes(id) ? 100 : 1000; };
+    const cv = convs.filter(c => match(c.id) && (all || T.has('sohbet') || (T.has('okunmamis') && isUnread(c)))).map((c, i) => [c, i]).sort((a, b) => sira(a[0].id) - sira(b[0].id) || a[1] - b[1]).map(x => x[0]);
+    const rest = (all || T.has('arkadas')) ? friends.filter(id => !convs.some(c => c.id === id) && match(id)).map((id, i) => [id, i]).sort((a, b) => sira(a[0]) - sira(b[0]) || a[1] - b[1]).map(x => x[0]) : [];
     cv.forEach(c => list.appendChild(row(c.id, preview(c.last), isUnread(c), c.son)));
     if (rest.length) { list.appendChild(h('div', 'sh-sec', 'Arkadaşlar')); rest.forEach(id => list.appendChild(row(id, '@' + ((people[id] && people[id].username) || ''), false))); }
     fBtn.classList.toggle('act', FL.tur.size + FL.sinif.size > 0);
@@ -499,6 +522,7 @@ import * as CK from './cikartmalar.js';
     foot.hidden = !ok; ckBtn.disabled = !ok;
     let note = sh.querySelector('.sh-note'); if (note) note.remove();
     if (!ok) { note = h('p', 'sh-note', 'Bu kişiyle mesajlaşmak için önce arkadaş olmalısınız.'); foot.after(note); }
+    mSabitCiz();
     log.replaceChildren(h('div', 'sh-hello', 'Yükleniyor…'));
     await loadMsgs(true);
     if (ok && matchMedia('(hover:hover)').matches) ta.focus();
@@ -540,10 +564,47 @@ import * as CK from './cikartmalar.js';
     yanit: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
     kopya: '<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>',
     kalem: '<path d="M16.9 3.6a2.1 2.1 0 0 1 3 3L8.5 18 4 19.5 5.5 15z"/><path d="m14.5 6 3.5 3.5"/>',
+    pin: '<path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 15v5"/>',
+    yildiz: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    kisi: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.7-3.2 3.5-5 7-5s6.3 1.8 7 5"/>',
     cop: '<path d="M4 7h16"/><path d="M9.5 7V4.8c0-.4.4-.8.8-.8h3.4c.4 0 .8.4.8.8V7"/><path d="M6 7l1 12.2c.1 1 .9 1.8 1.9 1.8h6.2c1 0 1.8-.8 1.9-1.8L18 7"/><path d="M10 11v6M14 11v6"/>'
   };
   const ikon = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + IK[k] + '</svg>';
   let mnAcik = null, mnMid = null;
+  // ---- sabitlenen sohbetler, favoriler (friends.js ile ortak), sabitlenen mesaj (sohbet başına bir tane) — bu cihazda ----
+  const JS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (_) { return d; } };
+  const JY = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+  const sabitler = () => { const a = JS('lefSabit', []); return Array.isArray(a) ? a : []; };
+  const favlar = () => { const a = JS('lefFav', []); return Array.isArray(a) ? a : []; };
+  function sabitDegis(id) { const a = sabitler(), i = a.indexOf(id); if (i > -1) a.splice(i, 1); else { if (a.length >= 5) { bilgi('En fazla 5 sohbet sabitlenebilir'); return; } a.unshift(id); } JY('lefSabit', a); paintList(); }
+  function favDegis(id) { if (window.__lefFav) window.__lefFav.toggle(id); else { const a = favlar(), i = a.indexOf(id); if (i > -1) a.splice(i, 1); else a.unshift(id); JY('lefFav', a); } paintList(); }
+  const mSabit = () => JS('lefMsabit', {}) || {};
+  function mSabitCiz() {
+    const pb = $('.sh-pb'), o = peer && mSabit()[peer];
+    pb.hidden = !o; if (!o) return;
+    const sp = pb.querySelector('span'); sp.replaceChildren(h('b', '', 'Sabit'), document.createTextNode(o.t));
+  }
+  function mSabitDegis(m) { const a = mSabit(); if (a[peer] && a[peer].id === m.id) delete a[peer]; else a[peer] = { id: m.id, t: ozet(m.body).slice(0, 120) }; JY('lefMsabit', a); mSabitCiz(); }
+  // genel açılır menü (sohbet listesinde basılı tutunca)
+  function secMenu(x0, y0, items) {
+    menuKapat(); closeCk();
+    const ort = h('div', 'sh-mn'), k = h('div', 'sh-mnk'); k.setAttribute('role', 'menu');
+    items.forEach(it => { if (it === '-') { k.appendChild(h('div', 'sh-mnc')); return; }
+      const b = h('button', 'sh-mni' + (it.c ? ' ' + it.c : '')); b.type = 'button'; b.setAttribute('role', 'menuitem'); b.innerHTML = ikon(it.ik); b.appendChild(h('span', '', it.ad));
+      b.addEventListener('click', e => { e.stopPropagation(); menuKapat(); it.fn(); }); k.appendChild(b); });
+    const t0 = performance.now(); ort.addEventListener('click', () => { if (performance.now() - t0 > 350) menuKapat(); });
+    sh.append(ort, k); mnAcik = [ort, k];
+    const kw = k.offsetWidth, kh = k.offsetHeight;
+    k.style.left = Math.max(10, Math.min(innerWidth - kw - 10, x0 - kw / 2)) + 'px'; k.style.top = Math.max(12, Math.min(innerHeight - kh - 12, y0 + 10)) + 'px';
+    ses('tik'); try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
+  }
+  function satirMenu(id, x, y) {
+    const sb = sabitler().includes(id), fv = favlar().includes(id), ark = friends.includes(id);
+    const L = [{ ik: 'pin', ad: sb ? 'Sabitlemeyi kaldır' : 'Sohbeti sabitle', fn: () => sabitDegis(id) }];
+    if (ark) L.push({ ik: 'yildiz', ad: fv ? 'Favorilerden çıkar' : 'Favorilere ekle', fn: () => favDegis(id) });
+    L.push({ ik: 'kisi', ad: 'Profili gör', fn: () => goProfile(id) });
+    secMenu(x, y, L);
+  }
   function menuKapat() { mnMid = null; if (!mnAcik) return; mnAcik.forEach(x => x.remove()); log.querySelectorAll('.sh-m.sec').forEach(x => x.classList.remove('sec')); mnAcik = null; }
   function menu(m, d) {
     menuKapat(); closeCk();
@@ -561,6 +622,7 @@ import * as CK from './cikartmalar.js';
     ekle('', 'yanit', 'Yanıtla', () => yanitla(m));
     if (!stk) ekle('', 'kopya', 'Kopyala', () => { try { navigator.clipboard.writeText(sp.text); } catch (_) {} bilgi('Kopyalandı'); });
     if (mine && !stk) ekle('', 'kalem', 'Düzenle', () => duzenle(m));
+    if (!m._p && !m._f) { const ps = mSabit()[peer]; ekle('', 'pin', ps && ps.id === m.id ? 'Sabitlemeyi kaldır' : 'Sabitle', () => mSabitDegis(m)); }
     if (mine) { k.appendChild(h('div', 'sh-mnc')); ekle('sil', 'cop', 'Sil', () => sil(m)); }
     const t0 = performance.now(); ort.addEventListener('click', () => { if (performance.now() - t0 > 350) menuKapat(); }); ort.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
     const bb = d.querySelector('.sh-b,.sh-stk') || d;
@@ -778,6 +840,12 @@ import * as CK from './cikartmalar.js';
   sh.addEventListener('click', e => { if (e.target === sh) close(); if (ck.classList.contains('on') && !e.target.closest('.sh-ck,.sh-ib')) closeCk(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && sh.classList.contains('on')) { if (mnAcik) { menuKapat(); return; } if (duzen) { duzenIptal(); return; } const f2 = sh.querySelector('.sh-fd.on'); if (f2) f2.classList.remove('on'); else if (ck.classList.contains('on')) closeCk(); else close(); } });
   window.addEventListener('lef-open-inbox', () => open(null));
+  window.addEventListener('lef-sohbet-ac', e => { const id = e.detail && e.detail.id; if (id) open(id); });   // profildeki Arkadaşsınız menüsü
+  window.addEventListener('lef-fav', () => { if (sh.classList.contains('on')) paintList(); });
+  { const pb = $('.sh-pb'), git2 = () => { const o = peer && mSabit()[peer]; if (o) { git(o.id); if (!log.querySelector('[data-mid="' + o.id + '"]')) bilgi('Mesaj artık listede değil'); } };
+    pb.addEventListener('click', e => { if (e.target.closest('button')) return; git2(); });
+    pb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); git2(); } });
+    pb.querySelector('button').addEventListener('click', e => { e.stopPropagation(); const a = mSabit(); delete a[peer]; JY('lefMsabit', a); mSabitCiz(); }); }
   window.addEventListener('lef-open-chat', e => open(e.detail && e.detail.id));
   window.__lefChat = { open };
 
