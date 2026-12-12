@@ -19,9 +19,10 @@ const A = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp
 const AVBASE = supabase.supabaseUrl + '/storage/v1/object/public/';
 const nameOf = u => u.display_name || u.username || 'Üye';
 const initial = u => nameOf(u).trim().charAt(0).toLocaleUpperCase('tr') || '?';
-const avatar = (u, cls) => u.avatar_url && u.avatar_url.indexOf(AVBASE) === 0
+const avatar0 = (u, cls) => u.avatar_url && u.avatar_url.indexOf(AVBASE) === 0
   ? `<img class="lb-av ${cls || ''}" src="${A(u.avatar_url)}" alt="" loading="lazy">`
   : `<span class="lb-av lb-ph ${cls || ''}" aria-hidden="true">${A(initial(u))}</span>`;
+const avatar = (u, cls) => { const id = u.user_id || u.id; return id ? `<span class="ak-w" data-akid="${A(id)}">${avatar0(u, cls)}</span>` : avatar0(u, cls); };
 const nameHtml = u => {
   const c = /^#[0-9a-f]{3,8}$/i.test(u.name_color || '') ? u.name_color : '';
   return `<span class="lb-nm"${c && c.toLowerCase() !== '#ffffff' ? ` style="color:${c}"` : ''}>${A(nameOf(u))}</span>`;

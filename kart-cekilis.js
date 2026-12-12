@@ -31,14 +31,13 @@ css.textContent = `
 .kc-card::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,transparent 28%,transparent 48%,rgba(5,7,14,.92) 82%); }
 .kc-card::after{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none;   /* açık renk ince çerçeve + nadirlik rengi iç çizgi */
   box-shadow:inset 0 0 0 3px rgba(238,243,250,.92),inset 0 0 0 4px color-mix(in srgb,var(--c) 70%,transparent); }
-/* büyük kart: HSR tarzı katmanlı cam paneller, hafif eğik */
-.kc-gw{ position:relative; display:block; transform:rotate(-2.5deg); }
-.kc-gw::before,.kc-gw::after{ content:""; position:absolute; pointer-events:none; clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));
-  border:1.5px solid rgba(190,235,255,.55); background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(160,220,255,.12)); }
-.kc-gw::before{ inset:-6% -8% -5% -6%; transform:rotate(4deg); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
-  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 40%,rgba(255,255,255,.08)),linear-gradient(90deg,rgba(120,230,255,.6),transparent 6%) ; }
-.kc-gw::after{ inset:-3% -4% -3% -3%; transform:rotate(1.5deg); border-color:rgba(255,255,255,.4); background:none;
-  box-shadow:inset 0 0 0 1px rgba(120,230,255,.25); }
+/* büyük kart: cam kasa (çekilişteki ile aynı) — öndeki cam + arkada kaydırılmış ikinci levha */
+.kc-gw{ position:relative; display:block; transform:rotate(-4deg); padding:4.5%; border-radius:5px; border:1px solid rgba(255,255,255,.6);
+  background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 38%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.16));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 24px 50px rgba(0,0,0,.5); }
+.kc-gw::before{ content:""; position:absolute; inset:0; z-index:-1; transform:translate(5%,3.5%); border-radius:5px; pointer-events:none;
+  border:1px solid rgba(240,228,205,.38); background:linear-gradient(135deg,rgba(240,228,205,.16),rgba(150,130,110,.08)); }
+.kc-gw::after{ content:""; position:absolute; inset:0; z-index:2; border-radius:5px; pointer-events:none; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 42%,transparent 50%); }
 .kc-gw > .kc-card{ z-index:1; box-shadow:none; filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)); }
 .kc-card[data-n="5"] .kc-holo{ position:absolute; inset:0; z-index:2; mix-blend-mode:color-dodge; opacity:.55; pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,225,150,.55) 45%,rgba(255,255,255,.7) 50%,rgba(255,200,120,.5) 55%,transparent 70%) 0 0/250% 100%; animation:kcHolo 3.2s linear infinite; }
@@ -113,7 +112,7 @@ css.textContent = `
 @media (max-width:600px){ .kc-grid .kc-card b{ font-size:10px; } .kc-grid .kc-card .kc-st{ font-size:8px; } .kc-grid{ gap:5px; } }
 
 /* ---------- koleksiyon ---------- */
-.kc-col{ position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; background:rgba(5,7,13,.96); color:#fff; animation:kcFade .25s both; }
+.kc-col{ position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; background:rgba(10,8,14,.97); color:#fff; animation:kcFade .25s both; }
 .kc-col header{ display:flex; align-items:center; gap:10px; padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px; }
 .kc-col header h3{ flex:1; margin:0; font-size:18px; } .kc-col header span{ font-size:12px; color:rgba(255,255,255,.6); }
 .kc-x{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); color:#fff; font-size:18px; cursor:pointer; }
@@ -170,17 +169,21 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 /* koleksiyon: kartın altında seviye şeridi */
 .kc-gi{ display:block; cursor:pointer; border-radius:6px; transition:transform .15s; }
 @media (hover:hover){ .kc-gi:hover{ transform:translateY(-3px); } } .kc-gi:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
-.kc-gi .kc-card{ border-radius:6px 6px 0 0; }
-.kc-lv{ display:block; margin-top:-1px; padding:3px 0; text-align:center; font-size:12px; font-weight:700; color:#e9ecf5; background:#161b2c; border-radius:0 0 6px 6px; box-shadow:inset 0 2px 0 rgba(255,255,255,.08); }
+.kc-gi .kc-cs{ position:relative; display:block; isolation:isolate; padding:5%; border-radius:4px; border:1px solid rgba(255,255,255,.55); background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 45%,rgba(255,255,255,.12)); }
+.kc-gi .kc-cs::before{ content:""; position:absolute; inset:0; z-index:-1; transform:translate(5%,3%); border-radius:4px; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.05); }
+.kc-gi .kc-cs .kc-card{ border-radius:2px; }
+.kc-gi.yok .kc-cs{ border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.03); }
+.kc-gi .kc-lv{ margin-top:7px; border-radius:3px; }
+.kc-lv{ display:block; margin-top:-1px; padding:3px 0; text-align:center; font-size:12px; font-weight:700; color:#e9ecf5; background:#1c1822; border-radius:0 0 6px 6px; box-shadow:inset 0 2px 0 rgba(255,255,255,.08); }
 .kc-gi.yok .kc-lv{ color:#666; }
 /* kart ekranı */
 .kc-ke{ display:flex; align-items:center; justify-content:center; gap:4%; padding:calc(20px + env(safe-area-inset-top,0px)) 28px 24px; overflow:hidden;
-  background:radial-gradient(ellipse at 30% 20%,#2e2a62 0%,transparent 55%),radial-gradient(ellipse at 80% 70%,#1b2a5a 0%,transparent 55%),#06071a; }
+  background:radial-gradient(ellipse at 30% 20%,#2c2232 0%,transparent 55%),radial-gradient(ellipse at 80% 70%,#2a2030 0%,transparent 55%),linear-gradient(180deg,#0a0810,#120e18); }
 .kc-ke::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.8;
   background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 72%,#cfe0ff,transparent),radial-gradient(1.4px 1.4px at 58% 12%,#fff,transparent),radial-gradient(1px 1px at 76% 44%,#fff,transparent),radial-gradient(1px 1px at 91% 82%,#e8dcff,transparent),radial-gradient(1px 1px at 47% 38%,#fff,transparent),radial-gradient(1px 1px at 22% 50%,#fff,transparent),radial-gradient(1.2px 1.2px at 68% 90%,#fff,transparent); }
 .kc-uf{ position:absolute; left:-20%; right:20%; bottom:-62%; height:90%; border-radius:50%; pointer-events:none;
-  background:radial-gradient(ellipse at 50% 0%,rgba(190,200,255,.5),rgba(70,80,160,.25) 30%,transparent 62%);
-  box-shadow:0 -2px 30px rgba(200,210,255,.45); border-top:1px solid rgba(220,225,255,.6); }
+  background:radial-gradient(ellipse at 50% 0%,rgba(244,232,210,.45),rgba(140,110,90,.2) 30%,transparent 62%);
+  box-shadow:0 -2px 30px rgba(244,232,210,.35); border-top:1px solid rgba(244,232,210,.55); }
 .kc-uf::after{ content:""; position:absolute; left:22%; right:22%; top:-6px; height:22px; border-radius:50%; filter:blur(8px);
   background:linear-gradient(90deg,transparent,#ff7ab6,#ffd36b,#7cf0c8,#7ab8ff,#c28bff,transparent); opacity:.7; }
 .kc-kl{ position:relative; z-index:1; flex:0 0 min(26%,250px); animation:kcFloat3 5s ease-in-out infinite alternate; }
@@ -300,7 +303,7 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 .kc-ke .kc-card .kc-tg,.kc-ke .kc-card .kc-tx b,.kc-ke .kc-card .kc-tx small,.kc-ke .kc-card .kc-tx em,.kc-ke .kc-card .kc-ad{ display:none; }
 .kc-ke .kc-card .kc-tx{ background:none; }
 .kc-ke .kc-uf{ position:absolute; z-index:-1; left:-55%; right:-55%; top:auto; bottom:-40px; height:80px; border:0; border-radius:50%; box-shadow:none;
-  background:radial-gradient(ellipse at 50% 45%,rgba(230,232,255,.55),rgba(150,160,240,.22) 38%,rgba(90,100,200,.08) 58%,transparent 72%); }
+  background:radial-gradient(ellipse at 50% 45%,rgba(246,236,218,.5),rgba(200,170,140,.2) 38%,rgba(140,110,90,.08) 58%,transparent 72%); }
 .kc-ke .kc-uf::after{ left:20%; right:20%; top:34px; height:10px; filter:blur(5px); opacity:.55;
   background:linear-gradient(90deg,transparent,#ff9ac6 20%,#ffe08a 36%,#9ff0d0 52%,#9cc6ff 68%,#d6a8ff 82%,transparent); }
 @media (max-width:700px){ .kc-ke .kc-kl{ margin-bottom:34px; } .kc-ke .kc-uf{ left:-80%; right:-80%; } }
@@ -492,7 +495,7 @@ async function koleksiyon(userId, ad) {
       .sort((a, b) => (own[b.id] ? 1 : 0) - (own[a.id] ? 1 : 0) || b.nadirlik - a.nadirlik || a.sira - b.sira)
       .forEach(k => { const w = document.createElement('div'); w.className = 'kc-gi' + (own[k.id] ? '' : ' yok'); w.tabIndex = 0; w.dataset.id = k.id; w.setAttribute('role', 'button');
         w.setAttribute('aria-label', k.ad + (own[k.id] ? ', seviye ' + ((own.__lv || {})[k.id] || 1) : ', sahip değilsin'));
-        w.append(cardEl(k, { adet: own[k.id], yok: !own[k.id] }), Object.assign(document.createElement('span'), { className: 'kc-lv', textContent: own[k.id] ? 'Sv. ' + ((own.__lv || {})[k.id] || 1) : '—' }));
+        const cs = document.createElement('span'); cs.className = 'kc-cs'; cs.appendChild(cardEl(k, { adet: own[k.id], yok: !own[k.id] })); w.append(cs, Object.assign(document.createElement('span'), { className: 'kc-lv', textContent: own[k.id] ? 'Sv. ' + ((own.__lv || {})[k.id] || 1) : '—' }));
         grid.appendChild(w); });
   }
   draw('0');

@@ -74,7 +74,7 @@ import { supabase } from './config.js';
       if (o.id) {
         const au = safe(o.avatar_url), av = document.createElement(au ? 'img' : 'i');
         if (au) { av.src = au; av.alt = ''; av.loading = 'lazy'; } else av.textContent = (o.display_name || o.username || '?').trim().charAt(0).toLocaleUpperCase('tr');
-        n.textContent = o.display_name || o.username; sm.textContent = '@' + o.username; b.append(av);
+        n.textContent = o.display_name || o.username; sm.textContent = '@' + o.username; const aw = document.createElement('span'); aw.className = 'ak-w'; aw.dataset.akid = o.id; aw.append(av); b.append(aw);
         b.addEventListener('click', () => ac(o));
       } else {
         const av = document.createElement('i'); av.innerHTML = AS; b.append(av);
@@ -102,7 +102,8 @@ import { supabase } from './config.js';
     if (au) { av.src = au; av.alt = ''; av.loading = 'lazy'; } else av.textContent = (u.display_name || u.username || '?').trim().charAt(0).toLocaleUpperCase('tr');
     const t = document.createElement('span'), n = document.createElement('b'), s = document.createElement('small');
     n.textContent = u.display_name || u.username; s.textContent = '@' + u.username + (u.class ? ' · ' + u.class + ' sınıfı' : '');
-    t.append(n, s); b.append(av, t);
+    const aw = document.createElement('span'); aw.className = 'ak-w'; if (u.id) aw.dataset.akid = u.id; aw.append(av);
+    t.append(n, s); b.append(aw, t);
     b.addEventListener('click', () => ac(u));
     return b;
   }
