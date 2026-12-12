@@ -371,7 +371,7 @@ import * as CK from './cikartmalar.js';
   /* ---------- liste ---------- */
   let peer = null, msgs = [], tok = 0, pend = 0;
   function av(p) {
-    const d = h('span', 'sh-av'), u = safe(p && p.avatar_url); if (p && p.id) d.dataset.akid = p.id;
+    const d = h('span', 'sh-av'), u = safe(p && p.avatar_url);
     if (u) { const i = h('img'); i.src = u; i.alt = ''; i.loading = 'lazy'; d.appendChild(i); } else d.textContent = nameOf(p).trim().charAt(0).toLocaleUpperCase('tr');
     return d;
   }
