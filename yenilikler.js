@@ -22,6 +22,7 @@
   const NOTLAR = [
     ['kupa', 'Sınırlı Seri kartları', 'Altı yeni çok nadir kart. En geç 250. çekilişte kesin gelir.'],
     ['paylas', 'Yeni kart açılışı', 'Cam kasalı kartlar, dokunarak geçiş, yeni sonuç ekranı ve sesler.'],
+    ['kitap', 'Kart resimleri yenilendi', 'Tek renk ailesinde, yumuşak ışıklı yeni çizimler.'],
     ['takvim', 'Çevrimiçi durumu', 'Aktif üyelerin yanında yeşil nokta, profilde son görülme.'],
     ['aa', 'Okul çıkartmaları', 'Sohbette yeni Okul çıkartma paketi.'],
     ['ses', 'Seviye atlama ekranı', 'Yeni altın tasarım ve kalkan amblemi.']

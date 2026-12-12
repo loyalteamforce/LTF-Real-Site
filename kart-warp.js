@@ -102,6 +102,16 @@ css.textContent = `
 .wp-tc::before{ content:""; position:absolute; inset:0; transform:translate(4px,3px); border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); border-radius:2px; }
 .wp-tc i{ position:absolute; inset:0; padding:3px; border:1px solid rgba(255,255,255,.7); border-radius:2px; background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06)); }
 .wp-tc img{ display:block; width:100%; height:100%; object-fit:cover; outline:1px solid rgba(255,255,255,.75); outline-offset:-3px; }
+.wp-t[data-n="4"],.wp-t[data-n="5"]{ padding:0; }
+.wp-t[data-n="4"] .wp-tc,.wp-t[data-n="5"] .wp-tc{ position:absolute; inset:3px; height:auto; aspect-ratio:auto; }
+.wp-t[data-n="4"] .wp-tc::before,.wp-t[data-n="5"] .wp-tc::before{ display:none; }
+.wp-t[data-n="4"] .wp-tc i,.wp-t[data-n="5"] .wp-tc i{ padding:0; border:0; background:none; }
+.wp-t[data-n="4"] .wp-tc img,.wp-t[data-n="5"] .wp-tc img{ object-position:50% 28%; outline:0; }
+.wp-t[data-n="4"] .wp-te,.wp-t[data-n="5"] .wp-te{ position:absolute; z-index:1; left:0; right:0; bottom:0; flex-direction:row; justify-content:flex-start; gap:5px; padding:16px 8px 6px; background:linear-gradient(transparent,rgba(0,0,0,.6)); }
+.wp-t[data-n="4"] .wp-te .wp-em,.wp-t[data-n="5"] .wp-te .wp-em{ width:20px; }
+.wp-t[data-n="4"] .wp-te span,.wp-t[data-n="5"] .wp-te span{ color:#fff; }
+.wp-t[data-n="5"]{ box-shadow:inset 0 0 0 2px #f3d27a,0 0 22px rgba(243,210,122,.7),0 0 4px #fff3cf,0 8px 20px rgba(0,0,0,.4); }
+.wp-t[data-n="4"]{ box-shadow:inset 0 0 0 2px #c9a6ff,0 0 16px rgba(185,140,255,.55),0 8px 20px rgba(0,0,0,.4); }
 .wp-t b{ position:absolute; top:0; right:0; padding:1px 8px 1px 10px; background:#e9c35a; color:#1a1406; font-size:8.5px; font-weight:800; line-height:14px; clip-path:polygon(8% 0,100% 0,100% 100%,0 100%); }
 .wp-ac{ display:flex; gap:10px; justify-content:center; }
 .wp-ac button{ flex:0 1 170px; height:44px; border-radius:22px; border:1px solid #d9d9d4; background:#f4f4f0; color:#1b1d24; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }

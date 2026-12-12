@@ -636,6 +636,8 @@ export default {
 "Seviye atlama ekranı": "Level-up screen",
 "Yeni altın tasarım ve kalkan amblemi.": "New gold design and shield emblem.",
 "Cam kasalı kartlar, dokunarak geçiş, yeni sonuç ekranı ve sesler.": "Glass-cased cards, tap to advance, a new results screen and sounds.",
+"Kart resimleri yenilendi": "Card art refreshed",
+"Tek renk ailesinde, yumuşak ışıklı yeni çizimler.": "New soft-lit art in a single colour family.",
 "Kart": "Card",
 "Kart Güçlendirme": "Card Power-up",
 "Kart koleksiyonu": "Card collection",

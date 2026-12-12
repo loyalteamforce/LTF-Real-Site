@@ -189,7 +189,7 @@ async function ciz(k) {
   x.save(); x.globalCompositeOperation = 'lighter';
   const cnt = n === 5 ? 70 : n === 4 ? 45 : 28;
   for (let i = 0; i < cnt; i++) {
-    const px = r() * W, py = r() * H, s = r() < .15 ? 2.4 + r() * 2 : .6 + r() * 1.4;
+    const px = r() * W, py = r() * H, s = r() < .15 ? 1.4 + r() * 1 : .5 + r() * .9;
     const g = x.createRadialGradient(px, py, 0, px, py, s * 3); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, hsl(hue2, 100, 70, 0));
     x.fillStyle = g; x.beginPath(); x.arc(px, py, s * 3, 0, TAU); x.fill();
   }
@@ -198,7 +198,40 @@ async function ciz(k) {
   // 6) vinyet ve alt koyulaşma (yazılar okunsun)
   const v = x.createRadialGradient(W / 2, H * .45, H * .2, W / 2, H * .5, H * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)');
   x.fillStyle = v; x.fillRect(0, 0, W, H);
-  return c.toDataURL('image/jpeg', .86);
+  isimKarti(c, x, n, seed);
+  return c.toDataURL('image/jpeg', .88);
+}
+
+/* ---------- 7) isim kartı görünümü: tek renk ailesi (ton eşleme) + yumuşak ışıma + dört uçlu yıldızlar ----------
+   Neon renkler yerine nadirliğe göre üç tonlu eşleme: koyu -> orta -> açık. 3★ gece mavisi, 4★ lavanta, 5★ altın. */
+const TON = {
+  3: [[[22, 30, 74], [96, 120, 205], [236, 242, 255]], [[24, 36, 70], [92, 140, 200], [232, 244, 255]]],
+  4: [[[36, 24, 78], [140, 110, 215], [244, 238, 255]], [[44, 26, 74], [170, 120, 210], [248, 236, 255]]],
+  5: [[[86, 58, 30], [214, 170, 96], [255, 249, 232]], [[92, 54, 40], [222, 160, 110], [255, 246, 234]]]
+};
+function isimKarti(c, x, n, seed) {
+  const T = TON[n] || TON[3], [d, m, l] = T[seed % T.length];
+  const im = x.getImageData(0, 0, W, H), p = im.data;
+  for (let i = 0; i < p.length; i += 4) {
+    let y = (p[i] * .3 + p[i + 1] * .55 + p[i + 2] * .15) / 255;
+    y = Math.min(1, .1 + y * 1.05);                                   // siyahları kaldır: yumuşak, havadar
+    const a = y < .55 ? y / .55 : (y - .55) / .45, A = y < .55 ? d : m, B = y < .55 ? m : l;
+    p[i] = A[0] + (B[0] - A[0]) * a; p[i + 1] = A[1] + (B[1] - A[1]) * a; p[i + 2] = A[2] + (B[2] - A[2]) * a;
+  }
+  x.putImageData(im, 0, 0);
+  // ışıma: küçültüp büyüterek bulanık kopya, ekran karışımıyla
+  const s = document.createElement('canvas'); s.width = W / 6; s.height = H / 6; s.getContext('2d').drawImage(c, 0, 0, s.width, s.height);
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = .45; x.imageSmoothingQuality = 'high'; x.drawImage(s, 0, 0, W, H); x.restore();
+  // üstten yumuşak ışık
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(${l[0]},${l[1]},${l[2]},.18)`); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(${d[0]},${d[1]},${d[2]},.35)`);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // dört uçlu yıldızlar
+  const r = rng(seed ^ 0x9e37); x.save(); x.fillStyle = 'rgba(255,255,255,.9)'; x.shadowColor = 'rgba(255,255,255,.8)'; x.shadowBlur = 6;
+  for (let i = 0; i < (n === 5 ? 6 : 4); i++) {
+    const cx = 20 + r() * (W - 40), cy = 20 + r() * (H * .6), S = 4 + r() * (i ? 7 : 12);
+    x.beginPath(); x.moveTo(cx, cy - S); x.quadraticCurveTo(cx, cy, cx + S * .6, cy); x.quadraticCurveTo(cx, cy, cx, cy + S); x.quadraticCurveTo(cx, cy, cx - S * .6, cy); x.quadraticCurveTo(cx, cy, cx, cy - S); x.fill();
+  }
+  x.restore();
 }
 
 // hazır çizimi olan kartlar (kartlar-yeni/<ad>.webp)
