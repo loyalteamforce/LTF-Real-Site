@@ -6,7 +6,7 @@
    ============================================================ */
 import { supabase } from './config.js';
 
-const ESIK = 2 * 60 * 1000;
+const ESIK = 3 * 60 * 1000;
 const css = document.createElement('style');
 css.textContent = `
 [data-akid]{ position:relative; }
@@ -44,9 +44,12 @@ async function cek() {
   const ids = [...bekleyen]; bekleyen = new Set(); if (!ids.length) return;
   ids.forEach(i => SORULDU[i] = Date.now());
   try {
-    const r = await supabase.from('aktiflik').select('user_id,son').in('user_id', ids);
-    ids.forEach(i => { if (!(i in DURUM)) DURUM[i] = 0; });
-    (r.data || []).forEach(x => { DURUM[x.user_id] = new Date(x.son).getTime(); });
+    // süre sunucu saatiyle hesaplanır (telefon saati kaymış olsa da doğru çıksın)
+    const r = await supabase.rpc('aktif_durum', { p_ids: ids });
+    if (r.error) throw r.error;
+    const simdi = Date.now();
+    ids.forEach(i => { DURUM[i] = 0; });
+    (r.data || []).forEach(x => { DURUM[x.user_id] = simdi - x.sn * 1000; });
   } catch (_) {}
   boya();
 }
@@ -62,7 +65,7 @@ function boya() {
   });
   profil();
 }
-function tara() { document.querySelectorAll('[data-akid]').forEach(el => iste(el.dataset.akid)); boya(); }
+function tara() { document.querySelectorAll('[data-akid]').forEach(el => iste(el.dataset.akid)); const P = window.__lefProfile; if (P && P.id && document.getElementById('pfAv')) iste(P.id); boya(); }
 let tt = null;
 new MutationObserver(() => { clearTimeout(tt); tt = setTimeout(tara, 150); }).observe(document.body, { childList: true, subtree: true });
 function tazele(hemen) { if (hemen) Object.keys(SORULDU).forEach(k => delete SORULDU[k]); tara(); }
@@ -78,7 +81,7 @@ function once(ms) {
 function profil() {
   const P = window.__lefProfile, av = document.getElementById('pfAv'), nick = document.getElementById('pfNick');
   if (!P || !P.id || !av || !nick) return;
-  if (!(P.id in DURUM) && P.id !== ben) { iste(P.id); }
+  if (P.id !== ben) iste(P.id);
   const head = av.parentElement; if (getComputedStyle(head).position === 'static') head.style.position = 'relative';
   let pd = head.querySelector(':scope > .ak-pd');
   if (!pd) { pd = document.createElement('i'); pd.className = 'ak-pd'; pd.setAttribute('aria-hidden', 'true'); head.appendChild(pd); }
@@ -93,6 +96,6 @@ function profil() {
   st.innerHTML = '<i></i>';
   st.append(on ? 'Çevrimiçi' : t ? 'Son görülme: ' + once(Date.now() - t) : 'Çevrimdışı');
 }
-window.addEventListener('lef-profile', () => { profil(); });
+window.addEventListener('lef-profile', () => { const P = window.__lefProfile; if (P && P.id) delete SORULDU[P.id]; profil(); });
 addEventListener('resize', () => profil());
 oturum().then(tara);
