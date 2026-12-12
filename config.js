@@ -35,6 +35,8 @@ import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
 // Güncelleme notları kartı (sürüm değişince bir kez)
 import('./yenilikler.js').catch(() => {});
+// Posta kutusu, Kod kullan, Eşya alındı penceresi
+import('./posta.js').catch(() => {});
 
 // Duyurular: Ana Sayfa'da son duyurular (Supabase > announcements tablosundan eklenir).
 import('./duyurular.js').catch(() => {});

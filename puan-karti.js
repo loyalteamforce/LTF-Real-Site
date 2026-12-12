@@ -302,7 +302,7 @@ function init() {
   /* ---------- ANA EKRAN: Hızlı gönder + hareketler ---------- */
   const dayDiff = t => { const d = new Date(t), n = new Date(), k = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); return Math.round((k(n) - k(d)) / 864e5); };
   const grpName = t => { const x = dayDiff(t); return x <= 0 ? 'Bugün' : x === 1 ? 'Dün' : 'Daha önce'; };
-  const KIND = { send: 'Gönderildi', receive: 'Alındı', earn: 'Kazanıldı', spend: 'Harcandı' };
+  const KIND = { send: 'Gönderildi', receive: 'Alındı', earn: 'Kazanıldı', spend: 'Harcandı', kod: 'Kod', posta: 'Posta' };
 
   async function viewHub(tab) {
     tab = tab || 'send';
@@ -313,8 +313,8 @@ function init() {
     let rows = [], prof = {}, loaded = false, failed = false;
 
     const rowH = r => {
-      const o = prof[r.other_id], plus = r.kind === 'earn' || r.kind === 'receive', pair = r.kind === 'send' || r.kind === 'receive';
-      const name = r.kind === 'earn' ? (r.note || 'Kazanılan puan') : r.kind === 'spend' ? 'Harcama' : (o ? o.name : 'Üye');
+      const o = prof[r.other_id], plus = r.kind === 'earn' || r.kind === 'receive' || r.kind === 'kod' || r.kind === 'posta', pair = r.kind === 'send' || r.kind === 'receive';
+      const name = (r.kind === 'earn' || r.kind === 'kod' || r.kind === 'posta') ? (r.note || 'Kazanılan puan') : r.kind === 'spend' ? 'Harcama' : (o ? o.name : 'Üye');
       const t = new Date(r.created_at);
       const when = grpName(r.created_at) === 'Daha önce' ? t.toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
       const note = (pair || r.kind === 'spend') && r.note ? r.note : '';
