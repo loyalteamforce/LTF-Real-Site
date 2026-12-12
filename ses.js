@@ -220,6 +220,43 @@ const SFX = {
     for (let i = 0; i < 22; i++) bell(N(98 + [0, 2, 4, 7, 9][i % 5] + 12 * (i % 4 === 0)), t + .7 + i * .07 + rnd(0, .03), .55, .012, rnd(-.9, .9), 1.1, 'cam');
     noise(t + .1, 3, 6000, 11000, .03, { type: 'highpass', q: .5, wet: 1.5, at: .2 });
   },
+  // ---- kart çekilişi (warp): sade, sinematik; zil yağmuru yok ----
+  wpGec(t) {   // kayan yıldız: stereo hava süpürmesi + altta yükselen yumuşak ton
+    noise(t, 1.1, 700, 4200, .09, { q: 1.1, pan1: .7, pan2: -.6, wet: .35, swet: .2, at: .7 });
+    noise(t, 1.1, 120, 420, .05, { type: 'lowpass', q: .7, wet: .2, at: .8 });
+    const o = bus(0, .3, .15), osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(N(52), t); osc.frequency.exponentialRampToValueAtTime(N(64), t + 1);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .8); g.gain.exponentialRampToValueAtTime(.0001, t + 1.15);
+    osc.connect(g).connect(o); osc.start(t); osc.stop(t + 1.2);
+  },
+  wpCarp(t) {   // varış: yumuşak derin vuruş + kısa hava
+    const o = bus(0, .35, .2), s = ac.createOscillator(), g = ac.createGain();
+    s.type = 'sine'; s.frequency.setValueAtTime(82, t); s.frequency.exponentialRampToValueAtTime(40, t + .5);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.32, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .7);
+    s.connect(g).connect(o); s.start(t); s.stop(t + .75);
+    noise(t, .35, 3000, 600, .05, { type: 'lowpass', q: .6, wet: .3, swet: .2, at: .05 });
+  },
+  wp3(t) {   // 3★ kart: tek cam dokunuşu
+    noise(t, .18, 1800, 5200, .03, { q: .9, pan1: .3, pan2: -.1, wet: 0, swet: .12, at: .5 });
+    bell(N(86), t + .1, .7, .03, 0, .35, 'cam');
+  },
+  wp4(t) {   // 4★ kart: hafif vuruş + iki notalı cam
+    noise(t, .22, 1400, 5000, .04, { q: .9, pan1: .3, pan2: -.2, wet: .1, swet: .15, at: .5 });
+    fm(N(45), t + .12, .5, .06, .5, .6, bus(0, .3, .2));
+    bell(N(81), t + .14, 1.1, .035, -.15, .6, 'cam'); bell(N(88), t + .24, 1.3, .03, .15, .7, 'cam');
+  },
+  wp5(t) {   // 5★ kart: derin vuruş + sıcak akor + üç notalı çan (tek sefer, yağmur yok)
+    const o = bus(0, .6, .25), s = ac.createOscillator(), g = ac.createGain();
+    s.type = 'sine'; s.frequency.setValueAtTime(70, t + .1); s.frequency.exponentialRampToValueAtTime(34, t + 1);
+    g.gain.setValueAtTime(.0001, t + .1); g.gain.exponentialRampToValueAtTime(.42, t + .12); g.gain.exponentialRampToValueAtTime(.0001, t + 1.3);
+    s.connect(g).connect(o); s.start(t + .1); s.stop(t + 1.35);
+    noise(t, .4, 900, 7000, .05, { q: .8, pan1: -.3, pan2: .3, wet: .4, at: .9 });
+    const lp = ac.createBiquadFilter(), pg = ac.createGain(), po = bus(0, .9, .2);
+    lp.type = 'lowpass'; lp.frequency.value = 1400; lp.connect(pg).connect(po);
+    pg.gain.setValueAtTime(0, t + .1); pg.gain.linearRampToValueAtTime(.05, t + .5); pg.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
+    [N(50), N(57), N(62), N(66)].forEach(f => { const x = ac.createOscillator(); x.type = 'triangle'; x.frequency.value = f; x.connect(lp); x.start(t + .1); x.stop(t + 2.7); });
+    [74, 81, 86].forEach((n, i) => bell(N(n), t + .14 + i * .12, 2.2, .045, -.25 + i * .25, .9));
+  },
   kart(t) { noise(t, .07, 2600, 6200, .05, { type: 'highpass', q: .7, wet: 0, swet: .08, at: .3 }); tap(2100, t + .05, .06, .1); },
   gonder(t) {   // gönderildi: yumuşak "balon" yükselişi
     const o = bus(.15, 0, .12), osc = ac.createOscillator(), g = ac.createGain();

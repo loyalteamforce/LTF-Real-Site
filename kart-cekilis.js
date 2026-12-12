@@ -582,7 +582,7 @@ function seviyeAtladi(k, a, b, yk) {
   const n = k.nadirlik, va = deger(n, a, yk), vb = deger(n, b, yk);
   const o = document.createElement('div'); o.className = 'kc-lu'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Seviye atladı');
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
-      <path class="em" fill-rule="evenodd" d="M50 16 L77 25 V47 C77 64 66 75 50 83 C34 75 23 64 23 47 V25 Z M50 31 L63 66 H55.5 L52.6 58 H47.4 L44.5 66 H37 Z M50 43 L48.4 52 H51.6 Z"/></svg></div>
+      <image class="em" href="crest.webp" x="17" y="17" width="66" height="66"/></svg></div>
     <div class="kc-lut"><h3>Seviye atladı</h3><div class="kc-luv">Sv. ${a} <span>››</span> <b>Sv. ${b}</b></div>
       <dl>${['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${va[i]}</dd><dd class="ok">›</dd><dd class="up">${vb[i]}<i></i></dd></div>`).join('')}</dl></div></div>
     <p>Kapatmak için boş bir yere dokun</p>`;
@@ -595,7 +595,7 @@ function yukseldi(k, lv, a, b) {   // altın: seviye sınırı yükseldi
   const n = k.nadirlik, va = deger(n, lv, a), vb = deger(n, lv, b), dia = y => Array.from({ length: 6 }, (_, i) => `<i class="${i < y ? 'on' : ''}"></i>`).join('');
   const o = document.createElement('div'); o.className = 'kc-lu kc-asc'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Kart yükseldi');
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
-      <path class="em" fill-rule="evenodd" d="M50 16 L77 25 V47 C77 64 66 75 50 83 C34 75 23 64 23 47 V25 Z M50 31 L63 66 H55.5 L52.6 58 H47.4 L44.5 66 H37 Z M50 43 L48.4 52 H51.6 Z"/></svg></div>
+      <image class="em" href="crest.webp" x="17" y="17" width="66" height="66"/></svg></div>
     <div class="kc-lut"><h3>Kart yükseldi</h3><div class="kc-ad2"><span class="kc-dia">${dia(a)}</span><span class="kc-ar">››</span><span class="kc-dia">${dia(b)}</span></div>
       <div class="kc-luv">Sv. ${lv}/${sinir(a)} <span>››</span> Sv. ${lv}/<b>${sinir(b)}</b></div><p class="kc-cap2">Seviye sınırı ${sinir(b)}'a çıktı</p>
       <dl>${['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${va[i]}</dd><dd class="ok">›</dd><dd class="up">${vb[i]}<i></i></dd></div>`).join('')}</dl></div></div>
