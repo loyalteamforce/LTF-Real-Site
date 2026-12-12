@@ -53,6 +53,22 @@ css.textContent = `
 .bl-say{ display:inline-grid; place-items:center; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--r); color:#fff; font-size:10px; letter-spacing:0; }
 .bl-tut{ position:absolute; left:50%; bottom:3px; width:34px; height:3px; margin-left:-17px; border-radius:2px; background:rgba(255,255,255,.18); }
 @media (prefers-reduced-motion:reduce){ .bl,.bl-ik,.bl-ik.unl::after{ transition:opacity .2s; animation:none; } }
+/* iPhone bildirimi görünümü: gri buzlu cam, yuvarlak köşe, çizgi/parlama yok */
+.bl{ align-items:center; gap:11px; padding:11px 14px; border-radius:22px; border:0; color:#111;
+  background:rgba(238,238,242,.84); -webkit-backdrop-filter:blur(24px) saturate(1.8); backdrop-filter:blur(24px) saturate(1.8);
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.45); }
+.bl::before,.bl-sy,.bl-tut,.bl-ik .bl-k{ display:none; }
+.bl-ik,.bl-ik.unl{ width:38px; height:38px; border-radius:9px; font-size:18px; box-shadow:none; animation:none; }
+.bl-ik.unl::after{ display:none; }
+.bl-ik.av{ border-radius:50%; background:#cfcfd6; }
+.bl-ik .bl-k{ width:16px; height:16px; right:-3px; bottom:-2px; border:2px solid #eeeef2; font-size:9px; }
+.bl-et{ font-size:12.5px; font-weight:500; letter-spacing:0; text-transform:none; color:rgba(0,0,0,.5); }
+.bl-et time{ color:rgba(0,0,0,.45); font-size:13px; }
+.bl-tx b{ margin-top:0; font-size:15px; font-weight:600; color:#111; }
+.bl-tx p{ font-size:15px; line-height:1.3; color:#222; }
+.bl-bt button{ border:0; background:rgba(0,0,0,.08); color:#111; border-radius:12px; font-weight:600; }
+.bl-bt button.pri{ background:#111; color:#fff; }
+.bl-say{ background:rgba(0,0,0,.12); color:#111; }
 `;
 document.head.appendChild(css);
 
