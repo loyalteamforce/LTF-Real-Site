@@ -20,7 +20,7 @@
     ses: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'
   };
   const NOTLAR = [
-    ['kupa', 'Sınırlı Seri kartları', 'Altı yeni çok nadir kart. En geç 800. çekilişte kesin gelir.'],
+    ['kupa', 'Sınırlı Seri kartları', 'Altı yeni çok nadir kart. En geç 250. çekilişte kesin gelir.'],
     ['paylas', 'Yeni kart açılışı', 'Cam kasalı kartlar, dokunarak geçiş, yeni sonuç ekranı ve sesler.'],
     ['takvim', 'Çevrimiçi durumu', 'Aktif üyelerin yanında yeşil nokta, profilde son görülme.'],
     ['aa', 'Okul çıkartmaları', 'Sohbette yeni Okul çıkartma paketi.'],

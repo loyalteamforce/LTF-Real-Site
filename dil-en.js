@@ -626,7 +626,7 @@ export default {
 "Karanlık Gece": "Dark Night",
 "Karanlıkta da bekçi uyumaz. Yalnız değilsin, kalkanım gece boyu yanında.": "The guard doesn't sleep in the dark either. You're not alone; my shield is with you all night.",
 "Sınırlı Seri kartları": "Limited Series cards",
-"Altı yeni çok nadir kart. En geç 800. çekilişte kesin gelir.": "Six new very rare cards. Guaranteed by your 800th pull at the latest.",
+"Altı yeni çok nadir kart. En geç 250. çekilişte kesin gelir.": "Six new very rare cards. Guaranteed by your 250th pull at the latest.",
 "Yeni kart açılışı": "New card reveal",
 "Kartlar cam kasada, ışık sütunuyla gelir.": "Cards arrive in a glass case with a beam of light.",
 "Çevrimiçi durumu": "Online status",
