@@ -642,57 +642,71 @@ function detay(k, adet) {
 
 /* ---------- mağazadaki çekiliş alanı: afiş seçici + sahne + bilgi paneli + ×1 / ×10 ---------- */
 const KW_CSS = `
-.kw{ position:relative; margin:8px 0 22px; border-radius:16px; overflow:hidden; color:#fff; background:#141824; border:1px solid rgba(255,255,255,.08); }
-.kw-top{ position:relative; z-index:3; display:flex; align-items:center; gap:10px; padding:12px 14px 10px; }
-.kw-ic{ width:26px; height:26px; flex:0 0 auto; color:#c9a43a; }
-.kw-hd{ flex:1; min-width:0; line-height:1.15; } .kw-hd small{ display:block; font-size:11px; color:rgba(255,255,255,.6); } .kw-hd b{ display:block; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.kw-bal{ display:flex; align-items:center; gap:6px; height:28px; padding:0 12px 0 6px; border-radius:14px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.14); font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+/* Dilek ekranı düzeni: gökyüzü zemin, solda afiş şeridi, krem kâğıt afiş, iki renkli başlık, isim plakası, süslü krem düğmeler */
+.kw{ --ac:#8b2a3b; --ac2:#a8394c; position:relative; margin:8px 0 22px; border-radius:14px; overflow:hidden; color:#2e2a2a; isolation:isolate;
+  background:radial-gradient(60% 30% at 20% 18%,rgba(255,255,255,.35),transparent 70%),radial-gradient(70% 35% at 85% 60%,rgba(255,255,255,.28),transparent 70%),radial-gradient(50% 25% at 40% 95%,rgba(255,255,255,.3),transparent 70%),linear-gradient(180deg,#4a3d63 0%,#7b6a93 45%,#b5a6c4 100%); }
+.kw-top{ position:relative; z-index:3; display:flex; align-items:center; gap:8px; padding:10px 12px 8px 0; }
+.kw-ic{ flex:none; width:58px; height:22px; color:#f3e7c4; }
+.kw-hd{ flex:1; min-width:0; line-height:1.1; color:#fff; } .kw-hd small{ display:none; } .kw-hd b{ display:block; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kw-bal{ display:flex; align-items:center; gap:6px; height:28px; padding:0 4px 0 6px; border-radius:14px; background:rgba(40,34,52,.55); color:#fff; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
 .kw-bal i{ width:18px; height:18px; border-radius:50%; background:#c9a43a; display:grid; place-items:center; color:#1a1406; font-style:normal; font-size:10px; font-weight:800; }
-.kw-tabs{ position:relative; z-index:3; display:flex; gap:8px; padding:0 14px 10px; }
-.kw-tab{ position:relative; flex:0 0 auto; width:96px; height:40px; padding:0; border-radius:6px; overflow:hidden; border:1px solid rgba(255,255,255,.18); background:#222 center 22%/cover; cursor:pointer; opacity:.55; transition:opacity .2s,border-color .2s; }
-.kw-tab[aria-selected="true"]{ opacity:1; border:2px solid #fff; }
-.kw-tab span{ position:absolute; left:0; right:0; bottom:0; padding:2px 5px; font-size:9.5px; font-weight:700; text-align:left; color:#fff; background:linear-gradient(transparent,rgba(0,0,0,.8)); }
-.kw-tab b{ position:absolute; top:3px; right:3px; padding:0 5px; border-radius:6px; background:#e9c35a; color:#1a1406; font-size:8.5px; font-weight:800; line-height:14px; }
-.kw-st{ position:relative; height:440px; }
-.kw-art{ position:absolute; inset:0; overflow:hidden; background:linear-gradient(180deg,#26324f,#141824); }
-.kw[data-b="ltf"] .kw-art{ background:linear-gradient(180deg,#4b2131,#191420); }
-.kw-art img{ position:absolute; bottom:0; height:96%; width:auto; object-fit:cover; -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent); mask-image:linear-gradient(to bottom,#000 78%,transparent); opacity:0; transform:translateX(18px); transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1); }
+.kw-bal::after{ content:"+"; width:20px; height:20px; border-radius:50%; background:#efe6d2; color:#3a3330; display:grid; place-items:center; font-size:15px; font-weight:700; line-height:1; }
+.kw-gv{ position:relative; display:grid; grid-template-columns:58px 1fr; gap:0 8px; padding:0 10px 0 0; }
+.kw-tabs{ position:relative; z-index:3; display:flex; flex-direction:column; gap:8px; padding:6px 0 0; background:linear-gradient(90deg,rgba(40,34,52,.55),rgba(40,34,52,.35)); border-radius:0 8px 8px 0; }
+.kw-tab{ position:relative; width:52px; height:52px; margin-left:0; padding:0; border:0; border-radius:0 8px 8px 0; overflow:hidden; background:#3b3349 center 20%/cover; cursor:pointer; opacity:.7; transition:width .2s,opacity .2s; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25); }
+.kw-tab[aria-selected="true"]{ width:58px; opacity:1; box-shadow:inset 0 0 0 2px #f3e7c4; }
+.kw-tab span{ display:none; }
+.kw-tab b{ position:absolute; left:0; right:0; bottom:0; padding:1px 0; background:var(--ac); color:#fff; font-size:8px; font-weight:800; text-align:center; line-height:12px; }
+.kw-st{ position:relative; height:470px; margin-top:16px; border-radius:6px; overflow:hidden; background:#f3ede1; box-shadow:0 10px 30px rgba(30,20,40,.35); }
+.kw-st::before{ content:""; position:absolute; inset:6px; z-index:4; border:1px solid rgba(150,120,80,.35); border-radius:3px; pointer-events:none; }
+.kw-art{ position:absolute; inset:0; overflow:hidden; }
+.kw-art::before{ content:""; position:absolute; inset:0; background:radial-gradient(70% 55% at 85% 55%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%); }
+.kw-art::after{ content:""; position:absolute; inset:0; z-index:3; pointer-events:none; background:linear-gradient(90deg,#f3ede1 34%,rgba(243,237,225,.85) 46%,rgba(243,237,225,0) 64%); }
+.kw-art img{ position:absolute; bottom:0; width:auto; object-fit:cover; -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent),linear-gradient(transparent 0,#000 12%); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent); opacity:0; transform:translateX(18px); transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1); }
 .kw-art img.on{ opacity:1; transform:none; }
-.kw-art img:nth-child(1){ left:-18%; height:82%; filter:brightness(.8); }
-.kw-art img:nth-child(3){ right:-16%; height:86%; filter:brightness(.85); }
-.kw-art img:nth-child(2){ left:50%; margin-left:-33%; z-index:2; }
-.kw-art::after{ content:""; position:absolute; inset:0; z-index:3; background:linear-gradient(180deg,rgba(20,24,36,.35),transparent 22%,transparent 55%,rgba(20,24,36,.85)); pointer-events:none; }
-.kw-nm{ position:absolute; z-index:4; display:flex; flex-direction:column; gap:2px; align-items:flex-start; opacity:0; transition:opacity .4s .15s; }
+.kw-art img:nth-child(1){ right:-24%; top:4%; bottom:auto; height:40%; filter:brightness(.9) saturate(.85); z-index:1; }
+.kw-art img:nth-child(3){ right:-28%; bottom:22%; height:42%; filter:brightness(.9) saturate(.85); z-index:1; }
+.kw-art img:nth-child(2){ right:-2%; height:70%; z-index:2; }
+.kw-nm{ position:absolute; z-index:5; display:flex; flex-direction:column; align-items:flex-start; gap:0; opacity:0; transition:opacity .4s .15s; }
 .kw-st.on .kw-nm{ opacity:1; }
-.kw-nm[data-j="0"]{ left:6%; top:30%; } .kw-nm[data-j="1"]{ left:54%; top:14%; } .kw-nm[data-j="2"]{ left:62%; top:56%; }
-.kw-nm b{ padding:2px 9px 2px 7px; background:rgba(18,20,28,.85); border-left:2px solid #c9a43a; font-size:12.5px; font-weight:700; }
-.kw-nm i{ padding:0 7px; background:rgba(18,20,28,.85); color:#e9c35a; font-style:normal; font-size:9px; letter-spacing:2px; line-height:14px; }
-.kw-pn{ position:absolute; z-index:5; left:12px; bottom:12px; width:min(64%,250px); padding:12px 14px 12px; border-radius:4px 14px 4px 4px; background:rgba(242,242,238,.94); color:#1b1d24; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-.kw-tg{ display:inline-block; margin:-24px 0 6px -14px; padding:3px 12px; border-radius:0 12px 12px 0; background:#2e6fc8; color:#fff; font-size:11px; font-weight:700; }
-.kw[data-b="ltf"] .kw-tg{ background:#a8262b; }
-.kw-pn h3{ margin:0 0 6px; padding-left:9px; border-left:3px solid #2e6fc8; font-size:21px; font-weight:800; line-height:1.15; letter-spacing:.01em; }
-.kw[data-b="ltf"] .kw-pn h3{ border-left-color:#a8262b; }
-.kw-pn p{ margin:0; font-size:12.5px; line-height:1.45; color:#4a4d57; } .kw-pn p em{ font-style:normal; font-weight:700; color:#c08a14; }
-.kw-pn .kw-sb{ margin-top:6px; font-size:11.5px; color:#6b6e78; }
-.kw-ft{ position:relative; z-index:3; display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px 12px 12px; background:#141824; }
-.kw-ft .kw-sm{ height:34px; border-radius:17px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#fff; font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; }
-.kw .kc-b{ position:relative; display:flex; align-items:center; justify-content:center; gap:0; height:44px; min-height:0; padding:0 6px; border-radius:22px; border:1px solid #d9d9d4; background:#f4f4f0; color:#1b1d24; overflow:hidden; }
-.kw .kc-b.gold{ background:#f4f4f0; border-color:#d9d9d4; color:#1b1d24; }
-.kw .kc-b small{ display:flex; align-items:center; gap:4px; padding-right:10px; margin-right:10px; border-right:1px solid rgba(0,0,0,.18); font-size:12px; font-weight:700; opacity:1; color:#6b6e78; }
+.kw-nm[data-j="0"],.kw-nm[data-j="2"]{ display:none; }
+.kw-nm[data-j="1"]{ right:12px; bottom:20px; }
+.kw-nm b{ display:flex; align-items:center; gap:7px; padding:5px 12px 2px; background:rgba(34,28,40,.86); color:#fff; font-size:19px; font-weight:800; }
+.kw-nm b::before{ content:""; width:22px; height:22px; flex:none; background:var(--crest) center/contain no-repeat; }
+.kw-nm i{ align-self:stretch; padding:0 12px 5px 41px; background:rgba(34,28,40,.86); color:#f2c94c; font-style:normal; font-size:13px; letter-spacing:2px; }
+.kw-nm em{ margin-top:3px; padding:4px 12px; background:rgba(60,50,70,.82); color:#efe6d2; font-style:normal; font-size:11.5px; font-weight:600; }
+.kw-pn{ position:absolute; z-index:5; left:0; top:0; width:58%; padding:30px 0 0 18px; color:#2e2a2a; }
+.kw-tg{ position:absolute; left:0; top:12px; padding:3px 18px 3px 14px; background:var(--ac); color:#fff; font-size:11.5px; font-weight:700; clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%); }
+.kw-pn h3{ margin:12px 0 14px; font-size:30px; font-weight:800; line-height:1.05; letter-spacing:.005em; color:#4a4444; }
+.kw-pn h3 span{ color:var(--ac); }
+.kw-pr{ position:relative; padding-left:10px; border-left:3px solid #4a4444; }
+.kw-pr b{ display:block; font-size:15px; font-weight:800; color:#4a4444; margin-bottom:5px; }
+.kw-p{ display:block; margin:0; padding:6px 8px; background:var(--ac); color:#fff; font-size:12px; font-weight:600; line-height:1.35; }
+.kw-p::before{ content:"✦ "; font-size:11px; }
+.kw-p em{ font-style:normal; font-weight:800; color:#fff; }
+.kw-sb{ margin:6px 0 0; padding-right:4px; font-size:11px; line-height:1.35; color:#6a6260; }
+.kw-pt{ position:absolute; z-index:5; left:18px; bottom:16px; max-width:46%; font-size:11.5px; line-height:1.35; color:#4a4444; font-weight:600; }
+.kw-pt::before{ content:"Garanti"; display:block; font-weight:800; color:#4a4444; }
+.kw-ft{ position:relative; z-index:3; display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; padding:12px 10px 12px; }
+.kw-ft .kw-sm{ height:32px; border-radius:16px; border:0; background:#efe6d2; color:#4a4040; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(30,20,40,.2); }
+.kw .kc-b{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; height:54px; min-height:0; padding:0 6px; border-radius:27px; border:0; background:#f6f0e2; color:#8a7458; overflow:visible;
+  box-shadow:inset 0 0 0 2px #f6f0e2,inset 0 0 0 3px #d8c8a6,0 3px 10px rgba(30,20,40,.25); }
+.kw .kc-b.gold{ background:#f6f0e2; color:#8a7458; }
+.kw .kc-b::before{ content:"‹  ›"; position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; padding:0 14px; color:#d8c8a6; font-size:13px; letter-spacing:0; pointer-events:none; }
+.kw .kc-b span{ order:1; font-size:15px; font-weight:700; color:#8a7458; }
+.kw .kc-b small{ order:2; display:flex; align-items:center; gap:4px; padding:0; margin:0; border:0; font-size:12px; font-weight:700; color:#5a4c3c; opacity:1; }
 .kw .kc-b small i{ width:14px; height:14px; border-radius:50%; background:#c9a43a; }
-.kw .kc-b span{ font-size:14px; font-weight:700; }
 .kw .kc-b::after{ display:none; }
-.kw .kc-msg{ padding:0 14px; margin:0; background:#141824; } .kw .kc-msg:empty{ display:none; } .kw .kc-msg:not(:empty){ padding-bottom:10px; }
-.kw-pt{ grid-column:1/-1; text-align:center; font-size:11.5px; color:rgba(255,255,255,.55); }
-@media (min-width:760px){ .kw-st{ height:400px; } .kw-art img:nth-child(1){ left:22%; } .kw-art img:nth-child(3){ right:2%; } .kw-art img:nth-child(2){ margin-left:-12%; } .kw-pn{ width:300px; top:24px; bottom:auto; }
-  .kw-nm[data-j="0"]{ left:24%; top:46%; } .kw-nm[data-j="1"]{ left:58%; top:12%; } .kw-nm[data-j="2"]{ left:74%; top:22%; }
-  .kw-ft{ grid-template-columns:130px 130px 1fr 190px 190px; align-items:center; } .kw-ft > *{ grid-row:1; } .kw-ft [data-a="rates"]{ grid-column:1; } .kw-ft [data-a="col"]{ grid-column:2; } .kw-pt{ grid-column:3; } .kw-ft [data-n="1"]{ grid-column:4; } .kw-ft [data-n="10"]{ grid-column:5; } }
+.kw .kc-msg{ margin:0; padding:0 12px; color:#fff; } .kw .kc-msg:empty{ display:none; } .kw .kc-msg:not(:empty){ padding:8px 12px 0; }
+@media (min-width:760px){ .kw-st{ height:420px; } .kw-pn{ width:46%; } .kw-pn h3{ font-size:38px; } .kw-art::before{ width:62%; }
+  .kw-art img:nth-child(2){ right:14%; height:96%; } .kw-art img:nth-child(1){ right:-4%; height:60%; } .kw-art img:nth-child(3){ right:2%; bottom:0; height:62%; }
+  .kw-ft{ grid-template-columns:110px 110px 1fr 200px 200px; align-items:center; } .kw-ft > *{ grid-row:1; } .kw-ft [data-a="rates"]{ grid-column:1; } .kw-ft [data-a="col"]{ grid-column:2; } .kw-ft [data-n="1"]{ grid-column:4; } .kw-ft [data-n="10"]{ grid-column:5; } }
 `;
 const AFIS = [
-  { k: 'ltf', ad: 'Sınırlı Seri', tag: 'Sınırlı seri', kisa: 'Yeni',
+  { k: 'ltf', ad: 'Sınırlı Seri', tag: 'Sınırlı Seri Çekilişi', kisa: 'Yeni',
     p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: '5★ çıktığında %8 ihtimalle bu altı karttan biri gelir. Hiç çıkmazsa en geç 250. çekilişte kesin gelir.', ss: true,
     yuz: ['ltf--ruri', 'ltf--rin', 'ltf--mamori'], ek: ['ltf--yuzuki', 'ltf--konoha', 'ltf--kikyou'] },
-  { k: 'tarih', ad: 'Yıldız Çekilişi', tag: 'Kalıcı çekiliş', kisa: '',
+  { k: 'tarih', ad: 'Yıldız Çekilişi', tag: 'Kalıcı Çekiliş', kisa: '',
     p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: 'Kalıcı · tarih kartları', yuz: null }
 ];
 let kwCss = false;
@@ -701,14 +715,15 @@ async function hub() {
   if (!kwCss) { kwCss = true; const st = document.createElement('style'); st.textContent = KW_CSS; document.head.appendChild(st); }
   const h = document.createElement('section'); h.className = 'kw'; h.setAttribute('aria-label', 'Kart çekilişi');
   const IK = '<svg class="kw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2.5l2.6 6.9 6.9 2.6-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6Z"/><path d="M12 8.5l1.1 2.4 2.4 1.1-2.4 1.1L12 15.5l-1.1-2.4L8.5 12l2.4-1.1Z" fill="currentColor"/></svg>';
-  h.innerHTML = `<div class="kw-top">${IK}<div class="kw-hd"><small>Çekiliş</small><b class="kw-ad"></b></div><span class="kw-bal"><i>P</i><b class="kw-bv">-</b></span></div>
-    <div class="kw-tabs" role="tablist" aria-label="Afişler">${AFIS.map(a => `<button type="button" class="kw-tab" role="tab" data-k="${a.k}" aria-selected="false"><span>${esc(a.ad)}</span>${a.kisa ? `<b>${a.kisa}</b>` : ''}</button>`).join('')}</div>
+  h.style.setProperty('--crest', `url("${new URL('./crest.webp', import.meta.url).href}")`);
+  h.innerHTML = `<div class="kw-top">${IK}<div class="kw-hd"><small>Çekiliş</small><b>Çekiliş</b></div><span class="kw-bal"><i>P</i><b class="kw-bv">-</b></span></div>
+    <div class="kw-gv"><div class="kw-tabs" role="tablist" aria-label="Afişler">${AFIS.map(a => `<button type="button" class="kw-tab" role="tab" data-k="${a.k}" aria-selected="false" aria-label="${esc(a.ad)}"><span>${esc(a.ad)}</span>${a.kisa ? `<b>${a.kisa}</b>` : ''}</button>`).join('')}</div>
     <div class="kw-st"><div class="kw-art"><img alt=""><img alt=""><img alt=""></div>
-      <div class="kw-pn"><span class="kw-tg"></span><h3></h3><p class="kw-p"></p><p class="kw-sb"></p></div></div>
+      <div class="kw-pn"><span class="kw-tg"></span><h3></h3><div class="kw-pr"><b>Şans arttı!</b><p class="kw-p"></p><p class="kw-sb"></p></div></div>
+      <span class="kw-pt kc-pity">5★: en geç 90 çekiliş · Sınırlı Seri: en geç 250 çekiliş</span><b class="kw-ad" hidden></b></div></div>
     <p class="kc-msg" role="status"></p>
     <div class="kw-ft"><button type="button" class="kw-sm" data-a="rates">Ayrıntılar</button><button type="button" class="kw-sm" data-a="col">Kartlarım</button>
-      <button type="button" class="kc-b" data-n="1"><small><i></i>×1</small><span>Çek ×1</span></button><button type="button" class="kc-b gold" data-n="10"><small><i></i>×10</small><span>Çek ×10</span></button>
-      <span class="kw-pt kc-pity">5★: en geç 90 çekiliş · Sınırlı Seri: en geç 250 çekiliş</span></div>`;
+      <button type="button" class="kc-b" data-n="1"><small><i></i>×1</small><span>Çek ×1</span></button><button type="button" class="kc-b gold" data-n="10"><small><i></i>×10</small><span>Çek ×10</span></button></div>`;
   list.before(h);
   const ui = { b1: h.querySelector('[data-n="1"]'), b10: h.querySelector('[data-n="10"]'), msg: h.querySelector('.kc-msg'),
     pity: (p5, pss) => { if (p5 != null) ui.p5 = Number(p5) || 0; if (pss != null) ui.pss = Number(pss) || 0;
@@ -733,7 +748,7 @@ async function hub() {
     if (cur === k) return; cur = k; const a = AFIS.find(x => x.k === k);
     h.dataset.b = k; h.querySelector('.kw-ad').textContent = a.ad;
     h.querySelectorAll('.kw-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.k === k)));
-    h.querySelector('.kw-tg').textContent = a.tag; h.querySelector('.kw-pn h3').textContent = a.ad;
+    h.querySelector('.kw-tg').textContent = a.tag; { const w = a.ad.split(' '), h3 = h.querySelector('.kw-pn h3'); h3.textContent = w.slice(0, -1).join(' ') + (w.length > 1 ? ' ' : ''); const sp = document.createElement('span'); sp.textContent = w[w.length - 1]; h3.appendChild(sp); }
     h.querySelector('.kw-p').innerHTML = a.p; h.querySelector('.kw-sb').textContent = a.sb;
     st.classList.remove('on'); st.querySelectorAll('.kw-nm').forEach(n => n.remove());
     imgs.forEach(i => i.classList.remove('on'));
@@ -744,7 +759,7 @@ async function hub() {
       im.onload = () => { if (cur === k) setTimeout(() => im.classList.add('on'), j * 90); }; im.src = urls[j];
       const kk = byId[id]; if (!kk) return;
       const n = document.createElement('div'); n.className = 'kw-nm'; n.dataset.j = j;
-      n.innerHTML = `<b></b><i>${'★'.repeat(kk.nadirlik)}</i>`; n.querySelector('b').textContent = kk.ad; st.appendChild(n); });
+      n.innerHTML = `<b></b><i>${'★'.repeat(kk.nadirlik)}</i><em></em>`; n.querySelector('b').textContent = kk.ad; n.querySelector('em').textContent = kk.rol || ''; if (!kk.rol) n.querySelector('em').remove(); st.appendChild(n); });
     requestAnimationFrame(() => st.classList.add('on'));
   }
   h.querySelectorAll('.kw-tab').forEach(t => t.addEventListener('click', () => sec(t.dataset.k, true)));
