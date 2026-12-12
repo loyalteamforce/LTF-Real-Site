@@ -112,7 +112,8 @@ function pad(freqs, t, dur, vol, cutoff) {   // yumuşak, şişen koro / yaylı 
     osc.connect(lp); osc.start(t); vib.start(t); osc.stop(t + dur + .05); vib.stop(t + dur + .05);
   }));
 }
-const N = n => 440 * Math.pow(2, (n - 69) / 12);   // MIDI nota -> Hz
+let kay = 1;                                        // her çalışta ±%4 perde farkı (play içinde ayarlanır)
+const N = n => 440 * Math.pow(2, (n - 69) / 12) * kay;   // MIDI nota -> Hz
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // arayüz tıkı: kısa cam dokunuşu (perdesi hızla oturan sinüs + çok kısa hava geçişi), yankısız
@@ -265,31 +266,150 @@ const SFX = {
     osc.connect(g).connect(o); osc.start(t); osc.stop(t + .14);
   },
   mesaj(t) { tone(N(88), t, .5, .035, -.15, .3); tone(N(95), t + .09, .6, .03, .15, .35); },
-  hata(t) { bell(N(64), t, .3, .05, 0, .05, 'tuz'); bell(N(60), t + .11, .35, .05, 0, .05, 'tuz'); }
+  hata(t) {   // kısık, tok, iki alçak nota
+    bell(N(55), t, .32, .05, 0, .04, 'tuz'); bell(N(50), t + .12, .4, .05, 0, .05, 'tuz');
+    noise(t, .06, 600, 300, .03, { type: 'lowpass', q: .7, wet: 0, swet: .05, at: .1 });
+  },
+  // ---- oyun menüsü sesleri (oyun-tema) ----
+  uzerine(t) {   // üzerine gelme: çok kısık hava/cam tınısı, ~50 ms
+    noise(t, .05, 4200, 7600, .006, { type: 'bandpass', q: 1.4, wet: 0, swet: .04, at: .3 });
+    const o = bus(rnd(-.2, .2), 0, .05), osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = 'sine'; osc.frequency.value = N(100); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.008, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .05);
+    osc.connect(g).connect(o); osc.start(t); osc.stop(t + .06);
+  },
+  anaBtn(t) {   // ana buton: tok tık + iki notalı yükselen tını
+    tap(1300, t, .1, 0);
+    fm(N(57), t, .12, .05, .5, .8, bus(0, 0, .1));
+    bell(N(81), t + .03, .5, .032, -.15, .3, 'cam'); bell(N(88), t + .1, .65, .03, .15, .35, 'cam');
+  },
+  geri(t) {   // geri / kapat: aynı tınının alçalanı
+    tap(1150, t, .09, 0);
+    bell(N(86), t + .02, .4, .026, .15, .2, 'cam'); bell(N(79), t + .09, .5, .024, -.15, .25, 'cam');
+  },
+  toggleAc(t) {   // küçük mekanik kilit: açılış (yüksek tık-tık)
+    noise(t, .018, 3800, 2600, .05, { type: 'bandpass', q: 3, wet: 0, swet: .05, at: .1 });
+    noise(t + .045, .02, 5200, 3600, .045, { type: 'bandpass', q: 3, wet: 0, swet: .06, at: .1 });
+    bell(N(93), t + .05, .22, .014, .1, .1, 'cam');
+  },
+  toggleKapa(t) {   // kilit kapanış: alçak tek tık
+    noise(t, .022, 2200, 1400, .055, { type: 'bandpass', q: 3, wet: 0, swet: .05, at: .1 });
+    noise(t + .04, .016, 1500, 1100, .03, { type: 'bandpass', q: 3, wet: 0, swet: .04, at: .1 });
+  },
+  bildirim(t) {   // LTF motifi: üç nota (sol-do-mi), ayırt edilebilir
+    bell(N(79), t, .7, .04, -.2, .45, 'cam'); bell(N(84), t + .11, .8, .04, 0, .5, 'cam'); bell(N(88), t + .22, 1.1, .036, .2, .6, 'cam');
+  },
+  basari(t) {   // kısa arp yükselişi
+    [72, 76, 79, 84].forEach((n, i) => pluck(N(n), t + i * .055, .05, -.3 + i * .2));
+    bell(N(91), t + .24, .9, .025, 0, .6, 'cam');
+  },
+  girisOK(t) {   // giriş: kilit dönüşü + mekanizma + ışık parlaması + kısa orkestral yükseliş (~1,5 sn)
+    noise(t, .05, 2600, 1600, .08, { type: 'bandpass', q: 2.5, wet: 0, swet: .1, at: .1 });             // anahtar girer
+    noise(t + .14, .22, 900, 2400, .05, { type: 'bandpass', q: 2, wet: .05, swet: .15, at: .6 });       // döner
+    noise(t + .36, .03, 3000, 2000, .09, { type: 'bandpass', q: 3, wet: .1, swet: .1, at: .1 });        // kilit açılır
+    fm(N(40), t + .38, .5, .12, .5, .9, bus(0, .3, .2));
+    noise(t + .5, .7, 600, 9000, .05, { q: .9, pan1: -.4, pan2: .4, wet: .8, at: .85 });                // ışık süpürmesi
+    pad([N(50), N(57), N(62), N(66), N(69)], t + .45, 1.6, .03, 3400);                                     // yaylı yükseliş
+    [74, 78, 81, 86, 90].forEach((n, i) => bell(N(n), t + .55 + i * .09, 1.4, .04 - i * .004, -.4 + i * .2, 1));
+  },
+  acilis(t) {   // açılış dokunuşu: geniş yankılı tek kristal vuruş
+    bell(N(86), t, 3, .07, 0, 1.6, 'cam'); bell(N(74), t, 3.2, .035, 0, 1.6);
+    noise(t, .9, 7000, 11000, .015, { type: 'highpass', q: .5, wet: 1.6, at: .05 });
+  }
 };
 
+/* ---------- seviyeler: ana / müzik / efekt (localStorage 'lefSesSeviye') ---------- */
+const VARS = { ana: 1, muzik: .25, efekt: .45 };
+function seviye() { try { return Object.assign({}, VARS, JSON.parse(localStorage.getItem('lefSesSeviye') || '{}')); } catch (_) { return Object.assign({}, VARS); } }
+function efektKazanc() { const v = seviye(); return .6 * v.ana * (v.efekt / .45); }   // %45 = eski ses düzeyi
 let last = {};
 function play(name, delay) {
   if (!on() || !SFX[name]) return;
   const now = performance.now();
-  if (last[name] && now - last[name] < 45) return;   // aynı ses üst üste binmesin
+  if (last[name] && now - last[name] < (name === 'uzerine' ? 80 : 45)) return;   // aynı ses üst üste binmesin
   last[name] = now;
   if (!ctx()) return;
+  master.gain.value = efektKazanc();
+  kay = Math.pow(2, rnd(-.6, .6) / 12);             // ±%3-4 perde
   try { SFX[name](ac.currentTime + .01 + (delay || 0)); } catch (_) {}
+  kay = 1;
 }
-window.__lefSes = { play, on };
+function ayarla(k, v) {
+  const s = seviye(); s[k] = Math.max(0, Math.min(1, Number(v) || 0));
+  try { localStorage.setItem('lefSesSeviye', JSON.stringify(s)); } catch (_) {}
+  if (master) master.gain.value = efektKazanc();
+  muzik.seviye();
+}
+
+/* ---------- ortam müziği ----------
+   Dosya: muzik/tema.mp3 (dikişsiz döngü). Yoksa ya da yüklenemezse site sessizce devam eder.
+   İlk etkileşimden sonra başlar; kaldığı saniye sessionStorage'da saklanır (sayfa değişince baştan başlamaz);
+   sekme gizlenince kısılıp durur, dönünce yumuşakça gelir. */
+const MUZIK_YOL = 'muzik/tema.mp3';
+const muzik = (() => {
+  let el = null, hedef = 0, rafId = 0, bozuk = false, istendi = false;
+  const kayitli = () => { try { return Number(sessionStorage.getItem('lefMuzikT')) || 0; } catch (_) { return 0; } };
+  const sakla = () => { if (el && !isNaN(el.currentTime)) try { sessionStorage.setItem('lefMuzikT', String(el.currentTime)); } catch (_) {} };
+  const hedefSes = () => { const v = seviye(); return on() ? v.ana * v.muzik : 0; };
+  function sol(to, ms, bitti) {
+    cancelAnimationFrame(rafId); if (!el) return;
+    const from = el.volume, t0 = performance.now();
+    const adim = n => { const k = Math.min(1, (n - t0) / ms); el.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) rafId = requestAnimationFrame(adim); else if (bitti) bitti(); };
+    rafId = requestAnimationFrame(adim);
+  }
+  function baslat() {
+    istendi = true;
+    if (bozuk || hedefSes() <= 0 || document.hidden) return;
+    if (!el) {
+      el = new Audio(); el.src = MUZIK_YOL; el.loop = true; el.preload = 'auto'; el.volume = 0;
+      el.addEventListener('error', () => { bozuk = true; el = null; }, { once: true });
+      el.addEventListener('loadedmetadata', () => { const t = kayitli(); if (t && el && t < el.duration) el.currentTime = t; }, { once: true });
+      setInterval(sakla, 2000); addEventListener('pagehide', sakla);
+    }
+    const p = el.play(); if (p && p.catch) p.catch(() => {});
+    sol(hedefSes(), 1200);
+  }
+  function seviye_() { if (!el) { if (istendi && hedefSes() > 0) baslat(); return; } if (hedefSes() <= 0) sol(0, 300, () => el && el.pause()); else { if (el.paused) baslat(); else sol(hedefSes(), 300); } }
+  document.addEventListener('visibilitychange', () => {
+    if (!el) return;
+    if (document.hidden) { sakla(); sol(0, 400, () => el && el.pause()); } else if (istendi) baslat();
+  });
+  return { baslat, seviye: seviye_ };
+})();
+
+/* ---------- sessize alma düğmesi (giriş/açılış sayfalarında sol üstte) ---------- */
+const IK_SES = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>';
+const IK_SESSIZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
+function sesAc(v) { try { localStorage.setItem('lefChatSnd', v ? '1' : '0'); } catch (_) {} muzik.seviye(); document.querySelectorAll('.ltf-ses').forEach(boya); }
+function boya(b) { const a = on(); b.innerHTML = a ? IK_SES : IK_SESSIZ; b.setAttribute('aria-pressed', String(!a)); b.setAttribute('aria-label', a ? 'Sesi kapat' : 'Sesi aç'); b.title = a ? 'Sesi kapat' : 'Sesi aç'; }
+if (document.documentElement.dataset.oyun === '1') {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ltf-ses'; b.dataset.ses = '0'; boya(b);
+  b.addEventListener('click', () => { const a = !on(); sesAc(a); if (a) play('toggleAc'); });
+  (document.body ? Promise.resolve() : new Promise(r => addEventListener('DOMContentLoaded', r))).then(() => document.body.appendChild(b));
+}
+
+window.__lefSes = { play, on, seviye, ayarla, sesAc, muzik };
 
 /* ---------- kendiliğinden bağlanan sesler ---------- */
 // telefonda ilk dokunuşta ses motorunu aç
-const unlock = () => { if (on()) ctx(); removeEventListener('pointerdown', unlock, true); };
-addEventListener('pointerdown', unlock, true);
+const unlock = () => { if (on()) ctx(); try { sessionStorage.setItem('lefSesIzin', '1'); } catch (_) {} if (document.documentElement.dataset.muzik === '1') muzik.baslat(); removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); };
+addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
+// aynı oturumda izin verilmişse (sayfa değişti) müziği hemen sürdürmeyi dene; tarayıcı izin vermezse ilk dokunuşta başlar
+try { if (sessionStorage.getItem('lefSesIzin') && document.documentElement.dataset.muzik === '1') muzik.baslat(); } catch (_) {}
+
+// üzerine gelme: yalnızca fareyle, oyun butonlarında, en sık 80 ms'de bir (dokunmatikte yok)
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse' || !ac) return;
+  const b = e.target.closest && e.target.closest('.ltf-btn,.ltf-uzerine,.dock-btn');
+  if (!b || b.disabled || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+  play('uzerine');
+}, true);
 
 // düğme tıkı (özel sesi olanlar hariç: data-ses="0")
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button,[role="button"],a[href],.mg-cover,.kc-card,.lb-row,.sh-row');
   if (!b || b.disabled || b.closest('[data-ses="0"]')) return;
   if (b.closest('.dock')) return;                    // alt menünün kendi sesi var
-  play('tik');
+  play(b.dataset.sesTur || (b.classList.contains('ltf-btn') ? 'anaBtn' : 'tik'));
 }, true);
 
 // alt menü / sekme geçişi

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-oyun="1" data-muzik="1">
 <head>
 <script>try{if(localStorage.getItem('lefDil')==='en')document.documentElement.classList.add('dil-bekle')}catch(e){}</script>
 <style>html.dil-bekle body{opacity:0}</style>
@@ -43,15 +43,17 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fontlar/cormorant-garamond-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontlar/nunito-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="oyun-tema.css">
+<script src="gokyuzu.js" defer></script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512x512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b0b0e">
+<meta name="theme-color" content="#10162B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -59,173 +61,173 @@
 <link rel="shortcut icon" href="favicon.ico">
 <style>
 /* ======================================================================
-   GİRİŞ / KAYIT — cam kart tasarımı (21st.dev "modern-stunning-sign-in"
-   bileşeninin saf CSS karşılığı; React / Tailwind gerekmez).
-   Bu sayfa artık style.css kullanmaz, tüm stil burada. Arka plan düz #121212.
+   GİRİŞ / KAYIT — "Kilidin Ardındaki Krallık"
+   Canlı gece göğü (gokyuzu.js) önünde fildişi oyun içi giriş penceresi.
+   Renk, font ve ortak bileşenler: oyun-tema.css
    ====================================================================== */
 *{ margin:0; padding:0; box-sizing:border-box; }
-html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#121212; color:#fff;
-  font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
-::selection{ background:rgba(255,255,255,.25); color:#fff; }
+html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:var(--gece); color:var(--fildisi);
+  font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+::selection{ background:rgba(217,188,130,.35); }
+.gok{ position:fixed; inset:0; width:100%; height:100%; display:block; z-index:0; }
 
-/* ---------- Sayfa düzeni ---------- */
+/* ---------- Sayfa düzeni (klavye açılınca kaydırılabilir, form kapanmaz) ---------- */
 #authView{
   display:none; position:relative; z-index:1;
-  height:100vh; height:100dvh; padding:16px;
-  flex-direction:column; align-items:center; justify-content:center;
-  padding-top:max(16px, env(safe-area-inset-top)); padding-bottom:max(16px, env(safe-area-inset-bottom));
+  height:100vh; height:100dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:max(68px, calc(env(safe-area-inset-top) + 60px)) 16px max(20px, env(safe-area-inset-bottom));
+  flex-direction:column; align-items:center; justify-content:safe center; gap:18px;
 }
+.gk-logo{ display:block; width:min(300px, 74vw); height:auto; flex:none; user-select:none; -webkit-user-drag:none;
+  filter:drop-shadow(0 4px 24px rgba(143,211,232,.18)); }
 
-/* ---------- Cam kart ---------- */
-.si-card{
-  position:relative; width:100%; max-width:384px; max-height:100%;
-  display:flex; flex-direction:column; align-items:center;
-  padding:32px; border-radius:24px;
-  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1)), rgba(14,16,24,.38);
-  -webkit-backdrop-filter:blur(22px) saturate(1.8) brightness(1.08); backdrop-filter:blur(22px) saturate(1.8) brightness(1.08);
-  box-shadow:inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.6), inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.22), inset 0 0 28px rgba(255,255,255,.06), 0 25px 50px -12px rgba(0,0,0,.65);
-  overflow-y:auto; scrollbar-width:none;
-  animation:siIn .7s cubic-bezier(.2,.8,.2,1) both;
-}
-.si-card::-webkit-scrollbar{ display:none; }
-/* LIQUID GLASS: ince parlak kenar (üstte sol, altta sağ daha parlak) */
-.si-card::after{ content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.06) 32%,rgba(255,255,255,.04) 68%,rgba(255,255,255,.55));
-  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-@keyframes siIn{ from{ opacity:0; transform:translateY(14px) scale(.985); } to{ opacity:1; transform:none; } }
+/* ---------- Pencere ---------- */
+.si-card{ width:100%; max-width:388px; flex:none; padding:44px 30px 26px; transform-origin:50% 50%;
+  animation:gkAc var(--t-ac) var(--yay) both; }
+@keyframes gkAc{ from{ opacity:0; transform:scaleY(.06) scaleX(.94); } to{ opacity:1; transform:none; } }
+.si-card.kapan{ animation:gkKapa var(--t-kapa) cubic-bezier(.4,0,1,1) both; }
+@keyframes gkKapa{ to{ opacity:0; transform:scaleY(.06) scaleX(.94); } }
+.si-card.acil{ animation:gkAc var(--t-ac) var(--yay) both; }
 
-.si-brand{ display:block; width:100%; max-width:300px; height:auto; flex:none; margin:-4px auto 24px;
-  filter:drop-shadow(0 6px 20px rgba(255,255,255,.07)); user-select:none; -webkit-user-drag:none; }
+/* üstteki mühür: kilit (hatada sarsılır) */
+.gk-muhur{ position:absolute; left:50%; top:0; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%;
+  display:grid; place-items:center; background:var(--gece); color:var(--altin);
+  box-shadow:0 0 0 1px var(--altin), 0 0 0 5px var(--fildisi), 0 0 0 6px rgba(156,130,80,.6), 0 8px 18px rgba(4,6,18,.4); }
+.gk-muhur svg{ width:24px; height:24px; }
+.gk-muhur.sars{ animation:gkSars 300ms cubic-bezier(.36,.07,.19,.97); }
+@keyframes gkSars{ 10%,90%{ transform:translateX(-1px) rotate(-3deg); } 20%,80%{ transform:translateX(3px) rotate(5deg); }
+  30%,50%,70%{ transform:translateX(-5px) rotate(-7deg); } 40%,60%{ transform:translateX(5px) rotate(7deg); } }
+
+.gk-bas{ text-align:center; margin-bottom:6px; }
+.gk-bas h2{ font:700 28px/1.1 var(--serif); letter-spacing:.02em; color:var(--murekkep); }
+.gk-bas p{ margin-top:4px; font-size:13px; color:var(--murekkep-2); }
 
 /* ---------- Form ---------- */
 .si-form{ display:none; width:100%; flex-direction:column; gap:16px; }
-.si-form.active{ display:flex; animation:siFade .35s ease both; }
-@keyframes siFade{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
-.si-fields{ display:flex; flex-direction:column; gap:12px; width:100%; }
+.si-form.active{ display:flex; }
+.si-fields{ display:flex; flex-direction:column; gap:6px; width:100%; }
 .si-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-
-.si-input{ width:100%; padding:12px 20px; border:none; border-radius:12px;
-  background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:14px; line-height:1.4;
-  box-shadow:inset 1px 1px 2px rgba(255,255,255,.28), inset -1px -1px 2px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(8px) saturate(1.6); backdrop-filter:blur(8px) saturate(1.6);
-  transition:box-shadow .2s, background .2s; }
-.si-input::placeholder{ color:#d1d5db; }
-.si-input:focus{ outline:none; box-shadow:0 0 0 2px #9ca3af; background:rgba(255,255,255,.12); }
-.si-input:-webkit-autofill{ -webkit-text-fill-color:#fff; transition:background-color 9999s; box-shadow:0 0 0 1000px rgba(60,60,60,.9) inset; }
-
-.si-pw{ position:relative; }
-.si-pw .si-input{ padding-right:48px; }
-.pw-toggle{ position:absolute; right:8px; top:50%; transform:translateY(-50%);
-  width:36px; height:36px; display:grid; place-items:center; border:none; border-radius:50%;
-  background:none; color:#d1d5db; opacity:.7; cursor:pointer; transition:opacity .2s, background .2s; }
-.pw-toggle:hover, .pw-toggle.showing{ opacity:1; background:rgba(255,255,255,.08); }
-.pw-toggle svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.si-input{ flex:1; min-width:0; height:46px; padding:0; border:0; background:transparent; color:var(--murekkep);
+  font:600 16px var(--sans); outline:none; }
+.si-input::placeholder{ color:#7c8093; font-weight:400; }
+.si-input:-webkit-autofill{ -webkit-text-fill-color:var(--murekkep); box-shadow:0 0 0 1000px var(--fildisi) inset; transition:background-color 9999s; }
+.pw-toggle{ width:44px; height:44px; flex:none; margin-right:-10px; display:grid; place-items:center; border:none; border-radius:50%;
+  background:none; color:var(--murekkep-2); cursor:pointer; }
+.pw-toggle:hover, .pw-toggle.showing{ color:var(--murekkep); }
+.pw-toggle:focus-visible{ outline:2px solid var(--yildiz); outline-offset:-2px; }
+.pw-toggle svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .pw-toggle .si-eye-off{ display:none; }
 .pw-toggle.showing .si-eye{ display:none; }
 .pw-toggle.showing .si-eye-off{ display:block; }
-
-.username-warning{ font-size:11px; line-height:1.4; color:#d6b36a; text-align:left; padding:0 4px; }
-.msg{ min-height:0; font-size:13px; line-height:1.4; text-align:left; }
+.username-warning{ font-size:12px; line-height:1.45; color:var(--murekkep-2); padding:4px 0 2px; }
+.msg{ font-size:13.5px; line-height:1.45; font-weight:600; padding-top:8px; }
 .msg:empty{ display:none; }
-.msg.error{ color:#f87171; }
-.msg.ok{ color:#6ee7a0; }
-
-.si-hr{ border:0; border-top:1px solid rgba(255,255,255,.1); width:100%; }
-
-/* ---------- Düğme ---------- */
-.btn{ position:relative; overflow:hidden; width:100%; padding:12px 20px; border:none; border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 55%,rgba(255,255,255,.22)); color:#fff; font:inherit; font-size:14px; font-weight:500; cursor:pointer;
-  box-shadow:inset 2px 2px 2px -1px rgba(255,255,255,.75), inset -2px -2px 3px -1px rgba(255,255,255,.28), inset 0 0 14px rgba(255,255,255,.12), 0 8px 20px -8px rgba(0,0,0,.6);
-  -webkit-backdrop-filter:blur(8px) saturate(1.8) brightness(1.15); backdrop-filter:blur(8px) saturate(1.8) brightness(1.15);
-  transition:background .2s, transform .15s, filter .2s; }
-.btn:hover{ filter:brightness(1.18); }
-.btn:active{ transform:scale(.985); }
-.btn:disabled{ opacity:.5; cursor:not-allowed; }
-.btn-ripple{ position:absolute; border-radius:50%; background:rgba(255,255,255,.28); pointer-events:none;
-  transform:translate(-50%,-50%) scale(0); animation:siRipple .7s ease-out forwards; }
-@keyframes siRipple{ to{ transform:translate(-50%,-50%) scale(2.6); opacity:0; } }
+.msg.error{ color:var(--hata); }
+.msg.error::before{ content:"! "; font-weight:800; }
+.msg.ok{ color:#2f6d4f; }
+.msg.ok::before{ content:"✓ "; }
+.si-hr{ margin:2px 0; }
 
 /* ---------- Alt bağlantı ---------- */
-.si-switch{ width:100%; text-align:center; margin-top:-4px; font-size:12px; color:#9ca3af; }
-.si-switch button{ background:none; border:none; padding:0; font:inherit; color:rgba(255,255,255,.8);
-  text-decoration:underline; cursor:pointer; }
-.si-switch button:hover{ color:#fff; }
+.si-switch{ width:100%; text-align:center; font-size:13px; color:var(--murekkep-2); }
+.si-switch button{ min-height:44px; padding:0 6px; background:none; border:none; font:inherit; font-weight:700; color:var(--murekkep);
+  text-decoration:underline; text-decoration-color:var(--altin-koyu); text-underline-offset:3px; cursor:pointer; }
+.si-switch button:focus-visible{ outline:2px solid var(--yildiz); border-radius:4px; }
 
+/* ---------- Kapı geçişi (giriş onaylanınca, en fazla 1,6 sn; dokununca atlanır) ---------- */
+#kapiGecis{ position:fixed; inset:0; z-index:100000; display:grid; place-items:center; overflow:hidden; cursor:pointer;
+  background:radial-gradient(circle at 50% 50%, rgba(16,22,43,.55), rgba(6,8,20,.96) 70%); opacity:0; animation:kgSol 200ms ease-out forwards; }
+@keyframes kgSol{ to{ opacity:1; } }
+.kg-sahne{ position:relative; width:150px; height:150px; animation:kgGir 520ms 900ms cubic-bezier(.7,0,.84,0) forwards; }
+@keyframes kgGir{ to{ transform:scale(9); opacity:0; } }
+.kg-plaka{ position:absolute; inset:0; border-radius:50%; background:var(--fildisi);
+  box-shadow:inset 0 0 0 6px var(--fildisi), inset 0 0 0 7px rgba(156,130,80,.7), inset 0 0 0 12px var(--fildisi), inset 0 0 0 13px rgba(156,130,80,.4), 0 0 60px rgba(143,211,232,.15);
+  animation:kgBel 260ms var(--yay) both; }
+@keyframes kgBel{ from{ transform:scale(.6); opacity:0; } }
+.kg-delik{ position:absolute; left:50%; top:50%; width:26px; height:54px; margin:-30px 0 0 -13px; }
+.kg-delik::before{ content:""; position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%; background:#0a0e1e; }
+.kg-delik::after{ content:""; position:absolute; left:3px; top:18px; width:20px; height:36px; background:#0a0e1e; clip-path:polygon(30% 0,70% 0,100% 100%,0 100%); }
+.kg-isik{ position:absolute; left:50%; top:50%; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; opacity:0;
+  background:radial-gradient(circle, #fffbea 0%, rgba(241,235,221,.9) 18%, rgba(143,211,232,.55) 40%, rgba(217,188,130,0) 70%);
+  animation:kgIsik 640ms 420ms ease-out forwards; }
+@keyframes kgIsik{ 0%{ opacity:0; transform:scale(.3); } 35%{ opacity:1; } 100%{ opacity:1; transform:scale(14); } }
+.kg-anahtar{ position:absolute; left:50%; top:50%; width:46px; height:46px; margin:-23px 0 0 -23px; color:var(--murekkep);
+  animation:kgAnh 420ms 120ms var(--yay) both; }
+.kg-anahtar svg{ width:100%; height:100%; transform:rotate(-45deg); }
+@keyframes kgAnh{ 0%{ opacity:0; transform:translateY(-40px) scale(1.1); } 45%{ opacity:1; transform:none; } 100%{ opacity:1; transform:rotate(90deg); } }
 
-/* ---------- Küçük ekranlar ---------- */
-@media (max-width:640px){
-  .si-card{ padding:26px 22px; }
-  .si-input{ font-size:16px; }          /* iOS odaklanınca yakınlaştırmasın */
-}
-@media (max-height:720px){
-  .si-brand{ max-width:210px; margin-bottom:14px; }
-  .si-card{ padding-top:22px; padding-bottom:22px; }
-}
-@media (max-height:620px){ .username-warning{ display:none; } }
+@media (max-height:700px){ .gk-logo{ width:min(220px,60vw); } .si-card{ padding-top:40px; } #authView{ gap:12px; } }
+@media (max-width:380px){ .si-card{ padding-left:22px; padding-right:22px; } }
 @media (prefers-reduced-motion:reduce){
-  .si-card, .si-form.active{ animation:none; }
+  .si-card, .si-card.acil, .si-card.kapan{ animation:none; }
+  .kg-sahne, .kg-plaka, .kg-isik, .kg-anahtar{ animation:none !important; }
+  .kg-isik{ opacity:0; }
 }
+html.ltf-azalt .si-card, html.ltf-azalt .si-card.acil, html.ltf-azalt .si-card.kapan{ animation:none; }
 </style>
 </head>
 <body>
 
+<canvas class="gok" id="gok" aria-hidden="true"></canvas>
 <div id="authView">
-  <div class="si-card">
-    <img class="si-brand" src="lef-logo.webp" alt="Loyal Elite Force" width="900" height="585">
-    <h1 class="si-sr">Loyal Elite Force</h1>
+  <img class="gk-logo" src="lef-logo.webp" alt="Loyal Elite Force" width="900" height="585">
+  <h1 class="si-sr">Loyal Elite Force</h1>
+  <div class="si-card ltf-panel" id="pencere">
+    <i class="ltf-kose k1"></i><i class="ltf-kose k2"></i><i class="ltf-kose k3"></i><i class="ltf-kose k4"></i>
+    <div class="gk-muhur" id="muhur" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg></div>
 
     <!-- ===== LOGIN ===== -->
     <form class="si-form active" id="loginForm" data-mode="login">
+      <div class="gk-bas"><h2>Kapıyı aç</h2><p>Hesabınla giriş yap</p></div>
       <div class="si-fields">
         <label class="si-sr" for="loginUsername">Kullanıcı Adı</label>
-        <input class="si-input" type="text" id="loginUsername" placeholder="Kullanıcı adı" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
-        <label class="si-sr" for="loginPassword">Şifre</label>
-        <div class="si-pw">
-          <input class="si-input" type="password" id="loginPassword" placeholder="Şifre" autocomplete="current-password" required>
-          <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Şifreyi göster / gizle">
-            <svg class="si-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg class="si-eye-off" viewBox="0 0 24 24"><path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></svg>
-          </button>
+        <div class="ltf-alan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input class="si-input" type="text" id="loginUsername" placeholder="Kullanıcı adı" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
         </div>
-        <div class="msg" id="loginMsg"></div>
+        <label class="si-sr" for="loginPassword">Şifre</label>
+        <div class="ltf-alan si-pw">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
+          <input class="si-input" type="password" id="loginPassword" placeholder="Şifre" autocomplete="current-password" required>
+          <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Şifreyi göster / gizle"><svg class="si-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><svg class="si-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
+        </div>
+        <div class="msg" id="loginMsg" role="alert" aria-live="assertive"></div>
       </div>
-      <hr class="si-hr">
-      <button type="submit" class="btn" id="loginBtn">Giriş Yap</button>
+      <div class="ltf-ayrac si-hr" aria-hidden="true"><i></i></div>
+      <button type="submit" class="ltf-btn" id="loginBtn"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg></span><span class="yz">Giriş Yap</span></button>
       <div class="si-switch">Hesabın yok mu? <button type="button" data-switch="register">Kayıt ol, ücretsiz!</button></div>
     </form>
 
     <!-- ===== REGISTER ===== -->
     <form class="si-form" id="registerForm" data-mode="register">
+      <div class="gk-bas"><h2>Mühür al</h2><p>Yeni hesap oluştur</p></div>
       <div class="si-fields">
         <label class="si-sr" for="regUsername">Kullanıcı Adı</label>
-        <input class="si-input" type="text" id="regUsername" placeholder="Kullanıcı adı" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        <div class="ltf-alan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input class="si-input" type="text" id="regUsername" placeholder="Kullanıcı adı" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </div>
         <div class="username-warning">Sadece küçük harf, rakam, "_" ve "." kullanılabilir. Boşluk ve Türkçe karakterler otomatik temizlenir.</div>
         <label class="si-sr" for="regPassword">Şifre</label>
-        <div class="si-pw">
+        <div class="ltf-alan si-pw">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
           <input class="si-input" type="password" id="regPassword" placeholder="Şifre (en az 8 karakter)" autocomplete="new-password" minlength="8" required>
-          <button type="button" class="pw-toggle" data-target="regPassword" aria-label="Şifreyi göster / gizle">
-            <svg class="si-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg class="si-eye-off" viewBox="0 0 24 24"><path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></svg>
-          </button>
+          <button type="button" class="pw-toggle" data-target="regPassword" aria-label="Şifreyi göster / gizle"><svg class="si-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><svg class="si-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
         </div>
         <label class="si-sr" for="regPassword2">Şifre (Tekrar)</label>
-        <div class="si-pw">
+        <div class="ltf-alan si-pw">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></svg>
           <input class="si-input" type="password" id="regPassword2" placeholder="Şifre (tekrar)" autocomplete="new-password" minlength="8" required>
-          <button type="button" class="pw-toggle" data-target="regPassword2" aria-label="Şifreyi göster / gizle">
-            <svg class="si-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg class="si-eye-off" viewBox="0 0 24 24"><path d="M9.9 5.2A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></svg>
-          </button>
+          <button type="button" class="pw-toggle" data-target="regPassword2" aria-label="Şifreyi göster / gizle"><svg class="si-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><svg class="si-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
         </div>
-        <div class="msg" id="registerMsg"></div>
+        <div class="msg" id="registerMsg" role="alert" aria-live="assertive"></div>
       </div>
-      <hr class="si-hr">
-      <button type="submit" class="btn" id="registerBtn">Kayıt Ol</button>
+      <div class="ltf-ayrac si-hr" aria-hidden="true"><i></i></div>
+      <button type="submit" class="ltf-btn" id="registerBtn"><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg></span><span class="yz">Kayıt Ol</span></button>
       <div class="si-switch">Zaten hesabın var mı? <button type="button" data-switch="login">Giriş yap</button></div>
     </form>
   </div>
 </div>
-
 <script>
   // Güvenlik ağı: modül script'i (Supabase importu, file:// üzerinden CORS,
   // yavaş/başarısız ağ isteği vb. herhangi bir sebeple) hiç çalışmazsa
@@ -240,6 +242,9 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
   import { supabase, usernameToEmail } from './config.js';
 
   const authView = document.getElementById('authView');
+  // düğme yazısı (ikonu silmeden)
+  const yazi = (b, t) => { const y = b.querySelector('.yz'); if (y) y.textContent = window.__lefT ? window.__lefT(t) : t; else b.textContent = t; };
+  const ses = n => { try { window.__lefSes && window.__lefSes.play(n); } catch(_){} };
   const CLASSES = ['A', 'B', 'C', 'D'];
   const CLASS_LIMIT = 25;
 
@@ -296,26 +301,22 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
     return Promise.race([Promise.all(jobs), wait(15000)]);
   }
 
-  function showLoadScreen(){
-    const d = document.createElement('div');
-    d.id = 'loadScreen';
-    d.style.cssText = 'position:fixed;inset:0;z-index:100000;background:#000;display:grid;place-items:center;opacity:0;transition:opacity .35s ease';
-    d.innerHTML = '<img src="crest.webp" alt="Loyal Elite Force" style="width:clamp(110px,24vw,190px);height:auto;transition:opacity .45s ease">';
-    document.body.appendChild(d);
-    requestAnimationFrame(() => { d.style.opacity = '1'; });
-    return d;
-  }
-
-  // Giriş/kayıt başarılı → siyah ekran + arma, site arka planda yüklenir,
-  // hazır olunca arma kaybolur ve site açılır. (Ses / uzun intro yok.)
+  // Giriş onaylanınca: anahtar döner, anahtar deliğinden ışık yayılır, kapıdan içeri geçilir (en fazla ~1,45 sn).
+  // Animasyon girişi engellemez: site arka planda yüklenir, dokununca/tuşa basınca hemen geçilir.
   async function enterSite(){
-    showLoadScreen();
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    await Promise.all([preloadApp(), wait(2500)]);      // armayı en az 2,5 sn göster
-    try { sessionStorage.setItem('lefSplash', String(Date.now())); } catch(_){}   // app.html armayı tekrar göstermesin
-    window.location.replace('app.html');
+    try { sessionStorage.setItem('lefSplash', String(Date.now())); sessionStorage.setItem('ltfAcilis', '1'); sessionStorage.setItem('ltfKapi', '1'); } catch(_){}
+    let gitti = false;
+    const git = () => { if (gitti) return; gitti = true; window.location.replace('app.html'); };
+    preloadApp();
+    const azalt = window.__ltfTercih ? window.__ltfTercih.azalt() : matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const d = document.createElement('div'); d.id = 'kapiGecis'; d.setAttribute('role', 'status'); d.setAttribute('aria-label', 'Giriş yapıldı');
+    d.innerHTML = '<div class="kg-sahne"><div class="kg-plaka"></div><div class="kg-delik"></div><div class="kg-isik"></div><div class="kg-anahtar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></svg></div></div>';
+    if (azalt) { d.style.animationDuration = '300ms'; d.querySelector('.kg-sahne').style.display = 'none'; }
+    document.body.appendChild(d);
+    if (!azalt) ses('girisOK');
+    d.addEventListener('click', git); addEventListener('keydown', git, { once: true });
+    setTimeout(git, azalt ? 320 : 1420);
   }
-
   // ---------- LOGIN ----------
   document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -330,16 +331,17 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
       return;
     }
 
-    btn.disabled = true; btn.textContent = 'Giriş yapılıyor...';
+    btn.disabled = true; yazi(btn, 'Giriş yapılıyor...');
     const { error } = await supabase.auth.signInWithPassword({
       email: usernameToEmail(username),
       password
     });
-    btn.disabled = false; btn.textContent = 'Giriş Yap';
+    btn.disabled = false; yazi(btn, 'Giriş Yap');
 
     if(error){
       msg.classList.add('error');
       msg.textContent = 'Kullanıcı adı veya şifre hatalı.';
+      kilitSars();
       return;
     }
     await enterSite();
@@ -370,7 +372,7 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
       return;
     }
 
-    btn.disabled = true; btn.textContent = 'Kayıt oluşturuluyor...';
+    btn.disabled = true; yazi(btn, 'Kayıt oluşturuluyor...');
 
     const assignedClass = await pickRandomClass();
 
@@ -381,7 +383,7 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
     });
 
     if(signUpError){
-      btn.disabled = false; btn.textContent = 'Kayıt Ol';
+      btn.disabled = false; yazi(btn, 'Kayıt Ol');
       msg.classList.add('error');
       msg.textContent = signUpError.message.includes('already registered')
         ? 'Bu kullanıcı adı zaten alınmış.'
@@ -399,7 +401,7 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
       }, { onConflict: 'id' });
     }
 
-    btn.disabled = false; btn.textContent = 'Kayıt Ol';
+    btn.disabled = false; yazi(btn, 'Kayıt Ol');
 
     if(signUpData?.session){
       await enterSite();
@@ -415,14 +417,49 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
 
 <script>
   // ---------- Arayüz davranışları (Supabase yüklenmese de çalışsın diye ayrı script) ----------
+  function sesCal(n){ try { window.__lefSes && window.__lefSes.play(n); } catch(_){} }
   function setMode(mode){
     document.querySelectorAll('.si-form').forEach(function(f){ f.classList.toggle('active', f.dataset.mode === mode); });
     document.getElementById('loginMsg').textContent = '';
     document.getElementById('registerMsg').textContent = '';
   }
+  // giriş ↔ kayıt: pencere kapanıp yeniden açılır (kapanış açılıştan hızlı)
+  var gecisT = 0;
+  function pencereGecis(mode){
+    var p = document.getElementById('pencere');
+    var azalt = window.__ltfTercih ? window.__ltfTercih.azalt() : false;
+    sesCal('sekme');
+    if (azalt){ setMode(mode); return; }
+    clearTimeout(gecisT); p.classList.remove('acil'); p.classList.add('kapan');
+    gecisT = setTimeout(function(){
+      setMode(mode); p.classList.remove('kapan'); void p.offsetWidth; p.classList.add('acil');
+      var ilk = document.querySelector('.si-form.active .si-input'); if (ilk && matchMedia('(hover:hover)').matches) ilk.focus({ preventScroll:true });
+    }, 170);
+  }
   document.querySelectorAll('[data-switch]').forEach(function(b){
-    b.addEventListener('click', function(){ setMode(b.dataset.switch); });
+    b.dataset.ses = '0';
+    b.addEventListener('click', function(){ pencereGecis(b.dataset.switch); });
   });
+  // hatalı giriş: kilit kısa ve sert sarsılır
+  window.kilitSars = function(){
+    var m = document.getElementById('muhur'); m.classList.remove('sars'); void m.offsetWidth; m.classList.add('sars');
+    sesCal('hata');
+  };
+  // önemli tıklamada 8 küçük yıldız parçacığı
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.ltf-btn'); if (!b || b.disabled) return;
+    if (document.documentElement.classList.contains('ltf-azalt') || document.documentElement.classList.contains('ltf-dusuk')) return;
+    for (var i = 0; i < 8; i++){
+      var k = document.createElement('i'); k.className = 'ltf-kivilcim';
+      var a = i / 8 * 6.283 + Math.random() * .5, r = 26 + Math.random() * 22;
+      k.style.left = e.clientX + 'px'; k.style.top = e.clientY + 'px';
+      k.style.setProperty('--dx', Math.cos(a) * r + 'px'); k.style.setProperty('--dy', Math.sin(a) * r + 'px');
+      document.body.appendChild(k); setTimeout(function(el){ return function(){ el.remove(); }; }(k), 560);
+    }
+  });
+  // canlı gökyüzü
+  function gokBaslat(){ if (window.__ltfGok) window.__ltfGok(document.getElementById('gok')); }
+  if (window.__ltfGok) gokBaslat(); else addEventListener('DOMContentLoaded', gokBaslat);
   document.querySelectorAll('.pw-toggle').forEach(function(btn){
     btn.addEventListener('click', function(){
       var input = document.getElementById(btn.dataset.target);
@@ -432,20 +469,6 @@ html,body{ height:100%; overflow:hidden; overscroll-behavior:none; background:#1
     });
   });
 
-  // ---------- Düğme tıklama dalgası (ripple) ----------
-  document.addEventListener('click', function(e){
-    var btn = e.target.closest('.btn');
-    if(!btn || btn.disabled) return;
-    var rect = btn.getBoundingClientRect();
-    var size = Math.max(rect.width, rect.height);
-    var ripple = document.createElement('span');
-    ripple.className = 'btn-ripple';
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = (e.clientX - rect.left) + 'px';
-    ripple.style.top = (e.clientY - rect.top) + 'px';
-    btn.appendChild(ripple);
-    setTimeout(function(){ ripple.remove(); }, 700);
-  });
 </script>
 
 </body>

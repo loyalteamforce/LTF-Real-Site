@@ -1567,5 +1567,10 @@ export default {
 "Elindeki kartı tekrar çekersen puan geri gelir: 3★ #, 4★ #, 5★ # puan.": "Pull a card you already own and get points back: 3★ #, 4★ #, 5★ # points.",
 "Ucuz güçlendirme": "Cheaper power-ups",
 "Kart güçlendirme ücretleri dörtte birine indi.": "Card power-up costs dropped to a quarter.",
+"Kapıyı aç": "Open the gate",
+"Hesabınla giriş yap": "Sign in with your account",
+"Mühür al": "Claim your seal",
+"Yeni hesap oluştur": "Create a new account",
+"Giriş yapıldı": "Signed in",
 "Kopya kartlar puan iade eder: 3★ #, 4★ #, 5★ # puan.": "Duplicates refund points: 3★ #, 4★ #, 5★ # points."
 };
