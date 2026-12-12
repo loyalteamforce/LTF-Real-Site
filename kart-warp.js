@@ -112,6 +112,9 @@ css.textContent = `
 .wp-t[data-n="4"] .wp-te span,.wp-t[data-n="5"] .wp-te span{ color:#fff; }
 .wp-t[data-n="5"]{ box-shadow:inset 0 0 0 2px #f3d27a,0 0 22px rgba(243,210,122,.7),0 0 4px #fff3cf,0 8px 20px rgba(0,0,0,.4); }
 .wp-t[data-n="4"]{ box-shadow:inset 0 0 0 2px #c9a6ff,0 0 16px rgba(185,140,255,.55),0 8px 20px rgba(0,0,0,.4); }
+.wp-t s{ position:absolute; z-index:2; right:0; bottom:2px; padding:1px 6px; background:rgba(14,12,18,.82); color:#e9c35a; font-size:8.5px; font-weight:700; line-height:13px; text-decoration:none; font-variant-numeric:tabular-nums; }
+.wp-iade{ padding:0 16px; margin:-6px 0 0; font-size:12px; color:rgba(255,255,255,.62); }
+.wp-iade b{ color:#e9c35a; font-weight:700; }
 .wp-t b{ position:absolute; top:0; right:0; padding:1px 8px 1px 10px; background:#e9c35a; color:#1a1406; font-size:8.5px; font-weight:800; line-height:14px; clip-path:polygon(8% 0,100% 0,100% 100%,0 100%); }
 .wp-ac{ display:flex; gap:10px; justify-content:center; }
 .wp-ac button{ flex:0 1 170px; height:44px; border-radius:22px; border:1px solid #d9d9d4; background:#f4f4f0; color:#1b1d24; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
@@ -173,8 +176,9 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
 
   // 3) sonuç
   sk.remove(); root.style.setProperty('--r', RENK[top]);
+  const iade = list.reduce((t, k) => t + (Number(k.iade) || 0), 0);
   const son = document.createElement('div'); son.className = 'wp-son';
-  son.innerHTML = `<div class="wp-sh4"><h4>${EM}Çekiliş sonucu</h4><button type="button" class="wp-x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="wp-sa"><div class="wp-g${list.length === 1 ? ' bir' : ''}"></div></div><div class="wp-ac"></div>`;
+  son.innerHTML = `<div class="wp-sh4"><h4>${EM}Çekiliş sonucu</h4><button type="button" class="wp-x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>${iade > 0 ? `<p class="wp-iade">Kopya kart iadesi: <b>+${iade} puan</b></p>` : ''}<div class="wp-sa"><div class="wp-g${list.length === 1 ? ' bir' : ''}"></div></div><div class="wp-ac"></div>`;
   son.querySelector('.wp-x').addEventListener('click', kapat);
   const g = son.querySelector('.wp-g');
   list.forEach((k, i) => {
@@ -182,7 +186,7 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
     const t = document.createElement('button'); t.type = 'button'; t.className = 'wp-t'; t.dataset.n = k.nadirlik;
     t.style.setProperty('--r', RENK[k.nadirlik]);
     t.setAttribute('aria-label', `${k.ad}, ${k.nadirlik} yıldız`);
-    t.innerHTML = `<span class="wp-te">${EM}<em>${'★'.repeat(k.nadirlik)}</em><span></span></span><span class="wp-tc"><i>${urls[i] ? `<img alt="" src="${esc(urls[i])}">` : ''}</i></span>${k.yeni ? '<b>YENİ</b>' : ''}`;
+    t.innerHTML = `<span class="wp-te">${EM}<em>${'★'.repeat(k.nadirlik)}</em><span></span></span><span class="wp-tc"><i>${urls[i] ? `<img alt="" src="${esc(urls[i])}">` : ''}</i></span>${k.yeni ? '<b>YENİ</b>' : ''}${k.iade > 0 ? `<s>+${Number(k.iade)}</s>` : ''}`;
     t.querySelector('.wp-te span').textContent = k.ad || '';
     t.addEventListener('click', () => { if (!cardEl) return; const z = document.createElement('div'); z.className = 'wp-zm'; z.appendChild(cardEl(k, { yeni: k.yeni })); z.addEventListener('click', () => z.remove()); root.appendChild(z); ses('kart'); });
     w.appendChild(t); g.appendChild(w);

@@ -8,6 +8,7 @@
 (function () {
   if (window.__lefYenilik) return;
   const SURUM = '2026-12-12';
+  const SURUM_ID = SURUM + '.2';   // aynı gün ikinci güncelleme
   const T = s => (window.__lefT ? window.__lefT(s) : s);
   const ses = n => { try { window.__lefSes && window.__lefSes.play(n); } catch (_) {} };
   const I = {
@@ -20,6 +21,9 @@
     ses: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'
   };
   const NOTLAR = [
+    ['kupa', 'Daha çok puan', 'Günlük giriş, çark, görevler ve oyun ödülleri yaklaşık iki katına çıktı.'],
+    ['paylas', 'Kopya kart iadesi', 'Elindeki kartı tekrar çekersen puan geri gelir: 3★ 5, 4★ 40, 5★ 160 puan.'],
+    ['takvim', 'Ucuz güçlendirme', 'Kart güçlendirme ücretleri dörtte birine indi.'],
     ['kupa', 'Sınırlı Seri kartları', 'Altı yeni çok nadir kart. En geç 250. çekilişte kesin gelir.'],
     ['paylas', 'Yeni kart açılışı', 'Cam kasalı kartlar, dokunarak geçiş, yeni sonuç ekranı ve sesler.'],
     ['kitap', 'Kart resimleri yenilendi', 'Tek renk ailesinde, yumuşak ışıklı yeni çizimler.'],
@@ -60,7 +64,7 @@ ${NOTLAR.map((_, i) => `.yn-w.on .yn li:nth-child(${i + 1}){transition-delay:${(
     if (!w) return;
     const x = w; w = null; x.classList.remove('on'); ses('kapat');
     setTimeout(() => x.remove(), 340);
-    try { localStorage.setItem('lefYenilik', SURUM); } catch (_) {}
+    try { localStorage.setItem('lefYenilik', SURUM_ID); } catch (_) {}
   }
   function ac() {
     if (w) return;
@@ -91,10 +95,10 @@ ${NOTLAR.map((_, i) => `.yn-w.on .yn li:nth-child(${i + 1}){transition-delay:${(
   // ilk kez mi? (siteye hiç girmemiş yeni üyeye gösterme: önce bir kez gezinsin)
   let gor = null;
   try { gor = localStorage.getItem('lefYenilik'); } catch (_) { return; }
-  if (gor === SURUM) return;
+  if (gor === SURUM_ID) return;
   let ilkZiyaret = false;
   try { ilkZiyaret = !localStorage.getItem('lefOkuma') && !localStorage.getItem('lef_points') && !localStorage.getItem('lefAyar') && !localStorage.getItem('lef_fs'); } catch (_) {}
-  if (ilkZiyaret && !gor) { try { localStorage.setItem('lefYenilik', SURUM); } catch (_) {} return; }
+  if (ilkZiyaret && !gor) { try { localStorage.setItem('lefYenilik', SURUM_ID); } catch (_) {} return; }
   const mesgul = () => document.getElementById('lefSplash') || document.querySelector('[style*="2147483000"]') ||
     document.querySelector('.st.on, .mg-rd.on, .sh.on, .mg2-sh.on, .kc-col, .hy-w, .od.on, .em') || document.hidden;
   let n = 0;

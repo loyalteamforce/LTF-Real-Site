@@ -374,10 +374,10 @@ async function sekizgun(sec) {
 /* Işık Şöleni: günlük şölen görevleri (kesin ödül, şans yok) */
 const gorevSay = () => { try { const g = window.__lefGorev.S(); return g.d && g.d.t ? Object.keys(g.d.k || {}).length : 0; } catch (_) { return 0; } };
 const SOLE = [
-  { id: 'giris', ad: 'Bugün siteye giriş yap', p: 5, ik: 'kristal', ok: () => true, dur: () => '1/1' },
-  { id: 'magaza', ad: 'Mağazayı ziyaret et', p: 5, ik: 'parsomen', ok: () => !!S.bag['isik-magaza-' + gun()], dur: () => (S.bag['isik-magaza-' + gun()] ? 1 : 0) + '/1' },
-  { id: 'gorev', ad: 'Bugün 3 görev bitir', p: 15, ik: 'yildiz', ok: () => gorevSay() >= 3, dur: () => Math.min(3, gorevSay()) + '/3' },
-  { id: 'hepsi', ad: 'Şölenin bütün görevlerini bitir', p: 30, ik: 'sandik', ok: () => ['giris', 'magaza', 'gorev'].every(x => S.bag['sole-' + x + '-' + gun()]), dur: () => ['giris', 'magaza', 'gorev'].filter(x => S.bag['sole-' + x + '-' + gun()]).length + '/3' }
+  { id: 'giris', ad: 'Bugün siteye giriş yap', p: 10, ik: 'kristal', ok: () => true, dur: () => '1/1' },
+  { id: 'magaza', ad: 'Mağazayı ziyaret et', p: 10, ik: 'parsomen', ok: () => !!S.bag['isik-magaza-' + gun()], dur: () => (S.bag['isik-magaza-' + gun()] ? 1 : 0) + '/1' },
+  { id: 'gorev', ad: 'Bugün 3 görev bitir', p: 30, ik: 'yildiz', ok: () => gorevSay() >= 3, dur: () => Math.min(3, gorevSay()) + '/3' },
+  { id: 'hepsi', ad: 'Şölenin bütün görevlerini bitir', p: 60, ik: 'sandik', ok: () => ['giris', 'magaza', 'gorev'].every(x => S.bag['sole-' + x + '-' + gun()]), dur: () => ['giris', 'magaza', 'gorev'].filter(x => S.bag['sole-' + x + '-' + gun()]).length + '/3' }
 ];
 async function isik(sec) {
   const ciz = () => {

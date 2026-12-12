@@ -32,31 +32,31 @@ const TUR = [
 // her görev: ad, açıklama, hedef, ilerleme(S), ödül, git(), alındı mı / al anahtarı
 const GOREV = {
   gun: [
-    { id: 'checkin', ad: 'Sadık nöbetçi', ac: 'Siteye 1 kez giriş yap', h: 1, n: S => S.d.k.checkin ? 1 : 0, p: 5 },
-    { id: 'spin', ad: 'Şansını dene', ac: 'Günlük çarkı 1 kez çevir', h: 1, n: S => S.d.k.spin ? 1 : 0, p: 5, git: kesfet('wheel') },
-    { id: 'quiz', ad: 'Bilgi yarışı', ac: 'Sınava 1 kez gir', h: 1, n: S => S.d.k.quiz ? 1 : 0, p: 5, git: kesfet('quiz') },
-    { id: 'game', ad: 'Mola zamanı', ac: 'Bir mini oyun oyna', h: 1, n: S => S.d.k.game ? 1 : 0, p: 5, git: kesfet('xo') },
-    { id: 'mesaj', ad: 'Sohbet zamanı', ac: 'Bir arkadaşına mesaj gönder', h: 1, n: S => S.d.k.mesaj ? 1 : 0, p: 5, git: () => window.__lefChat && window.__lefChat.open() }
+    { id: 'checkin', ad: 'Sadık nöbetçi', ac: 'Siteye 1 kez giriş yap', h: 1, n: S => S.d.k.checkin ? 1 : 0, p: 10 },
+    { id: 'spin', ad: 'Şansını dene', ac: 'Günlük çarkı 1 kez çevir', h: 1, n: S => S.d.k.spin ? 1 : 0, p: 10, git: kesfet('wheel') },
+    { id: 'quiz', ad: 'Bilgi yarışı', ac: 'Sınava 1 kez gir', h: 1, n: S => S.d.k.quiz ? 1 : 0, p: 10, git: kesfet('quiz') },
+    { id: 'game', ad: 'Mola zamanı', ac: 'Bir mini oyun oyna', h: 1, n: S => S.d.k.game ? 1 : 0, p: 10, git: kesfet('xo') },
+    { id: 'mesaj', ad: 'Sohbet zamanı', ac: 'Bir arkadaşına mesaj gönder', h: 1, n: S => S.d.k.mesaj ? 1 : 0, p: 10, git: () => window.__lefChat && window.__lefChat.open() }
   ],
   hafta: [
-    { id: 'giris5', ad: 'Düzenli öğrenci', ac: 'Bu hafta 5 farklı gün giriş yap', h: 5, n: S => S.w.n.checkin || 0, p: 15 },
-    { id: 'quiz3', ad: 'Sınav haftası', ac: 'Bu hafta 3 sınava gir', h: 3, n: S => S.w.n.quiz || 0, p: 15, git: kesfet('quiz') },
-    { id: 'game5', ad: 'Oyun ustası', ac: 'Bu hafta 5 mini oyun bitir', h: 5, n: S => S.w.n.game || 0, p: 15, git: kesfet('xo') },
-    { id: 'spin5', ad: 'Çark tutkunu', ac: 'Bu hafta çarkı 5 kez çevir', h: 5, n: S => S.w.n.spin || 0, p: 15, git: kesfet('wheel') }
+    { id: 'giris5', ad: 'Düzenli öğrenci', ac: 'Bu hafta 5 farklı gün giriş yap', h: 5, n: S => S.w.n.checkin || 0, p: 40 },
+    { id: 'quiz3', ad: 'Sınav haftası', ac: 'Bu hafta 3 sınava gir', h: 3, n: S => S.w.n.quiz || 0, p: 40, git: kesfet('quiz') },
+    { id: 'game5', ad: 'Oyun ustası', ac: 'Bu hafta 5 mini oyun bitir', h: 5, n: S => S.w.n.game || 0, p: 40, git: kesfet('xo') },
+    { id: 'spin5', ad: 'Çark tutkunu', ac: 'Bu hafta çarkı 5 kez çevir', h: 5, n: S => S.w.n.spin || 0, p: 40, git: kesfet('wheel') }
   ],
   meydan: [
-    { id: 'seri7', ad: 'Bir hafta durmadan', ac: '7 günlük giriş serisine ulaş', h: 7, n: S => S.streak || 0, p: 30 },
-    { id: 'refleks', ad: 'Yıldırım refleksi', ac: 'Refleks oyununda 300 ms altı yap', h: 1, n: S => S.best && S.best < 300 ? 1 : 0, p: 30, git: kesfet('rx') },
-    { id: 'mesaj50', ad: 'Sohbet ustası', ac: 'Toplam 50 mesaj gönder', h: 50, n: S => S.mesajTop || 0, p: 30, git: () => window.__lefChat && window.__lefChat.open() },
-    { id: 'seri30', ad: 'Sarsılmaz sadakat', ac: '30 günlük giriş serisine ulaş', h: 30, n: S => S.streak || 0, p: 100 }
+    { id: 'seri7', ad: 'Bir hafta durmadan', ac: '7 günlük giriş serisine ulaş', h: 7, n: S => S.streak || 0, p: 60 },
+    { id: 'refleks', ad: 'Yıldırım refleksi', ac: 'Refleks oyununda 300 ms altı yap', h: 1, n: S => S.best && S.best < 300 ? 1 : 0, p: 60, git: kesfet('rx') },
+    { id: 'mesaj50', ad: 'Sohbet ustası', ac: 'Toplam 50 mesaj gönder', h: 50, n: S => S.mesajTop || 0, p: 60, git: () => window.__lefChat && window.__lefChat.open() },
+    { id: 'seri30', ad: 'Sarsılmaz sadakat', ac: '30 günlük giriş serisine ulaş', h: 30, n: S => S.streak || 0, p: 200 }
   ],
   sinirli: [
-    { id: 'ev-egitim', ad: 'Salona ilk adım', ac: 'Eğitim Salonu\'nu ziyaret et', h: 1, n: S => S.ev.egitim ? 1 : 0, p: 20, git: () => window.__lefEgitim && window.__lefEgitim.open() },
-    { id: 'ev-hikaye', ad: 'Kış masalları', ac: 'Hikâyeler bölümünü aç', h: 1, n: S => S.ev.hikaye ? 1 : 0, p: 20, git: () => { location.hash = 'manga'; } },
-    { id: 'ev-magaza', ad: 'Vitrin turu', ac: 'Mağazaya göz at', h: 1, n: S => S.ev.magaza ? 1 : 0, p: 20, git: () => { location.hash = 'magaza'; } }
+    { id: 'ev-egitim', ad: 'Salona ilk adım', ac: 'Eğitim Salonu\'nu ziyaret et', h: 1, n: S => S.ev.egitim ? 1 : 0, p: 40, git: () => window.__lefEgitim && window.__lefEgitim.open() },
+    { id: 'ev-hikaye', ad: 'Kış masalları', ac: 'Hikâyeler bölümünü aç', h: 1, n: S => S.ev.hikaye ? 1 : 0, p: 40, git: () => { location.hash = 'manga'; } },
+    { id: 'ev-magaza', ad: 'Vitrin turu', ac: 'Mağazaya göz at', h: 1, n: S => S.ev.magaza ? 1 : 0, p: 40, git: () => { location.hash = 'magaza'; } }
   ]
 };
-const SANDIK = [[20, 5], [40, 5], [60, 10], [80, 10], [100, 20]];
+const SANDIK = [[20, 10], [40, 10], [60, 20], [80, 20], [100, 40]];
 const alindi = (S, tur, g) => tur === 'gun' ? !!S.d.a[g.id] : tur === 'hafta' ? !!S.w.a[g.id] : !!S.ch[g.id];
 const isaretle = (S, tur, g) => { if (tur === 'gun') S.d.a[g.id] = 1; else if (tur === 'hafta') S.w.a[g.id] = 1; else S.ch[g.id] = 1; };
 const aktiflik = S => Object.keys(S.d.k || {}).filter(k => G().TASKS[k]).length * 20;

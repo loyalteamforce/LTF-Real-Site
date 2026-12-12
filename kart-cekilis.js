@@ -518,7 +518,7 @@ const TABAN = { 3: [38, 14, 12], 4: [43, 19, 15], 5: [48, 24, 21] };
 const deger = (n, lv, yk) => TABAN[n].map(v => Math.round(v * (1 + .16 * (lv - 1)) * (1 + .08 * (yk || 0))));
 const sinir = yk => 20 + 10 * (yk || 0);
 const yucret = (n, yk) => 150 * (yk + 1) * (n - 2);
-const ucret = (n, lv) => 20 * lv * (n - 2);
+const ucret = (n, lv) => 5 * lv * (n - 2);
 function yolOf(k) { const m = (window.MANGALAR || []).find(x => x.t === k.hikaye); return m && m.tur ? m.tur[0] : ''; }
 const YETENEK = { ask: ['Kırmızı İp', 'Sahibinin profil kartında adının yanında küçük bir kalp parlar.'],
   intikam: ['Soğuk Hesap', 'Liderlik tablosunda sahibinin satırında ince bir buz çizgisi belirir.'],
@@ -733,7 +733,7 @@ async function hub() {
   h.querySelector('[data-a="col"]').addEventListener('click', async () => { const u = await uid(); if (u) koleksiyon(u); else ui.msg.textContent = 'Kartlarını görmek için giriş yapmalısın.'; });
   h.querySelector('[data-a="rates"]').addEventListener('click', () => {
     ui.msg.style.color = 'rgba(255,255,255,.75)';
-    ui.msg.textContent = `Bir çekiliş ${FIYAT} puan. 5★ %0,6 (74. çekilişten sonra her çekilişte +%6, en geç 90. çekilişte kesin) · 4★ %5,1 (en geç her 10 çekilişte bir kesin) · 3★ geri kalanı. Sınırlı Seri kartları 5★ çıktığında %8 ihtimalle gelir; hiç çıkmazsa en geç 250. çekilişte kesin gelir. İki afiş aynı havuzu kullanır.`;
+    ui.msg.textContent = `Bir çekiliş ${FIYAT} puan. 5★ %0,6 (74. çekilişten sonra her çekilişte +%6, en geç 90. çekilişte kesin) · 4★ %5,1 (en geç her 10 çekilişte bir kesin) · 3★ geri kalanı. Sınırlı Seri kartları 5★ çıktığında %8 ihtimalle gelir; hiç çıkmazsa en geç 250. çekilişte kesin gelir. İki afiş aynı havuzu kullanır. Kopya kartlar puan iade eder: 3★ 5, 4★ 40, 5★ 160 puan.`;
   });
   const bal = h.querySelector('.kw-bv');
   addEventListener('lef-wallet', e => { if (e.detail && e.detail.balance != null && !isNaN(e.detail.balance)) bal.textContent = fmt(e.detail.balance); });
