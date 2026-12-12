@@ -201,4 +201,6 @@ async function ciz(k) {
   return c.toDataURL('image/jpeg', .86);
 }
 
-window.__kartResim = k => CACHE[k.id] || (CACHE[k.id] = ciz(k).catch(() => null));
+// hazır çizimi olan kartlar (kartlar-yeni/<ad>.webp)
+const HAZIR = { 'ltf--yuzuki': 'yuzuki', 'ltf--konoha': 'konoha', 'ltf--rin': 'rin', 'ltf--kikyou': 'kikyou', 'ltf--ruri': 'ruri', 'ltf--mamori': 'mamori' };
+window.__kartResim = k => CACHE[k.id] || (CACHE[k.id] = HAZIR[k.id] ? Promise.resolve(new URL('kartlar-yeni/' + HAZIR[k.id] + '.webp', document.baseURI).href) : ciz(k).catch(() => null));
