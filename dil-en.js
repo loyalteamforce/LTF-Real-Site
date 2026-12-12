@@ -635,6 +635,7 @@ export default {
 "Sohbette yeni Okul çıkartma paketi.": "A new School sticker pack in chat.",
 "Seviye atlama ekranı": "Level-up screen",
 "Yeni altın tasarım ve kalkan amblemi.": "New gold design and shield emblem.",
+"Cam kasalı kartlar, dokunarak geçiş, yeni sonuç ekranı ve sesler.": "Glass-cased cards, tap to advance, a new results screen and sounds.",
 "Kart": "Card",
 "Kart Güçlendirme": "Card Power-up",
 "Kart koleksiyonu": "Card collection",

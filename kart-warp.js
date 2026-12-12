@@ -10,6 +10,7 @@ const ses = (a, d) => { try { window.__lefSes && window.__lefSes.play(a, d); } c
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const resim = k => { try { return Promise.resolve(window.__kartResim ? window.__kartResim(k) : null).catch(() => null); } catch (_) { return Promise.resolve(null); } };
 
+const EM = `<img class="wp-em" src="${new URL('./crest.webp', import.meta.url).href}" alt="" aria-hidden="true">`;
 const css = document.createElement('style');
 css.textContent = `
 .wp{ position:fixed; inset:0; z-index:96; overflow:hidden; background:#07090f; color:#fff; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; font-family:inherit; animation:wpIn .25s ease both; }
@@ -63,8 +64,7 @@ css.textContent = `
 .wp-tg{ display:inline-flex; align-items:baseline; gap:6px; padding:2px 7px; background:#eceef2; color:#15171d; font-size:12.5px; font-weight:700; border-radius:2px; }
 .wp-tg small{ font-size:9px; font-weight:500; color:#6b6f7a; }
 .wp-nr{ display:flex; align-items:center; gap:12px; margin-top:8px; }
-.wp-em{ flex:none; width:40px; height:40px; color:var(--r); }
-.wp-em path{ fill:currentColor; }
+.wp-em{ flex:none; width:46px; height:46px; object-fit:contain; }
 .wp-ad{ font-size:30px; font-weight:800; line-height:1.05; text-shadow:0 2px 14px rgba(0,0,0,.6); }
 .wp-st{ display:flex; gap:3px; height:14px; margin-top:6px; }
 .wp-st i{ width:13px; height:13px; background:#e9c35a; clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); opacity:0; transform:scale(1.8); }
@@ -76,25 +76,39 @@ css.textContent = `
 .wp-dk{ position:absolute; z-index:4; left:0; right:0; bottom:calc(22px + env(safe-area-inset-bottom,0px)); text-align:center; font-size:12px; color:rgba(40,28,24,.7); font-weight:600; opacity:0; transition:opacity .3s 1s; }
 .wp-k.on .wp-dk{ opacity:1; }
 /* sonuç */
-.wp-son{ position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; justify-content:center; gap:18px; padding:calc(56px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px)); }
-.wp-son h4{ margin:0; text-align:center; font-size:15px; font-weight:700; letter-spacing:.08em; }
-.wp-g{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; max-width:760px; width:100%; margin:0 auto; }
-.wp-g.bir{ grid-template-columns:minmax(0,180px); justify-content:center; }
-.wp-t{ position:relative; aspect-ratio:2/3; overflow:hidden; border-radius:3px; background:#141824; border:1px solid rgba(255,255,255,.4); box-shadow:inset 0 0 0 3px rgba(255,255,255,.08); padding:0; cursor:pointer; opacity:0; transform:translateY(10px); animation:wpT .35s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * .05s); }
-@keyframes wpT{ to{ opacity:1; transform:none } }
-.wp-t::before{ content:""; position:absolute; z-index:1; inset:3px; border:1px solid rgba(255,255,255,.55); pointer-events:none; }
-.wp-t img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.wp-t::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--r); }
-.wp-t span{ position:absolute; left:0; right:0; bottom:3px; padding:14px 3px 3px; background:linear-gradient(transparent,rgba(0,0,0,.85)); font-size:9.5px; font-weight:700; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff; }
-.wp-t span em{ display:block; font-style:normal; font-size:8px; letter-spacing:1px; color:var(--r); }
-.wp-t b{ position:absolute; top:3px; left:3px; padding:0 4px; border-radius:3px; background:#e9c35a; color:#1a1406; font-size:8px; font-weight:800; line-height:13px; }
-.wp-t[data-n="5"]{ border-color:rgba(233,195,90,.7); }
+.wp-son{ position:absolute; inset:0; z-index:5; display:flex; flex-direction:column; gap:14px; padding:calc(14px + env(safe-area-inset-top,0px)) 0 calc(20px + env(safe-area-inset-bottom,0px)); overflow:hidden;
+  background:radial-gradient(90% 50% at 70% 100%,rgba(120,96,120,.35),transparent 70%),linear-gradient(180deg,#0b0910,#141018 60%,#1d1720); }
+.wp-sh4{ display:flex; align-items:center; justify-content:space-between; padding:0 16px; }
+.wp-sh4 h4{ margin:0; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; letter-spacing:.02em; color:rgba(255,255,255,.9); }
+.wp-sh4 h4 .wp-em{ width:22px; height:22px; }
+.wp-x{ width:34px; height:34px; display:grid; place-items:center; border:0; background:none; color:#fff; cursor:pointer; padding:0; }
+.wp-x svg{ width:18px; height:18px; stroke:currentColor; stroke-width:1.6; fill:none; }
+.wp-sa{ flex:1; min-height:0; display:grid; place-items:center; }
+.wp-g{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 8px; width:min(84%,calc((100dvh - 230px) * .84)); max-width:860px; transform:rotate(-8deg) translateY(-14px); }
+.wp-g > :nth-child(even){ transform:translateY(28px); }
+.wp-g.bir{ grid-template-columns:minmax(0,230px); justify-content:center; width:auto; }
+.wp-g.bir > *{ transform:none; }
+.wp-tw{ opacity:0; animation:wpT .4s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(.08s + var(--i) * .06s); }
+@keyframes wpT{ from{ opacity:0; translate:40px 0 } to{ opacity:1; translate:0 0 } }
+.wp-t{ position:relative; display:flex; align-items:center; width:100%; aspect-ratio:2/1; padding:0 6% 0 0; border:0; border-radius:2px; cursor:pointer; color:#fff; font:inherit; overflow:hidden;
+  background:linear-gradient(100deg,#1a1620 0%,#221d29 55%,#2a2432 100%); box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--r) 80%,transparent),0 8px 20px rgba(0,0,0,.4); }
+.wp-t[data-n="4"]{ background:linear-gradient(100deg,#2a1d3c 0%,#3a2856 60%,#4a3470 100%); box-shadow:inset 0 0 0 1px rgba(185,140,255,.45),inset 0 -2px 0 #b98cff,0 8px 20px rgba(0,0,0,.4); }
+.wp-t[data-n="5"]{ background:linear-gradient(100deg,#3a2c12 0%,#6b5222 55%,#9a7a34 100%); box-shadow:inset 0 0 0 1.5px #e9c35a,0 0 18px rgba(233,195,90,.45),0 8px 20px rgba(0,0,0,.4); }
+.wp-te{ flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:0 4px; }
+.wp-te .wp-em{ width:36%; max-width:44px; height:auto; aspect-ratio:1; }
+.wp-te em{ font-style:normal; font-size:8px; letter-spacing:1px; color:#e9c35a; line-height:1; }
+.wp-te span{ max-width:100%; font-size:9px; font-weight:600; color:rgba(255,255,255,.7); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wp-tc{ position:relative; flex:none; height:84%; aspect-ratio:2/3; }
+.wp-tc::before{ content:""; position:absolute; inset:0; transform:translate(4px,3px); border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); border-radius:2px; }
+.wp-tc i{ position:absolute; inset:0; padding:3px; border:1px solid rgba(255,255,255,.7); border-radius:2px; background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06)); }
+.wp-tc img{ display:block; width:100%; height:100%; object-fit:cover; outline:1px solid rgba(255,255,255,.75); outline-offset:-3px; }
+.wp-t b{ position:absolute; top:0; right:0; padding:1px 8px 1px 10px; background:#e9c35a; color:#1a1406; font-size:8.5px; font-weight:800; line-height:14px; clip-path:polygon(8% 0,100% 0,100% 100%,0 100%); }
 .wp-ac{ display:flex; gap:10px; justify-content:center; }
 .wp-ac button{ flex:0 1 170px; height:44px; border-radius:22px; border:1px solid #d9d9d4; background:#f4f4f0; color:#1b1d24; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
 .wp-ac button.ikinci{ background:transparent; color:#fff; border-color:rgba(255,255,255,.3); }
 .wp-zm{ position:absolute; inset:0; z-index:10; display:grid; place-items:center; background:rgba(5,7,12,.86); padding:24px; }
 .wp-zm .kc-card{ width:min(78vw,320px); }
-@media (min-width:760px){ .wp-cs{ top:14%; width:min(30vw,52vh); margin-left:calc(min(30vw,52vh) / -2); } .wp-tx{ right:auto; width:46%; bottom:auto; top:44%; padding-left:7%; } .wp-ad{ font-size:40px; } .wp-g{ gap:10px; } .wp-t span{ font-size:11px; } }
+@media (min-width:760px){ .wp-g{ grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,calc((100dvh - 200px) * 2.2)); gap:14px 12px; } .wp-g > :nth-child(even){ transform:none; } .wp-g > :nth-child(3n+2){ transform:translateY(40px); } .wp-te span{ font-size:11px; } .wp-cs{ top:14%; width:min(30vw,52vh); margin-left:calc(min(30vw,52vh) / -2); } .wp-tx{ right:auto; width:46%; bottom:auto; top:44%; padding-left:7%; } .wp-ad{ font-size:40px; } }
 @media (prefers-reduced-motion:reduce){ .wp *{ animation-duration:.01s !important; transition-duration:.01s !important; } }
 `;
 document.head.appendChild(css);
@@ -119,9 +133,9 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
 
   // 1) kayan yıldız
   const m = root.querySelector('.wp-m'); m.style.setProperty('--r', RENK[top]);
-  await bekle(150); m.classList.add('on'); ses('kayan');
+  await bekle(150); m.classList.add('on'); ses('wpGec');
   await bekle(top === 5 ? 1150 : 950);
-  if (top >= 4) { flas(top === 5 ? '#fff4d6' : '#efe6ff'); ses(top === 5 ? 'yildiz5' : 'yildiz4'); } else ses('ac');
+  if (top >= 4) flas(top === 5 ? '#fff4d6' : '#efe6ff'); ses('wpCarp');
   await bekle(250);
 
   // 2) kartlar tek tek (sıra: önce düşük, en sona en nadir — 10'luda)
@@ -130,8 +144,7 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
   for (let j = 0; j < sira.length && !atla; j++) {
     const i = sira[j], k = list[i], n = k.nadirlik;
     const el = document.createElement('div'); el.className = 'wp-k'; el.style.setProperty('--r', RENK[n]);
-    const EM = '<svg class="wp-em" viewBox="20 14 60 72" aria-hidden="true"><path fill-rule="evenodd" d="M50 16 L77 25 V47 C77 64 66 75 50 83 C34 75 23 64 23 47 V25 Z M50 31 L63 66 H55.5 L52.6 58 H47.4 L44.5 66 H37 Z M50 43 L48.4 52 H51.6 Z"/></svg>';
-    const shs = [[14, 30, 0], [82, 22, .4], [76, 58, .8], [20, 64, 1.2]].map(([x, y, d]) => `<i class="wp-sh" style="left:${x}%;top:${y}%;--d:${d}s"></i>`).join('');
+        const shs = [[14, 30, 0], [82, 22, .4], [76, 58, .8], [20, 64, 1.2]].map(([x, y, d]) => `<i class="wp-sh" style="left:${x}%;top:${y}%;--d:${d}s"></i>`).join('');
     el.innerHTML = `<i class="wp-bm"></i>${shs}<div class="wp-cs"><div class="wp-gl"><div class="wp-in">${urls[i] ? `<img alt="" src="${esc(urls[i])}">` : ''}</div></div></div>
       ${list.length > 1 ? `<div class="wp-sy">${j + 1} / ${list.length}</div>` : ''}
       <div class="wp-tx"><span class="wp-tg">Kart<small></small></span><div class="wp-nr">${EM}<div><div class="wp-ad"></div>
@@ -142,9 +155,8 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
     el.querySelector('.wp-rl').textContent = k.rol || '';
     root.appendChild(el); void el.offsetWidth;
     if (n === 5) flas('#fff4d6');
-    el.classList.add('on'); setTimeout(() => { const c = el.querySelector('.wp-cs'); if (c) c.classList.add('yuz'); }, 950); ses(n === 5 ? 'yildiz5' : n === 4 ? 'yildiz4' : 'kart', n >= 4 ? .3 : 0);
-    if (n >= 4) await bekle(700);
-    await (n === 3 && list.length > 1 ? Promise.race([bekle(900), dokun()]) : dokun());
+    el.classList.add('on'); setTimeout(() => { const c = el.querySelector('.wp-cs'); if (c) c.classList.add('yuz'); }, 950); ses('wp' + n);
+    await dokun();
     el.style.transition = 'opacity .2s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 220);
   }
   root.querySelectorAll('.wp-k').forEach(e => e.remove());
@@ -152,16 +164,18 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
   // 3) sonuç
   sk.remove(); root.style.setProperty('--r', RENK[top]);
   const son = document.createElement('div'); son.className = 'wp-son';
-  son.innerHTML = `<h4>Çekiliş sonucu</h4><div class="wp-g${list.length === 1 ? ' bir' : ''}"></div><div class="wp-ac"></div>`;
+  son.innerHTML = `<div class="wp-sh4"><h4>${EM}Çekiliş sonucu</h4><button type="button" class="wp-x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="wp-sa"><div class="wp-g${list.length === 1 ? ' bir' : ''}"></div></div><div class="wp-ac"></div>`;
+  son.querySelector('.wp-x').addEventListener('click', kapat);
   const g = son.querySelector('.wp-g');
   list.forEach((k, i) => {
+    const w = document.createElement('div'); w.className = 'wp-tw'; w.style.setProperty('--i', i);
     const t = document.createElement('button'); t.type = 'button'; t.className = 'wp-t'; t.dataset.n = k.nadirlik;
-    t.style.setProperty('--i', i); t.style.setProperty('--r', RENK[k.nadirlik]);
+    t.style.setProperty('--r', RENK[k.nadirlik]);
     t.setAttribute('aria-label', `${k.ad}, ${k.nadirlik} yıldız`);
-    t.innerHTML = `${urls[i] ? `<img alt="" src="${esc(urls[i])}">` : ''}<span></span>${k.yeni ? '<b>YENİ</b>' : ''}`;
-    const sp = t.querySelector('span'); sp.innerHTML = `<em>${'★'.repeat(k.nadirlik)}</em>`; sp.append(k.ad || '');
+    t.innerHTML = `<span class="wp-te">${EM}<em>${'★'.repeat(k.nadirlik)}</em><span></span></span><span class="wp-tc"><i>${urls[i] ? `<img alt="" src="${esc(urls[i])}">` : ''}</i></span>${k.yeni ? '<b>YENİ</b>' : ''}`;
+    t.querySelector('.wp-te span').textContent = k.ad || '';
     t.addEventListener('click', () => { if (!cardEl) return; const z = document.createElement('div'); z.className = 'wp-zm'; z.appendChild(cardEl(k, { yeni: k.yeni })); z.addEventListener('click', () => z.remove()); root.appendChild(z); ses('kart'); });
-    g.appendChild(t);
+    w.appendChild(t); g.appendChild(w);
   });
   const ac = son.querySelector('.wp-ac');
   const ok = document.createElement('button'); ok.type = 'button'; ok.className = again ? 'ikinci' : ''; ok.textContent = 'Tamam'; ok.addEventListener('click', kapat); ac.appendChild(ok);
