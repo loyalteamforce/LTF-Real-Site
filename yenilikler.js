@@ -7,7 +7,7 @@
    ============================================================ */
 (function () {
   if (window.__lefYenilik) return;
-  const SURUM = '2026-12-11';
+  const SURUM = '2026-12-12';
   const T = s => (window.__lefT ? window.__lefT(s) : s);
   const ses = n => { try { window.__lefSes && window.__lefSes.play(n); } catch (_) {} };
   const I = {
@@ -20,12 +20,11 @@
     ses: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'
   };
   const NOTLAR = [
-    ['kitap', 'Okuyucu yenilendi', 'Yazı boyutu, satır aralığı, Sepya ve Kâğıt sayfa, bölüm listesi, kalan süre.'],
-    ['takvim', 'Giriş takvimi', '7 günlük seri; her gün ödül biraz daha büyür.'],
-    ['kupa', 'Başarımlar', 'Profilinde 15 hedef ve istatistik şeridi.'],
-    ['paylas', 'Profilini paylaş', 'Bağlantıyı gönder, açan doğrudan profiline gelsin.'],
-    ['bulut', 'Çevrimdışı açılış', 'Bağlantı koptuğunda site son kaydedilen hâliyle açılır.'],
-    ['ses', 'Yeni arayüz sesleri', 'Daha kısa, daha temiz dokunuş sesleri.']
+    ['kupa', 'Sınırlı Seri kartları', 'Altı yeni çok nadir kart. En geç 800. çekilişte kesin gelir.'],
+    ['paylas', 'Yeni kart açılışı', 'Kartlar cam kasada, ışık sütunuyla gelir.'],
+    ['takvim', 'Çevrimiçi durumu', 'Aktif üyelerin yanında yeşil nokta, profilde son görülme.'],
+    ['aa', 'Okul çıkartmaları', 'Sohbette yeni Okul çıkartma paketi.'],
+    ['ses', 'Seviye atlama ekranı', 'Yeni altın tasarım ve kalkan amblemi.']
   ];
 
   const css = document.createElement('style');

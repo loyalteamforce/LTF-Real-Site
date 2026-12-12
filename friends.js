@@ -221,7 +221,7 @@ import { supabase, FUNCTIONS_URL } from './config.js';
   }
   function nameOf(p) { return (p && (p.display_name || p.username)) || 'Üye'; }
   function avatarOf(id, p) {
-    var w = document.createElement('span'); w.className = 'fr-av';
+    var w = document.createElement('span'); w.className = 'fr-av'; if (id) w.dataset.uid = id;
     var au = safeUrl(p && p.avatar_url), a;
     if (au) { a = document.createElement('img'); a.src = au; a.alt = ''; a.loading = 'lazy'; }
     else { a = document.createElement('i'); a.textContent = nameOf(p).trim().charAt(0).toUpperCase(); }

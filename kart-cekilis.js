@@ -214,20 +214,20 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 .kc-lu{ position:fixed; inset:0; z-index:90; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; background:rgba(8,9,20,.55);
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); animation:kcFade .25s both; cursor:pointer; }
 .kc-lub{ position:relative; width:100%; display:flex; align-items:center; gap:6%; padding:22px 8%; background:rgba(0,0,0,.88);
-  border-top:1px solid rgba(110,230,255,.6); border-bottom:1px solid rgba(110,230,255,.6); box-shadow:0 0 0 6px rgba(0,0,0,.35); animation:kcBand .45s cubic-bezier(.2,.9,.25,1) both; }
+  border-top:1px solid rgba(201,164,58,.6); border-bottom:1px solid rgba(201,164,58,.6); box-shadow:0 0 0 6px rgba(0,0,0,.35); animation:kcBand .45s cubic-bezier(.2,.9,.25,1) both; }
 @keyframes kcBand{ from{ transform:scaleY(0); } }
 .kc-lua{ position:relative; flex:none; width:min(30vw,170px); aspect-ratio:1; }
-.kc-beam{ position:absolute; left:50%; top:-60vh; bottom:-60vh; width:72%; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(110,230,255,.35),rgba(200,250,255,.55),rgba(110,230,255,.35),transparent); animation:kcBeam .7s ease both; }
+.kc-beam{ position:absolute; left:50%; top:-60vh; bottom:-60vh; width:72%; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(201,164,58,.35),rgba(255,240,200,.55),rgba(201,164,58,.35),transparent); animation:kcBeam .7s ease both; }
 @keyframes kcBeam{ from{ opacity:0; transform:translateX(-50%) scaleX(0); } }
-.kc-lua svg{ position:relative; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 10px #4fe4ff) drop-shadow(0 0 24px rgba(79,228,255,.6)); animation:kcEm .7s cubic-bezier(.2,1.3,.3,1) .1s both; }
+.kc-lua svg{ position:relative; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 10px #e9c35a) drop-shadow(0 0 24px rgba(233,195,90,.6)); animation:kcEm .7s cubic-bezier(.2,1.3,.3,1) .1s both; }
 @keyframes kcEm{ from{ opacity:0; transform:scale(.4) rotate(-30deg); } }
-.kc-lua .r1{ fill:rgba(40,190,230,.25); stroke:#7ff0ff; stroke-width:1.5; } .kc-lua .r2{ fill:none; stroke:rgba(160,250,255,.5); stroke-width:.6; stroke-dasharray:2 3; animation:spin 12s linear infinite; transform-origin:50% 50%; }
-.kc-lua .em{ fill:#c8fbff; } .kc-lua .em2{ fill:#2bb7d6; }
+.kc-lua .r1{ fill:rgba(201,164,58,.25); stroke:#f0d48a; stroke-width:1.5; } .kc-lua .r2{ fill:none; stroke:rgba(245,225,170,.5); stroke-width:.6; stroke-dasharray:2 3; animation:spin 12s linear infinite; transform-origin:50% 50%; }
+.kc-lua .em{ fill:#fff4d6; } .kc-lua .em2{ fill:#a9842a; }
 .kc-lut{ color:#fff; cursor:default; } .kc-lut h3{ margin:0 0 12px; font-size:24px; font-weight:600; }
-.kc-luv{ font-size:20px; margin-bottom:12px; } .kc-luv span{ color:#5ee0ff; margin:0 8px; } .kc-luv b{ color:#5ee0ff; font-weight:600; }
+.kc-luv{ font-size:20px; margin-bottom:12px; } .kc-luv span{ color:#e9c35a; margin:0 8px; } .kc-luv b{ color:#e9c35a; font-weight:600; }
 .kc-lut dl{ margin:0; } .kc-lut dl div{ display:grid; grid-template-columns:90px 50px 70px; gap:10px; padding:3px 0; font-size:14px; }
 .kc-lut dd{ margin:0; text-align:right; font-variant-numeric:tabular-nums; } .kc-lut dd.up{ color:#fff; } .kc-lut dd.up::first-letter{ }
-.kc-lut dd.up{ color:#fff; } .kc-lut dd.up{ text-shadow:0 0 6px rgba(94,224,255,.6); }
+.kc-lut dd.up{ color:#fff; } .kc-lut dd.up{ text-shadow:0 0 6px rgba(233,195,90,.6); }
 .kc-lu > p{ margin:0; font-size:14px; color:rgba(255,255,255,.75); }
 @media (max-width:600px){ .kc-lub{ flex-direction:column; gap:14px; padding:22px 20px; text-align:center; } .kc-lut dl div{ grid-template-columns:80px 50px 70px; } .kc-lua{ width:120px; } }
 .kc-yi{ display:inline-block; width:1.35em; height:1.35em; margin-right:4px; vertical-align:-.3em; }
@@ -275,13 +275,13 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 @media (max-width:600px){ .kc-wr{ grid-template-columns:repeat(2,1fr); gap:12px; transform:rotate(-6deg); } .kc-wr .kc-pn:nth-child(3n+2),.kc-wr .kc-pn:nth-child(3n){ margin-top:0; } .kc-wr .kc-pn:nth-child(2n){ margin-top:22px; }
   .kc-pn{ height:86px; } .kc-pst{ width:46px; } }
 /* yükseliş (altın) */
-.kc-asc .kc-lub{ border-color:rgba(255,205,100,.7); }
-.kc-asc .kc-beam{ background:linear-gradient(90deg,transparent,rgba(255,200,90,.35),rgba(255,240,200,.55),rgba(255,200,90,.35),transparent); }
-.kc-asc .kc-lua svg{ filter:drop-shadow(0 0 10px #ffc94d) drop-shadow(0 0 24px rgba(255,200,80,.6)); }
-.kc-asc .kc-lua .r1{ fill:rgba(230,170,40,.25); stroke:#ffe08a; } .kc-asc .kc-lua .r2{ stroke:rgba(255,230,160,.5); }
-.kc-asc .kc-lua .em{ fill:#fff3c4; } .kc-asc .kc-lua .em2{ fill:#c98a1c; }
-.kc-asc .kc-luv span,.kc-asc .kc-luv b{ color:#ffd36b; }
-.kc-ad2{ display:flex; align-items:center; gap:10px; margin-bottom:8px; } .kc-ad2 .kc-dia{ margin:0; } .kc-ad2 .kc-dia i.on{ background:#ffd36b; border-color:#ffd36b; box-shadow:0 0 6px #ffd36b; }
+.kc-asc .kc-lub{ border-color:rgba(220,226,240,.7); }
+.kc-asc .kc-beam{ background:linear-gradient(90deg,transparent,rgba(210,218,235,.3),rgba(245,247,252,.55),rgba(210,218,235,.3),transparent); }
+.kc-asc .kc-lua svg{ filter:drop-shadow(0 0 10px #e6ebf5) drop-shadow(0 0 24px rgba(220,228,245,.55)); }
+.kc-asc .kc-lua .r1{ fill:rgba(200,210,230,.2); stroke:#f2f5fb; } .kc-asc .kc-lua .r2{ stroke:rgba(235,240,250,.5); }
+.kc-asc .kc-lua .em{ fill:#ffffff; } .kc-asc .kc-lua .em2{ fill:#8c95ab; }
+.kc-asc .kc-luv span,.kc-asc .kc-luv b{ color:#e6ebf5; }
+.kc-ad2{ display:flex; align-items:center; gap:10px; margin-bottom:8px; } .kc-ad2 .kc-dia{ margin:0; } .kc-ad2 .kc-dia i.on{ background:#e6ebf5; border-color:#e6ebf5; box-shadow:0 0 6px #e6ebf5; }
 .kc-ar{ color:#ffd36b; } .kc-cap2{ margin:-6px 0 10px; font-size:13px; color:rgba(255,255,255,.65); }
 .kc-dx{ position:absolute; z-index:2; top:calc(14px + env(safe-area-inset-top,0px)); right:14px; }
 @media (max-width:700px){ .kc-dt{ flex-direction:column; justify-content:flex-start; gap:18px; overflow-x:hidden; overflow-y:auto; } .kc-dl{ flex:none; width:42%; max-width:200px; margin-top:44px; } .kc-dr{ width:100%; } .kc-nd span{ max-width:70px; font-size:10px; } }
@@ -306,11 +306,11 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 @media (max-width:700px){ .kc-ke .kc-kl{ margin-bottom:34px; } .kc-ke .kc-uf{ left:-80%; right:-80%; } }
 .kc-lu{ gap:18px; background:rgba(8,9,20,.45); }
 .kc-lub{ align-items:center; gap:26px; padding:26px max(18px,9%) 30px; background:rgba(4,5,9,.9); border:0; box-shadow:none; overflow:visible; }
-.kc-lub::before,.kc-lub::after{ content:""; position:absolute; left:0; right:0; height:1px; background:rgba(110,230,255,.55); }
+.kc-lub::before,.kc-lub::after{ content:""; position:absolute; left:0; right:0; height:1px; background:rgba(201,164,58,.55); }
 .kc-lub::before{ top:-7px; } .kc-lub::after{ bottom:-7px; }
 .kc-lut{ position:relative; }
 .kc-lua{ width:min(28vw,150px); }
-.kc-beam{ width:90%; background:linear-gradient(90deg,transparent,rgba(110,230,255,.16) 20%,rgba(150,240,255,.32) 42%,rgba(210,250,255,.5) 50%,rgba(150,240,255,.32) 58%,rgba(110,230,255,.16) 80%,transparent); }
+.kc-beam{ width:90%; background:linear-gradient(90deg,transparent,rgba(201,164,58,.16) 20%,rgba(230,200,120,.32) 42%,rgba(255,240,200,.5) 50%,rgba(230,200,120,.32) 58%,rgba(201,164,58,.16) 80%,transparent); }
 .kc-lut h3{ font-size:22px; font-weight:600; margin:0 0 10px; }
 .kc-luv{ font-size:19px; font-weight:600; margin-bottom:10px; } .kc-luv span{ font-size:15px; }
 .kc-lut dl div{ grid-template-columns:minmax(74px,auto) 38px 16px 52px; gap:8px; align-items:center; padding:2px 0; font-size:14px; }
@@ -318,8 +318,8 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 .kc-lut dt svg{ width:12px; height:12px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .kc-lut dd.ok{ text-align:center; color:#7d8496; font-size:15px; }
 .kc-lut dd.up{ display:flex; align-items:center; justify-content:flex-end; gap:3px; color:#fff; text-shadow:none; font-weight:600; }
-.kc-lut dd.up i{ width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:6px solid #5ee0ff; }
-.kc-asc .kc-lut dd.up i{ border-bottom-color:#ffd36b; } .kc-asc .kc-lub::before,.kc-asc .kc-lub::after{ background:rgba(255,205,100,.6); }
+.kc-lut dd.up i{ width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:6px solid #e9c35a; }
+.kc-asc .kc-lut dd.up i{ border-bottom-color:#e6ebf5; } .kc-asc .kc-lub::before,.kc-asc .kc-lub::after{ background:rgba(220,226,240,.6); }
 .kc-lu > p{ font-size:13px; color:rgba(255,255,255,.7); }
 .kc-lub{ background-image:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.3px); background-size:5px 5px; background-position:0 100%; background-repeat:repeat-x; }
 @media (max-width:600px){ .kc-lub{ flex-direction:row; text-align:left; gap:16px; padding:22px 16px 28px; } .kc-lua{ width:96px; } .kc-lut h3{ font-size:19px; } .kc-luv{ font-size:16px; }
@@ -452,7 +452,7 @@ async function cek(adet, ui) {
     const d = r.data || {};
     window.dispatchEvent(new CustomEvent('lef-wallet', { detail: { balance: Number(d.bakiye) } }));
     const list = (d.kartlar || []).map(k => Object.assign({}, k, { nadirlik: Number(k.nadirlik) }));
-    if (ui) ui.pity(d.pity5);
+    if (ui) ui.pity(d.pity5, d.pity_ss);
     koleksiyonCache = {};
     const top = Math.max(...list.map(k => k.nadirlik));
     const again = n => cek(n, ui);
@@ -582,7 +582,7 @@ function seviyeAtladi(k, a, b, yk) {
   const n = k.nadirlik, va = deger(n, a, yk), vb = deger(n, b, yk);
   const o = document.createElement('div'); o.className = 'kc-lu'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Seviye atladı');
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
-      <path class="em" d="M50 12 L58 34 L76 76 L62 70 L50 46 L38 70 L24 76 L42 34 Z"/><path class="em2" d="M50 30 L55 44 L50 52 L45 44 Z"/></svg></div>
+      <path class="em" fill-rule="evenodd" d="M50 16 L77 25 V47 C77 64 66 75 50 83 C34 75 23 64 23 47 V25 Z M50 31 L63 66 H55.5 L52.6 58 H47.4 L44.5 66 H37 Z M50 43 L48.4 52 H51.6 Z"/></svg></div>
     <div class="kc-lut"><h3>Seviye atladı</h3><div class="kc-luv">Sv. ${a} <span>››</span> <b>Sv. ${b}</b></div>
       <dl>${['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${va[i]}</dd><dd class="ok">›</dd><dd class="up">${vb[i]}<i></i></dd></div>`).join('')}</dl></div></div>
     <p>Kapatmak için boş bir yere dokun</p>`;
@@ -595,7 +595,7 @@ function yukseldi(k, lv, a, b) {   // altın: seviye sınırı yükseldi
   const n = k.nadirlik, va = deger(n, lv, a), vb = deger(n, lv, b), dia = y => Array.from({ length: 6 }, (_, i) => `<i class="${i < y ? 'on' : ''}"></i>`).join('');
   const o = document.createElement('div'); o.className = 'kc-lu kc-asc'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Kart yükseldi');
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
-      <path class="em" d="M50 12 L58 34 L76 76 L62 70 L50 46 L38 70 L24 76 L42 34 Z"/><path class="em2" d="M50 30 L55 44 L50 52 L45 44 Z"/></svg></div>
+      <path class="em" fill-rule="evenodd" d="M50 16 L77 25 V47 C77 64 66 75 50 83 C34 75 23 64 23 47 V25 Z M50 31 L63 66 H55.5 L52.6 58 H47.4 L44.5 66 H37 Z M50 43 L48.4 52 H51.6 Z"/></svg></div>
     <div class="kc-lut"><h3>Kart yükseldi</h3><div class="kc-ad2"><span class="kc-dia">${dia(a)}</span><span class="kc-ar">››</span><span class="kc-dia">${dia(b)}</span></div>
       <div class="kc-luv">Sv. ${lv}/${sinir(a)} <span>››</span> Sv. ${lv}/<b>${sinir(b)}</b></div><p class="kc-cap2">Seviye sınırı ${sinir(b)}'a çıktı</p>
       <dl>${['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${va[i]}</dd><dd class="ok">›</dd><dd class="up">${vb[i]}<i></i></dd></div>`).join('')}</dl></div></div>
@@ -686,8 +686,8 @@ const KW_CSS = `
   .kw-ft{ grid-template-columns:130px 130px 1fr 190px 190px; align-items:center; } .kw-ft > *{ grid-row:1; } .kw-ft [data-a="rates"]{ grid-column:1; } .kw-ft [data-a="col"]{ grid-column:2; } .kw-pt{ grid-column:3; } .kw-ft [data-n="1"]{ grid-column:4; } .kw-ft [data-n="10"]{ grid-column:5; } }
 `;
 const AFIS = [
-  { k: 'ltf', ad: 'LTF Koleksiyonu', tag: 'Özel koleksiyon', kisa: 'Yeni',
-    p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: 'Bu altı kart garanti değildir. 5★ çıktığında yalnızca %8 ihtimalle bunlardan biri gelir; kalan %92 tarih kartıdır.',
+  { k: 'ltf', ad: 'Sınırlı Seri', tag: 'Sınırlı seri', kisa: 'Yeni',
+    p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: '5★ çıktığında %8 ihtimalle bu altı karttan biri gelir. Hiç çıkmazsa en geç 800. çekilişte kesin gelir.', ss: true,
     yuz: ['ltf--ruri', 'ltf--rin', 'ltf--mamori'], ek: ['ltf--yuzuki', 'ltf--konoha', 'ltf--kikyou'] },
   { k: 'tarih', ad: 'Yıldız Çekilişi', tag: 'Kalıcı çekiliş', kisa: '',
     p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: 'Kalıcı · tarih kartları', yuz: null }
@@ -705,16 +705,17 @@ async function hub() {
     <p class="kc-msg" role="status"></p>
     <div class="kw-ft"><button type="button" class="kw-sm" data-a="rates">Ayrıntılar</button><button type="button" class="kw-sm" data-a="col">Kartlarım</button>
       <button type="button" class="kc-b" data-n="1"><small><i></i>×1</small><span>Çek ×1</span></button><button type="button" class="kc-b gold" data-n="10"><small><i></i>×10</small><span>Çek ×10</span></button>
-      <span class="kw-pt kc-pity">Herhangi bir 5★ için en geç 90 çekiliş · yeni kartlar garanti değil</span></div>`;
+      <span class="kw-pt kc-pity">5★: en geç 90 çekiliş · Sınırlı Seri: en geç 800 çekiliş</span></div>`;
   list.before(h);
   const ui = { b1: h.querySelector('[data-n="1"]'), b10: h.querySelector('[data-n="10"]'), msg: h.querySelector('.kc-msg'),
-    pity: p5 => { h.querySelector('.kc-pity').textContent = 'Herhangi bir 5★ için en geç ' + Math.max(1, 90 - (Number(p5) || 0)) + ' çekiliş · yeni kartlar garanti değil'; } };
+    pity: (p5, pss) => { if (p5 != null) ui.p5 = Number(p5) || 0; if (pss != null) ui.pss = Number(pss) || 0;
+      h.querySelector('.kc-pity').textContent = '5★: en geç ' + Math.max(1, 90 - (ui.p5 || 0)) + ' çekiliş · Sınırlı Seri: en geç ' + Math.max(1, 800 - (ui.pss || 0)) + ' çekiliş'; } };
   ui.b1.addEventListener('click', () => cek(1, ui)); ui.b10.addEventListener('click', () => cek(10, ui));
   h.querySelector('[data-n="1"] small').title = FIYAT + ' puan'; h.querySelector('[data-n="10"] small').title = fmt(FIYAT * 10) + ' puan';
   h.querySelector('[data-a="col"]').addEventListener('click', async () => { const u = await uid(); if (u) koleksiyon(u); else ui.msg.textContent = 'Kartlarını görmek için giriş yapmalısın.'; });
   h.querySelector('[data-a="rates"]').addEventListener('click', () => {
     ui.msg.style.color = 'rgba(255,255,255,.75)';
-    ui.msg.textContent = `Bir çekiliş ${FIYAT} puan. 5★ %0,6 (74. çekilişten sonra her çekilişte +%6, en geç 90. çekilişte kesin) · 4★ %5,1 (en geç her 10 çekilişte bir kesin) · 3★ geri kalanı. LTF Koleksiyonu kartları 5★ çıktığında %8 ihtimalle gelir. İki afiş aynı havuzu kullanır.`;
+    ui.msg.textContent = `Bir çekiliş ${FIYAT} puan. 5★ %0,6 (74. çekilişten sonra her çekilişte +%6, en geç 90. çekilişte kesin) · 4★ %5,1 (en geç her 10 çekilişte bir kesin) · 3★ geri kalanı. Sınırlı Seri kartları 5★ çıktığında %8 ihtimalle gelir; hiç çıkmazsa en geç 800. çekilişte kesin gelir. İki afiş aynı havuzu kullanır.`;
   });
   const bal = h.querySelector('.kw-bv');
   addEventListener('lef-wallet', e => { if (e.detail && e.detail.balance != null && !isNaN(e.detail.balance)) bal.textContent = fmt(e.detail.balance); });
@@ -747,7 +748,7 @@ async function hub() {
   sec('ltf');
   const u = await uid();
   if (u) {
-    const r = await supabase.from('kart_sans').select('pity5').eq('user_id', u).maybeSingle(); if (r.data) ui.pity(r.data.pity5);
+    const r = await supabase.from('kart_sans').select('pity5,pity_ss').eq('user_id', u).maybeSingle(); if (r.data) ui.pity(r.data.pity5, r.data.pity_ss);
     try { const w = await supabase.from('wallets').select('balance').eq('user_id', u).maybeSingle(); if (w.data) bal.textContent = fmt(w.data.balance); } catch (_) {}
 
   }
