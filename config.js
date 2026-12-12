@@ -37,6 +37,7 @@ import('./okuyucu.js').catch(() => {});
 import('./yenilikler.js').catch(() => {});
 // Posta kutusu, Kod kullan, Eşya alındı penceresi
 import('./posta.js').catch(() => {});
+import('./aktiflik.js').catch(() => {});
 
 // Duyurular: Ana Sayfa'da son duyurular (Supabase > announcements tablosundan eklenir).
 import('./duyurular.js').catch(() => {});

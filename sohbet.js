@@ -41,17 +41,17 @@ import * as CK from './cikartmalar.js';
 .sh.on{ display:flex; animation:shIn .28s ease both; }
 @keyframes shIn{ from{ opacity:0; } }
 .sh-box{ position:relative; display:flex; width:min(980px,100%); height:min(580px,calc(100dvh - 32px)); border-radius:18px; overflow:hidden;
-  box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(212,175,55,.35); animation:shBox .38s cubic-bezier(.2,.9,.25,1) both; font-family:inherit; }
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08); animation:shBox .38s cubic-bezier(.2,.9,.25,1) both; font-family:inherit; }
 @keyframes shBox{ from{ opacity:0; transform:translateY(16px) scale(.985); } }
 /* sol panel: LTF siyah-altın, arkada kalkan logomuz */
 .sh-l{ position:relative; flex:0 0 33%; min-width:0; display:flex; flex-direction:column; background:linear-gradient(180deg,#17171c,#0e0e12); color:#eee; overflow:hidden;
   border-right:1px solid rgba(212,175,55,.25); }
 .sh-l::before{ content:""; position:absolute; left:50%; top:56%; width:74%; aspect-ratio:1; transform:translate(-50%,-50%); opacity:.07; pointer-events:none;
   background:url("${CREST}") center/contain no-repeat; filter:grayscale(1) brightness(1.6); }
-.sh-l::after{ content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg,transparent,#d4af37,transparent); opacity:.7; }
+.sh-l::after{ content:none; }
 .sh-lh{ position:relative; display:flex; align-items:center; gap:10px; margin:20px 18px 12px; font-size:17px; font-weight:700; letter-spacing:.04em; color:#f5ecd2; }
 .sh-lh::before{ content:""; flex:none; width:26px; height:26px; background:url("${CREST}") center/contain no-repeat; }
-.sh-lh::after{ content:""; flex:1; height:1px; margin-left:4px; background:linear-gradient(90deg,rgba(212,175,55,.7),transparent); }
+.sh-lh::after{ content:none; }
 .sh-q{ position:relative; margin:0 18px 10px; }
 .sh-q input{ width:100%; height:36px; padding:0 14px; border-radius:999px; border:1px solid rgba(212,175,55,.25); background:rgba(255,255,255,.05); color:#fff; font:inherit; font-size:13px; outline:none; }
 .sh-q input:focus{ border-color:rgba(212,175,55,.7); }
@@ -110,7 +110,7 @@ import * as CK from './cikartmalar.js';
 /* sağ panel: fildişi */
 .sh-r{ position:relative; flex:1; min-width:0; display:flex; flex-direction:column; color:#1d1b16; background:linear-gradient(180deg,#f4f0e7,#e6dfd0); }
 .sh-rh{ position:relative; display:flex; align-items:center; gap:10px; margin:16px 22px 0; padding-bottom:10px; min-height:44px; }
-.sh-rh::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:linear-gradient(90deg,transparent,rgba(160,124,40,.6) 20%,rgba(160,124,40,.6) 80%,transparent); }
+.sh-rh::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:rgba(0,0,0,.1); }
 .sh-rh .sh-back{ display:none; }
 .sh-rh div{ flex:1; min-width:0; }
 .sh-go{ cursor:pointer; } .sh-who{ border-radius:8px; } .sh-who:hover b{ text-decoration:underline; text-underline-offset:3px; }
@@ -371,7 +371,7 @@ import * as CK from './cikartmalar.js';
   /* ---------- liste ---------- */
   let peer = null, msgs = [], tok = 0, pend = 0;
   function av(p) {
-    const d = h('span', 'sh-av'), u = safe(p && p.avatar_url);
+    const d = h('span', 'sh-av'), u = safe(p && p.avatar_url); if (p && p.id) d.dataset.uid = p.id;
     if (u) { const i = h('img'); i.src = u; i.alt = ''; i.loading = 'lazy'; d.appendChild(i); } else d.textContent = nameOf(p).trim().charAt(0).toLocaleUpperCase('tr');
     return d;
   }
@@ -811,7 +811,7 @@ import * as CK from './cikartmalar.js';
   fit();
 
   /* ---------- çıkartmalar paneli ---------- */
-  let pack = 'ltf';
+  let pack = 'okul';
   CK.PACKS.forEach(pk => { const b = h('button', pk.yeni ? 'yeni' : '', pk.ad); b.type = 'button'; b.dataset.p = pk.k; b.setAttribute('aria-pressed', String(pk.k === pack)); ckh.appendChild(b); });
   const EMOJI = {
     'Yüzler': '😀 😁 😂 🤣 😊 😍 🥰 😘 😎 🤩 🥳 😏 😌 😴 🤤 😋 😜 🤪 🤗 🤭 🫢 🤔 🫡 🤫 😐 🙄 😬 😮‍💨 😢 😭 😤 😡 🤬 😱 😳 🥺 🥹 😇 🤯 🫠 🥶 🥵 😷 🤒 🤡 👻 💀 😈 🙈 🙉 🙊',
