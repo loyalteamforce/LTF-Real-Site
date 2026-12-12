@@ -87,7 +87,38 @@ function tavsan(M) {
     <ellipse cx="100" cy="142" rx="40" ry="14" fill="${M.s}" opacity=".6"/>
     <ellipse cx="58" cy="118" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/><ellipse cx="142" cy="118" rx="10" ry="6" fill="#ff8fa3" opacity=".7"/>`;
 }
+// LTF paketi: koyu plaka + düz altın simge + kısa yazı (çizgi film yüz yok)
+const GOLD = '#C9A43A';
+const IK = {
+  balon: '<path d="M-30 -22h60a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H-8l-14 12v-12h-8a8 8 0 0 1-8-8v-26a8 8 0 0 1 8-8z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/><path d="M-18 -4h36M-18 8h22" stroke="G" stroke-width="5" stroke-linecap="round"/>',
+  kalp: '<path d="M0 26C-30 6-30-18-14-22c8-2 12 3 14 7 2-4 6-9 14-7 16 4 16 28-14 48z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/>',
+  tik: '<circle r="30" fill="none" stroke="G" stroke-width="5"/><path d="m-14 1 10 10 19-21" fill="none" stroke="G" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  yildiz: '<path d="M0-34C3-10 10-3 34 0 10 3 3 10 0 34-3 10-10 3-34 0-10-3-3-10 0-34z" fill="G"/>',
+  kupa: '<path d="M-20-28h40v18a20 20 0 0 1-40 0z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/><path d="M-20-20h-10a10 10 0 0 0 12 14M20-20h10a10 10 0 0 1-12 14M0 10v12M-14 30h28l-3-8h-22z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/>',
+  kum: '<path d="M-20-30h40M-20 30h40M-15-30c0 18 26 22 26 30s-26 12-26 30M15-30c0 18-26 22-26 30s26 12 26 30" fill="none" stroke="G" stroke-width="5" stroke-linecap="round"/><path d="M-8 22h16l-8-8z" fill="G"/>',
+  soru: '<circle r="30" fill="none" stroke="G" stroke-width="5"/><path d="M-10-8a10 10 0 1 1 14 9c-4 2-4 5-4 9" fill="none" stroke="G" stroke-width="5.5" stroke-linecap="round"/><circle cy="18" r="3.6" fill="G"/>',
+  bulut: '<path d="M-26 6a13 13 0 0 1 3-25 18 18 0 0 1 34-2 13 13 0 0 1 14 27z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/><path d="M-14 16l-4 10M0 16l-4 10M14 16l-4 10" stroke="G" stroke-width="5" stroke-linecap="round"/>',
+  ay: '<path d="M10-30A30 30 0 1 0 28 14 24 24 0 0 1 10-30z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/><path d="M22-22c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="G"/>',
+  gunes: '<circle r="14" fill="none" stroke="G" stroke-width="5"/><path d="M0-34v10M0 24v10M-34 0h10M24 0h10M-24-24l7 7M17 17l7 7M24-24l-7 7M-17 17l-7 7" stroke="G" stroke-width="5" stroke-linecap="round"/>',
+  kilic: '<path d="M-26-30 18 14M26-30-18 14" stroke="G" stroke-width="5" stroke-linecap="round"/><path d="M10 6l14 14M-10 6l-14 14M20 24l6 6M-20 24l-6 6" stroke="G" stroke-width="5" stroke-linecap="round"/>',
+  simsek: '<path d="M6-34-18 4h16l-6 30 26-40H2z" fill="G"/>',
+  kalkan: '<path d="M0-34 28-26v22C28 14 16 26 0 34-16 26-28 14-28-4v-22z" fill="G"/><path d="M0-30v60M-26-2h52" stroke="#17181d" stroke-width="4"/><path d="M0-30 24-23v21H0zM0-2h-26c1 14 11 24 26 30z" fill="#17181d" opacity=".35"/>',
+  ucak: '<path d="M-30-2 30-26 18 28 2 10-30-2z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/><path d="M2 10 30-26M2 10v18l8-12" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/>',
+  cay: '<path d="M-16-22h32c0 10-8 14-8 24 0 8 6 12 6 22h-28c0-10 6-14 6-22 0-10-8-14-8-24z" fill="none" stroke="G" stroke-width="5" stroke-linejoin="round"/><path d="M-11-6h22c-2 4-4 6-4 10h-14c0-4-2-6-4-10z" fill="#b9562a"/><path d="M-22 30h44" stroke="G" stroke-width="5" stroke-linecap="round"/>',
+  ates: '<path d="M0-34c4 12 22 18 22 40a22 22 0 0 1-44 0c0-10 6-16 10-22 2 8 4 10 8 12 0-12-2-20 4-30z" fill="G"/>'
+};
+function plaka(s) {
+  const t = s.t || s.ad, fs = t.length > 11 ? 22 : t.length > 7 ? 27 : 32;
+  const ic = s.i ? `<g transform="translate(100 78)">${IK[s.i].replace(/"G"/g, '"' + GOLD + '"')}</g>` : '';
+  const ty = s.i ? 160 : 118, big = !s.i;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 206" role="img" aria-label="${s.ad}">` +
+    `<rect x="8" y="10" width="184" height="186" rx="26" fill="#17181d" stroke="${GOLD}" stroke-opacity=".55" stroke-width="2"/>` +
+    `<rect x="16" y="18" width="168" height="170" rx="20" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="1.5"/>` + ic +
+    `<text x="100" y="${ty}" text-anchor="middle" font-family="Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif" font-weight="800" font-size="${big ? 44 : fs}" fill="${big ? GOLD : '#fff'}" letter-spacing="${big ? 2 : .3}">${t}</text>` +
+    (s.i ? `<path d="M84 174h32" stroke="${GOLD}" stroke-width="3" stroke-linecap="round"/>` : '') + `</svg>`;
+}
 function svg(s) {
+  if (s.m === 'ltf') return plaka(s);
   const M = MASKOT[s.m] || MASKOT.lefi, dark = s.m === 'kuro';
   const body = s.m === 'pamuk' ? tavsan(M) : `<path d="M44 74 L50 30 L80 58 Q100 52 120 58 L150 30 L156 74 Q172 96 164 124 Q150 162 100 162 Q50 162 36 124 Q28 96 44 74Z" fill="${M.f}" stroke="${LINE}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M54 46 L60 64 L72 56Z M146 46 L140 64 L128 56Z" fill="${M.in}"/>
@@ -152,6 +183,25 @@ export const LIST = [
   { k: 'y-parti', ad: 'Parti', m: 'yuz', g: 'kapali', a: 'acik', p: 'konfeti', an: 'zipla' },
   { k: 'y-ates', ad: 'Ateşli', m: 'yuz', g: 'yildiz', a: 'acik', p: 'ates', renk: '#ffb02e', an: 'titre' },
   { k: 'y-uzgun', ad: 'Üzgün yüz', m: 'yuz', g: 'nokta', a: 'uzgun', p: 'yagmur', renk: '#cfe0ff' },
+  // LTF paketi: sade, koyu plaka + altın simge
+  { k: 'x-selam', ad: 'Selam', m: 'ltf', i: 'balon', t: 'Selam' },
+  { k: 'x-tesekkur', ad: 'Teşekkürler', m: 'ltf', i: 'kalp', t: 'Teşekkürler' },
+  { k: 'x-tamam', ad: 'Tamam', m: 'ltf', i: 'tik', t: 'Tamam' },
+  { k: 'x-harika', ad: 'Harika', m: 'ltf', i: 'yildiz', t: 'Harika' },
+  { k: 'x-tebrik', ad: 'Tebrikler', m: 'ltf', i: 'kupa', t: 'Tebrikler' },
+  { k: 'x-bekle', ad: 'Bekle', m: 'ltf', i: 'kum', t: 'Bekle' },
+  { k: 'x-hmm', ad: 'Hmm', m: 'ltf', i: 'soru', t: 'Hmm...' },
+  { k: 'x-haha', ad: 'Hahaha', m: 'ltf', t: 'HAHA' },
+  { k: 'x-uzgun', ad: 'Üzgünüm', m: 'ltf', i: 'bulut', t: 'Üzgünüm' },
+  { k: 'x-gece', ad: 'İyi geceler', m: 'ltf', i: 'ay', t: 'İyi geceler' },
+  { k: 'x-sabah', ad: 'Günaydın', m: 'ltf', i: 'gunes', t: 'Günaydın' },
+  { k: 'x-gg', ad: 'İyi oyun', m: 'ltf', i: 'kilic', t: 'İyi oyun' },
+  { k: 'x-hadi', ad: 'Hadi', m: 'ltf', i: 'simsek', t: 'Hadi!' },
+  { k: 'x-ltf', ad: 'LTF', m: 'ltf', i: 'kalkan', t: 'Sadakat' },
+  { k: 'x-gorusuruz', ad: 'Görüşürüz', m: 'ltf', i: 'ucak', t: 'Görüşürüz' },
+  { k: 'x-cay', ad: 'Çay', m: 'ltf', i: 'cay', t: 'Çay?' },
+  { k: 'x-ates', ad: 'Yanıyor', m: 'ltf', i: 'ates', t: 'Yanıyor' },
+  { k: 'x-ok', ad: 'OK', m: 'ltf', t: 'OK' },
   // Okul paketi: resim çıkartmalar (cikartma/ klasöründe, arka planı silinmiş)
   { k: 'okul-1', ad: 'Sinirli', m: 'okul', img: 'cikartma/okul-1.webp' },
   { k: 'okul-2', ad: 'Küstüm', m: 'okul', img: 'cikartma/okul-2.webp' },
@@ -163,6 +213,8 @@ export const LIST = [
   { k: 'okul-8', ad: 'Utangaç', m: 'okul', img: 'cikartma/okul-8.webp' },
   { k: 'okul-9', ad: 'Havalı', m: 'okul', img: 'cikartma/okul-9.webp' }
 ];
+// eski çizgi film ve okul paketleri panelde çıkmaz; eski mesajlarda görünmeye devam eder
+LIST.forEach(x => { if (x.m !== 'ltf') x.gizli = true; });
 const CACHE = {};
 export function url(k) {
   if (CACHE[k]) return CACHE[k];
@@ -170,6 +222,6 @@ export function url(k) {
   if (s.img) return (CACHE[k] = new URL('./' + s.img, import.meta.url).href);   // resim çıkartma
   return (CACHE[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(s)));
 }
-export const PACKS = [{ k: 'lefi', ad: 'Lefi' }, { k: 'kuro', ad: 'Kuro' }, { k: 'pamuk', ad: 'Pamuk', yeni: true }, { k: 'yuz', ad: 'Yüzler', yeni: true }, { k: 'okul', ad: 'Okul' }];
+export const PACKS = [{ k: 'ltf', ad: 'LTF' }];
 export const code = k => '[[c:' + k + ']]';
 export const parse = body => { const m = /^\[\[c:([a-z0-9-]{1,24})\]\]$/.exec(String(body || '').trim()); return m && LIST.some(x => x.k === m[1]) ? m[1] : null; };
