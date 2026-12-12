@@ -6,7 +6,7 @@
    - Sağ üstte "Kod kullan": etkinlik kodlarıyla ödül.
    - Veritabanı: posta_listem / posta_oku / posta_al / posta_hepsini_al / posta_okunanlari_sil / kod_kullan.
    - Ana sayfada başlığın sağında zarf düğmesi (okunmamış varsa kırmızı nokta). window.__lefPosta.open() ile de açılır.
-   - window.__lefOdul([{ ad, adet }]) başka yerlerden de "Eşya alındı" penceresini açar.
+   - window.__lefEsya([{ ad, adet }]) başka yerlerden de "Eşya alındı" penceresini açar.
    ============================================================ */
 import { supabase } from './config.js';
 
@@ -167,7 +167,7 @@ import { supabase } from './config.js';
     requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
     ses('esya');
   }
-  window.__lefOdul = odul;
+  window.__lefEsya = odul;
 
   /* ---------- veri ---------- */
   let L = [], sec = null, w = null;
