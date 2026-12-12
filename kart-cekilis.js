@@ -426,7 +426,8 @@ async function cek(adet, ui) {
     const again = n => cek(n, ui);
     const azH = document.documentElement.classList.contains('lef-az');
     if (adet === 10) again.fiyat = fmt(FIYAT * 10) + ' puan';
-    if (window.__lefKapsul && !reduce && !azH) window.__lefKapsul({ list, cardEl, again: adet === 10 ? again : null });
+    if (window.__lefWarp) window.__lefWarp({ list, cardEl, again: adet === 10 ? again : null });
+    else if (window.__lefKapsul && !reduce && !azH) window.__lefKapsul({ list, cardEl, again: adet === 10 ? again : null });
     else if (window.__lefWish && !reduce && !azH) window.__lefWish({ ad: 'Yıldız Çekilişi', tier: top, onShow: (w, close) => reveal(w, list, close, adet === 10 ? again : null) });
     else { const p = plainHost(); reveal(p.w, list, p.close, adet === 10 ? again : null); }
   } catch (e) {
@@ -654,7 +655,7 @@ const KW_CSS = `
 `;
 const AFIS = [
   { k: 'ltf', ad: 'LTF Koleksiyonu', tag: 'Özel koleksiyon', kisa: 'Yeni',
-    p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: 'Çok nadir: 5★ çıktığında yalnızca %8 ihtimalle bu altı karttan biri gelir.',
+    p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: 'Bu altı kart garanti değildir. 5★ çıktığında yalnızca %8 ihtimalle bunlardan biri gelir; kalan %92 tarih kartıdır.',
     yuz: ['ltf--ruri', 'ltf--rin', 'ltf--mamori'], ek: ['ltf--yuzuki', 'ltf--konoha', 'ltf--kikyou'] },
   { k: 'tarih', ad: 'Yıldız Çekilişi', tag: 'Kalıcı çekiliş', kisa: '',
     p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: 'Kalıcı · tarih kartları', yuz: null }
@@ -672,10 +673,10 @@ async function hub() {
     <p class="kc-msg" role="status"></p>
     <div class="kw-ft"><button type="button" class="kw-sm" data-a="rates">Ayrıntılar</button><button type="button" class="kw-sm" data-a="col">Kartlarım</button>
       <button type="button" class="kc-b" data-n="1"><small><i></i>×1</small><span>Çek ×1</span></button><button type="button" class="kc-b gold" data-n="10"><small><i></i>×10</small><span>Çek ×10</span></button>
-      <span class="kw-pt kc-pity">5★ en geç 90 çekilişte</span></div>`;
+      <span class="kw-pt kc-pity">Herhangi bir 5★ için en geç 90 çekiliş · yeni kartlar garanti değil</span></div>`;
   list.before(h);
   const ui = { b1: h.querySelector('[data-n="1"]'), b10: h.querySelector('[data-n="10"]'), msg: h.querySelector('.kc-msg'),
-    pity: p5 => { h.querySelector('.kc-pity').textContent = '5★ en geç ' + Math.max(1, 90 - (Number(p5) || 0)) + ' çekilişte'; } };
+    pity: p5 => { h.querySelector('.kc-pity').textContent = 'Herhangi bir 5★ için en geç ' + Math.max(1, 90 - (Number(p5) || 0)) + ' çekiliş · yeni kartlar garanti değil'; } };
   ui.b1.addEventListener('click', () => cek(1, ui)); ui.b10.addEventListener('click', () => cek(10, ui));
   h.querySelector('[data-n="1"] small').title = FIYAT + ' puan'; h.querySelector('[data-n="10"] small').title = fmt(FIYAT * 10) + ' puan';
   h.querySelector('[data-a="col"]').addEventListener('click', async () => { const u = await uid(); if (u) koleksiyon(u); else ui.msg.textContent = 'Kartlarını görmek için giriş yapmalısın.'; });
