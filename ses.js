@@ -353,7 +353,7 @@ const muzik = (() => {
   function sol(to, ms, bitti) {
     cancelAnimationFrame(rafId); if (!el) return;
     const from = el.volume, t0 = performance.now();
-    const adim = n => { const k = Math.min(1, (n - t0) / ms); el.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) rafId = requestAnimationFrame(adim); else if (bitti) bitti(); };
+    const adim = n => { if (!el) return; const k = Math.min(1, (n - t0) / ms); el.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k < 1) rafId = requestAnimationFrame(adim); else if (bitti) bitti(); };
     rafId = requestAnimationFrame(adim);
   }
   function baslat() {
