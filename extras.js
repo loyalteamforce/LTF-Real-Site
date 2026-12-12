@@ -17,7 +17,7 @@ let uid = null;
 try { const s = await supabase.auth.getSession(); uid = s.data.session && s.data.session.user.id; } catch (_) {}
 if (!uid) throw new Error('oturum yok');
 
-const KEY = 'lefx1:' + uid, DAILY_CAP = 40;
+const KEY = 'lefx1:' + uid, DAILY_CAP = 60;
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
 S = Object.assign({ pts: 0, streak: 0, last: '', spun: '', best: 0, d: {}, cap: {}, lib: [] }, S);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
@@ -70,7 +70,7 @@ function mark(k) {
 window.__lefGorev = { S: () => S, save, give, day, hafta, TASKS, mark, sayac, paint, toast };
 if (S.last !== day()) {
   S.streak = S.last === day(1) ? S.streak + 1 : 1; S.last = day();
-  give(10 + Math.min(S.streak, 7) * 2, 'Günlük giriş'); mark('checkin');
+  give(20 + Math.min(S.streak, 7) * 5, 'Günlük giriş'); mark('checkin');
 }
 
 /* ---------- stil ---------- */
@@ -182,12 +182,12 @@ async function rank(p) {
 
 /* ---------- Günlük çark ---------- */
 function wheel(p) {
-  const done = S.spun === day(), prizes = [5, 10, 5, 15, 10, 20, 25, 50], n = prizes.length, seg = 360 / n;
+  const done = S.spun === day(), prizes = [10, 20, 10, 30, 20, 40, 50, 100], n = prizes.length, seg = 360 / n;
   const pt = (r, a) => [150 + r * Math.sin(a * Math.PI / 180), 150 - r * Math.cos(a * Math.PI / 180)].map(v => v.toFixed(2)).join(' ');
   const parts = prizes.map((v, i) => {
     const a0 = i * seg - seg / 2, a1 = a0 + seg, mid = i * seg;
     return `<path d="M150 150 L${pt(146, a0)} A146 146 0 0 1 ${pt(146, a1)}Z" fill="${i % 2 ? '#15151a' : '#1f1f26'}" stroke="#C9A43A" stroke-opacity=".35" stroke-width="1"/>` +
-      `<text x="150" y="44" transform="rotate(${mid} 150 150)" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="${v >= 25 ? 30 : 26}" fill="${v >= 25 ? '#C9A43A' : '#e4e4e7'}">${v}</text>`;
+      `<text x="150" y="44" transform="rotate(${mid} 150 150)" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="${v >= 50 ? 30 : 26}" fill="${v >= 50 ? '#C9A43A' : '#e4e4e7'}">${v}</text>`;
   }).join('');
   p.innerHTML = `<div class="x-card" style="text-align:center"><div class="x-wbox"><svg class="x-wpin" viewBox="0 0 22 28"><path d="M11 27 2 6a9 9 0 0 1 18 0Z" fill="#C9A43A"/><circle cx="11" cy="8" r="3" fill="#0f0f13"/></svg>
     <svg class="x-wsv" id="xw" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149" fill="#0f0f13" stroke="#C9A43A" stroke-width="2"/>${parts}</svg><div class="x-whub">LTF</div></div>
@@ -212,7 +212,7 @@ const POOL = [
 function quiz(p) {
   const qs = shuf(POOL).slice(0, 5); let i = 0, ok = 0;
   const show = () => {
-    if (i >= qs.length) { p.innerHTML = `<div class="x-card" style="text-align:center"><p>${ok}/5 doğru</p><br><button class="x-btn pri" id="xr">Tekrar</button></div>`; give(ok * 4, 'Sınav', true); mark('quiz'); $('#xr').onclick = () => quiz(p); return; }
+    if (i >= qs.length) { p.innerHTML = `<div class="x-card" style="text-align:center"><p>${ok}/5 doğru</p><br><button class="x-btn pri" id="xr">Tekrar</button></div>`; give(ok * 6, 'Sınav', true); mark('quiz'); $('#xr').onclick = () => quiz(p); return; }
     const q = qs[i], o = shuf([[q[1], 1], ...q[2].map(x => [x, 0])]);
     p.innerHTML = `<div class="x-card"><h3>Soru ${i + 1}/5</h3><div class="x-qbar"><i style="width:${i * 20}%"></i></div><p>${E(q[0])}</p>${o.map((x, j) => `<button class="x-opt" data-j="${j}"><u>${'ABCD'[j]}</u><span>${E(x[0])}</span></button>`).join('')}</div>`;
     p.onclick = e => { const b = e.target.closest('.x-opt'); if (!b || p.dataset.l) return; p.dataset.l = 1;
@@ -233,7 +233,7 @@ function mem(p) {
     if (open.length < 2) return; mv++; $('#xm').textContent = mv; lock = true;
     const [a, d] = open; open = [];
     setTimeout(() => { lock = false;
-      if (c[a.dataset.i] === c[d.dataset.i]) { a.className = d.className = 'x-t ok'; if (++found === 8) { give(mv <= 14 ? 10 : 6, 'Hafıza oyunu', true); mark('game'); } }
+      if (c[a.dataset.i] === c[d.dataset.i]) { a.className = d.className = 'x-t ok'; if (++found === 8) { give(mv <= 14 ? 15 : 10, 'Hafıza oyunu', true); mark('game'); } }
       else { a.classList.remove('on'); d.classList.remove('on'); } }, 750); };
 }
 
@@ -262,7 +262,7 @@ function rx(p) {
     else if (st === 'wait') { clearTimeout(to); st = 'idle'; b.className = 'x-rx'; b.textContent = 'Çok erken! Tekrar dokun.'; }
     else if (st === 'go') { const ms = Math.round(performance.now() - t0); st = 'idle'; b.className = 'x-rx'; b.textContent = ms + ' ms · tekrar için dokun';
       if (!S.best || ms < S.best) { S.best = ms; save(); $('#xbest').textContent = ms + ' ms'; }
-      give(ms < 300 ? 6 : ms < 450 ? 3 : 1, 'Refleks', true); mark('game'); }
+      give(ms < 300 ? 10 : ms < 450 ? 6 : 3, 'Refleks', true); mark('game'); }
   };
 }
 

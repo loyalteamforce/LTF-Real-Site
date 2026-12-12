@@ -1559,5 +1559,13 @@ export default {
 "Hepsini al": "Claim all",
 "Görev rehberi": "Mission guide",
 "Günlük eğitim": "Daily training",
-"Aktivite": "Activity"
+"Aktivite": "Activity",
+"Kopya kart iadesi:": "Duplicate refund:",
+"Kopya kart iadesi": "Duplicate card refund",
+"Daha çok puan": "More points",
+"Günlük giriş, çark, görevler ve oyun ödülleri yaklaşık iki katına çıktı.": "Daily login, wheel, mission and game rewards are roughly doubled.",
+"Elindeki kartı tekrar çekersen puan geri gelir: 3★ #, 4★ #, 5★ # puan.": "Pull a card you already own and get points back: 3★ #, 4★ #, 5★ # points.",
+"Ucuz güçlendirme": "Cheaper power-ups",
+"Kart güçlendirme ücretleri dörtte birine indi.": "Card power-up costs dropped to a quarter.",
+"Kopya kartlar puan iade eder: 3★ #, 4★ #, 5★ # puan.": "Duplicates refund points: 3★ #, 4★ #, 5★ # points."
 };
