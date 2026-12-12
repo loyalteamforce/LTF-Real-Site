@@ -311,7 +311,7 @@ import * as CK from './cikartmalar.js';
       <div class="sh-pb" hidden role="button" tabindex="0" aria-label="Sabitlenen mesaja git"><svg viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 15v5"/></svg><span></span><button type="button" aria-label="Sabitlemeyi kaldır">×</button></div>
       <div class="sh-log"></div><p class="sh-err" role="status"></p>
       <div class="sh-ck" role="dialog" aria-label="Çıkartmalar"><div class="sh-ckh"><b>Çıkartmalar</b></div><div class="sh-ckg"></div></div>
-      <div class="sh-f"><button type="button" class="sh-ib" aria-label="Çıkartmalar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6l8-8V7a4 4 0 0 0-4-4h-3Z"/><path d="M13 21v-4a4 4 0 0 1 4-4h4"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14c1 1 2.2 1.5 3.5 1.5"/></svg></button>
+      <div class="sh-f"><button type="button" class="sh-ib" aria-label="Çıkartmalar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M14 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h6l8-8V7a4 4 0 0 0-4-4h-3Z"/><path d="M13 21v-4a4 4 0 0 1 4-4h4"/></svg></button>
         <textarea rows="1" maxlength="1000" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea><button type="button" class="sh-send">Gönder</button></div>
     </section></div>`;
   document.body.appendChild(sh);
@@ -811,8 +811,8 @@ import * as CK from './cikartmalar.js';
   fit();
 
   /* ---------- çıkartmalar paneli ---------- */
-  let pack = 'lefi';
-  [{ k: 'emoji', ad: '😊 Emoji' }].concat(CK.PACKS).forEach(pk => { const b = h('button', pk.yeni ? 'yeni' : '', pk.ad); b.type = 'button'; b.dataset.p = pk.k; b.setAttribute('aria-pressed', String(pk.k === pack)); ckh.appendChild(b); });
+  let pack = 'ltf';
+  CK.PACKS.forEach(pk => { const b = h('button', pk.yeni ? 'yeni' : '', pk.ad); b.type = 'button'; b.dataset.p = pk.k; b.setAttribute('aria-pressed', String(pk.k === pack)); ckh.appendChild(b); });
   const EMOJI = {
     'Yüzler': '😀 😁 😂 🤣 😊 😍 🥰 😘 😎 🤩 🥳 😏 😌 😴 🤤 😋 😜 🤪 🤗 🤭 🫢 🤔 🫡 🤫 😐 🙄 😬 😮‍💨 😢 😭 😤 😡 🤬 😱 😳 🥺 🥹 😇 🤯 🫠 🥶 🥵 😷 🤒 🤡 👻 💀 😈 🙈 🙉 🙊',
     'Eller': '👋 👍 👎 👏 🙌 🙏 🤝 💪 ✌️ 🤞 🫶 👌 🤌 🤙 👊 ✊ 🫵 👀 🧠',
