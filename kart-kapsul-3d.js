@@ -263,8 +263,10 @@ async function oynat3d(o, yedek) {
     kivG.attributes.position.needsUpdate = true;
     kapsuller.forEach((c, i) => { c.u.zaman.value = now / 1000; if (c.sal) c.g.position.y = c.y0 + Math.sin(now / 1100 + i) * .05; });
     if (ur.on) { ur.u.zaman.value = now / 1000; halkaDon(now / 1000, dt); }
-    if (salla > 0) { K.position.x += (Math.random() - .5) * salla; K.position.y += (Math.random() - .5) * salla; salla *= .88; if (salla < .002) salla = 0; }
+    let sx = 0, sy = 0;
+    if (salla > 0) { sx = (Math.random() - .5) * salla; sy = (Math.random() - .5) * salla; K.position.x += sx; K.position.y += sy; salla *= .88; if (salla < .002) salla = 0; }
     R.render(S, K);
+    K.position.x -= sx; K.position.y -= sy;   // sarsıntı geçici: kamera yerine döner
     requestAnimationFrame(kare);
   }
   requestAnimationFrame(kare);
@@ -314,7 +316,7 @@ async function oynat3d(o, yedek) {
     // uzaktan yakına doğru dolarak açılır
     const sira = [...kalan].sort((a, b) => a.g.position.z - b.g.position.z);
     sira.forEach((c, j) => bekle(j * 150).then(() => { if (j % 3 === 0) ses('kart'); return tw(380, k => { c.u.dol.value = k; }); }));
-    tw(4000, k => { K.position.x = .15 - .45 * k; K.position.z = 9.6 - .5 * k; K.lookAt(0, 0, -2); }, eio);
+    tw(4000, k => { if (kamKilit) return; K.position.x = .15 - .45 * k; K.position.z = 9.6 - .5 * k; K.lookAt(0, 0, -2); }, eio);
     await bekle(sira.length * 150 + 400);
     if (yakin) {
       ses('kart'); if (yakin.n >= 4) ses('yildiz' + yakin.n, .6);
@@ -324,7 +326,7 @@ async function oynat3d(o, yedek) {
     await bekle(urler.length ? 700 : 1300);
   }
   /* ---------- 4) UR sahnesi ---------- */
-  const ur = { on: false };
+  const ur = { on: false }; let kamKilit = false;
   let halkaDon = () => {};
   async function urSahne(c) {
     const img = resimler[c.i];
@@ -332,16 +334,19 @@ async function oynat3d(o, yedek) {
     // kararma + altın ışın
     const isin = new THREE.Mesh(izle(new THREE.PlaneGeometry(.07, 40)), izle(new THREE.MeshBasicMaterial({ color: 0xfff0c8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })));
     const isinP = new THREE.Mesh(izle(new THREE.PlaneGeometry(1.4, 40)), izle(new THREE.MeshBasicMaterial({ map: izle(tx(radyal([[0, 'rgba(255,190,90,.95)'], [.5, 'rgba(255,140,40,.35)'], [1, 'rgba(255,120,40,0)']]))), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })));
-    isin.position.set(K.position.x * .2, 0, 1); isinP.position.copy(isin.position); S.add(isinP, isin);
+    isin.position.set(0, 0, 1); isinP.position.copy(isin.position); S.add(isinP, isin);
     ses('sut'); ses('yildiz5', .4);
-    await tw(900, k => { isin.material.opacity = k; isinP.material.opacity = k * .9; isin.scale.y = isinP.scale.y = k;
+    // kamerayı ortala ve düz baktır: kart ekranda tam ortada ve karşıdan görünsün
+    kamKilit = true; const kx0 = K.position.x, ky0 = K.position.y;
+    await tw(900, k => { const e = eio(k); K.position.x = kx0 * (1 - e); K.position.y = ky0 * (1 - e); K.lookAt(K.position.x, K.position.y, -2); isin.material.opacity = k; isinP.material.opacity = k * .9; isin.scale.y = isinP.scale.y = k;
       gok.material.color.setScalar(1 - .6 * k); gok2.material.opacity = .25 * (1 - k * .8); S.fog.color.copy(SIS).lerp(new THREE.Color('#0d1024'), k);
       kapsuller.forEach(x => { if (x !== c) { x.u.kar.value = 1 - .65 * k; x.au.material.opacity = .85 * (1 - .65 * k); } }); }, eio);
     await bekle(250);
     // güneş patlaması + kara siluet
     const gunes = new THREE.Sprite(izle(new THREE.SpriteMaterial({ map: izle(tx(radyal([[0, 'rgba(255,255,240,1)'], [.25, 'rgba(255,230,150,.95)'], [.55, 'rgba(255,170,50,.55)'], [1, 'rgba(255,120,20,0)']]))), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0 })));
     const isn = new THREE.Mesh(izle(new THREE.PlaneGeometry(16, 16)), izle(new THREE.MeshBasicMaterial({ map: izle(tx(isinlar())), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0 })));
-    const KP = new THREE.Vector3(K.position.x * .9, .3, K.position.z - 5.2);
+    K.position.x = 0; K.position.y = 0; K.lookAt(0, 0, -2);
+    const KP = new THREE.Vector3(0, 0, K.position.z - 5.2);
     gunes.position.copy(KP).add(new THREE.Vector3(0, 0, -.3)); isn.position.copy(gunes.position); S.add(isn, gunes);
     const ASP = img ? img.width / img.height : 2 / 3;
     // dikey ekranda taşmasın: görünür genişliğin %80'ine sığdır

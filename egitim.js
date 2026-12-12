@@ -27,13 +27,13 @@ const IK = {
 const KILIT = ['Uzman Sınavı', 'Turnuva'];
 const BOL = [
   { k: 'gelisim', ad: 'Gelişim', p: [
-    { ad: 'Yıldız Çekilişi', alt: 'Yeni kartlar topla', ik: '✦', ucret: '160', go: () => { git('magaza'); setTimeout(() => bekle('.kc-hub', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } },
+    { ad: 'Yıldız Çekilişi', alt: 'Yeni kartlar topla', ik: '✦', ucret: '160', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } },
     { ad: 'Kart Güçlendirme', alt: 'Kartlarını seviye atlat', ik: '▲', ucret: '20+', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
     { ad: 'Mağaza', alt: 'Çerçeve, tema, rozet', ik: '◆', ucret: '300+', go: () => git('magaza') } ] },
   { k: 'kart', ad: 'Kartlar', p: [
     { ad: 'Kartlarım', alt: '120 kartlık koleksiyon', ik: '❖', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
     { ad: 'Takımyıldız', alt: 'Kopyalarla kristal aç', ik: '✧', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
-    { ad: '10\'lu Çekiliş', alt: '4★ ya da üstü kesin', ik: '✦', ucret: '1.600', go: () => { git('magaza'); setTimeout(() => bekle('.kc-hub', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } } ] },
+    { ad: '10\'lu Çekiliş', alt: '4★ ya da üstü kesin', ik: '✦', ucret: '1.600', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } } ] },
   { k: 'hikaye', ad: 'Hikâyeler', p: [
     { ad: 'Aşk', alt: '10 hikâye', ik: '♥', go: () => git('manga') },
     { ad: 'İntikam', alt: '10 hikâye', ik: '✕', go: () => git('manga') },
