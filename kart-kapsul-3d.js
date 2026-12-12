@@ -37,6 +37,11 @@ css.textContent = `
   font:600 12px/1 Georgia,'Times New Roman',serif; letter-spacing:.5em; color:#ffe9b0; text-shadow:0 0 10px rgba(255,190,80,.9); }
 .kq-dk::before,.kq-dk::after{ content:"—"; margin:0 .6em; opacity:.6; }
 .kq-dk.on{ opacity:1; animation:kqNb 1.3s ease-in-out infinite alternate } @keyframes kqNb{ from{ opacity:.35 } }
+.kq-ad{ position:absolute; left:22px; right:22px; bottom:calc(19% + env(safe-area-inset-bottom,0px)); pointer-events:none; opacity:0; transform:translateX(-14px); transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1); }
+.kq-ad.on{ opacity:1; transform:none; }
+.kq-ad em{ display:block; font-style:normal; color:#e9c35a; font-size:15px; letter-spacing:3px; }
+.kq-ad b{ display:block; color:#fff; font-size:30px; font-weight:700; letter-spacing:.5px; margin-top:4px; text-shadow:0 2px 14px rgba(0,0,0,.7); }
+.kq-ad small{ display:block; color:rgba(255,255,255,.72); font-size:13px; margin-top:4px; border-top:1px solid rgba(201,164,58,.55); padding-top:6px; width:max-content; max-width:100%; }
 .kq-ust{ position:absolute; left:0; right:0; top:calc(9% + env(safe-area-inset-top,0px)); text-align:center; pointer-events:none; opacity:0; transform:translateY(-8px); transition:opacity .5s,transform .5s;
   font-size:14px; font-weight:700; letter-spacing:.32em; color:#e9eefc; }
 .kq-ust i{ font-style:normal; color:#ffd36b; margin-right:8px; }
@@ -166,7 +171,8 @@ async function oynat3d(o, yedek) {
   const ust = document.createElement('div'); ust.className = 'kq-ust'; ust.innerHTML = '<i>✦</i>Çekiliş sonucu';
   const alt = document.createElement('div'); alt.className = 'kq-alt'; alt.innerHTML = '<div class="kq-ni">Kartı görmek için dokun</div><div class="kc-acts"></div>';
   const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'kp-sk'; sk.setAttribute('aria-label', 'Atla'); sk.innerHTML = '<svg viewBox="0 0 20 20"><path d="M4 4l9 6-9 6Z"/><path d="M15 4v12"/></svg>';
-  root.append(fl, dk, ust, alt, sk);
+  const ad = document.createElement('div'); ad.className = 'kq-ad';
+  root.append(fl, dk, ad, ust, alt, sk);
   const flas = c => { fl.style.setProperty('--c', c || '#bfe2ff'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); };
 
   const S = new THREE.Scene();
@@ -275,9 +281,9 @@ async function oynat3d(o, yedek) {
     lz.position.set(.5, 0, .4); lz2.position.copy(lz.position); S.add(lz, lz2);
     ses('sut', .05); altinIsik.intensity = 0;
     await tw(700, k => { const p = Math.sin(k * Math.PI); lz.material.opacity = p; lz2.material.opacity = p * .8; lz.position.x = lz2.position.x = .55 - k * .2;
-      c.g.rotation.y = -.95 * eo(k); c.u.beyaz.value = 1 - k * .85; altinIsik.intensity = p * 6; });
+      c.g.rotation.y = -.35 * eo(k); c.u.beyaz.value = 1 - k * .85; altinIsik.intensity = p * 6; });
     ses('kart');
-    await tw(650, k => { c.g.rotation.y = -.95 + .55 * k; c.u.beyaz.value = .15 * (1 - k); c.au.material.color.set('#6fb6ff'); }, eio);
+    await tw(650, k => { c.g.rotation.y = -.35 + .35 * k; c.u.beyaz.value = .15 * (1 - k); c.au.material.color.set('#6fb6ff'); }, eio);
     S.remove(lz, lz2); altinIsik.intensity = 0;
     await bekle(420);
     return c;
@@ -285,7 +291,7 @@ async function oynat3d(o, yedek) {
   /* ---------- 2) ışık hızı geçişi ---------- */
   async function gecis(c) {
     ses('kayan'); cizgiHiz = 1;
-    await tw(650, k => { K.position.z = 7 - 7.6 * ei(k); K.fov = 55 + 22 * k; K.updateProjectionMatrix(); cizgiler.material.opacity = k; c.g.rotation.y = -.4 * (1 - k); });
+    await tw(650, k => { K.position.z = 7 - 7.6 * ei(k); K.fov = 55 + 22 * k; K.updateProjectionMatrix(); cizgiler.material.opacity = k; });
     S.remove(c.g); flas('#cfe6ff'); ses('patlama'); titre(20);
   }
   /* ---------- 3) alan: kapsüller derinlikte ---------- */
@@ -303,6 +309,7 @@ async function oynat3d(o, yedek) {
     K.position.set(0, 0, 15); K.fov = 70; K.updateProjectionMatrix(); K.lookAt(0, 0, -2);
     kiv.material.opacity = .9;
     tw(500, k => { cizgiler.material.opacity = 1 - k; cizgiHiz = 1 - k * .8; });
+    if (!digerleri.length) { K.position.set(.15, .08, 9.6); K.fov = 55; K.updateProjectionMatrix(); K.lookAt(0, 0, -2); await bekle(250); return; }
     await tw(1100, k => { K.position.set(.15 * k, .08 * k, 15 - 5.4 * k); K.fov = 70 - 15 * k; K.updateProjectionMatrix(); K.lookAt(0, 0, -2); }, eo);
     // uzaktan yakına doğru dolarak açılır
     const sira = [...kalan].sort((a, b) => a.g.position.z - b.g.position.z);
@@ -336,7 +343,9 @@ async function oynat3d(o, yedek) {
     const isn = new THREE.Mesh(izle(new THREE.PlaneGeometry(16, 16)), izle(new THREE.MeshBasicMaterial({ map: izle(tx(isinlar())), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0 })));
     const KP = new THREE.Vector3(K.position.x * .9, .3, K.position.z - 5.2);
     gunes.position.copy(KP).add(new THREE.Vector3(0, 0, -.3)); isn.position.copy(gunes.position); S.add(isn, gunes);
-    const ASP = img ? img.width / img.height : 2 / 3, AH = 3.1;
+    const ASP = img ? img.width / img.height : 2 / 3;
+    // dikey ekranda taşmasın: görünür genişliğin %80'ine sığdır
+    const gorH = 2 * Math.tan(K.fov / 2 * Math.PI / 180) * 5.2, AH = Math.min(3.1, gorH * .62, (gorH * K.aspect * .8) / ASP);
     const sanatU = { tB: { value: img ? izle(new THREE.Texture(img)) : null }, dol: { value: 0 }, zaman: { value: 0 }, op: { value: 0 } };
     if (img) { sanatU.tB.value.colorSpace = THREE.SRGBColorSpace; sanatU.tB.value.needsUpdate = true; }
     const SW = AH * ASP / 2, SH = AH / 2, sSekil = new THREE.Shape(); yol(sSekil, v => v, v => v, SW, SH);
@@ -376,15 +385,19 @@ async function oynat3d(o, yedek) {
     halka.material.opacity = 1;
     await tw(1500, k => { sanatU.dol.value = k; gunes.material.opacity = .45 * (1 - k * .6); gunes.scale.setScalar(9 - 3 * k); isn.material.opacity = .7 * (1 - k * .7); isn.rotation.z = .4 + k * .3; altinIsik.intensity = 4 * (1 - k); }, k => k);
     ses('yildiz5');
+    const k5 = c.k || {}; ad.innerHTML = `<em>${'★'.repeat(5)}</em><b></b><small></small>`; ad.querySelector('b').textContent = k5.ad || ''; ad.querySelector('small').textContent = k5.rol || k5.donem || '';
+    ad.classList.add('on');
     dk.classList.add('on'); kilit = performance.now() + 500;
     await bekle(hepsi ? 0 : 6000);
-    dk.classList.remove('on');
+    dk.classList.remove('on'); ad.classList.remove('on');
     // resim UR kapsülüne çekilir
-    c.g.visible = true; c.g.position.set(KP.x, .1, KP.z + .6); c.g.scale.setScalar(.001); c.u.dol.value = 1; if (c.tY) c.u.tB.value = c.tY; c.u.beyaz.value = 1; c.u.ton.value.set('#fff2c8');
+    c.g.visible = true; c.g.position.set(0, .1, .8); c.g.rotation.y = 0; c.g.scale.setScalar(.001); c.u.dol.value = 1; if (c.tY) c.u.tB.value = c.tY; c.u.beyaz.value = 1; c.u.ton.value.set('#fff2c8');
     ses('uc');
-    await tw(520, k => { sanat.scale.set(1 - .8 * k, 1 - .3 * k, 1); sanatU.op.value = 1 - k; sAura.material.opacity = 1 - k; halka.material.opacity = 1 - k; gunes.material.opacity *= (1 - k); isn.material.opacity *= (1 - k); isinP.material.opacity = .54 * (1 - k); }, ei);
+    const sol = tw(520, k => { sanat.scale.set(1 - .8 * k, 1 - .3 * k, 1); sanatU.op.value = 1 - k; sAura.material.opacity = 1 - k; halka.material.opacity = 1 - k; gunes.material.opacity *= (1 - k); isn.material.opacity *= (1 - k); isinP.material.opacity = .54 * (1 - k); }, ei);
+    await bekle(200);
     flas('#ffd36b'); ses('patlama'); titre(40);
-    await tw(650, k => { c.g.scale.setScalar(.9 * eo(k) + .001); c.u.beyaz.value = 1 - k; c.au.material.opacity = 1; }, k => k);
+    await tw(650, k => { c.g.scale.setScalar(.6 + .3 * eo(k)); c.u.beyaz.value = 1 - k; c.au.material.opacity = 1; }, k => k);
+    await sol;
     ur.on = false; [sanat, sAura, halka, gunes, isn, isin, isinP].forEach(m => S.remove(m));
     await tw(700, k => { gok.material.color.setScalar(.4 + .6 * k); gok2.material.opacity = .05 + .2 * k; S.fog.color.copy(new THREE.Color('#0d1024')).lerp(SIS, k);
       kapsuller.forEach(x => { if (x !== c) { x.u.kar.value = .35 + .65 * k; x.au.material.opacity = .3 + .55 * k; } }); });
@@ -392,7 +405,7 @@ async function oynat3d(o, yedek) {
   }
   /* ---------- 5) sonuç: tek sıra ---------- */
   async function sonuc() {
-    sk.remove(); dk.classList.remove('on'); hepsi = false;
+    sk.remove(); dk.classList.remove('on'); ad.classList.remove('on'); hepsi = false;
     const dizi = [...kapsuller].sort((a, b) => (b.n === 5) - (a.n === 5) || a.i - b.i);
     const n = dizi.length, cam = new THREE.Vector3(0, 0, 7);
     const gor = 2 * Math.tan(55 / 2 * Math.PI / 180) * 7, gorW = gor * K.aspect;
