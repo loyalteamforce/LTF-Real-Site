@@ -293,6 +293,38 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 @media (max-width:700px){ .kc-uf{ left:0; right:0; } }
 .pf-kc{ display:inline-flex; align-items:center; gap:6px; }
 @media (prefers-reduced-motion:reduce){ .kc-kl,.kc-lub,.kc-beam,.kc-lua svg,.kc-lua .r2,.kc-card .kc-holo,.kc-fan .kc-card,.kc-one .kc-card,.kc-grid .kc-card,.kc-zoom .kc-card,.kc-burst{ animation:none !important; } }
+/* === örnek düzene göre: kart ekranı temiz kart + ışık zemini; seviye atlama şeridi === */
+.kc-ke .kc-kl{ animation:none; }
+.kc-ke .kc-kl .kc-gw{ animation:kcGir .45s cubic-bezier(.2,.9,.25,1) both, kcFloat4 5s ease-in-out .5s infinite alternate; }
+@keyframes kcFloat4{ from{ transform:rotate(-2.5deg) translateY(0); } to{ transform:rotate(-2.5deg) translateY(-8px); } }
+.kc-ke .kc-card .kc-tg,.kc-ke .kc-card .kc-tx b,.kc-ke .kc-card .kc-tx small,.kc-ke .kc-card .kc-tx em,.kc-ke .kc-card .kc-ad{ display:none; }
+.kc-ke .kc-card .kc-tx{ background:none; }
+.kc-ke .kc-uf{ position:absolute; z-index:-1; left:-55%; right:-55%; top:auto; bottom:-40px; height:80px; border:0; border-radius:50%; box-shadow:none;
+  background:radial-gradient(ellipse at 50% 45%,rgba(230,232,255,.55),rgba(150,160,240,.22) 38%,rgba(90,100,200,.08) 58%,transparent 72%); }
+.kc-ke .kc-uf::after{ left:20%; right:20%; top:34px; height:10px; filter:blur(5px); opacity:.55;
+  background:linear-gradient(90deg,transparent,#ff9ac6 20%,#ffe08a 36%,#9ff0d0 52%,#9cc6ff 68%,#d6a8ff 82%,transparent); }
+@media (max-width:700px){ .kc-ke .kc-kl{ margin-bottom:34px; } .kc-ke .kc-uf{ left:-80%; right:-80%; } }
+.kc-lu{ gap:18px; background:rgba(8,9,20,.45); }
+.kc-lub{ align-items:center; gap:26px; padding:26px max(18px,9%) 30px; background:rgba(4,5,9,.9); border:0; box-shadow:none; overflow:visible; }
+.kc-lub::before,.kc-lub::after{ content:""; position:absolute; left:0; right:0; height:1px; background:rgba(110,230,255,.55); }
+.kc-lub::before{ top:-7px; } .kc-lub::after{ bottom:-7px; }
+.kc-lut{ position:relative; }
+.kc-lua{ width:min(28vw,150px); }
+.kc-beam{ width:90%; background:linear-gradient(90deg,transparent,rgba(110,230,255,.16) 20%,rgba(150,240,255,.32) 42%,rgba(210,250,255,.5) 50%,rgba(150,240,255,.32) 58%,rgba(110,230,255,.16) 80%,transparent); }
+.kc-lut h3{ font-size:22px; font-weight:600; margin:0 0 10px; }
+.kc-luv{ font-size:19px; font-weight:600; margin-bottom:10px; } .kc-luv span{ font-size:15px; }
+.kc-lut dl div{ grid-template-columns:minmax(74px,auto) 38px 16px 52px; gap:8px; align-items:center; padding:2px 0; font-size:14px; }
+.kc-lut dt{ display:flex; align-items:center; gap:6px; font-size:13.5px; color:#e7e9f2; }
+.kc-lut dt svg{ width:12px; height:12px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.kc-lut dd.ok{ text-align:center; color:#7d8496; font-size:15px; }
+.kc-lut dd.up{ display:flex; align-items:center; justify-content:flex-end; gap:3px; color:#fff; text-shadow:none; font-weight:600; }
+.kc-lut dd.up i{ width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-bottom:6px solid #5ee0ff; }
+.kc-asc .kc-lut dd.up i{ border-bottom-color:#ffd36b; } .kc-asc .kc-lub::before,.kc-asc .kc-lub::after{ background:rgba(255,205,100,.6); }
+.kc-lu > p{ font-size:13px; color:rgba(255,255,255,.7); }
+.kc-lub{ background-image:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.3px); background-size:5px 5px; background-position:0 100%; background-repeat:repeat-x; }
+@media (max-width:600px){ .kc-lub{ flex-direction:row; text-align:left; gap:16px; padding:22px 16px 28px; } .kc-lua{ width:96px; } .kc-lut h3{ font-size:19px; } .kc-luv{ font-size:16px; }
+  .kc-lut dl div{ grid-template-columns:minmax(66px,auto) 30px 12px 44px; gap:6px; font-size:13px; } .kc-ad2{ justify-content:flex-start; } }
+
 `;
 document.head.appendChild(css);
 
@@ -496,7 +528,7 @@ function kartEkran(k, own, mine, onChange) {
   const n = k.nadirlik, T = TIER[n], yol = yolOf(k), Y = YETENEK[yol] || YETENEK.savas;
   const d = document.createElement('div'); d.className = 'kc-zoom kc-ke'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', k.ad + ' kartı');
   d.style.setProperty('--c', T.c);
-  d.innerHTML = `<div class="kc-uf" aria-hidden="true"></div><div class="kc-kl"></div>
+  d.innerHTML = `<div class="kc-kl"><div class="kc-uf" aria-hidden="true"></div></div>
     <aside class="kc-kr"><div class="kc-kt"><b>${esc(k.ad)}</b>${adet ? '' : '<i class="kc-kk" title="Sahip değilsin"></i>'}</div>
       <div class="kc-yol"><span>✦</span>${esc(YOL[yol] || 'Hikâye')} · ${esc(k.donem || k.hikaye)}</div>
       <div class="kc-dia" aria-label="Yükseliş"></div>
@@ -552,7 +584,7 @@ function seviyeAtladi(k, a, b, yk) {
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
       <path class="em" d="M50 12 L58 34 L76 76 L62 70 L50 46 L38 70 L24 76 L42 34 Z"/><path class="em2" d="M50 30 L55 44 L50 52 L45 44 Z"/></svg></div>
     <div class="kc-lut"><h3>Seviye atladı</h3><div class="kc-luv">Sv. ${a} <span>››</span> <b>Sv. ${b}</b></div>
-      <dl>${['Can', 'Saldırı', 'Savunma'].map((x, i) => `<div><dt>${x}</dt><dd>${va[i]}</dd><dd class="up">${vb[i]} ▲</dd></div>`).join('')}</dl></div></div>
+      <dl>${['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${va[i]}</dd><dd class="ok">›</dd><dd class="up">${vb[i]}<i></i></dd></div>`).join('')}</dl></div></div>
     <p>Kapatmak için boş bir yere dokun</p>`;
   o.addEventListener('click', e => { if (!e.target.closest('.kc-lut')) o.remove(); });
   if (window.__lefSes) { window.__lefSes.play('satin'); window.__lefSes.play('yildiz4', .15); }
@@ -566,7 +598,7 @@ function yukseldi(k, lv, a, b) {   // altın: seviye sınırı yükseldi
       <path class="em" d="M50 12 L58 34 L76 76 L62 70 L50 46 L38 70 L24 76 L42 34 Z"/><path class="em2" d="M50 30 L55 44 L50 52 L45 44 Z"/></svg></div>
     <div class="kc-lut"><h3>Kart yükseldi</h3><div class="kc-ad2"><span class="kc-dia">${dia(a)}</span><span class="kc-ar">››</span><span class="kc-dia">${dia(b)}</span></div>
       <div class="kc-luv">Sv. ${lv}/${sinir(a)} <span>››</span> Sv. ${lv}/<b>${sinir(b)}</b></div><p class="kc-cap2">Seviye sınırı ${sinir(b)}'a çıktı</p>
-      <dl>${['Can', 'Saldırı', 'Savunma'].map((x, i) => `<div><dt>${x}</dt><dd>${va[i]}</dd><dd class="up">${vb[i]} ▲</dd></div>`).join('')}</dl></div></div>
+      <dl>${['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${va[i]}</dd><dd class="ok">›</dd><dd class="up">${vb[i]}<i></i></dd></div>`).join('')}</dl></div></div>
     <p>Kapatmak için boş bir yere dokun</p>`;
   o.addEventListener('click', e => { if (!e.target.closest('.kc-lut')) o.remove(); });
   if (window.__lefSes) { window.__lefSes.play('satin'); window.__lefSes.play('yildiz5', .15); }
