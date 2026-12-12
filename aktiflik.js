@@ -1,7 +1,7 @@
 /* ============================================================
    AKTİFLİK: çevrimiçi olanların avatarında yeşil nokta
    - Açıkken dakikada bir aktif_ping() (sekme görünürken).
-   - [data-uid] taşıyan avatarlar (sohbet, arkadaşlar) ve profil fotoğrafı işaretlenir.
+   - [data-akid] taşıyan avatarlar (sohbet, arkadaşlar) ve profil fotoğrafı işaretlenir.
    - Son 2 dakikada sinyal varsa çevrimiçi; profilde "Son görülme" yazısı.
    ============================================================ */
 import { supabase } from './config.js';
@@ -9,10 +9,12 @@ import { supabase } from './config.js';
 const ESIK = 2 * 60 * 1000;
 const css = document.createElement('style');
 css.textContent = `
-[data-uid]{ position:relative; }
-.ak-d{ position:absolute; right:-1px; bottom:-1px; width:30%; height:30%; min-width:9px; min-height:9px; max-width:14px; max-height:14px; border-radius:50%;
-  background:#3fb96a; box-shadow:0 0 0 2.5px var(--ak-hal,#10121a); pointer-events:none; }
-.ak-pd{ position:absolute; z-index:3; width:22px; height:22px; border-radius:50%; background:#3fb96a; box-shadow:0 0 0 4px var(--ak-hal,#0d0f16); pointer-events:none; }
+[data-akid]{ position:relative; }
+.ak-w{ position:relative; display:inline-flex; flex:none; line-height:0; }
+.ak-d{ display:block; position:absolute; z-index:2; right:2%; bottom:2%; width:24%; height:24%; min-width:7px; min-height:7px; max-width:11px; max-height:11px; border-radius:50%;
+  background:#3fb96a; box-shadow:0 0 0 2px var(--ak-hal,#10121a); pointer-events:none; }
+.ak-pd{ position:absolute; z-index:3; width:16px; height:16px; border-radius:50%; background:#3fb96a; box-shadow:0 0 0 3px var(--ak-hal,#0d0f16); pointer-events:none; }
+.sh{ --ak-hal:#efe9df; }
 .ak-pd[hidden]{ display:none; }
 .ak-st{ display:flex; align-items:center; gap:6px; margin-top:4px; font-size:12.5px; color:rgba(255,255,255,.6); }
 .ak-st i{ width:8px; height:8px; border-radius:50%; background:#5d6372; }
@@ -52,15 +54,15 @@ const acik = id => { if (id === ben && !document.hidden) return true; const t = 
 
 /* ---------- avatarlar ---------- */
 function boya() {
-  document.querySelectorAll('[data-uid]').forEach(el => {
-    const on = acik(el.dataset.uid); let d = el.querySelector(':scope > .ak-d');
-    if (on && !d) { d = document.createElement('i'); d.className = 'ak-d'; d.setAttribute('aria-hidden', 'true'); el.appendChild(d); }
+  document.querySelectorAll('[data-akid]').forEach(el => {
+    const on = acik(el.dataset.akid); let d = el.querySelector(':scope > .ak-d');
+    if (on && !d) { d = document.createElement('ak-nokta'); d.className = 'ak-d'; d.setAttribute('aria-hidden', 'true'); el.appendChild(d); }
     else if (!on && d) d.remove();
     el.setAttribute('data-ak', on ? '1' : '0');
   });
   profil();
 }
-function tara() { document.querySelectorAll('[data-uid]').forEach(el => iste(el.dataset.uid)); boya(); }
+function tara() { document.querySelectorAll('[data-akid]').forEach(el => iste(el.dataset.akid)); boya(); }
 let tt = null;
 new MutationObserver(() => { clearTimeout(tt); tt = setTimeout(tara, 150); }).observe(document.body, { childList: true, subtree: true });
 function tazele(hemen) { if (hemen) Object.keys(SORULDU).forEach(k => delete SORULDU[k]); tara(); }
