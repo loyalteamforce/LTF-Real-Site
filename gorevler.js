@@ -67,133 +67,156 @@ window.addEventListener('lef-egitim', () => ev('egitim'));
 const hashBak = () => { const h = location.hash.slice(1); if (h === 'manga') ev('hikaye'); if (h === 'magaza') ev('magaza'); };
 window.addEventListener('hashchange', hashBak); setTimeout(hashBak, 1500);
 
-const AMB = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 29 19 45 24 29 29 24 45 19 29 3 24 19 19Z" fill="currentColor"/><path d="M24 12 26.5 21.5 36 24 26.5 26.5 24 36 21.5 26.5 12 24 21.5 21.5Z" fill="#1b1330"/><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M11 11l6 6M37 11l-6 6M11 37l6-6M37 37l-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const SAN = '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M5 12h30v16H5Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 6h34v6H3Z" fill="currentColor"/><path d="M17 15h6v5h-6Z" fill="currentColor"/></svg>';
+const AMB = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 29 19 45 24 29 29 24 45 19 29 3 24 19 19Z" fill="currentColor"/><path d="M24 12 26.5 21.5 36 24 26.5 26.5 24 36 21.5 26.5 12 24 21.5 21.5Z" fill="#e8e5de"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>';
+// aktiflik simgesi (alev içinde elmas), hediye, saat, ok, indir
+const AKT = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 3 4 0-4 0-7 2-11z" fill="#C59A4C"/><path d="M20 17l4.5 5-4.5 5-4.5-5z" fill="#F4E7C6"/><path d="M20 19.6l2.2 2.4-2.2 2.4-2.2-2.4z" fill="#C59A4C"/></svg>';
+const HED = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 7h18v3H3zM12 7v13" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7c-1.5-3.5-5-3.5-5-1.5S10 7 12 7c2 0 5 0 5-1.5S13.5 3.5 12 7z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const SAAT = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const OK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h11M10 5.5 14.5 10 10 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const IN = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v8M6.5 9 10 12.5 13.5 9M5.5 15.5h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const KAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const TIK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.2 3 6.8-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TIC = { gun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4" stroke="currentColor" stroke-width="1.6"/><path d="M12 9l3 3-3 3-3-3z" fill="currentColor"/></svg>',
+  hafta: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.6"/></svg>',
+  meydan: '<svg viewBox="0 0 24 24"><path d="M5 4l7 4 7-4v9c0 4-3.5 6.5-7 7.5C8.5 19.5 5 17 5 13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 8v12" stroke="currentColor" stroke-width="1.4"/></svg>',
+  sinirli: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="12" ry="3.2" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-20 12 12)"/></svg>' };
 
 const css = document.createElement('style');
 css.textContent = `
-.gv{ position:fixed; inset:0; z-index:73; display:flex; flex-direction:column; color:#f2ecff; overflow:hidden; font-family:inherit; animation:gvIn .3s ease both;
-  background:radial-gradient(120% 80% at 70% 0%,#3a2a5e 0%,#1a1430 45%,#0c0a16 100%); }
-.gv::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.05) 31%,transparent 40%),linear-gradient(115deg,transparent 60%,rgba(255,255,255,.04) 61%,transparent 72%),
-  repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px); }
-.gv::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:30%; pointer-events:none; background:linear-gradient(transparent,rgba(220,210,240,.12)); }
-@keyframes gvIn{ from{ opacity:0; transform:scale(1.02); } }
-.gv-x{ position:absolute; z-index:3; top:calc(14px + env(safe-area-inset-top,0px)); right:18px; width:40px; height:40px; display:grid; place-items:center; border:0; background:transparent; color:#fff; cursor:pointer; }
-.gv-x svg{ width:30px; height:30px; }
-.gv-in{ position:relative; z-index:2; flex:1; min-height:0; display:grid; grid-template-columns:200px 1fr; grid-template-rows:1fr auto; gap:14px 28px;
-  width:min(1060px,100%); margin:0 auto; padding:calc(64px + env(safe-area-inset-top,0px)) 24px calc(18px + env(safe-area-inset-bottom,0px)); }
-.gv-sol{ position:relative; display:flex; flex-direction:column; gap:22px; padding-top:4px; }
-.gv-t{ position:relative; display:flex; align-items:center; gap:12px; padding:8px 12px 8px 30px; border:0; background:transparent; color:#e8e0f8; font:inherit; text-align:left; cursor:pointer; }
-.gv-t::before{ content:""; position:absolute; left:8px; top:50%; width:10px; height:10px; margin-top:-5px; border-radius:50%; border:2px solid rgba(255,255,255,.45); box-shadow:0 0 0 3px rgba(255,255,255,.08); }
-.gv-t b{ display:block; font-size:18px; font-weight:600; } .gv-t small{ display:block; font-size:10px; color:rgba(232,224,248,.55); margin-top:1px; }
-.gv-t[aria-selected="true"]{ padding-left:52px; border-radius:3px; background:linear-gradient(90deg,#7a3fd0,#a467f0); box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 6px 18px -6px rgba(140,70,230,.7); }
-.gv-t[aria-selected="true"]::before{ left:12px; width:26px; height:26px; margin-top:-13px; border:2px solid #fff; background:#5a2aa8 center/16px no-repeat; box-shadow:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3 29 19 45 24 29 29 24 45 19 29 3 24 19 19Z' fill='white'/%3E%3C/svg%3E"); }
-.gv-t:focus-visible,.gv-b:focus-visible,.gv-s:focus-visible,.gv-x:focus-visible{ outline:2px solid #e0c8ff; outline-offset:2px; }
-.gv-sol::after{ content:"LTF · GÖREV KAYDI"; position:absolute; left:8px; bottom:0; font-size:9px; letter-spacing:.2em; color:rgba(255,255,255,.25); }
-.gv-lw{ position:relative; min-height:0; }
-.gv-list{ height:100%; overflow:auto; display:flex; flex-direction:column; gap:12px; padding:2px 10px 40px 2px; scrollbar-width:thin; scrollbar-color:#fff transparent;
-  -webkit-mask-image:linear-gradient(#000 85%,transparent); mask-image:linear-gradient(#000 85%,transparent); }
-.gv-r{ position:relative; flex:none; display:flex; align-items:center; gap:16px; padding:8px 18px 8px 8px; border-radius:3px; color:#2a2338;
-  background:linear-gradient(90deg,#f1eef6 0%,#ebe7f2 60%,#e3dfeb 100%); box-shadow:0 0 0 2px rgba(255,255,255,.75),0 8px 20px -10px rgba(0,0,0,.6);
-  animation:gvR .4s cubic-bezier(.2,.9,.25,1) var(--d) both; overflow:hidden; }
-.gv-r::before{ content:""; position:absolute; right:150px; top:0; bottom:0; width:120px; opacity:.55; pointer-events:none;
-  background:radial-gradient(circle,#b8aed0 1px,transparent 1.4px) 0 0/7px 7px; -webkit-mask-image:linear-gradient(90deg,transparent,#000 60%,transparent); mask-image:linear-gradient(90deg,transparent,#000 60%,transparent); }
-.gv-r::after{ content:""; position:absolute; right:30px; top:50%; width:110px; height:110px; margin-top:-55px; border-radius:50%; pointer-events:none;
-  border:10px solid rgba(170,155,200,.18); border-right-color:transparent; transform:rotate(-30deg); }
-@keyframes gvR{ from{ opacity:0; transform:translateX(24px); } }
-.gv-ik{ flex:none; width:68px; height:68px; display:grid; place-items:center; background:#2b2436; color:#f4efff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); }
-.gv-ik svg{ width:46px; height:46px; }
-.gv-tx{ flex:1; min-width:0; }
-.gv-tx b{ display:inline-block; padding:1px 6px; background:#8b4fd8; color:#fff; font-size:15px; font-weight:600; }
-.gv-tx p{ margin:5px 0 0; font-size:13px; color:#4c445c; } .gv-tx small{ display:block; margin-top:2px; font-size:13px; color:#4c445c; }
-.gv-od{ position:relative; z-index:1; flex:none; font-size:26px; font-weight:700; color:#4a4258; font-variant-numeric:tabular-nums; }
-.gv-od::after{ content:""; display:inline-block; width:12px; height:12px; margin-left:6px; transform:rotate(45deg) translateY(-3px); background:linear-gradient(135deg,#d7b2ff,#7d3fd0); }
-.gv-b{ position:relative; z-index:1; flex:none; width:124px; height:38px; border:0; border-radius:2px; font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
-.gv-b.git{ background:#6e3cc0; color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); }
-.gv-b.al{ background:linear-gradient(90deg,#8b4fd8,#b07af5); color:#fff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 14px rgba(160,90,240,.6); animation:gvAl 1.6s ease-in-out infinite; }
-@keyframes gvAl{ 50%{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 0 24px rgba(180,110,255,.9); } }
-.gv-b.dv{ background:transparent; color:#3d3550; cursor:default; }
-.gv-b.ok{ background:transparent; color:#8a8199; cursor:default; }
-.gv-etk{ width:100%; border:0; font:inherit; text-align:left; cursor:pointer; background:linear-gradient(90deg,#dfe9f7,#c9d8ef); }
-.gv-r.bitti{ filter:saturate(.4); opacity:.72; }
-.gv-alt{ grid-column:2; display:flex; align-items:center; gap:18px; padding:10px 22px 10px 10px; border-radius:2px; background:linear-gradient(90deg,#241c38,#2e2448); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1); }
-.gv-alt .gv-ik{ width:76px; height:76px; background:#3a3050; }
-.gv-akt{ flex:none; text-align:center; } .gv-akt b{ display:block; font-size:20px; } .gv-akt small{ font-size:12px; color:#d9cff0; }
-.gv-yol{ flex:1; display:flex; align-items:center; }
-.gv-ok{ flex:1; height:2px; margin:0 4px 18px; background:rgba(255,255,255,.3); position:relative; }
-.gv-ok::before,.gv-ok::after{ content:""; position:absolute; top:-4px; border:5px solid transparent; }
-.gv-ok::before{ left:-4px; border-right-color:inherit; } .gv-ok::after{ right:-4px; border-left-color:inherit; }
-.gv-ok{ border-color:rgba(255,255,255,.3); } .gv-ok.on{ background:#f3df9a; border-color:#f3df9a; box-shadow:0 0 6px rgba(243,223,154,.6); }
-.gv-s{ flex:none; display:flex; flex-direction:column; align-items:center; gap:4px; padding:0; border:0; background:transparent; color:#cfc6e0; font:inherit; font-size:13px; cursor:default; }
-.gv-s i{ position:relative; display:grid; place-items:center; width:44px; height:36px; color:#cfc6e0; }
-.gv-s i svg{ width:40px; height:32px; }
-.gv-s.hazir{ cursor:pointer; color:#fff; } .gv-s.hazir i{ color:#f3df9a; filter:drop-shadow(0 0 8px rgba(243,223,154,.8)); animation:gvSn 1.2s ease-in-out infinite; }
-@keyframes gvSn{ 50%{ transform:translateY(-3px); } }
-.gv-s.acik i{ color:#bfb3d6; } .gv-s.acik i::after{ content:"✓"; position:absolute; top:10px; font-size:15px; font-weight:700; color:#f3df9a; }
-.gv-tost{ position:absolute; z-index:4; left:50%; top:22%; transform:translateX(-50%); padding:10px 22px; background:linear-gradient(90deg,#6e3cc0,#a467f0); color:#fff; font-weight:600; border-radius:2px;
-  box-shadow:0 10px 30px -10px rgba(0,0,0,.7); animation:gvTo 1.6s ease both; pointer-events:none; }
-@keyframes gvTo{ 0%{ opacity:0; transform:translate(-50%,10px); } 15%,80%{ opacity:1; transform:translate(-50%,0); } 100%{ opacity:0; transform:translate(-50%,-10px); } }
+.gv{ position:fixed; inset:0; z-index:73; display:flex; flex-direction:column; color:#fff; overflow:hidden; font-family:Inter,system-ui,sans-serif; animation:gvIn .22s ease both;
+  background:rgba(38,40,48,.82); -webkit-backdrop-filter:blur(18px) saturate(.8); backdrop-filter:blur(18px) saturate(.8); }
+@keyframes gvIn{ from{ opacity:0; } }
+.gv [hidden]{ display:none !important; }
+.gv-hd{ display:flex; align-items:center; justify-content:space-between; padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px; }
+.gv-tl{ display:flex; align-items:center; gap:10px; }
+.gv-tl > span:first-child{ width:34px; height:34px; color:#D9B65C; } .gv-tl > span:first-child svg{ width:100%; height:100%; }
+.gv-tl small{ display:block; font-size:12px; color:#d6d6d6; line-height:1.15; } .gv-tl b{ display:block; font-size:17px; font-weight:600; line-height:1.25; }
+.gv-x{ width:34px; height:34px; display:grid; place-items:center; border:0; background:transparent; color:#fff; cursor:pointer; padding:0; }
+.gv-x svg{ width:100%; height:100%; }
+.gv-pn{ position:relative; flex:1; min-height:0; display:flex; flex-direction:column; width:min(1100px,calc(100% - 20px)); margin:0 auto calc(12px + env(safe-area-inset-bottom,0px));
+  background:#1d1e23; border:1.5px solid rgba(255,255,255,.22); border-radius:6px 22px 6px 6px; padding:0 8px 8px; }
+.gv-tabs{ display:flex; gap:4px; padding:8px 0 0; }
+.gv-t{ position:relative; flex:none; width:68px; height:44px; display:grid; place-items:center; border:0; border-radius:4px 4px 0 0; background:#2d2e34; color:#bdbdbd; cursor:pointer; padding:0; }
+.gv-t svg{ width:26px; height:26px; }
+.gv-t[aria-selected="true"]{ background:#e8e5de; color:#2a2a2e; }
+.gv-t .rd{ position:absolute; right:8px; top:5px; width:14px; height:14px; border-radius:50%; background:#E5483C; color:#fff; font-size:10px; font-weight:800; line-height:14px; text-align:center; }
+.gv-in{ position:relative; flex:1; min-height:0; display:flex; flex-direction:column; background:#e8e5de; color:#2a2a2e; border-radius:0 14px 4px 4px; padding:12px 12px 10px; overflow:hidden; }
+.gv-ttl2{ font-size:13px; font-weight:700; color:#6a6458; letter-spacing:.04em; margin:0 0 8px 2px; }
+/* kilometre taşları */
+.gv-mil{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.gv-med{ flex:none; position:relative; width:64px; height:64px; border-radius:50%; background:#f3f0e8; box-shadow:0 0 0 2px #fff,0 0 0 4px #c9bf9f; display:grid; place-items:center; }
+.gv-med svg{ width:34px; height:34px; margin-top:-8px; }
+.gv-med b{ position:absolute; bottom:5px; left:0; right:0; text-align:center; font-size:14px; font-weight:800; color:#2a2a2e; font-variant-numeric:tabular-nums; }
+.gv-yol{ position:relative; flex:1; height:56px; }
+.gv-ray{ position:absolute; left:0; right:14px; top:20px; height:3px; background:#cfcabd; border-radius:2px; }
+.gv-ray i{ display:block; height:100%; width:0; background:#C59A4C; border-radius:2px; transition:width .35s; }
+.gv-s{ position:absolute; top:4px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:3px; padding:0; border:0; background:none; font:inherit; color:#6a6458; cursor:default; }
+.gv-s i{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#d8d3c6; color:#7c7666; box-shadow:0 0 0 2px #f3f0e8; }
+.gv-s i svg{ width:19px; height:19px; }
+.gv-s span{ font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; }
+.gv-s.hazir{ cursor:pointer; } .gv-s.hazir i{ background:#F3C13A; color:#2a2a2e; box-shadow:0 0 0 2px #fff,0 0 12px rgba(243,193,58,.9); animation:gvSn 1.2s ease-in-out infinite; }
+@keyframes gvSn{ 50%{ transform:translateY(-2px); } }
+.gv-s.acik i{ background:#b9b2a1; color:#fff; }
+/* kartlar */
+.gv-list{ flex:1; min-height:0; display:flex; gap:10px; overflow-x:auto; overflow-y:hidden; padding:2px 2px 6px; scroll-snap-type:x proximity; scrollbar-width:none; }
+.gv-list::-webkit-scrollbar{ display:none; }
+.gv-c{ position:relative; flex:none; width:168px; display:flex; flex-direction:column; scroll-snap-align:start; animation:gvR .35s cubic-bezier(.2,.9,.25,1) var(--d) both; }
+@keyframes gvR{ from{ opacity:0; transform:translateY(10px); } }
+.gv-pr{ align-self:flex-start; padding:3px 9px; background:#dcc79c; color:#4a3f28; font-size:12px; font-weight:700; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+.gv-bd{ position:relative; flex:1; display:flex; flex-direction:column; background:#fbfaf7; padding:12px 12px 10px; overflow:hidden; }
+.gv-bd::before{ content:""; position:absolute; inset:5px; border:1px dashed #d9cfb8; pointer-events:none; }
+.gv-bd::after{ content:""; position:absolute; left:50%; top:46%; width:92px; height:92px; transform:translate(-50%,-50%); opacity:.06; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3 29 19 45 24 29 29 24 45 19 29 3 24 19 19Z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat; }
+.gv-bd b{ position:relative; font-size:15px; font-weight:600; line-height:1.35; color:#2a2a2e; }
+.gv-bd p{ position:relative; margin:4px 0 0; font-size:12.5px; line-height:1.35; color:#77716a; }
+.gv-od{ position:relative; margin-top:auto; padding-top:10px; display:flex; align-items:center; justify-content:center; gap:6px; }
+.gv-od svg{ width:28px; height:28px; }
+.gv-od b{ font-size:18px; font-weight:700; } .gv-od small{ display:block; font-size:11px; color:#77716a; line-height:1; }
+.gv-od .pt{ width:16px; height:16px; transform:rotate(45deg); background:linear-gradient(135deg,#f3dc98,#c59a4c); margin-right:4px; }
+.gv-ft{ background:#3d3830; padding:10px 10px; display:grid; place-items:center; }
+.gv-b{ display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%; height:34px; border-radius:17px; border:0; font:inherit; font-size:15px; font-weight:700; cursor:pointer; padding:0 12px 0 4px; }
+.gv-b .c{ width:26px; height:26px; border-radius:50%; display:grid; place-items:center; } .gv-b .c svg{ width:16px; height:16px; }
+.gv-b.al{ background:#F3C13A; color:#2a2a2e; } .gv-b.al .c{ background:#2a2a2e; color:#F3C13A; }
+.gv-b.git{ background:#f1f1ee; color:#2a2a2e; } .gv-b.git .c{ background:#2a2a2e; color:#fff; }
+.gv-b.dv{ background:transparent; color:#bdb6a6; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18); cursor:default; padding:0 12px; }
+.gv-b.ok{ background:transparent; color:#bdb6a6; cursor:default; padding:0 12px; } .gv-b.ok .c{ background:transparent; color:#C59A4C; }
+.gv-c.bitti .gv-bd,.gv-c.bitti .gv-pr{ opacity:.6; }
+.gv-etk .gv-bd{ background:#eef2f8; } .gv-etk .gv-od svg{ color:#5c7fb4; }
+.gv-yen{ display:flex; align-items:center; justify-content:flex-end; gap:6px; margin-top:6px; font-size:13px; color:#55504a; font-variant-numeric:tabular-nums; }
+.gv-yen svg{ width:16px; height:16px; }
+.gv-b:focus-visible,.gv-s:focus-visible,.gv-x:focus-visible,.gv-t:focus-visible{ outline:2px solid #C59A4C; outline-offset:2px; }
+.gv-tost{ position:absolute; z-index:4; left:50%; top:30%; transform:translateX(-50%); padding:10px 22px; background:#2a2a2e; color:#fff; font-weight:600; border-radius:999px; animation:gvTo 1.6s ease both; pointer-events:none; }
+@keyframes gvTo{ 0%{ opacity:0; } 15%,80%{ opacity:1; } 100%{ opacity:0; } }
 @media (max-width:760px){
-  .gv-in{ grid-template-columns:1fr; grid-template-rows:auto 1fr auto; gap:12px; padding:calc(60px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px)); }
-  .gv-sol{ flex-direction:row; gap:6px; overflow-x:auto; scrollbar-width:none; padding:0; } .gv-sol::after{ display:none; }
-  .gv-t{ flex:none; padding:7px 12px; } .gv-t::before{ display:none; } .gv-t b{ font-size:14px; } .gv-t small{ display:none; }
-  .gv-t[aria-selected="true"]{ padding-left:12px; }
-  .gv-list{ padding-right:2px; }
-  .gv-r{ display:grid; grid-template-columns:52px 1fr auto; grid-template-areas:'ik tx od' 'ik tx b'; gap:4px 10px; padding:8px 10px 8px 6px; }
-  .gv-r .gv-ik{ grid-area:ik; align-self:center; } .gv-tx{ grid-area:tx; align-self:center; } .gv-od{ grid-area:od; justify-self:end; } .gv-b{ grid-area:b; } .gv-r::before,.gv-r::after{ display:none; }
-  .gv-ik{ width:52px; height:52px; } .gv-ik svg{ width:34px; height:34px; }
-  .gv-tx b{ font-size:14px; } .gv-tx p,.gv-tx small{ font-size:12px; }
-  .gv-od{ font-size:20px; } .gv-b{ width:92px; height:32px; font-size:13px; } .gv-b.dv{ font-size:11px; }
-  .gv-alt{ grid-column:1; gap:8px; padding:8px 10px 8px 6px; } .gv-alt .gv-ik{ width:48px; height:48px; } .gv-akt b{ font-size:16px; } .gv-akt small{ font-size:10px; }
-  .gv-s i{ width:32px; height:28px; } .gv-s i svg{ width:30px; height:24px; } .gv-s{ font-size:11px; } .gv-ok{ margin:0 2px 16px; } .gv-s.acik i::after{ top:7px; font-size:12px; }
+  .gv-list{ display:grid; grid-template-columns:1fr 1fr; overflow-x:hidden; overflow-y:auto; align-content:start; gap:10px; }
+  .gv-c{ width:auto; min-height:236px; }
+  .gv-t{ width:62px; }
 }
-@media (prefers-reduced-motion:reduce){ .gv,.gv-r,.gv-b.al,.gv-s.hazir i,.gv-tost{ animation:none; } }
+@media (prefers-reduced-motion:reduce){ .gv,.gv-c,.gv-s.hazir i,.gv-tost{ animation:none; } }
 `;
 document.head.appendChild(css);
 
-let acik = null, sekme = 'gun';
+let acik = null, sekme = 'gun', saatT = 0;
 // ödül alma animasyonu (odul.js); yüklenmemişse kısa bildirim
-function odul(o) { o.yildiz = o.puan >= 20 ? 5 : o.puan >= 10 ? 4 : 3; if (window.__lefOdul) window.__lefOdul.show(o); else { ses('yildiz4'); tost(o.alt); } }
+function odul(o) { o.yildiz = o.puan >= 20 ? 5 : o.puan >= 10 ? 4 : 3; if (window.__lefOdul && window.__lefOdul.show) window.__lefOdul.show(o); else { ses('yildiz4'); tost(o.alt); } }
 function tost(t) { if (!acik) return; const e = document.createElement('div'); e.className = 'gv-tost'; e.textContent = t; acik.appendChild(e); setTimeout(() => e.remove(), 1700); }
+const AD = { gun: 'Günlük eğitim', hafta: 'Haftalık görevler', meydan: 'Meydan okuma', sinirli: 'Sınırlı görevler' };
+function kalanSaat() {
+  const now = new Date(); let hedef;
+  if (sekme === 'gun') { hedef = new Date(now); hedef.setUTCHours(24, 0, 0, 0); }
+  else if (sekme === 'hafta') { hedef = new Date(now); hedef.setHours(0, 0, 0, 0); hedef.setDate(hedef.getDate() + (7 - (hedef.getDay() + 6) % 7)); }
+  else return '';
+  const m = Math.max(0, Math.round((hedef - now) / 6e4)), g = Math.floor(m / 1440), sa = Math.floor(m % 1440 / 60), dk = m % 60;
+  return 'Yenilenme: ' + (g ? g + 'g ' : '') + sa + 'sa ' + dk + 'dk';
+}
+function hazirVar(S, tur) { return GOREV[tur].some(g => Math.min(g.n(S), g.h) >= g.h && !alindi(S, tur, g)); }
 
 function ciz() {
   if (!acik || !G()) return;
   const S = durum(), list = acik.querySelector('.gv-list');
-  acik.querySelectorAll('.gv-t').forEach(t => t.setAttribute('aria-selected', String(t.dataset.k === sekme)));
-  // sıralama: alınabilir > devam > alındı
+  acik.querySelectorAll('.gv-t').forEach(t => {
+    t.setAttribute('aria-selected', String(t.dataset.k === sekme));
+    let rd = t.querySelector('.rd'); const v = hazirVar(S, t.dataset.k);
+    if (v && !rd) { rd = document.createElement('span'); rd.className = 'rd'; rd.textContent = '!'; t.appendChild(rd); } else if (!v && rd) rd.remove();
+  });
+  acik.querySelector('.gv-tl b').textContent = AD[sekme];
   const rows = GOREV[sekme].map(g => { const n = Math.min(g.n(S), g.h), bitti = n >= g.h, al = alindi(S, sekme, g); return { g, n, bitti, al, s: al ? 2 : bitti ? 0 : 1 }; })
     .sort((a, b) => a.s - b.s);
   list.replaceChildren();
   if (sekme === 'sinirli' && window.__lefEtkinlik) {
-    const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'gv-r gv-etk'; eb.style.setProperty('--d', '0s');
-    eb.innerHTML = '<div class="gv-ik" style="font-size:28px">❄</div><div class="gv-tx"><b>Kış Masalları etkinliği</b><p>3 görevi bitir, Nefertari kartını al</p></div><span class="gv-b git" style="display:grid;place-items:center">Aç</span>';
-    eb.addEventListener('click', () => { kapat(); window.__lefEtkinlik.open(); });
-    list.appendChild(eb);
+    const c = document.createElement('div'); c.className = 'gv-c gv-etk'; c.style.setProperty('--d', '0s');
+    c.innerHTML = '<span class="gv-pr">Etkinlik</span><div class="gv-bd"><b>Kış Masalları</b><p>3 görevi bitir, Nefertari kartını al</p><div class="gv-od">' + KAR + '</div></div><div class="gv-ft"><button type="button" class="gv-b git"><span class="c">' + OK + '</span>Aç</button></div>';
+    c.querySelector('.gv-b').addEventListener('click', () => { kapat(); window.__lefEtkinlik.open(); });
+    list.appendChild(c);
   }
   rows.forEach(({ g, n, bitti, al }, i) => {
-    const r = document.createElement('div'); r.className = 'gv-r' + (al ? ' bitti' : ''); r.style.setProperty('--d', (i * .05) + 's');
-    const btn = al ? '<button type="button" class="gv-b ok" disabled>Alındı ✓</button>' : bitti ? '<button type="button" class="gv-b al">Al</button>'
-      : g.git ? '<button type="button" class="gv-b git">Git</button>' : '<button type="button" class="gv-b dv" disabled>Devam ediyor</button>';
-    r.innerHTML = `<div class="gv-ik">${AMB}</div><div class="gv-tx"><b></b><p></p><small>(${n}/${g.h})</small></div><span class="gv-od">+${g.p}</span>${btn}`;
-    r.querySelector('b').textContent = g.ad; r.querySelector('p').textContent = g.ac;
-    const b = r.querySelector('.gv-b');
+    const c = document.createElement('div'); c.className = 'gv-c' + (al ? ' bitti' : ''); c.style.setProperty('--d', (i * .04) + 's');
+    const btn = al ? '<button type="button" class="gv-b ok" disabled><span class="c">' + TIK + '</span>Alındı</button>'
+      : bitti ? '<button type="button" class="gv-b al"><span class="c">' + IN + '</span>Al</button>'
+      : g.git ? '<button type="button" class="gv-b git"><span class="c">' + OK + '</span>Git</button>' : '<button type="button" class="gv-b dv" disabled>Devam ediyor</button>';
+    const od = sekme === 'gun' ? AKT + '<span><b>+20</b><small>Aktivite</small></span>' : '<span class="pt"></span><span><b>+' + g.p + '</b><small>Puan</small></span>';
+    c.innerHTML = `<span class="gv-pr">İlerleme&nbsp;&nbsp;${n}/${g.h}</span><div class="gv-bd"><b></b><p></p><div class="gv-od">${od}</div></div><div class="gv-ft">${btn}</div>`;
+    c.querySelector('b').textContent = g.ac; c.querySelector('p').textContent = g.ad;
+    const b = c.querySelector('.gv-b');
     if (b.classList.contains('al')) b.addEventListener('click', () => { const S2 = durum(); if (alindi(S2, sekme, g)) return; isaretle(S2, sekme, g); G().save(); G().give(g.p, g.ad); ciz(); odul({ ad: g.ad, alt: '+' + g.p + ' puan', puan: g.p }); });
     if (b.classList.contains('git')) b.addEventListener('click', () => { ses('tik'); kapat(); setTimeout(g.git, 60); });
-    list.appendChild(r);
+    list.appendChild(c);
   });
-  // aktiflik çubuğu
-  const ak = aktiflik(S); acik.querySelector('.gv-akt b').textContent = ak;
-  const yol = acik.querySelector('.gv-yol'); yol.replaceChildren();
-  SANDIK.forEach(([esik, od], i) => {
-    const ok = document.createElement('span'); ok.className = 'gv-ok' + (ak >= esik ? ' on' : ''); yol.appendChild(ok);
+  // aktiflik (sadece günlükte)
+  const mil = acik.querySelector('.gv-mil'); mil.hidden = sekme !== 'gun';
+  const ak = aktiflik(S); acik.querySelector('.gv-med b').textContent = ak;
+  const yol = acik.querySelector('.gv-yol'); yol.querySelectorAll('.gv-s').forEach(x => x.remove());
+  const max = SANDIK[SANDIK.length - 1][0];
+  yol.querySelector('.gv-ray i').style.width = Math.min(100, ak / max * 100) + '%';
+  SANDIK.forEach(([esik, od]) => {
     const s = document.createElement('button'); s.type = 'button'; const acildi = !!S.d.c[esik], hazir = ak >= esik && !acildi;
-    s.className = 'gv-s' + (acildi ? ' acik' : hazir ? ' hazir' : ''); s.setAttribute('aria-label', esik + ' aktiflik sandığı, ' + od + ' puan' + (acildi ? ', açıldı' : hazir ? ', açılabilir' : ''));
-    s.innerHTML = `<i>${SAN}</i><span>${esik}</span>`;
-    if (hazir) s.addEventListener('click', () => { const S2 = durum(); if (S2.d.c[esik]) return; S2.d.c[esik] = 1; G().save(); G().give(od, esik + ' aktiflik sandığı'); ciz(); odul({ ad: esik + ' aktiflik sandığı', alt: '+' + od + ' puan', puan: od }); });
+    s.className = 'gv-s' + (acildi ? ' acik' : hazir ? ' hazir' : ''); s.style.left = 'calc((100% - 14px) * ' + (esik / max) + ')';
+    s.setAttribute('aria-label', esik + ' aktivite hediyesi, ' + od + ' puan' + (acildi ? ', alındı' : hazir ? ', alınabilir' : ''));
+    s.innerHTML = `<i>${acildi ? TIK : HED}</i><span>${esik}</span>`;
+    if (hazir) s.addEventListener('click', () => { const S2 = durum(); if (S2.d.c[esik]) return; S2.d.c[esik] = 1; G().save(); G().give(od, esik + ' aktivite hediyesi'); ciz(); odul({ ad: esik + ' aktivite hediyesi', alt: '+' + od + ' puan', puan: od }); });
     yol.appendChild(s);
   });
+  const yen = acik.querySelector('.gv-yen'), k = kalanSaat(); yen.hidden = !k; yen.querySelector('span').textContent = k;
 }
 
 function open(tur) {
@@ -201,17 +224,19 @@ function open(tur) {
   if (!G()) { setTimeout(() => open(tur), 300); return; }
   if (tur) sekme = tur;
   const e = document.createElement('div'); e.className = 'gv'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Görevler');
-  e.innerHTML = `<button type="button" class="gv-x" aria-label="Kapat"><svg viewBox="0 0 32 32"><path d="M5 5 16 13 27 5 19 16 27 27 16 19 5 27 13 16Z" fill="currentColor"/></svg></button>
-    <div class="gv-in"><nav class="gv-sol" role="tablist" aria-label="Görev türleri">${TUR.map(t => `<button type="button" class="gv-t" role="tab" data-k="${t.k}"><span><b>${t.ad}</b><small>${t.alt}</small></span></button>`).join('')}</nav>
-    <div class="gv-lw"><div class="gv-list" role="tabpanel"></div></div>
-    <div class="gv-alt"><div class="gv-ik">${AMB}</div><div class="gv-akt"><b>0</b><small>Aktiflik</small></div><div class="gv-yol"></div></div></div>`;
+  e.innerHTML = `<div class="gv-hd"><div class="gv-tl"><span>${AMB.replace('fill="#e8e5de"', 'fill="#2b2b30"')}</span><span><small>Görev rehberi</small><b></b></span></div>
+    <button type="button" class="gv-x" aria-label="Kapat"><svg viewBox="0 0 32 32"><path d="M5 5 27 27M27 5 5 27" stroke="currentColor" stroke-width="1.6"/><path d="M16 12.5 19.5 16 16 19.5 12.5 16z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    <div class="gv-pn"><nav class="gv-tabs" role="tablist" aria-label="Görev türleri">${TUR.map(t => `<button type="button" class="gv-t" role="tab" data-k="${t.k}" aria-label="${t.ad}" title="${t.ad}">${TIC[t.k]}</button>`).join('')}</nav>
+    <div class="gv-in"><div class="gv-mil"><div class="gv-med">${AKT}<b>0</b></div><div class="gv-yol"><div class="gv-ray"><i></i></div></div></div>
+    <div class="gv-list" role="tabpanel"></div><div class="gv-yen">${SAAT}<span></span></div></div></div>`;
   document.body.appendChild(e); document.body.style.overflow = 'hidden'; acik = e;
-  e.querySelector('.gv-sol').addEventListener('click', ev2 => { const t = ev2.target.closest('.gv-t'); if (!t || t.dataset.k === sekme) return; sekme = t.dataset.k; ses('sekme'); ciz(); });
+  e.querySelector('.gv-tabs').addEventListener('click', ev2 => { const t = ev2.target.closest('.gv-t'); if (!t || t.dataset.k === sekme) return; sekme = t.dataset.k; ses('sekme'); ciz(); });
   e.querySelector('.gv-x').addEventListener('click', kapat);
   addEventListener('keydown', tus); ses('ac'); ciz();
+  clearInterval(saatT); saatT = setInterval(() => { if (!acik) return; const y = acik.querySelector('.gv-yen span'); if (y) y.textContent = kalanSaat(); }, 30000);
 }
 const tus = ev2 => { if (ev2.key === 'Escape') kapat(); };
-function kapat() { if (!acik) return; acik.remove(); acik = null; document.body.style.overflow = ''; removeEventListener('keydown', tus); }
+function kapat() { if (!acik) return; acik.remove(); acik = null; clearInterval(saatT); document.body.style.overflow = ''; removeEventListener('keydown', tus); }
 window.addEventListener('lef-gorev', () => { if (acik) ciz(); });
 window.__lefGorevler = { open, durum, GOREV, alindi, isaretle, ciz: () => ciz() };
 

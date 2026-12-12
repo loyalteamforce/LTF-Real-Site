@@ -1512,5 +1512,8 @@ export default {
 "Posta kutusu": "Mailbox",
 "Ekler": "Attachments",
 "Okunanları sil": "Delete read",
-"Hepsini al": "Claim all"
+"Hepsini al": "Claim all",
+"Görev rehberi": "Mission guide",
+"Günlük eğitim": "Daily training",
+"Aktivite": "Activity"
 };
