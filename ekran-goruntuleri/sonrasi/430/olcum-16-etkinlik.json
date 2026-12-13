@@ -1,0 +1,35 @@
+{
+ "ekran": "16-etkinlik",
+ "w": 430,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43",
+  "button.et-inc 86x20"
+ ],
+ "kucukSay": 3,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  },
+  {
+   "s": "div.et",
+   "z": "74"
+  },
+  {
+   "s": "canvas.",
+   "z": "auto"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 11,
+ "ses": null,
+ "escSonra": [
+  "canvas.kb-gok"
+ ]
+}

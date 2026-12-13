@@ -1,0 +1,855 @@
+[
+ {
+  "ekran": "01-ana",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null
+ },
+ {
+  "ekran": "02-kesfet",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null
+ },
+ {
+  "ekran": "03-hikayeler",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null
+ },
+ {
+  "ekran": "04-okuyucu",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "05-profil",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null
+ },
+ {
+  "ekran": "06-profil-baskasi",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "07-dolap",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.dl-sh.ux-noswipe",
+    "z": "70"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": {
+   "t": 1.7,
+   "duraklat": false,
+   "ses": 0.25
+  },
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "08-puan-karti",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.st.pc-sheet",
+    "z": "70"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "09-magaza",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null
+ },
+ {
+  "ekran": "10-cekilis-1",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.wp",
+    "z": "90"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": {
+   "t": 4.2,
+   "duraklat": false,
+   "ses": 0.25
+  },
+  "escSonra": [
+   "canvas.kb-gok",
+   "div.wp"
+  ]
+ },
+ {
+  "ekran": "11-cekilis-10",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.wp",
+    "z": "90"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": {
+   "t": 3.7,
+   "duraklat": false,
+   "ses": 0.22
+  },
+  "escSonra": [
+   "canvas.kb-gok",
+   "div.wp"
+  ]
+ },
+ {
+  "ekran": "12-koleksiyon",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.kc-col",
+    "z": "80"
+   }
+  ],
+  "odak": "button.kc-x",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "13-gorevler",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.gv",
+    "z": "73"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "14-odul",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.od.et",
+    "z": "74"
+   },
+   {
+    "s": "canvas.",
+    "z": "auto"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 11,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "15-etkinlik-merkezi",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.em",
+    "z": "73"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "16-etkinlik",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43",
+   "button.et-inc 86x20"
+  ],
+  "kucukSay": 3,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.et",
+    "z": "74"
+   },
+   {
+    "s": "canvas.",
+    "z": "auto"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 11,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "17-yenilikler",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.yn-w.on",
+    "z": "90"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "18-posta",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.pm-w.on",
+    "z": "95"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "19-sohbet",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.sh.on",
+    "z": "70"
+   }
+  ],
+  "odak": "button.sh-row",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "20-arkadaslar",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "#frBox",
+    "z": "70"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": {
+   "t": 1.5,
+   "duraklat": false,
+   "ses": 0.25
+  },
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "21-bildirim",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "22-liderlik",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.st.lb-sheet",
+    "z": "70"
+   }
+  ],
+  "odak": "#lbX",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "23-ayarlar",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43"
+  ],
+  "kucukSay": 2,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "#st",
+    "z": "70"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 10,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "24-egitim",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 36x26",
+   "button.agc-x 43x43",
+   "button.eg-art 20x20"
+  ],
+  "kucukSay": 3,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.eg",
+    "z": "72"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 11,
+  "ses": null,
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "25-ardevyl",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [
+   "button.agc-mode 37x26"
+  ],
+  "kucukSay": 1,
+  "kaplama": [
+   {
+    "s": "canvas.kb-gok",
+    "z": "-1"
+   },
+   {
+    "s": "div.agc.on",
+    "z": "95"
+   }
+  ],
+  "odak": "#agIn",
+  "webgl": 10,
+  "ses": {
+   "t": 1.9,
+   "duraklat": false,
+   "ses": 0.25
+  },
+  "escSonra": [
+   "canvas.kb-gok"
+  ]
+ },
+ {
+  "ekran": "30-giris",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [],
+  "kucukSay": 0,
+  "kaplama": [
+   {
+    "s": "#gok",
+    "z": "0"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 1,
+  "ses": null
+ },
+ {
+  "ekran": "31-kayit",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [],
+  "kucukSay": 0,
+  "kaplama": [
+   {
+    "s": "#gok",
+    "z": "0"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 1,
+  "ses": {
+   "t": 1.7,
+   "duraklat": false,
+   "ses": 0.25
+  }
+ },
+ {
+  "ekran": "32-index",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [],
+  "kucukSay": 0,
+  "kaplama": [
+   {
+    "s": "#gok",
+    "z": "0"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 1,
+  "ses": null
+ },
+ {
+  "ekran": "33-kart-html",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [],
+  "kucukSay": 0,
+  "kaplama": [],
+  "odak": "body.w",
+  "webgl": 0,
+  "ses": null
+ },
+ {
+  "ekran": "34-bakim",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [],
+  "kucukSay": 0,
+  "kaplama": [
+   {
+    "s": "#gok",
+    "z": "0"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 1,
+  "ses": null
+ },
+ {
+  "ekran": "35-404",
+  "w": 430,
+  "hata": [],
+  "f404": [],
+  "uyari": [],
+  "yatayTasma": 0,
+  "tasanlar": [],
+  "kucukHedef": [],
+  "kucukSay": 0,
+  "kaplama": [
+   {
+    "s": "#gok",
+    "z": "0"
+   }
+  ],
+  "odak": "body.",
+  "webgl": 1,
+  "ses": null
+ }
+]
