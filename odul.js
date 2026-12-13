@@ -104,7 +104,7 @@ function oynat(o) {
     d.querySelector('.od-k').appendChild(kartYap(o));
     d.querySelector('.od-et b').textContent = o.ad || 'Ödül';
     document.body.appendChild(d);
-    const cv = d.querySelector('canvas'), x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2); let W = 0, H = 0;
+    const cv = d.querySelector('canvas'), x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5); let W = 0, H = 0;   // tam ekran arka plan: 1,5x yeterli
     const boyut = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
     boyut(); addEventListener('resize', boyut);
     const huzme = Array.from({ length: 46 }, () => ({ a: R() * TAU, w: .008 + R() * .045, l: .6 + R() * .6, p: R() * TAU }));

@@ -10,6 +10,23 @@
    - "Hareketi azalt" açıksa dönme, eğilme ve toz kapanır. Ekranda olmayan animasyonlar durur.
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
+// Tam ekran kaplayan bir ekran (eğitim, ödül, sohbet, Ardevyl, koleksiyon...) açıksa arka plan çizilmez.
+// Ekranın ortasındaki öğenin sabit (fixed) ve tüm ekranı kaplayan bir atası var mı diye bakılır; sonuç 400 ms saklanır.
+if (!window.__lefOrtulu) { let son = 0, deger = false;
+  window.__lefOrtulu = () => { const t = performance.now(); if (t - son < 400) return deger; son = t; deger = false;
+    const W = innerWidth, H = innerHeight;
+    for (const [px, py] of [[W / 2, H / 2], [W / 2, H * .3]]) {
+      let a = document.elementFromPoint(px, py);
+      while (a && a !== document.body && a !== document.documentElement) {
+        const cs = getComputedStyle(a);
+        if (cs.position === 'fixed') { const r = a.getBoundingClientRect(), m = cs.backgroundColor.match(/[\d.]+/g) || [], al = m.length > 3 ? +m[3] : (m.length ? 1 : 0);
+          if (r.width >= W * .95 && r.height >= H * .95 && r.top <= 2 && r.left <= 2 && (al >= .5 || (cs.backdropFilter && cs.backdropFilter !== 'none'))) deger = true; break; }   // saydam kapsayıcılar sayılmaz
+        a = a.parentElement;
+      }
+      if (deger) break;
+    }
+    return deger; }; }
+
 const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
 
@@ -183,7 +200,7 @@ function dust(hero) {
   let son = 0;
   const frame = t => {
     raf = 0; if (!visible || document.hidden) return;
-    if (t - son < 30) { raf = requestAnimationFrame(frame); return; }   // ~30 kare yeterli
+    if (t - son < 30 || (window.__lefOrtulu && window.__lefOrtulu())) { raf = requestAnimationFrame(frame); return; }   // ~30 kare yeterli; üstü kaplıysa çizme
     son = t;
     mx += (tx - mx) * .04; my += (ty - my) * .04;
     x.clearRect(0, 0, W, H);
