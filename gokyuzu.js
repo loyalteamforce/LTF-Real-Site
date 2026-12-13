@@ -13,11 +13,11 @@
   var sistemAzalt = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   window.__ltfTercih = {
     kalite: function () { var q = oku('lefGrafik', 'yuksek'); return q === 'orta' || q === 'dusuk' ? q : 'yuksek'; },
-    azalt: function () { return sistemAzalt || oku('lefHareket', 'tam') === 'azaltilmis'; }
+    azalt: function () { var a = false; try { a = !!(JSON.parse(localStorage.getItem('lefAyar') || '{}') || {}).azHareket; } catch (_) {} return sistemAzalt || a || oku('lefHareket', 'tam') === 'azaltilmis'; }
   };
   var root = document.documentElement;
-  if (window.__ltfTercih.kalite() === 'dusuk') root.classList.add('ltf-dusuk');
-  if (window.__ltfTercih.azalt()) root.classList.add('ltf-azalt');
+  function sinif() { root.classList.toggle('ltf-dusuk', window.__ltfTercih.kalite() === 'dusuk'); root.classList.toggle('ltf-orta', window.__ltfTercih.kalite() === 'orta'); root.classList.toggle('ltf-azalt', window.__ltfTercih.azalt()); }
+  sinif();
 
   // küçük, tekrarlanabilir rastgele
   function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
@@ -68,9 +68,10 @@
   window.__ltfGok = function (cv, opt) {
     opt = opt || {};
     var x = cv.getContext('2d'); if (!x) return { dur: function () {}, devam: function () {} };
-    var q = window.__ltfTercih.kalite(), azalt = window.__ltfTercih.azalt();
-    var hareketli = !azalt && q !== 'dusuk';
-    var dpr = Math.min(window.devicePixelRatio || 1, q === 'yuksek' ? 2 : 1.25);
+    var q, azalt, hareketli, dpr;
+    function tercih() { q = window.__ltfTercih.kalite(); azalt = window.__ltfTercih.azalt(); hareketli = !azalt && q !== 'dusuk';
+      dpr = Math.min(window.devicePixelRatio || 1, q === 'yuksek' ? 2 : 1.25); }
+    tercih();
     var W = 0, H = 0, yildizlar = [], bulut = [], r = rnd(7331);
     var mx = 0, my = 0, tx = 0, ty = 0, raf = 0, calis = false, t0 = performance.now();
     var kapiAcik = opt.kapi !== false;
@@ -136,6 +137,9 @@
 
     kur(); ciz(performance.now()); devam();
     var rt = 0;
+    // ayarlar değişince (grafik kalitesi / animasyon) yeniden kur
+    addEventListener('ltf-tercih', function () { sinif(); dur(); tercih(); kur(); ciz(performance.now()); devam(); });
+    addEventListener('lef-ayar', function () { window.dispatchEvent(new Event('ltf-tercih')); });
     addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { kur(); ciz(performance.now()); }, 120); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) dur(); else devam(); });
     if (hareketli && matchMedia('(hover:hover)').matches) {

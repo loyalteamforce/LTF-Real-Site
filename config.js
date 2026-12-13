@@ -25,6 +25,8 @@ export function escapeHtml(str){
 
 // Açılış ekranı: uzayda kırılan yıldız treni ve LTF arması (oturumda bir kez, dokununca geçilir).
 import('./acilis.js').catch(() => {});
+// Oyun menüsü kabuğu: gökyüzü, alt menü, sekme geçişi, ses/grafik ayarları (yalnızca uygulamada).
+import('./oyun-kabuk.js').catch(() => {});
 
 // Ana Sayfa kısayolu (Ardevyl) ve alt menü düzeni. Yüklenemese bile site normal çalışmaya devam eder.
 import('./kisayollar.js').catch(() => {});
