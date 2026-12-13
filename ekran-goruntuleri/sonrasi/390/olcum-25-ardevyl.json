@@ -1,0 +1,34 @@
+{
+ "ekran": "25-ardevyl",
+ "w": 390,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.agc-mode 37x26",
+  "#agDeep 39x40"
+ ],
+ "kucukSay": 2,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  },
+  {
+   "s": "div.agc.on",
+   "z": "95"
+  }
+ ],
+ "odak": "#agIn",
+ "webgl": 10,
+ "ses": {
+  "t": 1.8,
+  "duraklat": false,
+  "ses": 0.25
+ },
+ "escSonra": [
+  "canvas.kb-gok"
+ ]
+}

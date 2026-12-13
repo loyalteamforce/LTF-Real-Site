@@ -127,3 +127,8 @@ html.ltf-oyun button[aria-label="Kapat"]{min-width:44px;min-height:44px}
 html.ltf-oyun :is(.x-btn,.fx-open,.pm-ac,.kc-link,.kc-btn,.wp-gb,.dl-b,.am-ik,.am-kaynak,.et-tl,.em-geri,.lb-tab,.st-seg button):not(:disabled):active{ transform:scale(.97); }
 html.ltf-oyun :is(button,a,[role="button"],input,select,textarea):focus-visible{ outline:2px solid var(--yildiz); outline-offset:2px; }
 @media (prefers-reduced-motion:reduce){ html.ltf-oyun :is(.x-btn,.fx-open,.pm-ac,.kc-link,.kc-btn,.wp-gb,.dl-b,.am-ik,.am-kaynak,.et-tl,.em-geri,.lb-tab,.st-seg button):active{ transform:none; } }
+
+/* Küçük görünen düğmeler: görünüm aynı, dokunma alanı görünmez katmanla en az 44 px */
+html.ltf-oyun :is(.et-geri,.et-inc,.agc-mode,.eg-art){ position:relative; }
+html.ltf-oyun .et-geri{ width:44px; height:44px; }
+html.ltf-oyun :is(.et-inc,.agc-mode,.eg-art,.sh-mb,.sh-rb)::before{ content:""; position:absolute; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); }
