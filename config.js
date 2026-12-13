@@ -26,6 +26,7 @@ import('./ana-menu.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
+import('./okuyucu-sahne.js').catch(() => {});
 // Güncelleme notları kartı (sürüm değişince bir kez)
 import('./yenilikler.js').catch(() => {});
 // Posta kutusu, Kod kullan, Eşya alındı penceresi

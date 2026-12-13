@@ -1603,5 +1603,9 @@ export default {
 "Önceki": "Previous",
 "Sonraki": "Next",
 "Henüz çekiliş yok.": "No draws yet.",
-"Cüzdan": "Wallet"
+"Cüzdan": "Wallet",
+"Sahne modu": "Scene mode",
+"Otomatik": "Auto",
+"Anlatıcı": "Narrator",
+"Okuma moduna dön": "Back to reading"
 };
