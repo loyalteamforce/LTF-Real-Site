@@ -4,6 +4,10 @@
 // ============================================================
 export { supabase, FUNCTIONS_URL, SUPABASE_ANON_KEY, usernameToEmail, escapeHtml } from './config-temel.js';
 import './ag-durum.js';
+// Alt menü düğmeleri modüllerce eklendikten sonra menü gösterilir (bkz. app.html #dock)
+{ const h = document.documentElement, goster = () => h.classList.add('dock-hazir');
+  if (document.readyState === 'complete') setTimeout(goster, 250); else addEventListener('load', () => setTimeout(goster, 250), { once: true });
+  setTimeout(goster, 4000); }
 // Kullanıcı eylemiyle açılan ağır modüller sayfa yüklendikten sonra boşta yüklenir (ilk boyama hızlanır).
 const ertele = f => { const yap = () => { const ri = window.requestIdleCallback || (g => setTimeout(g, 200)); ri(() => { try { f().catch(() => {}); } catch (_) {} }, { timeout: 2500 }); };
   if (document.readyState === 'complete') yap(); else addEventListener('load', yap, { once: true }); };
