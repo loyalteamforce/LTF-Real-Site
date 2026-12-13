@@ -26,7 +26,7 @@ import('./ana-menu.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
-import('./okuyucu-sahne.js').catch(() => {});
+ertele(() => import('./okuyucu-sahne.js'));
 // Güncelleme notları kartı (sürüm değişince bir kez)
 import('./yenilikler.js').catch(() => {});
 // Posta kutusu, Kod kullan, Eşya alındı penceresi
@@ -59,7 +59,7 @@ ertele(() => import('./hoyo-fx.js'));
 // Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
 import('./kart-resim.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
-import('./kart-warp.js').catch(() => {});
+ertele(() => import('./kart-warp.js'));
 // Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
 import('./sohbet.js').catch(() => {});
 // Bildirimler: üstten gelen kartlar (arkadaşlık isteği, kabul, puan, mesaj); yukarı kaydırınca silinir.

@@ -459,6 +459,7 @@ async function cek(adet, ui) {
     const again = n => cek(n, ui);
     const azH = document.documentElement.classList.contains('lef-az');
     if (adet === 10) again.fiyat = fmt(FIYAT * 10) + ' puan';
+    if (!window.__lefWarp) await import('./kart-warp.js').catch(() => {});
     if (window.__lefWarp) window.__lefWarp({ list, cardEl, again: adet === 10 ? again : null });
     else if (window.__lefWish && !reduce && !azH) window.__lefWish({ ad: 'Yıldız Çekilişi', tier: top, onShow: (w, close) => reveal(w, list, close, adet === 10 ? again : null) });
     else { const p = plainHost(); reveal(p.w, list, p.close, adet === 10 ? again : null); }

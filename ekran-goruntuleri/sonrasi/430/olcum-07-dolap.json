@@ -1,0 +1,34 @@
+{
+ "ekran": "07-dolap",
+ "w": 430,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43"
+ ],
+ "kucukSay": 2,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  },
+  {
+   "s": "div.dl-sh.ux-noswipe",
+   "z": "70"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 10,
+ "ses": {
+  "t": 1.7,
+  "duraklat": false,
+  "ses": 0.25
+ },
+ "escSonra": [
+  "canvas.kb-gok"
+ ]
+}

@@ -132,3 +132,7 @@ html.ltf-oyun :is(button,a,[role="button"],input,select,textarea):focus-visible{
 html.ltf-oyun :is(.et-geri,.et-inc,.agc-mode,.eg-art){ position:relative; }
 html.ltf-oyun .et-geri{ width:44px; height:44px; }
 html.ltf-oyun :is(.et-inc,.agc-mode,.eg-art,.sh-mb,.sh-rb)::before{ content:""; position:absolute; left:50%; top:50%; width:max(100%,44px); height:max(100%,44px); transform:translate(-50%,-50%); }
+/* Sohbet: profil açan avatar 44 px, isim satırının dokunma alanı görünmez katmanla 44 px */
+html.ltf-oyun .sh-m .sh-av.sh-go{ width:44px; height:44px; }
+html.ltf-oyun .sh-m .sh-n.sh-go{ position:relative; width:max-content; }
+html.ltf-oyun .sh-m .sh-n.sh-go::before{ content:""; position:absolute; left:-8px; right:-8px; top:50%; height:44px; transform:translateY(-50%); }
