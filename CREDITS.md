@@ -8,6 +8,6 @@
 | Arayüz sesleri | `ses.js` içinde Web Audio ile özgün sentez | Özgün (LTF) |
 | Gökyüzü, bulutlar, kapı silueti | `gokyuzu.js` içinde kodla çizilir | Özgün (LTF) |
 | LTF logosu ve arması | Site sahibinin mevcut dosyaları | LTF |
-| Ortam müziği `muzik/tema.mp3` | Henüz eklenmedi; ticari kullanıma izinli lisanslı bir parça konacak | — |
+| Ortam müziği `muzik/tema.mp3` | Site için özgün beste; `araclar/muzik-uret.py` ile kodla sentezlendi (hazır örnek/sample yok). Re majör, 70 BPM, 55 sn dikişsiz döngü | Sitenin kendi eseri; telif sitede |
 
 HoYoverse oyunlarından hiçbir ses, müzik, görsel, ikon, font veya logo kullanılmamıştır; yalnızca genel tasarım dilinden ilham alınmıştır. Bu site resmî bir HoYoverse ürünü değildir.
