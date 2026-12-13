@@ -19,7 +19,7 @@
 .av-car{position:relative;margin:14px -16px 4px}
 .av-tr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .av-tr::-webkit-scrollbar{display:none}
-.av-sl{position:relative;flex:none;width:calc(100% - 8px);max-width:560px;height:156px;border-radius:18px;overflow:hidden;scroll-snap-align:center;border:1px solid rgba(255,255,255,.1);
+.av-sl{position:relative;flex:none;width:calc(100% - 8px);max-width:560px;height:156px;border-radius:18px;overflow:hidden;scroll-snap-align:center;border:1px solid color-mix(in srgb,var(--fildisi-1) 10%,transparent);
   color:var(--yazi-1);text-align:left;padding:18px 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;font:inherit;background:var(--gece-2)}
 .av-sl svg.art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .av-sl::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(8,8,12,.82) 0%,rgba(8,8,12,.45) 55%,rgba(8,8,12,0) 100%)}
@@ -29,11 +29,11 @@
 .av-d{font-size:12.5px;color:var(--yazi-2);margin-top:4px;max-width:62%}
 .av-go{position:absolute!important;right:14px;bottom:14px;height:32px;padding:0 14px;border-radius:999px;background:var(--fildisi-1);color:var(--murekkep-1);font-size:12.5px;font-weight:700;display:flex;align-items:center}
 .av-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
-.av-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:width .25s,background .25s}
+.av-dots i{width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--fildisi-1) 22%,transparent);transition:width .25s,background .25s}
 .av-dots i.on{width:18px;background:var(--altin-2)}
 @media (min-width:900px){.av-car{margin:14px 0 4px}.av-tr{padding:0}.av-sl{width:calc(50% - 5px)}}
 
-.av-cal{margin-top:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.av-cal{margin-top:12px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--fildisi-1) 4%,transparent);border:1px solid color-mix(in srgb,var(--fildisi-1) 8%,transparent)}
 .av-ch{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
 .av-ch h3{font-size:14px;color:var(--yazi-2);font-weight:600;margin:0}.av-ch small{font-size:12px;color:var(--yazi-2)}
 .av-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -45,13 +45,13 @@
 .av-day.ok::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--altin-2)}
 .av-day.d7 b{color:var(--altin-2)}
 
-.av-dev{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--yazi-1);font:inherit;text-align:left;cursor:pointer}
-.av-dev:hover{background:rgba(255,255,255,.07)}
+.av-dev{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--fildisi-1) 4%,transparent);border:1px solid color-mix(in srgb,var(--fildisi-1) 8%,transparent);color:var(--yazi-1);font:inherit;text-align:left;cursor:pointer}
+.av-dev:hover{background:color-mix(in srgb,var(--fildisi-1) 7%,transparent)}
 .av-dev .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--gece-2);border:1px solid var(--gece-3)}
 .av-dev .ic svg{width:20px;height:20px;fill:none;stroke:var(--altin-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .av-dev .tx{flex:1;min-width:0}.av-dev small{display:block;font-size:11.5px;color:var(--yazi-2)}
 .av-dev b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.av-pb{height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden}.av-pb i{display:block;height:100%;background:var(--altin-2)}
+.av-pb{height:3px;border-radius:3px;background:color-mix(in srgb,var(--fildisi-1) 10%,transparent);margin-top:7px;overflow:hidden}.av-pb i{display:block;height:100%;background:var(--altin-2)}
 .av-dev .ok{flex:none;color:var(--yazi-2)}
 `;
   document.head.appendChild(css);

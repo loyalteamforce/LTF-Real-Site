@@ -17,7 +17,7 @@ css.textContent = `
 .bl{ --r:var(--tehlike); position:absolute; left:0; right:0; top:0; pointer-events:auto; display:flex; gap:12px; align-items:flex-start; padding:12px 14px 14px; border-radius:18px; overflow:hidden;
   color:var(--yazi-1); background:linear-gradient(160deg,rgba(34,32,44,.94),rgba(16,15,22,.96)); border:1px solid color-mix(in srgb,var(--altin-2) 35%,transparent);
   -webkit-backdrop-filter:blur(14px) saturate(1.3); backdrop-filter:blur(14px) saturate(1.3);
-  box-shadow:0 18px 40px -12px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);
+  box-shadow:0 18px 40px -12px color-mix(in srgb,var(--gece-0) 75%,transparent),inset 0 1px 0 color-mix(in srgb,var(--fildisi-1) 8%,transparent);
   touch-action:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; cursor:pointer;
   transform:translateY(calc(-100% - 30px)); opacity:0; transition:transform .45s cubic-bezier(.2,1.15,.3,1),opacity .3s; }
 .bl.on{ transform:translateY(calc(var(--i,0) * 11px)) scale(calc(1 - var(--i,0) * .06)); opacity:calc(1 - var(--i,0) * .3); }
@@ -28,7 +28,7 @@ css.textContent = `
 .bl.git{ transition:transform .28s cubic-bezier(.4,0,.9,.5),opacity .28s; opacity:0 !important; }
 .bl::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--r); box-shadow:0 0 12px var(--r); }
 .bl-ik{ position:relative; flex:none; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:var(--r); color:var(--yazi-1); font-weight:900; font-size:22px;
-  box-shadow:0 0 0 3px rgba(255,255,255,.06),0 4px 14px -4px var(--r); }
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--fildisi-1) 6%,transparent),0 4px 14px -4px var(--r); }
 .bl-ik.unl::after{ content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--r); animation:blNabiz 1.4s ease-out infinite; }
 @keyframes blNabiz{ from{ transform:scale(.85); opacity:.9; } to{ transform:scale(1.35); opacity:0; } }
 .bl-ik.unl{ animation:blSalla .6s .35s cubic-bezier(.3,1.6,.5,1) both; }
@@ -39,24 +39,24 @@ css.textContent = `
 .bl-ik .bl-k{ position:absolute; right:-4px; bottom:-3px; width:18px; height:18px; border-radius:50%; background:var(--r); border:2px solid var(--gece-2); display:grid; place-items:center; font-size:11px; font-weight:900; color:var(--yazi-1); }
 .bl-tx{ flex:1; min-width:0; }
 .bl-et{ display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--r); }
-.bl-et time{ margin-left:auto; font-weight:500; letter-spacing:0; text-transform:none; color:rgba(255,255,255,.4); font-size:11px; }
+.bl-et time{ margin-left:auto; font-weight:500; letter-spacing:0; text-transform:none; color:color-mix(in srgb,var(--fildisi-1) 40%,transparent); font-size:11px; }
 .bl-tx b{ display:block; margin-top:2px; font-size:15px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.bl-tx p{ margin:2px 0 0; font-size:13px; line-height:1.35; color:rgba(255,255,255,.7); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.bl-tx p{ margin:2px 0 0; font-size:13px; line-height:1.35; color:color-mix(in srgb,var(--fildisi-1) 70%,transparent); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .bl-bt{ display:flex; gap:8px; margin-top:10px; }
-.bl-bt button{ flex:1; height:34px; border-radius:17px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:var(--yazi-1); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+.bl-bt button{ flex:1; height:34px; border-radius:17px; border:1px solid color-mix(in srgb,var(--fildisi-1) 18%,transparent); background:color-mix(in srgb,var(--fildisi-1) 6%,transparent); color:var(--yazi-1); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
 .bl-bt button.pri{ border:0; background:linear-gradient(180deg,var(--altin-1),var(--altin-2)); color:var(--murekkep-1); }
 .bl-bt button:disabled{ opacity:.5; }
-.bl-sy{ position:absolute; left:14px; right:14px; bottom:5px; height:2px; border-radius:1px; background:rgba(255,255,255,.1); overflow:hidden; }
+.bl-sy{ position:absolute; left:14px; right:14px; bottom:5px; height:2px; border-radius:1px; background:color-mix(in srgb,var(--fildisi-1) 10%,transparent); overflow:hidden; }
 .bl-sy i{ display:block; height:100%; background:var(--r); transform-origin:0 50%; animation:blSure var(--s,6s) linear forwards; }
 .bl.dur .bl-sy i{ animation-play-state:paused; }
 @keyframes blSure{ to{ transform:scaleX(0); } }
 .bl-say{ display:inline-grid; place-items:center; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--r); color:var(--yazi-1); font-size:10px; letter-spacing:0; }
-.bl-tut{ position:absolute; left:50%; bottom:3px; width:34px; height:3px; margin-left:-17px; border-radius:2px; background:rgba(255,255,255,.18); }
+.bl-tut{ position:absolute; left:50%; bottom:3px; width:34px; height:3px; margin-left:-17px; border-radius:2px; background:color-mix(in srgb,var(--fildisi-1) 18%,transparent); }
 @media (prefers-reduced-motion:reduce){ .bl,.bl-ik,.bl-ik.unl::after{ transition:opacity .2s; animation:none; } }
 /* Oyun içi bildirim şeridi (bileşen kiti: .lk-toast dili): koyu cam, üst ve altta incelen altın çizgi */
 .bl{ align-items:center; gap:12px; padding:11px 14px; border-radius:var(--r-panel); border:0; color:var(--yazi-1);
   background:rgba(16,22,43,.94); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
-  box-shadow:var(--g-koyu),0 12px 30px -12px rgba(0,0,0,.65); }
+  box-shadow:var(--g-koyu),0 12px 30px -12px color-mix(in srgb,var(--gece-0) 65%,transparent); }
 html.ltf-dusuk .bl{ -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--gece-2); }
 .bl::before{ left:10%; right:10%; top:0; bottom:auto; width:auto; height:1px; box-shadow:none;
   background:linear-gradient(90deg,transparent,var(--altin-1),transparent); }

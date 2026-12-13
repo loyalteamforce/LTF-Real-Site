@@ -115,3 +115,10 @@ html.ltf-oyun .eg-p:hover{ background:linear-gradient(135deg,rgba(58,55,102,.7),
 html.ltf-oyun .eg-bal i, html.ltf-oyun .eg-uc::before{ background:linear-gradient(135deg,var(--altin-0),var(--altin-koyu)) !important; box-shadow:0 0 6px color-mix(in srgb,var(--altin-1) 60%,transparent) !important; }
 html.ltf-oyun .eg-ik{ background:linear-gradient(135deg,#4a4f86,#232a52) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-1) 55%,transparent) !important; }
 html.ltf-oyun .eg-geri{ background:rgba(16,22,43,.7) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-1) 40%,transparent) !important; }
+
+/* Profil parıltısı (#pfGlow) tablette sayfayı yatay taşırıyordu: süs taşması kırpılır, yapışkan öğeler bozulmaz. */
+html.ltf-oyun body{overflow-x:clip}
+
+/* Dokunma hedefleri: arama kutuları ve kapat düğmeleri en az 44 px */
+html.ltf-oyun #kaQ,html.ltf-oyun #mgQ{min-height:44px}
+html.ltf-oyun button[aria-label="Kapat"]{min-width:44px;min-height:44px}

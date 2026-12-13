@@ -41,7 +41,7 @@ import * as CK from './cikartmalar.js';
 .sh.on{ display:flex; animation:shIn .28s ease both; }
 @keyframes shIn{ from{ opacity:0; } }
 .sh-box{ position:relative; display:flex; width:min(980px,100%); height:min(580px,calc(100dvh - 32px)); border-radius:18px; overflow:hidden;
-  box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08); animation:shBox .38s cubic-bezier(.2,.9,.25,1) both; font-family:inherit; }
+  box-shadow:0 30px 80px -20px color-mix(in srgb,var(--gece-0) 85%,transparent),0 0 0 1px color-mix(in srgb,var(--fildisi-1) 8%,transparent); animation:shBox .38s cubic-bezier(.2,.9,.25,1) both; font-family:inherit; }
 @keyframes shBox{ from{ opacity:0; transform:translateY(16px) scale(.985); } }
 /* sol panel: LTF siyah-altın, arkada kalkan logomuz */
 .sh-l{ position:relative; flex:0 0 33%; min-width:0; display:flex; flex-direction:column; background:linear-gradient(180deg,var(--gece-2),var(--gece-1)); color:var(--yazi-1); overflow:hidden;
@@ -53,13 +53,13 @@ import * as CK from './cikartmalar.js';
 .sh-lh::before{ content:""; flex:none; width:26px; height:26px; background:url("${CREST}") center/contain no-repeat; }
 .sh-lh::after{ content:none; }
 .sh-q{ position:relative; margin:0 18px 10px; }
-.sh-q input{ width:100%; height:36px; padding:0 14px; border-radius:999px; border:1px solid color-mix(in srgb,var(--altin-2) 25%,transparent); background:rgba(255,255,255,.05); color:var(--yazi-1); font:inherit; font-size:13px; outline:none; }
+.sh-q input{ width:100%; height:36px; padding:0 14px; border-radius:999px; border:1px solid color-mix(in srgb,var(--altin-2) 25%,transparent); background:color-mix(in srgb,var(--fildisi-1) 5%,transparent); color:var(--yazi-1); font:inherit; font-size:13px; outline:none; }
 .sh-q input:focus{ border-color:color-mix(in srgb,var(--altin-2) 70%,transparent); }
 .sh-list{ position:relative; flex:1; overflow:auto; padding:2px 14px 18px; }
 .sh-sec{ margin:14px 6px 6px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:color-mix(in srgb,var(--altin-2) 65%,transparent); }
 .sh-row{ position:relative; width:100%; display:flex; align-items:center; gap:12px; margin-bottom:6px; padding:9px 12px; border:1px solid transparent; border-radius:14px;
   background:transparent; color:var(--yazi-1); font:inherit; text-align:left; cursor:pointer; transition:background .15s,border-color .15s; }
-.sh-row:hover{ background:rgba(255,255,255,.06); }
+.sh-row:hover{ background:color-mix(in srgb,var(--fildisi-1) 6%,transparent); }
 .sh-row.on{ background:linear-gradient(90deg,color-mix(in srgb,var(--altin-2) 20%,transparent),color-mix(in srgb,var(--altin-2) 4%,transparent)); border-color:color-mix(in srgb,var(--altin-2) 55%,transparent); box-shadow:inset 3px 0 0 var(--altin-2); }
 .sh-row:focus-visible{ outline:2px solid var(--altin-2); outline-offset:2px; }
 .sh-av{ position:relative; flex:none; width:44px; height:44px; border-radius:50%; overflow:hidden; background:linear-gradient(160deg,var(--murekkep-2),var(--gece-3)); display:grid; place-items:center; font-weight:700; color:var(--altin-0); font-size:17px; }
@@ -68,7 +68,7 @@ import * as CK from './cikartmalar.js';
 .sh-row.on .sh-av{ box-shadow:0 0 0 2px var(--altin-2); }
 .sh-row .sh-tx{ flex:1; min-width:0; }
 .sh-row b{ display:block; font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.sh-row em{ display:block; margin-top:2px; font-style:normal; font-size:13px; color:rgba(255,255,255,.5); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sh-row em{ display:block; margin-top:2px; font-style:normal; font-size:13px; color:color-mix(in srgb,var(--fildisi-1) 50%,transparent); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-row.on em{ color:color-mix(in srgb,var(--altin-0) 75%,transparent); }
 .sh-row .sh-chev{ flex:none; width:8px; height:8px; border-right:2px solid color-mix(in srgb,var(--altin-2) 80%,transparent); border-top:2px solid color-mix(in srgb,var(--altin-2) 80%,transparent); transform:rotate(45deg); }
 .sh-row .sh-dot{ position:absolute; left:38px; top:3px; width:22px; height:14px; border-radius:7px 7px 7px 2px; background:var(--altin-2); box-shadow:0 0 0 2px var(--gece-0),0 0 8px color-mix(in srgb,var(--altin-2) 80%,transparent); display:grid; place-items:center; }
@@ -80,8 +80,8 @@ import * as CK from './cikartmalar.js';
 .sh-grp{ margin-bottom:6px; } .sh-grp .sh-row{ margin-bottom:4px; }
 .sh-sub{ display:flex; flex-direction:column; gap:4px; padding:0 0 4px 10px; animation:shSub .25s ease both; }
 @keyframes shSub{ from{ opacity:0; transform:translateY(-6px); } }
-.sh-si{ display:flex; align-items:center; gap:8px; width:100%; padding:8px 12px; border-radius:10px; border:1px solid color-mix(in srgb,var(--altin-2) 25%,transparent); background:rgba(255,255,255,.03);
-  color:rgba(255,255,255,.6); font:inherit; font-size:13px; text-align:left; cursor:pointer; }
+.sh-si{ display:flex; align-items:center; gap:8px; width:100%; padding:8px 12px; border-radius:10px; border:1px solid color-mix(in srgb,var(--altin-2) 25%,transparent); background:color-mix(in srgb,var(--fildisi-1) 3%,transparent);
+  color:color-mix(in srgb,var(--fildisi-1) 60%,transparent); font:inherit; font-size:13px; text-align:left; cursor:pointer; }
 .sh-si span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-si.on{ background:var(--fildisi-1); color:var(--murekkep-1); border-color:var(--fildisi-1); font-weight:600; }
 .sh-si .sh-ok{ flex:none; width:10px; height:6px; border-left:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg) translateY(-2px); }
@@ -93,7 +93,7 @@ import * as CK from './cikartmalar.js';
 .sh-fd{ position:absolute; inset:0; z-index:6; display:none; place-items:center; padding:16px; background:rgba(6,7,12,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
 .sh-fd.on{ display:grid; animation:shIn .2s both; }
 .sh-fc{ width:min(640px,100%); max-height:100%; display:flex; flex-direction:column; border-radius:18px; overflow:hidden; background:linear-gradient(180deg,var(--fildisi-1),#e6dfd0); color:var(--murekkep-1);
-  box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px color-mix(in srgb,var(--altin-2) 50%,transparent); animation:shBox .3s cubic-bezier(.2,.9,.25,1) both; }
+  box-shadow:0 30px 60px -20px color-mix(in srgb,var(--gece-0) 80%,transparent),0 0 0 1px color-mix(in srgb,var(--altin-2) 50%,transparent); animation:shBox .3s cubic-bezier(.2,.9,.25,1) both; }
 .sh-fc header{ display:flex; align-items:center; margin:16px 20px 0; padding-bottom:10px; border-bottom:1px solid color-mix(in srgb,var(--altin-2) 50%,transparent); }
 .sh-fc header b{ flex:1; font-size:20px; }
 .sh-fbody{ overflow:auto; padding:6px 20px 16px; } .sh-fbody p{ margin:14px 0 8px; font-size:14px; font-weight:600; color:#5a4f3a; }
@@ -106,19 +106,19 @@ import * as CK from './cikartmalar.js';
 .sh-fa i{ display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--gece-2); color:var(--yazi-1); font-style:normal; font-size:12px; }
 .sh-fa[data-a="ok"]{ background:linear-gradient(180deg,var(--altin-1),var(--altin-2)); color:var(--murekkep-1); }
 @media (max-width:700px){ .sh-fg{ grid-template-columns:1fr; padding-left:6px; } }
-.sh-empty{ padding:14px 6px; font-size:13px; color:rgba(255,255,255,.5); line-height:1.5; }
+.sh-empty{ padding:14px 6px; font-size:13px; color:color-mix(in srgb,var(--fildisi-1) 50%,transparent); line-height:1.5; }
 /* sağ panel: fildişi */
 .sh-r{ position:relative; flex:1; min-width:0; display:flex; flex-direction:column; color:var(--murekkep-1); background:linear-gradient(180deg,var(--fildisi-1),#e6dfd0); }
 .sh-rh{ position:relative; display:flex; align-items:center; gap:10px; margin:16px 22px 0; padding-bottom:10px; min-height:44px; }
-.sh-rh::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:rgba(0,0,0,.1); }
+.sh-rh::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:color-mix(in srgb,var(--gece-0) 10%,transparent); }
 .sh-rh .sh-back{ display:none; }
 .sh-rh div{ flex:1; min-width:0; }
 .sh-go{ cursor:pointer; } .sh-who{ border-radius:8px; } .sh-who:hover b{ text-decoration:underline; text-underline-offset:3px; }
-.sh-m .sh-av.sh-go:hover{ box-shadow:0 0 0 2px var(--altin-2),0 3px 8px rgba(0,0,0,.18); } .sh-m .sh-n.sh-go:hover{ color:#5a4f3a; text-decoration:underline; }
+.sh-m .sh-av.sh-go:hover{ box-shadow:0 0 0 2px var(--altin-2),0 3px 8px color-mix(in srgb,var(--gece-0) 18%,transparent); } .sh-m .sh-n.sh-go:hover{ color:#5a4f3a; text-decoration:underline; }
 .sh-go:focus-visible{ outline:2px solid var(--altin-2); outline-offset:2px; }
 .sh-rh b{ display:block; font-size:19px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-rh small{ display:block; margin-top:2px; font-size:13px; color:var(--murekkep-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.sh-x{ flex:none; position:relative; width:38px; height:38px; border-radius:50%; border:1px solid rgba(0,0,0,.12); background:rgba(255,255,255,.6); cursor:pointer; color:#3a3428; }
+.sh-x{ flex:none; position:relative; width:38px; height:38px; border-radius:50%; border:1px solid color-mix(in srgb,var(--gece-0) 12%,transparent); background:color-mix(in srgb,var(--fildisi-1) 60%,transparent); cursor:pointer; color:#3a3428; }
 .sh-x::before,.sh-x::after{ content:""; position:absolute; left:11px; right:11px; top:50%; height:2px; margin-top:-1px; border-radius:1px; background:currentColor; transform:rotate(45deg); }
 .sh-x::after{ transform:rotate(-45deg); }
 .sh-x:hover{ background:var(--fildisi-1); } .sh-x:focus-visible,.sh-back:focus-visible{ outline:2px solid var(--altin-2); outline-offset:2px; }
@@ -128,17 +128,17 @@ import * as CK from './cikartmalar.js';
 .sh-day::before,.sh-day::after{ content:""; flex:1; height:1px; background:rgba(120,95,40,.2); }
 .sh-m{ display:flex; align-items:flex-end; gap:10px; margin:0 0 12px; animation:shM .32s cubic-bezier(.2,.9,.25,1) both; }
 @keyframes shM{ from{ opacity:0; transform:translateY(8px); } }
-.sh-m .sh-av{ width:40px; height:40px; box-shadow:0 0 0 2px var(--fildisi-1),0 3px 8px rgba(0,0,0,.18); }
+.sh-m .sh-av{ width:40px; height:40px; box-shadow:0 0 0 2px var(--fildisi-1),0 3px 8px color-mix(in srgb,var(--gece-0) 18%,transparent); }
 .sh-m > div{ min-width:0; max-width:min(72%,460px); }
 .sh-m .sh-n{ display:block; margin:0 0 4px 12px; font-size:12px; font-weight:600; color:var(--murekkep-2); }
 .sh-b{ position:relative; display:inline-block; padding:9px 14px; border-radius:16px 16px 16px 4px; background:var(--fildisi-1); font-size:15px; line-height:1.45; color:var(--murekkep-1); white-space:pre-wrap; word-break:break-word;
-  box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 12px -6px rgba(60,45,10,.25); }
+  box-shadow:0 1px 0 color-mix(in srgb,var(--gece-0) 6%,transparent),0 4px 12px -6px rgba(60,45,10,.25); }
 .sh-m.me{ flex-direction:row-reverse; }
 .sh-m.me > div{ text-align:right; }
 .sh-m.me .sh-n{ margin:0 12px 4px 0; }
-.sh-m.me .sh-b{ border-radius:16px 16px 4px 16px; background:linear-gradient(160deg,var(--gece-3),var(--gece-2)); color:var(--altin-0); text-align:left; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-2) 35%,transparent),0 4px 12px -6px rgba(0,0,0,.45); }
+.sh-m.me .sh-b{ border-radius:16px 16px 4px 16px; background:linear-gradient(160deg,var(--gece-3),var(--gece-2)); color:var(--altin-0); text-align:left; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-2) 35%,transparent),0 4px 12px -6px color-mix(in srgb,var(--gece-0) 45%,transparent); }
 .sh-m.cont{ margin-top:-6px; } .sh-m.cont .sh-av{ visibility:hidden; height:0; } .sh-m.cont .sh-n{ display:none; }
-.sh-stk{ display:block; width:118px; height:auto; filter:drop-shadow(0 4px 6px rgba(0,0,0,.18)); }
+.sh-stk{ display:block; width:118px; height:auto; filter:drop-shadow(0 4px 6px color-mix(in srgb,var(--gece-0) 18%,transparent)); }
 .sh-m.me .sh-stk{ margin-left:auto; }
 .sh-stk.tall{ width:auto; height:170px; max-width:150px; object-fit:contain; }   /* dikey resim çıkartmalar (Okul paketi) */
 .sh-t{ display:block; margin:3px 10px 0; font-size:10.5px; color:#a49a86; }
@@ -156,7 +156,7 @@ import * as CK from './cikartmalar.js';
 .sh-rp{ display:flex; align-items:center; gap:10px; margin:0 22px; padding:8px 10px 8px 12px; border-left:3px solid var(--altin-2); border-radius:10px 10px 0 0; background:rgba(120,95,40,.1); animation:shSub .2s ease both; }
 .sh-rp[hidden]{ display:none; } .sh-rp div{ flex:1; min-width:0; } .sh-rp b{ display:block; font-size:12px; color:var(--altin-2); }
 .sh-rp span{ display:block; font-size:13px; color:#5a4f3a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.sh-rx{ flex:none; width:28px; height:28px; border-radius:50%; border:0; background:rgba(0,0,0,.08); cursor:pointer; color:#3a3428; }
+.sh-rx{ flex:none; width:28px; height:28px; border-radius:50%; border:0; background:color-mix(in srgb,var(--gece-0) 8%,transparent); cursor:pointer; color:#3a3428; }
 @media (max-width:700px){ .sh-rp{ margin:0 14px; } }
 .sh-f{ position:relative; display:flex; align-items:center; gap:8px; margin:0 22px; padding:12px 0 16px; border-top:1px solid rgba(120,95,40,.2); }
 .sh-f textarea{ flex:1; min-width:0; height:42px; max-height:110px; padding:10px 16px; border-radius:21px; border:1px solid rgba(120,95,40,.25); background:var(--fildisi-1); color:var(--murekkep-1);
@@ -173,7 +173,7 @@ import * as CK from './cikartmalar.js';
 .sh-note{ margin:0 22px 16px; padding:12px 14px; border-radius:12px; background:rgba(120,95,40,.1); font-size:13px; color:#5a4f3a; }
 /* çıkartmalar */
 .sh-ck{ position:absolute; left:22px; right:22px; bottom:76px; z-index:3; display:none; flex-direction:column; max-height:min(300px,60%); border-radius:16px; background:var(--gece-2); color:var(--yazi-1);
-  border:1px solid color-mix(in srgb,var(--altin-2) 30%,transparent); box-shadow:0 18px 40px -12px rgba(0,0,0,.6); animation:shCk .22s cubic-bezier(.2,.9,.25,1) both; }
+  border:1px solid color-mix(in srgb,var(--altin-2) 30%,transparent); box-shadow:0 18px 40px -12px color-mix(in srgb,var(--gece-0) 60%,transparent); animation:shCk .22s cubic-bezier(.2,.9,.25,1) both; }
 .sh-ck.on{ display:flex; }
 @keyframes shCk{ from{ opacity:0; transform:translateY(10px); } }
 .sh-ckh{ display:flex; align-items:center; gap:6px; padding:10px 12px 8px; border-bottom:1px solid color-mix(in srgb,var(--altin-2) 20%,transparent); }
@@ -181,7 +181,7 @@ import * as CK from './cikartmalar.js';
 .sh-ckh button{ padding:5px 12px; border-radius:999px; border:1px solid color-mix(in srgb,var(--altin-2) 30%,transparent); background:transparent; color:var(--yazi-1); font:inherit; font-size:12px; cursor:pointer; }
 .sh-ckh button[aria-pressed="true"]{ background:var(--altin-2); border-color:var(--altin-2); color:var(--murekkep-1); }
 .sh-ckg{ overflow:auto; padding:10px; display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:8px; }
-.sh-ckg button{ padding:4px; border-radius:12px; border:1px solid transparent; background:rgba(255,255,255,.04); cursor:pointer; transition:transform .15s,background .15s; }
+.sh-ckg button{ padding:4px; border-radius:12px; border:1px solid transparent; background:color-mix(in srgb,var(--fildisi-1) 4%,transparent); cursor:pointer; transition:transform .15s,background .15s; }
 .sh-ckg button:hover{ background:color-mix(in srgb,var(--altin-2) 14%,transparent); transform:translateY(-2px) scale(1.04); }
 .sh-ckg button:focus-visible{ outline:2px solid var(--altin-2); }
 .sh-ckg img{ width:100%; aspect-ratio:1; object-fit:contain; display:block; }
@@ -197,16 +197,16 @@ import * as CK from './cikartmalar.js';
 .sh-tk{ flex:none; width:17px; height:10px; fill:none; stroke:#b3a993; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:stroke .3s; }
 .sh-tk.ok{ stroke:var(--altin-2); }
 .sh-seen{ display:flex; justify-content:flex-end; margin:3px 6px 0; animation:shSeen .35s cubic-bezier(.3,1.5,.5,1) both; }
-.sh-seen .sh-av{ width:16px !important; height:16px !important; font-size:8px; box-shadow:0 0 0 1.5px var(--fildisi-1),0 1px 3px rgba(0,0,0,.2) !important; visibility:visible !important; }
+.sh-seen .sh-av{ width:16px !important; height:16px !important; font-size:8px; box-shadow:0 0 0 1.5px var(--fildisi-1),0 1px 3px color-mix(in srgb,var(--gece-0) 20%,transparent) !important; visibility:visible !important; }
 @keyframes shSeen{ from{ opacity:0; transform:translateY(-4px) scale(.6); } }
 /* üstten yeni mesaj bildirimi */
 .sh-toast{ position:fixed; z-index:75; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; width:min(360px,calc(100% - 24px)); transform:translate(-50%,-140%);
   display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:16px; background:var(--gece-2); color:var(--yazi-1); border:1px solid color-mix(in srgb,var(--altin-2) 40%,transparent);
-  box-shadow:0 18px 40px -14px rgba(0,0,0,.8); cursor:pointer; transition:transform .35s cubic-bezier(.2,.9,.25,1); }
+  box-shadow:0 18px 40px -14px color-mix(in srgb,var(--gece-0) 80%,transparent); cursor:pointer; transition:transform .35s cubic-bezier(.2,.9,.25,1); }
 .sh-toast.on{ transform:translate(-50%,0); }
 .sh-toast{ touch-action:none; -webkit-user-select:none; user-select:none; } .sh-toast.drag{ transition:none; }
 .sh-toast small{ display:block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--altin-2); }
-.sh-toast b{ display:block; font-size:14px; } .sh-toast em{ display:block; font-style:normal; font-size:13px; color:rgba(255,255,255,.6); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:240px; }
+.sh-toast b{ display:block; font-size:14px; } .sh-toast em{ display:block; font-style:normal; font-size:13px; color:color-mix(in srgb,var(--fildisi-1) 60%,transparent); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:240px; }
 /* telefon */
 @media (max-width:700px){
   .sh{ padding:0; }
@@ -216,7 +216,7 @@ import * as CK from './cikartmalar.js';
   .sh-box.chat .sh-r{ transform:none; }
   .sh-rh{ margin:12px 14px 0; } .sh-log{ padding:12px 14px 8px; } .sh-box{ border-radius:0; box-shadow:none; } .sh-f{ margin:0 14px; } .sh-ck{ left:14px; right:14px; } .sh-err,.sh-note{ margin-left:14px; margin-right:14px; }
   .sh-rh .sh-back{ display:grid; place-items:center; flex:none; width:36px; height:36px; margin-left:-6px; border:0; background:transparent; color:#3a3428; font-size:28px; line-height:1; cursor:pointer; }
-  .sh-l .sh-x{ position:absolute; z-index:2; top:calc(14px + env(safe-area-inset-top,0px)); right:12px; color:var(--altin-0); background:rgba(255,255,255,.08); border-color:color-mix(in srgb,var(--altin-2) 30%,transparent); }
+  .sh-l .sh-x{ position:absolute; z-index:2; top:calc(14px + env(safe-area-inset-top,0px)); right:12px; color:var(--altin-0); background:color-mix(in srgb,var(--fildisi-1) 8%,transparent); border-color:color-mix(in srgb,var(--altin-2) 30%,transparent); }
   .sh-lh{ margin-right:60px; }
   .sh-m > div{ max-width:78%; } .sh-m .sh-av{ width:42px; height:42px; }
 }
@@ -231,7 +231,7 @@ import * as CK from './cikartmalar.js';
 .sh-mnkl{ position:fixed; z-index:81; pointer-events:none; }
 .sh-mnkl .sh-m{ display:block; margin:0; animation:none; } .sh-mnkl .sh-m > div{ max-width:none; }
 .sh-mnkl .sh-b,.sh-mnkl .sh-stk{ animation:shKl .25s cubic-bezier(.3,1.4,.5,1) both; }
-.sh-mnkl .sh-b{ box-shadow:0 0 0 2px var(--altin-2),0 14px 30px -8px rgba(0,0,0,.6) !important; }
+.sh-mnkl .sh-b{ box-shadow:0 0 0 2px var(--altin-2),0 14px 30px -8px color-mix(in srgb,var(--gece-0) 60%,transparent) !important; }
 @keyframes shKl{ to{ transform:scale(1.04); } }
 .sh-m.silin{ animation:shSilin .28s cubic-bezier(.4,0,.6,1) forwards; overflow:hidden; }
 @keyframes shSilin{ to{ opacity:0; transform:scale(.8); max-height:0; margin:0; } }
@@ -241,7 +241,7 @@ import * as CK from './cikartmalar.js';
 /* basılı tutunca açılan menü: sohbetin siyah-altın teması */
 .sh-mn{ position:fixed; inset:0; z-index:80; background:rgba(8,8,12,.38); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); animation:shIn .18s ease both; }
 .sh-mnk{ position:fixed; z-index:82; width:228px; padding:6px; border-radius:18px; background:linear-gradient(180deg,var(--gece-2),var(--gece-1)); border:1px solid color-mix(in srgb,var(--altin-2) 38%,transparent);
-  box-shadow:0 22px 50px -14px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05); animation:shMn .22s cubic-bezier(.2,1.25,.4,1) both; }
+  box-shadow:0 22px 50px -14px color-mix(in srgb,var(--gece-0) 75%,transparent),inset 0 1px 0 color-mix(in srgb,var(--fildisi-1) 5%,transparent); animation:shMn .22s cubic-bezier(.2,1.25,.4,1) both; }
 @keyframes shMn{ from{ opacity:0; transform:scale(.86); } }
 .sh-mnh{ display:flex; align-items:center; gap:6px; padding:8px 12px 9px; margin-bottom:4px; border-bottom:1px solid color-mix(in srgb,var(--altin-2) 16%,transparent); font-size:12px; color:#a49a86; }
 .sh-mnh .sh-tk{ width:16px; }
@@ -271,12 +271,12 @@ import * as CK from './cikartmalar.js';
 .sh-mni.sil{ color:#ff6b6b; } .sh-mni.sil svg{ stroke:#ff6b6b; } .sh-mni.sil:hover,.sh-mni.sil:focus-visible{ background:rgba(255,90,90,.14); }
 /* silme onayı */
 .sh-on{ position:fixed; left:50%; top:50%; z-index:82; width:min(320px,calc(100% - 40px)); transform:translate(-50%,-50%); padding:22px 20px 16px; border-radius:20px; text-align:center;
-  background:linear-gradient(180deg,var(--gece-2),var(--gece-1)); border:1px solid color-mix(in srgb,var(--altin-2) 38%,transparent); color:var(--altin-0); box-shadow:0 30px 70px -20px rgba(0,0,0,.85); animation:shOn .26s cubic-bezier(.2,1.2,.4,1) both; }
+  background:linear-gradient(180deg,var(--gece-2),var(--gece-1)); border:1px solid color-mix(in srgb,var(--altin-2) 38%,transparent); color:var(--altin-0); box-shadow:0 30px 70px -20px color-mix(in srgb,var(--gece-0) 85%,transparent); animation:shOn .26s cubic-bezier(.2,1.2,.4,1) both; }
 @keyframes shOn{ from{ opacity:0; transform:translate(-50%,-46%) scale(.92); } }
 .sh-oni{ display:grid; place-items:center; width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:rgba(255,90,90,.14); box-shadow:inset 0 0 0 1px rgba(255,107,107,.45); }
 .sh-oni svg{ width:28px; height:28px; fill:none; stroke:#ff6b6b; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .sh-on b{ display:block; font-size:17px; } .sh-on p{ margin:6px 0 16px; font-size:13px; color:#a49a86; }
-.sh-on q{ display:block; margin:-6px 0 16px; padding:8px 12px; border-radius:10px; background:rgba(255,255,255,.05); font-size:13px; color:#d8cfb8; quotes:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sh-on q{ display:block; margin:-6px 0 16px; padding:8px 12px; border-radius:10px; background:color-mix(in srgb,var(--fildisi-1) 5%,transparent); font-size:13px; color:#d8cfb8; quotes:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .sh-onb{ display:flex; gap:10px; } .sh-onb button{ flex:1; height:44px; border-radius:22px; font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
 .sh-onb .vz{ border:1px solid color-mix(in srgb,var(--altin-2) 35%,transparent); background:transparent; color:var(--altin-0); }
 .sh-onb .sl{ display:flex; align-items:center; justify-content:center; gap:8px; border:0; background:linear-gradient(180deg,#ff6b6b,#d93a3a); color:var(--yazi-1); box-shadow:0 6px 16px -6px rgba(217,58,58,.8); }
@@ -287,13 +287,13 @@ import * as CK from './cikartmalar.js';
 .sh-rp.ed b svg{ width:14px; height:14px; fill:none; stroke:var(--altin-2); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 /* küfür uyarısı */
 .sh-uy{ position:absolute; left:22px; right:22px; bottom:80px; z-index:4; display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:16px;
-  background:linear-gradient(180deg,var(--gece-2),var(--gece-1)); border:1px solid rgba(255,107,107,.55); color:var(--altin-0); box-shadow:0 18px 40px -12px rgba(0,0,0,.6); animation:shUy .32s cubic-bezier(.2,1.3,.4,1) both; }
+  background:linear-gradient(180deg,var(--gece-2),var(--gece-1)); border:1px solid rgba(255,107,107,.55); color:var(--altin-0); box-shadow:0 18px 40px -12px color-mix(in srgb,var(--gece-0) 60%,transparent); animation:shUy .32s cubic-bezier(.2,1.3,.4,1) both; }
 .sh-uy.git{ animation:shUyG .25s ease forwards; }
 @keyframes shUy{ from{ opacity:0; transform:translateY(12px) scale(.96); } } @keyframes shUyG{ to{ opacity:0; transform:translateY(8px); } }
 .sh-uyi{ flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:rgba(255,90,90,.16); color:#ff6b6b; font-size:20px; font-weight:900; box-shadow:inset 0 0 0 1px rgba(255,107,107,.5); animation:shUyN 1.1s ease-in-out infinite; }
 @keyframes shUyN{ 50%{ box-shadow:inset 0 0 0 1px rgba(255,107,107,.5),0 0 0 6px rgba(255,107,107,.12); } }
 .sh-uy div{ flex:1; min-width:0; } .sh-uy b{ display:block; font-size:14px; color:#ff8a8a; } .sh-uy div > span{ display:block; margin-top:2px; font-size:12.5px; color:#c9bfa8; }
-.sh-uyd{ display:flex; gap:4px; margin-top:7px; } .sh-uyd i{ width:18px; height:4px; border-radius:2px; background:rgba(255,255,255,.14); } .sh-uyd i.on{ background:#ff6b6b; }
+.sh-uyd{ display:flex; gap:4px; margin-top:7px; } .sh-uyd i{ width:18px; height:4px; border-radius:2px; background:color-mix(in srgb,var(--fildisi-1) 14%,transparent); } .sh-uyd i.on{ background:#ff6b6b; }
 .sh-f.sal textarea{ animation:shSal .42s ease; border-color:#e5484d; } @keyframes shSal{ 20%,60%{ transform:translateX(-6px); } 40%,80%{ transform:translateX(6px); } }
 .sh-f.sus textarea{ background:var(--fildisi-1); }
 @media (max-width:700px){ .sh-uy{ left:14px; right:14px; } }

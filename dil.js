@@ -20,7 +20,7 @@
   function secici() {
     if (document.getElementById('st') || document.querySelector('.dl-sec')) return;
     var st = document.createElement('style');
-    st.textContent = '.dl-sec{position:fixed;z-index:9999;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,10,14,.55);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 12px/1 system-ui,-apple-system,sans-serif}'
+    st.textContent = '.dl-sec{position:fixed;z-index:var(--z-bildirim,95);top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,10,14,.55);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 12px/1 system-ui,-apple-system,sans-serif}'
       + '.dl-sec button{height:26px;min-width:34px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.75);font:inherit;cursor:pointer}'
       + '.dl-sec button[aria-pressed="true"]{background:var(--fildisi-1);color:var(--murekkep-1)}';
     document.head.appendChild(st);

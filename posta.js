@@ -74,10 +74,10 @@ import { supabase } from './config.js';
 .pm-meta{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-size:14.5px}
 .pm-meta span{display:flex;align-items:center;gap:6px;color:var(--altin-1)}.pm-meta span svg{width:8px;height:12px}
 .pm-meta time{color:var(--yazi-1);font-variant-numeric:tabular-nums}
-.pm-gv{flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;border-right:3px solid rgba(255,255,255,.12)}
-.pm-gv p{margin:0;padding:5px 0;font-size:15.5px;line-height:1.55;color:var(--yazi-1);border-bottom:1px dashed rgba(255,255,255,.2);min-height:1.55em;white-space:pre-wrap;word-break:break-word}
+.pm-gv{flex:1;min-height:60px;overflow-y:auto;overscroll-behavior:contain;padding-right:10px;border-right:3px solid color-mix(in srgb,var(--fildisi-1) 12%,transparent)}
+.pm-gv p{margin:0;padding:5px 0;font-size:15.5px;line-height:1.55;color:var(--yazi-1);border-bottom:1px dashed color-mix(in srgb,var(--fildisi-1) 20%,transparent);min-height:1.55em;white-space:pre-wrap;word-break:break-word}
 .pm-ek{margin-top:14px}
-.pm-ek h4{margin:0 0 8px;padding-bottom:5px;font-size:15px;font-weight:500;color:var(--yazi-1);border-bottom:1px solid rgba(255,255,255,.3)}
+.pm-ek h4{margin:0 0 8px;padding-bottom:5px;font-size:15px;font-weight:500;color:var(--yazi-1);border-bottom:1px solid color-mix(in srgb,var(--fildisi-1) 30%,transparent)}
 .pm-tile{position:relative;display:inline-block;width:54px;height:54px;background:linear-gradient(160deg,#3d4a6b,#1f2740);vertical-align:top;margin-right:6px;cursor:pointer;border:0;padding:0}
 .pm-tile svg.ik{position:absolute;left:11px;top:5px;width:32px;height:32px}
 .pm-tile i{position:absolute;left:0;right:0;bottom:0;height:15px;background:rgba(10,12,20,.75);font-style:normal;font-size:11px;line-height:15px;text-align:center;color:var(--yazi-1);font-variant-numeric:tabular-nums}
@@ -88,11 +88,11 @@ import { supabase } from './config.js';
   font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
 .pm-b .c{width:26px;height:26px;border-radius:50%;background:var(--gece-3);color:var(--yazi-1);display:grid;place-items:center}
 .pm-b .c svg{width:15px;height:15px}
-.pm-b:disabled{background:transparent;border-color:rgba(255,255,255,.28);color:rgba(255,255,255,.55);cursor:default}
-.pm-b:disabled .c{background:rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+.pm-b:disabled{background:transparent;border-color:color-mix(in srgb,var(--fildisi-1) 28%,transparent);color:color-mix(in srgb,var(--fildisi-1) 55%,transparent);cursor:default}
+.pm-b:disabled .c{background:color-mix(in srgb,var(--fildisi-1) 12%,transparent);color:color-mix(in srgb,var(--fildisi-1) 60%,transparent)}
 .pm-b.gen{min-width:200px;padding:0 20px}
 .pm-b:not(:disabled):active{transform:scale(.97)}
-.pm-uid{position:absolute;left:18px;bottom:calc(2px + env(safe-area-inset-bottom));font-size:10.5px;color:rgba(255,255,255,.55);letter-spacing:.02em}
+.pm-uid{position:absolute;left:18px;bottom:calc(2px + env(safe-area-inset-bottom));font-size:10.5px;color:color-mix(in srgb,var(--fildisi-1) 55%,transparent);letter-spacing:.02em}
 .pm-bos{padding:40px 0;text-align:center;color:var(--yazi-2);font-size:14px}
 .pm-geri{display:none;align-items:center;gap:4px;margin-bottom:10px;border:0;background:none;color:var(--yazi-1);font:inherit;font-size:14px;cursor:pointer;padding:0}
 .pm-geri svg{width:18px;height:18px}
@@ -107,11 +107,11 @@ import { supabase } from './config.js';
   .pm-b.gen{flex:1}
 }
 /* kod */
-.pk-w{position:fixed;inset:0;z-index:97;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .18s}
+.pk-w{position:fixed;inset:0;z-index:97;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--gece-0) 45%,transparent);opacity:0;transition:opacity .18s}
 .pk-w.on{opacity:1}
-.pk{width:100%;max-width:440px;background:var(--gece-3);border:1px solid rgba(255,255,255,.14);border-radius:4px 22px 4px 4px;padding:20px 22px 18px;color:var(--yazi-1);font-family:Inter,system-ui,sans-serif}
+.pk{width:100%;max-width:440px;background:var(--gece-3);border:1px solid color-mix(in srgb,var(--fildisi-1) 14%,transparent);border-radius:4px 22px 4px 4px;padding:20px 22px 18px;color:var(--yazi-1);font-family:Inter,system-ui,sans-serif}
 .pk h3{margin:0 0 4px;font-size:19px;font-weight:600}.pk p{margin:0 0 14px;font-size:13.5px;color:var(--yazi-2)}
-.pk input{width:100%;height:46px;padding:0 14px;border-radius:4px;border:1px solid rgba(255,255,255,.22);background:var(--gece-2);color:var(--yazi-1);font:600 17px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;outline:none}
+.pk input{width:100%;height:46px;padding:0 14px;border-radius:4px;border:1px solid color-mix(in srgb,var(--fildisi-1) 22%,transparent);background:var(--gece-2);color:var(--yazi-1);font:600 17px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;outline:none}
 .pk input:focus{border-color:var(--altin-1)}
 .pk .er{min-height:20px;margin:8px 0 6px;font-size:13px;color:#ff8a7a}
 .pk .bt{display:flex;gap:12px}.pk .bt .pm-b{flex:1;padding:0 16px}
@@ -128,7 +128,7 @@ import { supabase } from './config.js';
 .od2 .ls{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:46px 0 54px;padding:0 20px}
 .od2 .it{display:flex;flex-direction:column;align-items:center;gap:7px;transform:scale(.86);opacity:0;transition:transform .38s cubic-bezier(.2,1.3,.4,1),opacity .25s}
 .od2.on .it{transform:none;opacity:1}
-.od2 .cd{position:relative;width:82px;height:96px;border-radius:4px 14px 4px 4px;overflow:hidden;background:linear-gradient(170deg,#9a6a52,#c99a72 70%,#d8ad82);box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 8px 24px rgba(0,0,0,.35)}
+.od2 .cd{position:relative;width:82px;height:96px;border-radius:4px 14px 4px 4px;overflow:hidden;background:linear-gradient(170deg,#9a6a52,#c99a72 70%,#d8ad82);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--fildisi-1) 75%,transparent),0 8px 24px color-mix(in srgb,var(--gece-0) 35%,transparent)}
 .od2 .cd svg.ik{position:absolute;left:16px;top:10px;width:50px;height:50px}
 .od2 .cd .yz{position:absolute;left:0;right:0;bottom:21px;text-align:center;font-size:9px;letter-spacing:1px;color:var(--altin-1)}
 .od2 .cd i{position:absolute;left:0;right:0;bottom:0;height:21px;background:var(--gece-3);font-style:normal;font-size:13px;font-weight:600;line-height:21px;text-align:center;font-variant-numeric:tabular-nums}
@@ -136,7 +136,7 @@ import { supabase } from './config.js';
 .od2 .al{position:relative;font-size:15px;color:var(--yazi-1);opacity:0;transition:opacity .3s .25s}
 .od2.on .al{opacity:1}
 /* ana sayfa zarfı */
-.pm-ac{position:absolute;right:0;top:4px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--yazi-1);display:grid;place-items:center;cursor:pointer;padding:0}
+.pm-ac{position:absolute;right:0;top:4px;width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--fildisi-1) 14%,transparent);background:color-mix(in srgb,var(--fildisi-1) 5%,transparent);color:var(--yazi-1);display:grid;place-items:center;cursor:pointer;padding:0}
 .pm-ac svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .pm-ac i{position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:#E5483C;box-shadow:0 0 0 2px var(--gece-0)}
 .x-hero{position:relative}

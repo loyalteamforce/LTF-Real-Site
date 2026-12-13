@@ -97,7 +97,13 @@ import('./kapaklar.js').catch(() => {});
 
 // Çevrimdışı destek (sw.js: önce ağ, bağlantı yoksa kayıtlı sürüm) + bağlantı durumu bildirimi.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  // Kayıt yalnız çevrim içiyken; sw.js tarayıcı önbelleğinden okunmaz; güncelleme hatası sessizce yutulur.
+  window.addEventListener('load', () => {
+    if (navigator.onLine === false) return;
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(r => { try { const u = r.update(); if (u && u.catch) u.catch(() => {}); } catch (e) {} })
+      .catch(() => {});
+  });
 }
 (() => {
   const T = s => (window.__lefT ? window.__lefT(s) : s);
@@ -106,7 +112,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     if (!el) {
       el = document.createElement('div');
       el.setAttribute('role', 'status');
-      el.style.cssText = 'position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:9999;transform:translate(-50%,-140%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:8px 14px;border-radius:999px;background:#17171b;border:1px solid rgba(255,255,255,.12);color:#e5e7eb;font:600 12.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap';
+      el.style.cssText = 'position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:var(--z-bildirim,95);transform:translate(-50%,-140%);transition:transform var(--t-orta,.24s) var(--e-cik,ease);padding:9px 16px;border-radius:var(--r-panel,6px);background:rgba(16,22,43,.94);border:1px solid var(--cizgi-koyu,rgba(217,188,130,.22));border-top-color:var(--altin-1,#D9BC82);color:var(--yazi-1,#F1EBDD);font:600 12.5px/1.2 var(--sans,system-ui),sans-serif;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap';
       document.body.appendChild(el);
     }
     el.textContent = T(yaz);

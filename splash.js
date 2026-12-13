@@ -1,8 +1,7 @@
-/* Tema: kayıtlı açık tema sayfa çizilmeden önce uygulanır (parlama olmaz); tema-modu.css ve tema-modu.js yüklenir. */
+/* Tema: site yalnız koyu temayla çalışır; eski açık tema tercihi temizlenir. */
 (function () {
-  try { if (localStorage.getItem('lef_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
-  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'tema-modu.css'; document.head.appendChild(l);
-  var s = document.createElement('script'); s.src = 'tema-modu.js'; document.head.appendChild(s);
+  try { if (localStorage.getItem('lef_theme')) localStorage.removeItem('lef_theme'); } catch (e) {}
+  document.documentElement.removeAttribute('data-theme');
 })();
 
 /* ============================================================
