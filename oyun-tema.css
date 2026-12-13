@@ -101,3 +101,8 @@ html.ltf-dusuk .ltf-ses{ -webkit-backdrop-filter:none; backdrop-filter:none; bac
   .ltf-kivilcim{ display:none; }
 }
 html.ltf-azalt .ltf-kivilcim{ display:none; }
+
+/* ---------- Dokunma hedefi en az 44×44 (görünüm aynı, yalnızca basılabilen alan büyür) ---------- */
+html[data-oyun="1"] :is(.dl-sec button, .pf-ed, #agSend, #mgBack, #btn){ position:relative; }
+html[data-oyun="1"] :is(.dl-sec button, .pf-ed, #agSend, #mgBack, #btn, .pf-gear, .pm-ac, .pf-share)::after{
+  content:""; position:absolute; left:50%; top:50%; width:max(100%, 44px); height:max(100%, 44px); transform:translate(-50%, -50%); }
