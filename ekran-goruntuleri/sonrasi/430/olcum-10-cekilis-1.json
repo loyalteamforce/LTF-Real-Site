@@ -24,9 +24,9 @@
  "odak": "body.",
  "webgl": 10,
  "ses": {
-  "t": 4.1,
+  "t": 4.2,
   "duraklat": false,
-  "ses": 0.25
+  "ses": 0.09
  },
  "escSonra": [
   "canvas.kb-gok",
