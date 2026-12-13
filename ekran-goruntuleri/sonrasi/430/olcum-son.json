@@ -256,7 +256,7 @@
   "odak": "body.",
   "webgl": 10,
   "ses": {
-   "t": 4.2,
+   "t": 4.1,
    "duraklat": false,
    "ses": 0.25
   },
@@ -291,9 +291,9 @@
   "odak": "body.",
   "webgl": 10,
   "ses": {
-   "t": 3.7,
+   "t": 4.2,
    "duraklat": false,
-   "ses": 0.22
+   "ses": 0.15
   },
   "escSonra": [
    "canvas.kb-gok",
@@ -575,7 +575,7 @@
   "odak": "body.",
   "webgl": 10,
   "ses": {
-   "t": 1.5,
+   "t": 1.8,
    "duraklat": false,
    "ses": 0.25
   },
@@ -725,7 +725,7 @@
   "odak": "#agIn",
   "webgl": 10,
   "ses": {
-   "t": 1.9,
+   "t": 1.6,
    "duraklat": false,
    "ses": 0.25
   },
@@ -772,7 +772,7 @@
   "odak": "body.",
   "webgl": 1,
   "ses": {
-   "t": 1.7,
+   "t": 1.6,
    "duraklat": false,
    "ses": 0.25
   }

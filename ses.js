@@ -19,16 +19,27 @@ let ac = null, master = null, verbL = null, verbS = null, noiseBuf = null;
 /* ---------- ses motoru ---------- */
 // salon yankısı: stereo, gecikmeli başlayan, zamanla yumuşayan (yüksek sesler önce söner) dürtü
 function hall(sec, bright) {
+  // Dürtü parça parça, ana iş parçacığını kilitlemeden üretilir; hazır olunca yankıya bağlanır
+  // (bu sürede kuru ses çalar). Eskiden ilk seste tek seferde üretiliyor ve donma yapıyordu.
   const sr = ac.sampleRate, len = Math.floor(sr * sec), ir = ac.createBuffer(2, len, sr), pre = Math.floor(sr * .012);
-  for (let c = 0; c < 2; c++) {
-    const d = ir.getChannelData(c); let lp = 0;
-    for (let i = pre; i < len; i++) {
-      const k = (i - pre) / (len - pre), env = Math.pow(1 - k, 2.6) * (k < .02 ? k / .02 : 1);
-      const a = bright * (1 - k * .9);                              // süzgeç zamanla kapanır
-      lp += a * ((Math.random() * 2 - 1) - lp); d[i] = lp * env * (1.6 - a);
+  const cv = ac.createConvolver(), d = [ir.getChannelData(0), ir.getChannelData(1)], lp = [0, 0], PARCA = 12000;
+  let i = pre;
+  const adim = () => {
+    const son = Math.min(len, i + PARCA);
+    for (let c = 0; c < 2; c++) {
+      const ch = d[c]; let l = lp[c];
+      for (let j = i; j < son; j++) {
+        const k = (j - pre) / (len - pre), q = 1 - k, env = q * q * Math.sqrt(Math.sqrt(q)) * Math.sqrt(q) * (k < .02 ? k / .02 : 1);   // ≈ (1-k)^2.75
+        const a = bright * (1 - k * .9);                              // süzgeç zamanla kapanır
+        l += a * ((Math.random() * 2 - 1) - l); ch[j] = l * env * (1.6 - a);
+      }
+      lp[c] = l;
     }
-  }
-  const cv = ac.createConvolver(); cv.buffer = ir; return cv;
+    i = son;
+    if (i < len) setTimeout(adim, 0); else { try { cv.buffer = ir; } catch (_) {} }
+  };
+  setTimeout(adim, 0);
+  return cv;
 }
 function ctx() {
   if (ac) { if (ac.state === 'suspended' && ac.resume) ac.resume(); return ac; }
