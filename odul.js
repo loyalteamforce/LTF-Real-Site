@@ -109,13 +109,15 @@ function oynat(o) {
     boyut(); addEventListener('resize', boyut);
     const huzme = Array.from({ length: 46 }, () => ({ a: R() * TAU, w: .008 + R() * .045, l: .6 + R() * .6, p: R() * TAU }));
     const toz = Array.from({ length: 70 }, () => ({ x: R(), y: R(), v: .01 + R() * .03, r: .5 + R() * 1.5, p: R() * TAU }));
-    let t0 = 0, raf = 0, asama = 1;
+    let t0 = 0, raf = 0, asama = 1, sonK = 0, onceki = 0;
     ses('odul');
     setTimeout(() => { if (asama === 1) ses('halka'); }, reduce ? 0 : 550);
     setTimeout(() => { if (asama === 1) d.classList.add('et', 'yuz'); }, reduce ? 0 : 1150);
 
     function kare(ts) {
       raf = requestAnimationFrame(kare); if (!t0) t0 = ts; const t = (ts - t0) / 1000;
+      if (t > 2.4) { if (ts - sonK < 30) return; sonK = ts; }   // sinema bitti, bekleme sahnesi: ~30 kare yeterli
+      const dt = Math.min(.1, onceki ? (ts - onceki) / 1000 : 1 / 60); onceki = ts;
       const kw = d.querySelector('.od-kw'), r = kw.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const cl = v => Math.min(1, Math.max(0, v));
       const gir = cl((t - .25) / .25);                 // mor patlamanın gelişi (kart yaklaşırken önce karanlık)
@@ -134,10 +136,11 @@ function oynat(o) {
       // merkezden kenarlara hız çizgileri / hüzmeler (tünel gibi)
       if (mor > 0) {
         x.save(); x.translate(cx, cy); x.rotate(t * .08);
-        for (const h of huzme) { const L = Math.max(W, H) * 1.1, a = h.a; x.beginPath(); x.moveTo(0, 0);
-          x.arc(0, 0, L, a - h.w, a + h.w); x.closePath();
-          const g = x.createRadialGradient(0, 0, 0, 0, 0, L); g.addColorStop(0, `rgba(${TK.a0},${.6 * mor})`); g.addColorStop(.25, `rgba(${TK.a0},${(.28 + .18 * Math.sin(t * 7 + h.p)) * mor})`); g.addColorStop(1, `rgba(${TK.a1},0)`);
-          x.fillStyle = g; x.fill(); }
+        // tek gradyan; her hüzmenin titreşimi saydamlıkla (eskiden her karede 46 gradyan yaratılıyordu)
+        const L = Math.max(W, H) * 1.1, g = x.createRadialGradient(0, 0, 0, 0, 0, L); g.addColorStop(0, `rgba(${TK.a0},${.6 * mor})`); g.addColorStop(.25, `rgba(${TK.a0},${.37 * mor})`); g.addColorStop(1, `rgba(${TK.a1},0)`);
+        x.fillStyle = g;
+        for (const h of huzme) { const a = h.a; x.globalAlpha = .76 + .24 * Math.sin(t * 7 + h.p); x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, L, a - h.w, a + h.w); x.closePath(); x.fill(); }
+        x.globalAlpha = 1;
         x.restore();
         if (t > .25 && t < .9) { const f = 1 - (t - .25) / .65; const g = x.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * .5); g.addColorStop(0, `rgba(255,255,255,${f * .9})`); g.addColorStop(1, `rgba(255,255,255,0)`); x.fillStyle = g; x.fillRect(0, 0, W, H); }
       }
@@ -145,8 +148,9 @@ function oynat(o) {
       const hk = cl((t - .55) / .35), buy = cl((t - 1.1) / 1), R1 = Math.min(W, H) * .5 * (1 + buy * buy * 1.2), ha = 1 - buy;
       if (hk > 0 && ha > 0) {
         x.save(); x.translate(cx, cy); x.rotate(-Math.PI / 2 + t * .1); x.globalAlpha = ha;
-        x.strokeStyle = `rgba(${TK.a0},.95)`; x.lineWidth = 2.5; x.shadowColor = `rgb(${TK.a0})`; x.shadowBlur = 16;
-        x.beginPath(); x.arc(0, 0, R1, 0, TAU * hk); x.stroke();
+        x.beginPath(); x.arc(0, 0, R1, 0, TAU * hk);
+        x.strokeStyle = `rgba(${TK.a0},.18)`; x.lineWidth = 12; x.stroke();   // ışıma (shadowBlur yerine)
+        x.strokeStyle = `rgba(${TK.a0},.95)`; x.lineWidth = 2.5; x.stroke();
         x.setLineDash([3, 9]); x.lineWidth = 1.2; x.beginPath(); x.arc(0, 0, R1 * .9, 0, TAU * hk); x.stroke(); x.setLineDash([]);
         x.lineWidth = 1; x.beginPath(); x.arc(0, 0, R1 * 1.04, TAU * .1, TAU * hk * .8); x.stroke();
         for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + .3; if (a > TAU * hk) break; const px = Math.cos(a) * R1, py = Math.sin(a) * R1;
@@ -162,7 +166,7 @@ function oynat(o) {
         for (let i = 0; i < 6; i++) { const sx = W * (.03 + i * .07) + Math.sin(t * .8 + i) * 4, sw = 6 + (i % 3) * 8, sh = H * (.25 + (i % 2) * .15);
           g = x.createLinearGradient(0, zy - sh, 0, zy); g.addColorStop(0, `rgba(${TK.a1},0)`); g.addColorStop(1, `rgba(${TK.a1},${(.28 - i * .03) * zm})`); x.fillStyle = g; x.fillRect(sx, zy - sh, sw, sh); } }
       // parıltı tozu
-      for (const p of toz) { p.y -= p.v / 60; if (p.y < 0) { p.y = 1; p.x = R(); } x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + p.p)); x.fillStyle = `rgb(${TK.a0})`; x.beginPath(); x.arc(p.x * W, p.y * H, p.r, 0, TAU); x.fill(); }
+      for (const p of toz) { p.y -= p.v * dt; if (p.y < 0) { p.y = 1; p.x = R(); } x.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * 2 + p.p)); x.fillStyle = `rgb(${TK.a0})`; x.beginPath(); x.arc(p.x * W, p.y * H, p.r, 0, TAU); x.fill(); }
       x.restore(); x.globalAlpha = 1;
     }
     raf = requestAnimationFrame(kare);
