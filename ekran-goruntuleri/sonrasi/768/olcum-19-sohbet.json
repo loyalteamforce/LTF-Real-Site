@@ -1,0 +1,36 @@
+{
+ "ekran": "19-sohbet",
+ "w": 768,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43",
+  "span.sh-av.sh-go 40x40",
+  "span.sh-n.sh-go 257x16",
+  "button.sh-rb 28x28",
+  "button.sh-mb 28x28",
+  "span.sh-n.sh-go 291x16",
+  "span.sh-n.sh-go 106x16"
+ ],
+ "kucukSay": 19,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  },
+  {
+   "s": "div.sh.on",
+   "z": "70"
+  }
+ ],
+ "odak": "textarea.",
+ "webgl": 10,
+ "ses": null,
+ "escSonra": [
+  "canvas.kb-gok"
+ ]
+}

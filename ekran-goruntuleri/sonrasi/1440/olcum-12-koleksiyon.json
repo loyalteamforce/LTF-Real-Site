@@ -1,0 +1,30 @@
+{
+ "ekran": "12-koleksiyon",
+ "w": 1440,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43"
+ ],
+ "kucukSay": 2,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  },
+  {
+   "s": "div.kc-col",
+   "z": "80"
+  }
+ ],
+ "odak": "button.kc-x",
+ "webgl": 10,
+ "ses": null,
+ "escSonra": [
+  "canvas.kb-gok"
+ ]
+}

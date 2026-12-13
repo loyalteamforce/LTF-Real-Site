@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="tr" data-oyun="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bileşen vitrini</title>
+<script src="dil.js"></script>
+<link rel="stylesheet" href="fontlar/fontlar.css">
+<link rel="stylesheet" href="tema/tokenlar.css">
+<link rel="stylesheet" href="tema/bilesenler.css">
+<style>
+  /* yalnızca vitrin düzeni */
+  *{ box-sizing:border-box; }
+  html{ background:var(--gece-0); }
+  html,body{ margin:0; }
+  body{ min-height:100vh; background:radial-gradient(140% 1400px at 50% 0%,var(--alaca) 0%,var(--gece-1) 55%,var(--gece-0) 100%) no-repeat var(--gece-0);
+    color:var(--yazi-1); font:400 var(--f-14)/1.5 var(--sans); -webkit-font-smoothing:antialiased; }
+  main{ max-width:1100px; margin:0 auto; padding:0 var(--b-16) var(--b-64); }
+  .v-bas{ padding:var(--b-32) 0 var(--b-16); }
+  .v-bas h1{ margin:0 0 var(--b-4); font:600 var(--f-36)/1.1 var(--serif); }
+  .v-bas p{ margin:0; color:var(--yazi-2); }
+  section{ margin-top:var(--b-48); }
+  section > h2{ display:flex; align-items:center; gap:var(--b-12); margin:0 0 var(--b-16); font:600 var(--f-22)/1.2 var(--serif); }
+  section > h2::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--cizgi-koyu),transparent); }
+  .v-izgara{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:var(--b-16); align-items:start; }
+  .v-hucre{ display:flex; flex-direction:column; gap:var(--b-8); align-items:flex-start; }
+  .v-hucre > small{ font:600 var(--f-12)/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--yazi-3); }
+  .v-acik{ padding:var(--b-16); border-radius:var(--r-panel); background:var(--fildisi-1); color:var(--murekkep-1); }
+  .v-acik .v-hucre > small{ color:var(--murekkep-2); }
+  .v-renkler{ display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:var(--b-8); }
+  .v-renk{ border-radius:var(--r-panel); overflow:hidden; box-shadow:inset 0 0 0 1px var(--cizgi-koyu); }
+  .v-renk i{ display:block; height:48px; }
+  .v-renk span{ display:block; padding:6px 8px; font:600 11px/1.3 var(--sans); color:var(--yazi-2); }
+  .v-iki{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:var(--b-24); align-items:start; }
+  .v-ust-kutu{ border-radius:var(--r-panel); background:var(--gece-1); box-shadow:var(--g-koyu); overflow:hidden; }
+  .v-ekran{ position:relative; min-height:150px; display:flex; align-items:flex-end; justify-content:center; padding:var(--b-24);
+    border-radius:var(--r-panel); background:radial-gradient(80% 90% at 50% 30%,var(--gece-3),var(--gece-0)); box-shadow:var(--g-koyu); }
+  .v-modal-ornek{ position:relative; display:grid; place-items:center; padding:var(--b-32) var(--b-16); border-radius:var(--r-panel);
+    background:rgba(10,15,34,.62); box-shadow:var(--g-koyu); }
+  .v-modal-ornek .lk-panel{ width:min(420px,100%); }
+  .v-tip{ display:flex; flex-direction:column; gap:var(--b-8); }
+  .v-tip > div{ display:flex; align-items:baseline; gap:var(--b-16); }
+  .v-tip > div > small{ width:40px; flex:none; color:var(--yazi-3); font-variant-numeric:tabular-nums; }
+  .v-nokta-ornek{ position:relative; display:inline-grid; place-items:center; width:44px; height:44px; border-radius:var(--r-ikon);
+    color:var(--altin-1); box-shadow:inset 0 0 0 1px var(--cizgi-koyu); }
+  .v-nokta-ornek .lk-nokta{ position:absolute; top:6px; right:6px; }
+  .v-dikey{ display:flex; flex-direction:column; }
+  @media (min-width:900px){ .v-dikey{ flex-direction:row; gap:var(--b-16); min-height:260px; } .v-dikey .lk-sekmeler{ box-shadow:inset -1px 0 0 var(--cizgi-koyu); } }
+  @media (max-width:600px){ .v-bas h1{ font-size:var(--f-28); } }
+</style>
+</head>
+<body>
+<main>
+  <header class="v-bas">
+    <h1>Bileşen vitrini</h1>
+    <p>LTF tasarım sistemi: tokenlar ve bileşen kiti. Her parça tüm durumlarıyla.</p>
+  </header>
+
+  <!-- ===================== RENKLER ===================== -->
+  <section aria-labelledby="h-renk">
+    <h2 id="h-renk">Renkler</h2>
+    <div class="v-renkler" id="renkler"></div>
+  </section>
+
+  <!-- ===================== YAZI ===================== -->
+  <section aria-labelledby="h-yazi">
+    <h2 id="h-yazi">Yazı ölçeği</h2>
+    <div class="v-tip" id="yazilar"></div>
+  </section>
+
+  <!-- ===================== BUTONLAR ===================== -->
+  <section aria-labelledby="h-btn">
+    <h2 id="h-btn">Ana buton</h2>
+    <div class="v-izgara">
+      <div class="v-hucre"><small>Normal</small><button type="button" class="lk-btn" data-ses-tur="anaBtn"><span class="ik" data-ik="log-in"></span><span class="yz">Giriş Yap</span></button></div>
+      <div class="v-hucre"><small>Üzerine gelme</small><button type="button" class="lk-btn is-hover" tabindex="-1"><span class="ik" data-ik="log-in"></span><span class="yz">Giriş Yap</span></button></div>
+      <div class="v-hucre"><small>Basılı</small><button type="button" class="lk-btn is-basili" tabindex="-1"><span class="ik" data-ik="log-in"></span><span class="yz">Giriş Yap</span></button></div>
+      <div class="v-hucre"><small>Odak</small><button type="button" class="lk-btn is-odak" tabindex="-1"><span class="ik" data-ik="log-in"></span><span class="yz">Giriş Yap</span></button></div>
+      <div class="v-hucre"><small>Devre dışı</small><button type="button" class="lk-btn" disabled><span class="ik" data-ik="log-in"></span><span class="yz">Giriş Yap</span></button></div>
+      <div class="v-hucre"><small>Yükleniyor</small><button type="button" class="lk-btn yukleniyor" aria-busy="true"><span class="ik" data-ik="log-in"></span><span class="yz">Giriş Yap</span></button></div>
+    </div>
+    <div class="v-acik" style="margin-top:var(--b-16)">
+      <div class="v-izgara">
+        <div class="v-hucre"><small>Açık zeminde</small><button type="button" class="lk-btn" data-ses-tur="anaBtn"><span class="ik" data-ik="check"></span><span class="yz">Onayla</span></button></div>
+        <div class="v-hucre"><small>Açık varyant</small><button type="button" class="lk-btn acik" data-ses-tur="geri"><span class="ik" data-ik="x"></span><span class="yz">İptal</span></button></div>
+        <div class="v-hucre"><small>Açık · üzerine gelme</small><button type="button" class="lk-btn acik is-hover" tabindex="-1"><span class="ik" data-ik="x"></span><span class="yz">İptal</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-btn2">
+    <h2 id="h-btn2">İkincil buton</h2>
+    <div class="v-izgara">
+      <div class="v-hucre"><small>Normal</small><button type="button" class="lk-btn2">Geçmiş</button></div>
+      <div class="v-hucre"><small>Üzerine gelme</small><button type="button" class="lk-btn2 is-hover" tabindex="-1">Geçmiş</button></div>
+      <div class="v-hucre"><small>Basılı</small><button type="button" class="lk-btn2 is-basili" tabindex="-1">Geçmiş</button></div>
+      <div class="v-hucre"><small>Odak</small><button type="button" class="lk-btn2 is-odak" tabindex="-1">Geçmiş</button></div>
+      <div class="v-hucre"><small>Devre dışı</small><button type="button" class="lk-btn2" disabled>Geçmiş</button></div>
+      <div class="v-hucre"><small>Koyu zemin</small><button type="button" class="lk-btn2 koyu"><span data-ik="plus"></span>Ekle</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== PANELLER ===================== -->
+  <section aria-labelledby="h-panel">
+    <h2 id="h-panel">Paneller</h2>
+    <div class="v-iki">
+      <div class="lk-panel">
+        <i class="lk-kose k1"></i><i class="lk-kose k2"></i><i class="lk-kose k3"></i><i class="lk-kose k4"></i>
+        <div class="lk-panel-bas"><h3>Kapıyı aç</h3><p>Hesabınla giriş yap</p><div class="lk-ayrac"><i class="lk-yildiz"></i></div></div>
+        <p style="margin:0;color:var(--murekkep-2)">Açık panel: fildişi zemin, kâğıt dokusu, ince çift çerçeve ve dört köşede yıldız.</p>
+      </div>
+      <div class="lk-cam">
+        <button type="button" class="lk-kapat" aria-label="Kapat"><span data-ik="x"></span></button>
+        <h3 style="margin:0 0 var(--b-8);font:600 var(--f-22)/1.2 var(--serif)">Koyu panel</h3>
+        <p style="margin:0;color:var(--yazi-2);padding-right:40px">Cam zemin; düşük grafik ayarında bulanıklık kapanır. Üst kenarda ince ışık çizgisi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== KAPAT ===================== -->
+  <section aria-labelledby="h-kapat">
+    <h2 id="h-kapat">Kapat düğmesi</h2>
+    <div class="v-izgara">
+      <div class="v-hucre"><small>Normal</small><div style="position:relative;width:68px;height:68px"><button type="button" class="lk-kapat" aria-label="Kapat"><span data-ik="x"></span></button></div></div>
+      <div class="v-hucre"><small>Üzerine gelme</small><div style="position:relative;width:68px;height:68px"><button type="button" class="lk-kapat is-hover" aria-label="Kapat" tabindex="-1"><span data-ik="x"></span></button></div></div>
+      <div class="v-hucre"><small>Odak</small><div style="position:relative;width:68px;height:68px"><button type="button" class="lk-kapat is-odak" aria-label="Kapat" tabindex="-1"><span data-ik="x"></span></button></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== ONAY ===================== -->
+  <section aria-labelledby="h-onay">
+    <h2 id="h-onay">Onay diyaloğu</h2>
+    <div class="v-modal-ornek">
+      <div class="lk-panel">
+        <i class="lk-kose k1"></i><i class="lk-kose k2"></i><i class="lk-kose k3"></i><i class="lk-kose k4"></i>
+        <div class="lk-panel-bas"><h3>Puan gönderilsin mi?</h3><p>Kemal'e 250 puan gönderilecek. Bu işlem geri alınamaz.</p><div class="lk-ayrac"><i class="lk-yildiz"></i></div></div>
+        <div class="lk-onay-alt">
+          <button type="button" class="lk-btn acik" tabindex="-1"><span class="ik" data-ik="x"></span><span class="yz">İptal</span></button>
+          <button type="button" class="lk-btn" tabindex="-1"><span class="ik" data-ik="check"></span><span class="yz">Onayla</span></button>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:var(--b-12)"><button type="button" class="lk-btn2 koyu" id="onayDene">Canlı dene (ESC kapatır)</button> <span id="onaySonuc" style="color:var(--yazi-2)"></span></p>
+  </section>
+
+  <!-- ===================== ÜST ÇUBUK ===================== -->
+  <section aria-labelledby="h-ust">
+    <h2 id="h-ust">Üst çubuk ve kaynak çubuğu</h2>
+    <div class="v-ust-kutu">
+      <div class="lk-ust" style="position:relative">
+        <button type="button" class="lk-geri" aria-label="Geri"><span data-ik="arrow-left"></span></button>
+        <span class="lk-ust-ik"><span data-ik="gift"></span></span>
+        <h1>Mağaza</h1>
+        <div class="lk-kaynak"><span data-ik="coins"></span><b id="puan" data-deger="1000">1.000</b><button type="button" aria-label="Puan kazan" id="puanArti"><span data-ik="plus"></span></button></div>
+      </div>
+    </div>
+    <p style="margin-top:var(--b-8);color:var(--yazi-3)">"+" düğmesi sayaç animasyonunu gösterir.</p>
+  </section>
+
+  <!-- ===================== SEKMELER ===================== -->
+  <section aria-labelledby="h-sekme">
+    <h2 id="h-sekme">Sekmeler ve kırmızı nokta</h2>
+    <div class="v-iki">
+      <div class="lk-cam" style="padding:var(--b-4)">
+        <div class="lk-sekmeler" id="sekme1">
+          <button type="button" class="lk-sekme" data-sekme="gunluk" aria-selected="true"><span data-ik="calendar-days"></span>Günlük</button>
+          <button type="button" class="lk-sekme" data-sekme="haftalik"><span data-ik="scroll-text"></span>Haftalık<i class="lk-nokta"></i></button>
+          <button type="button" class="lk-sekme" data-sekme="etkinlik"><span data-ik="trophy"></span>Etkinlik</button>
+          <button type="button" class="lk-sekme is-odak" data-sekme="hikaye"><span data-ik="book-open"></span>Hikâyeler</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:var(--b-16);align-items:center;flex-wrap:wrap">
+        <span class="v-nokta-ornek" title="Posta"><span data-ik="inbox"></span><i class="lk-nokta"></i></span>
+        <span class="v-nokta-ornek" title="Bildirim"><span data-ik="bell"></span><i class="lk-nokta" data-n="3"></i></span>
+        <span class="v-nokta-ornek" title="Görev"><span data-ik="scroll-text"></span><i class="lk-nokta" data-n="120"></i></span>
+        <span class="v-nokta-ornek" title="Ayarlar"><span data-ik="settings"></span><i class="lk-nokta" hidden></i></span>
+      </div>
+    </div>
+    <div class="lk-cam v-dikey" style="margin-top:var(--b-16);padding:0">
+      <div class="lk-sekmeler dikey" id="sekme2">
+        <button type="button" class="lk-sekme" data-sekme="a" aria-selected="true"><span data-ik="calendar-days"></span>Günlük</button>
+        <button type="button" class="lk-sekme" data-sekme="b"><span data-ik="scroll-text"></span>Haftalık<i class="lk-nokta"></i></button>
+        <button type="button" class="lk-sekme" data-sekme="c"><span data-ik="trophy"></span>Etkinlik</button>
+      </div>
+      <div style="padding:var(--b-16);color:var(--yazi-2)" id="sekme2Icerik">Masaüstünde (900px ve üstü) sekmeler solda dikey durur; telefonda üstte yatay kayar.</div>
+    </div>
+  </section>
+
+  <!-- ===================== ÖĞE DETAYI ===================== -->
+  <section aria-labelledby="h-detay">
+    <h2 id="h-detay">Öğe detayı (nadirlik)</h2>
+    <div class="v-izgara" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))" id="detaylar"></div>
+  </section>
+
+  <!-- ===================== TOAST ===================== -->
+  <section aria-labelledby="h-toast">
+    <h2 id="h-toast">Bildirim şeridi</h2>
+    <div style="display:flex;flex-direction:column;gap:var(--b-8);max-width:420px">
+      <div class="lk-toast" style="animation:none"><i class="lk-yildiz"></i><span>Görev tamamlandı</span></div>
+      <div class="lk-toast basari" style="animation:none"><i class="lk-yildiz"></i><span>Yeni posta</span></div>
+      <div class="lk-toast hata" style="animation:none"><i class="lk-yildiz"></i><span>Gönderilemedi. Tekrar dene.</span></div>
+    </div>
+    <p style="margin-top:var(--b-12)"><button type="button" class="lk-btn2 koyu" id="toastDene">Canlı dene (5 tane: sıraya girer)</button></p>
+  </section>
+
+  <!-- ===================== SİNEMATİK / YÜKLEME / BOŞ ===================== -->
+  <section aria-labelledby="h-dokun">
+    <h2 id="h-dokun">Devam etmek için dokun · Yükleme · Boş durum</h2>
+    <div class="v-iki">
+      <div class="v-ekran"><p class="lk-dokun">Devam etmek için dokun</p></div>
+      <div class="lk-yukleme" style="border-radius:var(--r-panel)">
+        <p class="lk-yukleme-ipucu"><b>İpucu</b>Günlük görevleri bitirince Görevler ekranındaki sandıklardan ek puan alırsın.</p>
+        <div class="lk-cubuk" id="cubuk" style="--ilerleme:.42"><i></i></div>
+        <i class="lk-yukleme-yildiz" aria-hidden="true"></i>
+      </div>
+      <div class="lk-panel">
+        <i class="lk-kose k1"></i><i class="lk-kose k2"></i><i class="lk-kose k3"></i><i class="lk-kose k4"></i>
+        <div class="lk-bos">
+          <span class="lk-bos-ik"><span data-ik="inbox"></span></span>
+          <strong>Posta kutun boş</strong>
+          <p>Etkinlik ödülleri ve duyurular buraya gelir.</p>
+          <button type="button" class="lk-btn"><span class="ik" data-ik="calendar-days"></span><span class="yz">Etkinliklere bak</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AYARLAR ===================== -->
+  <section aria-labelledby="h-ayar">
+    <h2 id="h-ayar">Kaydırıcı · Anahtar · Onay kutusu</h2>
+    <div class="lk-cam" style="padding:var(--b-8) var(--b-8)">
+      <label class="lk-satir"><span>Ana ses<small>Arayüz sesleri</small></span><input type="range" class="lk-kaydirici" id="k1" min="0" max="100" value="70"><output id="k1o">70</output></label>
+      <label class="lk-satir"><span>Müzik<small>Devre dışı örneği</small></span><input type="range" class="lk-kaydirici" id="k2" min="0" max="100" value="30" disabled><output id="k2o">30</output></label>
+      <div class="lk-satir"><span>Animasyonları azalt<small>Kapalı</small></span><button type="button" class="lk-anahtar" aria-checked="false" aria-label="Animasyonları azalt"></button></div>
+      <div class="lk-satir"><span>Banner videosu<small>Açık</small></span><button type="button" class="lk-anahtar" aria-checked="true" aria-label="Banner videosu"></button></div>
+      <div class="lk-satir"><span>Odak hâli</span><button type="button" class="lk-anahtar is-odak" aria-checked="true" aria-label="Odak hâli" tabindex="-1"></button></div>
+      <div class="lk-satir"><span>Devre dışı</span><button type="button" class="lk-anahtar" aria-checked="false" aria-label="Devre dışı" disabled></button></div>
+      <div class="lk-satir" style="gap:var(--b-24);flex-wrap:wrap;border-bottom:0">
+        <label class="lk-kutu"><input type="checkbox" checked>Bildirimleri göster</label>
+        <label class="lk-kutu"><input type="checkbox">Sessiz saatler</label>
+        <label class="lk-kutu"><input type="checkbox" disabled>Devre dışı</label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="tema/bilesenler.js"></script>
+<script type="module">
+  import('./ses.js').catch(() => {});
+  const K = window.__lk;
+  // ikonları yerleştir (tek set: Lucide)
+  document.querySelectorAll('[data-ik]').forEach(el => { el.innerHTML = K.ikon(el.dataset.ik); });
+
+  // renk örnekleri: değerler doğrudan tokenlardan okunur
+  const RENK = ['gece-0','gece-1','gece-2','gece-3','alaca','fildisi-0','fildisi-1','fildisi-2','murekkep-1','murekkep-2',
+    'altin-0','altin-1','altin-2','yildiz','tehlike','basari','uyari','nadir-3','nadir-4','nadir-5'];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('renkler').innerHTML = RENK.map(r =>
+    `<div class="v-renk"><i style="background:var(--${r})"></i><span data-dil-yok>--${r}<br>${cs.getPropertyValue('--' + r).trim()}</span></div>`).join('');
+
+  // yazı ölçeği
+  document.getElementById('yazilar').innerHTML = [48,36,28,22,18,16,14,12].map(n =>
+    `<div><small data-dil-yok>${n}</small><span style="font:${n >= 22 ? '600' : '400'} var(--f-${n})/1.2 ${n >= 22 ? 'var(--serif)' : 'var(--sans)'}">${n >= 22 ? 'Kilidin ardındaki krallık' : 'Günlük görevler · 1.250 puan'}</span></div>`).join('');
+
+  // nadirlik detay kartları
+  const D = [
+    [3, 'Eşya', 'Gümüş anahtar', 'Posta kutusundaki kilitli mektupları açar.', 'gem'],
+    [4, 'Kart', 'Nefertari', 'Kış Masalları etkinliğinin ödül kartı.', 'book-open'],
+    [5, 'Kart', 'Hatşepsut', 'Sınırlı Seri kartı. En geç 90 çekilişte gelir.', 'trophy']
+  ];
+  document.getElementById('detaylar').innerHTML = D.map(([n, tur, ad, acik, ik]) => `
+    <article class="lk-detay" data-nadir="${n}">
+      <div class="lk-detay-bas"><div><small>${tur}</small><h3>${ad}</h3>
+        <div class="lk-yildizlar" aria-label="${n} yıldız">${'<i class="lk-yildiz"></i>'.repeat(n)}</div></div>
+        <span class="lk-detay-ikon">${K.ikon(ik)}</span></div>
+      <div class="lk-detay-govde"><p>${acik}</p><div class="alt"><span>Sahip olunan</span><span class="lk-sayi">${n === 5 ? 0 : n - 2}</span></div></div>
+    </article>`).join('');
+
+  // sekmeler
+  K.sekmeler(document.getElementById('sekme1'));
+  K.sekmeler(document.getElementById('sekme2'), { degisti: (ad, s) => { document.getElementById('sekme2Icerik').firstChild && (document.getElementById('sekme2Icerik').dataset.sec = ad); } });
+
+  // ayarlar
+  K.kaydirici(document.getElementById('k1'), document.getElementById('k1o'));
+  K.kaydirici(document.getElementById('k2'), document.getElementById('k2o'));
+  document.querySelectorAll('.lk-anahtar:not(.is-odak)').forEach(b => K.anahtar(b));
+
+  // canlı denemeler
+  document.getElementById('onayDene').addEventListener('click', async () => {
+    const r = await K.onay({ baslik: 'Puan gönderilsin mi?', metin: "Kemal'e 250 puan gönderilecek. Bu işlem geri alınamaz." });
+    document.getElementById('onaySonuc').textContent = r ? 'Onaylandı' : 'İptal edildi';
+  });
+  let p = 1000;
+  document.getElementById('puanArti').addEventListener('click', () => { p += 160; K.sayac(document.getElementById('puan'), p); });
+  document.getElementById('toastDene').addEventListener('click', () => {
+    ['Görev tamamlandı', 'Yeni posta', 'Etkinlik ödülü alındı', 'Kart koleksiyona eklendi', 'Puan gönderildi'].forEach((m, i) => K.toast(m, { tur: i === 1 ? 'basari' : '' }));
+  });
+  // yükleme çubuğu: gerçek ilerleme gibi davranır (örnek: 0 → 1 döngü)
+  const c = document.getElementById('cubuk'); let v = .42;
+  setInterval(() => { v = v >= 1 ? 0 : Math.min(1, v + .12); c.style.setProperty('--ilerleme', v); }, 900);
+</script>
+</body>
+</html>

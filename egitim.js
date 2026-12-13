@@ -25,66 +25,69 @@ const IK = {
   meydan: '<path d="M7 25 25 7M20 7h5v5M7 7l6 6M19 19l6 6M25 20v5h-5"/>'
 };
 const KILIT = ['Uzman Sınavı', 'Turnuva'];
+// Lucide ikonları (ISC lisansı) — yalnız kullanılanlar
+const IKON = {"sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /> <path d=\"M20 3v4\" /> <path d=\"M22 5h-4\" /> <path d=\"M4 17v2\" /> <path d=\"M5 18H3\" />", "trending-up": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\" /> <polyline points=\"16 7 22 7 22 13\" />", "shopping-bag": "<path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\" /> <path d=\"M3 6h18\" /> <path d=\"M16 10a4 4 0 0 1-8 0\" />", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" />", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9Z\" /> <path d=\"M11 3 8 9l4 13 4-13-3-6\" /> <path d=\"M2 9h20\" />", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\" />", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\" /> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\" /> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\" /> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\" /> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\" /> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\" /> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\" /> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\" />", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /> <path d=\"M5 21h14\" />", "calendar-days": "<path d=\"M8 2v4\" /> <path d=\"M16 2v4\" /> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /> <path d=\"M3 10h18\" /> <path d=\"M8 14h.01\" /> <path d=\"M12 14h.01\" /> <path d=\"M16 14h.01\" /> <path d=\"M8 18h.01\" /> <path d=\"M12 18h.01\" /> <path d=\"M16 18h.01\" />", "compass": "<path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" /> <circle cx=\"12\" cy=\"12\" r=\"10\" />", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" /> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" />", "palette": "<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z\" />"};
+const ikon = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKON[n] || '') + '</svg>';
 const BOL = [
   { k: 'gelisim', ad: 'Gelişim', p: [
-    { ad: 'Yıldız Çekilişi', alt: 'Yeni kartlar topla', ik: '✦', ucret: '160', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } },
-    { ad: 'Kart Güçlendirme', alt: 'Kartlarını seviye atlat', ik: '▲', ucret: '20+', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
-    { ad: 'Mağaza', alt: 'Çerçeve, tema, rozet', ik: '◆', ucret: '300+', go: () => git('magaza') } ] },
+    { ad: 'Yıldız Çekilişi', alt: 'Yeni kartlar topla', ik: 'sparkles', ucret: '160', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } },
+    { ad: 'Kart Güçlendirme', alt: 'Kartlarını seviye atlat', ik: 'trending-up', ucret: '20+', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: 'Mağaza', alt: 'Çerçeve, tema, rozet', ik: 'shopping-bag', ucret: '300+', go: () => git('magaza') } ] },
   { k: 'kart', ad: 'Kartlar', p: [
-    { ad: 'Kartlarım', alt: '120 kartlık koleksiyon', ik: '❖', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
-    { ad: 'Takımyıldız', alt: 'Kopyalarla kristal aç', ik: '✧', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
-    { ad: '10\'lu Çekiliş', alt: '4★ ya da üstü kesin', ik: '✦', ucret: '1.600', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } } ] },
+    { ad: 'Kartlarım', alt: '120 kartlık koleksiyon', ik: 'layers', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: 'Takımyıldız', alt: 'Kopyalarla kristal aç', ik: 'gem', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: '10\'lu Çekiliş', alt: '4★ ya da üstü kesin', ik: 'sparkles', ucret: '1.600', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } } ] },
   { k: 'hikaye', ad: 'Hikâyeler', p: [
-    { ad: 'Aşk', alt: '10 hikâye', ik: '♥', go: () => git('manga') },
-    { ad: 'İntikam', alt: '10 hikâye', ik: '✕', go: () => git('manga') },
-    { ad: 'Savaş', alt: '10 hikâye', ik: '⚔', go: () => git('manga') } ] },
+    { ad: 'Aşk', alt: '10 hikâye', ik: 'heart', go: () => git('manga') },
+    { ad: 'İntikam', alt: '10 hikâye', ik: 'flame', go: () => git('manga') },
+    { ad: 'Savaş', alt: '10 hikâye', ik: 'swords', go: () => git('manga') } ] },
   { k: 'sinif', ad: 'Sınıf', p: [
-    { ad: 'Sınıf Sıralaması', alt: 'A, B, C, D sınıfları', ik: '◈', go: () => lider('classes') },
-    { ad: 'Genel Liderlik', alt: 'Tüm zamanlar', ik: '♛', go: () => lider('overall') },
-    { ad: 'Haftalık', alt: 'Bu haftanın en iyileri', ik: '☆', go: () => lider('weekly') } ] },
+    { ad: 'Sınıf Sıralaması', alt: 'A, B, C, D sınıfları', ik: 'users', go: () => lider('classes') },
+    { ad: 'Genel Liderlik', alt: 'Tüm zamanlar', ik: 'crown', go: () => lider('overall') },
+    { ad: 'Haftalık', alt: 'Bu haftanın en iyileri', ik: 'calendar-days', go: () => lider('weekly') } ] },
   { k: 'meydan', ad: 'Meydan Okuma', p: [
-    { ad: 'Görevler', alt: 'Günlük, haftalık, etkinlik', ik: '✦', go: () => window.__lefGorevler && window.__lefGorevler.open() },
-    { ad: 'Keşfet Oyunları', alt: 'Çark, sınav ve daha fazlası', ik: '✺', go: () => { git('kesfet'); setTimeout(() => bekle('#v-kesfet .x-grid', g => g.scrollIntoView({ behavior: 'smooth' })), 300); } },
-    { ad: 'Arkadaşlarla Sohbet', alt: 'Mesajlar', ik: '✉', go: () => window.dispatchEvent(new Event('lef-open-inbox')) },
-    { ad: 'Profil Tasarımı', alt: 'Profilini süsle', ik: '✿', go: () => { git('profil'); setTimeout(() => bekle('#v-profil .dl-open', b => b.click()), 400); } } ] }
+    { ad: 'Görevler', alt: 'Günlük, haftalık, etkinlik', ik: 'sparkles', go: () => window.__lefGorevler && window.__lefGorevler.open() },
+    { ad: 'Keşfet Oyunları', alt: 'Çark, sınav ve daha fazlası', ik: 'compass', go: () => { git('kesfet'); setTimeout(() => bekle('#v-kesfet .x-grid', g => g.scrollIntoView({ behavior: 'smooth' })), 300); } },
+    { ad: 'Arkadaşlarla Sohbet', alt: 'Mesajlar', ik: 'mail', go: () => window.dispatchEvent(new Event('lef-open-inbox')) },
+    { ad: 'Profil Tasarımı', alt: 'Profilini süsle', ik: 'palette', go: () => { git('profil'); setTimeout(() => bekle('#v-profil .dl-open', b => b.click()), 400); } } ] }
 ];
 
 const css = document.createElement('style');
 css.textContent = `
-.eg{ position:fixed; inset:0; z-index:72; display:flex; flex-direction:column; color:#fbefff; background:#0a0512; overflow:hidden; animation:egIn .35s ease both; font-family:inherit; }
+.eg{ position:fixed; inset:0; z-index:72; display:flex; flex-direction:column; color:var(--yazi-1); background:var(--gece-1); overflow:hidden; animation:egIn .35s ease both; font-family:inherit; }
 @keyframes egIn{ from{ opacity:0; transform:scale(1.03); } }
 .eg canvas{ position:absolute; inset:0; width:100%; height:100%; }
 .eg-top{ position:relative; z-index:2; display:flex; align-items:center; gap:12px; padding:calc(12px + env(safe-area-inset-top,0px)) 18px 8px; }
-.eg-geri{ display:grid; place-items:center; width:46px; height:32px; border-radius:4px; border:1px solid rgba(255,255,255,.7); background:rgba(255,255,255,.92); color:#141824; cursor:pointer; }
+.eg-geri{ display:grid; place-items:center; width:46px; height:32px; border-radius:4px; border:1px solid color-mix(in srgb,var(--fildisi-1) 70%,transparent); background:color-mix(in srgb,var(--fildisi-1) 92%,transparent); color:#141824; cursor:pointer; }
 .eg-geri svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; }
 .eg-top h3{ margin:0; font-size:17px; font-weight:600; letter-spacing:.04em; }
-.eg-not{ flex:1; display:flex; align-items:center; justify-content:center; gap:10px; font-size:12px; color:rgba(255,255,255,.75); }
-.eg-not::before,.eg-not::after{ content:""; width:60px; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.6)); } .eg-not::after{ transform:scaleX(-1); }
-.eg-bal{ display:flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.18); font-size:13px; font-variant-numeric:tabular-nums; }
+.eg-not{ flex:1; display:flex; align-items:center; justify-content:center; gap:10px; font-size:12px; color:color-mix(in srgb,var(--fildisi-1) 75%,transparent); }
+.eg-not::before,.eg-not::after{ content:""; width:60px; height:1px; background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fildisi-1) 60%,transparent)); } .eg-not::after{ transform:scaleX(-1); }
+.eg-bal{ display:flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:color-mix(in srgb,var(--gece-0) 45%,transparent); border:1px solid color-mix(in srgb,var(--fildisi-1) 18%,transparent); font-size:13px; font-variant-numeric:tabular-nums; }
 .eg-bal i{ width:16px; height:16px; border-radius:4px; transform:rotate(45deg) scale(.75); background:linear-gradient(135deg,#ffb8f0,#a03cc8); box-shadow:0 0 8px #ff9ce8; }
 .eg-body{ position:relative; z-index:2; flex:1; display:flex; gap:16px; padding:6px 18px calc(18px + env(safe-area-inset-bottom,0px)); min-height:0; }
 .eg-sol{ position:relative; flex:0 0 190px; display:flex; flex-direction:column; gap:6px; padding-left:16px; }
-.eg-sol::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1)); }
+.eg-sol::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg,color-mix(in srgb,var(--fildisi-1) 70%,transparent),color-mix(in srgb,var(--fildisi-1) 10%,transparent)); }
 .eg-m{ position:relative; display:flex; align-items:center; gap:10px; padding:8px 12px 8px 10px; border:0; border-radius:3px; background:transparent; color:rgba(245,230,255,.8); font:inherit; font-size:15px; text-align:left; cursor:pointer; }
-.eg-m::before{ content:""; position:absolute; left:-15px; top:50%; width:9px; height:9px; margin-top:-5px; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:#0a0512; }
+.eg-m::before{ content:""; position:absolute; left:-15px; top:50%; width:9px; height:9px; margin-top:-5px; border-radius:50%; border:1px solid color-mix(in srgb,var(--fildisi-1) 60%,transparent); background:var(--gece-1); }
 .eg-m svg{ flex:none; width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
 .eg-m[aria-selected="true"]{ background:linear-gradient(90deg,rgba(245,215,255,.95),rgba(215,170,240,.75)); color:#22102c; clip-path:polygon(0 0,100% 0,96% 100%,0 100%); }
-.eg-m[aria-selected="true"]::before{ background:#fff; box-shadow:0 0 8px #f0c8ff; }
+.eg-m[aria-selected="true"]::before{ background:var(--fildisi-1); box-shadow:0 0 8px #f0c8ff; }
 .eg-m:focus-visible,.eg-p:focus-visible,.eg-geri:focus-visible{ outline:2px solid #f0c8ff; outline-offset:2px; }
 .eg-orta{ flex:1; }
 .eg-sag{ flex:0 0 min(360px,38%); display:flex; flex-direction:column; gap:10px; justify-content:flex-start; }
 .eg-p{ position:relative; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; min-height:82px; padding:12px 14px; border-radius:8px; border:1px solid rgba(240,195,255,.55);
-  background:linear-gradient(135deg,rgba(170,80,200,.38),rgba(70,25,100,.28)); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font:inherit; text-align:left; cursor:pointer;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 24px -12px rgba(0,0,0,.6); animation:egP .45s cubic-bezier(.2,.9,.25,1) var(--d) both; transition:transform .15s,background .15s; }
+  background:linear-gradient(135deg,rgba(170,80,200,.38),rgba(70,25,100,.28)); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--yazi-1); font:inherit; text-align:left; cursor:pointer;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fildisi-1) 8%,transparent),0 10px 24px -12px color-mix(in srgb,var(--gece-0) 60%,transparent); animation:egP .45s cubic-bezier(.2,.9,.25,1) var(--d) both; transition:transform .15s,background .15s; }
 .eg-p:hover{ transform:translateX(-4px); background:linear-gradient(135deg,rgba(190,100,220,.5),rgba(85,30,120,.38)); }
 @keyframes egP{ from{ opacity:0; transform:translateX(30px); } }
 .eg-p b{ display:block; font-size:16px; font-weight:600; } .eg-p small{ display:block; margin-top:2px; font-size:12px; color:rgba(245,225,255,.75); }
-.eg-p::before{ content:""; position:absolute; left:14px; top:12px; width:40px; height:12px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 4px); opacity:.5; }
-.eg-ik{ display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:6px; font-size:22px; color:#fff5d6;
-  background:linear-gradient(135deg,#d9a644,#7a4a10); box-shadow:inset 0 0 0 1px rgba(255,240,200,.6),0 0 14px rgba(255,200,100,.35); align-self:center; margin-bottom:12px; }
-.eg-p:nth-child(2) .eg-ik{ background:linear-gradient(135deg,#4f78d9,#1d2f78); color:#e5eeff; box-shadow:inset 0 0 0 1px rgba(255,215,250,.6),0 0 14px rgba(120,160,255,.35); }
-.eg-p:nth-child(3) .eg-ik{ background:linear-gradient(135deg,#8a5cd6,#3b1f78); color:#efe5ff; box-shadow:inset 0 0 0 1px rgba(230,210,255,.6),0 0 14px rgba(180,130,255,.35); }
-.eg-uc{ position:absolute; right:12px; bottom:8px; display:flex; align-items:center; gap:4px; font-size:12px; color:#fbe6ff; }
+.eg-p::before{ content:""; position:absolute; left:14px; top:12px; width:40px; height:12px; background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--fildisi-1) 50%,transparent) 0 1px,transparent 1px 4px); opacity:.5; }
+.eg-ik{ display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:var(--r-ikon,50%); color:var(--altin-1);
+  background:var(--gece-2); box-shadow:inset 0 0 0 1px var(--cizgi-acik); align-self:center; margin-bottom:12px; }
+.eg-ik svg{ width:22px; height:22px; }
+.eg-p:nth-child(2) .eg-ik{ color:var(--nadir-3); } .eg-p:nth-child(3) .eg-ik{ color:var(--nadir-4); }
+.eg-uc{ position:absolute; right:12px; bottom:8px; display:flex; align-items:center; gap:4px; font-size:12px; color:var(--yazi-1); }
 .eg-uc::before{ content:""; width:10px; height:10px; transform:rotate(45deg); background:linear-gradient(135deg,#ffb8f0,#a03cc8); }
 .eg-p .eg-tx{ flex:1; min-width:0; padding-top:14px; }
 @media (max-width:760px){
@@ -95,7 +98,7 @@ css.textContent = `
   .eg-orta{ flex:none; height:34vh; } .eg-sag{ flex:none; } .eg-not{ display:none; }
 }
 .eg-kl{ opacity:.45; cursor:not-allowed; } .eg-kl span{ display:flex; flex-direction:column; } .eg-kl em{ font-style:normal; font-size:10px; letter-spacing:.08em; opacity:.8; }
-.eg-art{ display:grid; place-items:center; width:20px; height:20px; margin-left:4px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:rgba(255,255,255,.12); color:#fff; font:inherit; font-size:14px; line-height:1; cursor:pointer; }
+.eg-art{ display:grid; place-items:center; width:20px; height:20px; margin-left:4px; padding:0; border-radius:50%; border:1px solid color-mix(in srgb,var(--fildisi-1) 60%,transparent); background:color-mix(in srgb,var(--fildisi-1) 12%,transparent); color:var(--yazi-1); font:inherit; font-size:14px; line-height:1; cursor:pointer; }
 @media (prefers-reduced-motion:reduce){ .eg,.eg-p{ animation:none; } }
 `;
 document.head.appendChild(css);
@@ -171,7 +174,7 @@ function open(bolum) {
     b.p.forEach((p, i) => {
       const el = document.createElement('button'); el.type = 'button'; el.className = 'eg-p'; el.style.setProperty('--d', (i * .07) + 's');
       el.innerHTML = `<div class="eg-tx"><b></b><small></small></div><i class="eg-ik" aria-hidden="true"></i>${p.ucret ? `<span class="eg-uc">${p.ucret}</span>` : ''}`;
-      el.querySelector('b').textContent = p.ad; el.querySelector('small').textContent = p.alt; el.querySelector('.eg-ik').textContent = p.ik;
+      el.querySelector('b').textContent = p.ad; el.querySelector('small').textContent = p.alt; el.querySelector('.eg-ik').innerHTML = ikon(p.ik);
       el.addEventListener('click', () => { ses('tik'); kapat(); setTimeout(p.go, 60); });
       sag.appendChild(el);
     });

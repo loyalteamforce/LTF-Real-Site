@@ -42,6 +42,43 @@
     return c;
   }
 
+  // katmanlı uzak şehir/kale silueti: kuleler, sivri çatılar, mazgallı surlar, beşik çatılı salonlar, pencere ışıkları
+  // (düz dikdörtgen blok yok). Ortada kapı için boşluk bırakılabilir. Tek sefer çizilip önbelleğe alınır.
+  function silKatmani(w, h, r, renk, isik, bosluk) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'), pen = [], X = 0;
+    x.fillStyle = renk; x.beginPath(); x.moveTo(0, h);
+    function kule(bx, gw, gh) {
+      var ust = h - gh, sp = gw * (.9 + r() * .9);
+      x.lineTo(bx, h); x.lineTo(bx, ust);
+      if (r() < .35) { x.lineTo(bx - 2, ust); x.lineTo(bx - 2, ust - 3); x.lineTo(bx + gw + 2, ust - 3); x.lineTo(bx + gw + 2, ust); x.lineTo(bx + gw, ust); }  // korniş
+      x.lineTo(bx, ust); x.lineTo(bx + gw / 2, ust - sp); x.lineTo(bx + gw, ust);                         // sivri çatı
+      x.lineTo(bx + gw, h);
+      var kat = Math.floor(gh / 14);
+      for (var k = 1; k < kat; k++) if (r() < .32) pen.push([bx + gw / 2 - 1.2, ust + k * 14, 2.4, 4.5]);
+    }
+    function sur(bx, sw, sh) {
+      var ust = h - sh; x.lineTo(bx, ust);
+      for (var m = bx; m < bx + sw - 6; m += 8) { x.lineTo(m, ust - 4); x.lineTo(m + 4, ust - 4); x.lineTo(m + 4, ust); x.lineTo(m + 8, ust); }
+      x.lineTo(bx + sw, ust);
+    }
+    function salon(bx, sw, sh) {
+      var ust = h - sh, cat = sw * (.28 + r() * .2);
+      x.lineTo(bx, ust); x.lineTo(bx + sw / 2, ust - cat); x.lineTo(bx + sw, ust);
+      for (var j = bx + 6; j < bx + sw - 6; j += 9) if (r() < .4) pen.push([j, ust + 6 + r() * (sh * .4), 2.2, 4]);
+    }
+    while (X < w) {
+      if (bosluk && X > bosluk[0] && X < bosluk[1]) { x.lineTo(X, h - h * .06); X = bosluk[1]; x.lineTo(X, h - h * .06); continue; }
+      var t = r();
+      if (t < .32) { var gw = 10 + r() * 16, gh = h * (.42 + r() * .4); kule(X, gw, gh); X += gw; }
+      else if (t < .62) { var sw = 24 + r() * 60; sur(X, sw, h * (.2 + r() * .12)); X += sw; }
+      else { var hw = 30 + r() * 42; salon(X, hw, h * (.26 + r() * .16)); X += hw; }
+    }
+    x.lineTo(w, h); x.closePath(); x.fill();
+    if (isik) pen.forEach(function (p) { x.fillStyle = 'rgba(' + isik + ',' + (.35 + r() * .5).toFixed(2) + ')'; x.fillRect(p[0], p[1], p[2], p[3]); });
+    return c;
+  }
+
   // uzakta mühürlü kapı: iki kule, kemerli büyük kapı, ortasında anahtar deliği ışığı
   function kapi(x, cx, by, s, en) {
     x.save(); x.translate(cx, by); x.scale(s * (en || 1), s);
@@ -51,13 +88,11 @@
     x.fillStyle = g;
     x.beginPath();
     // sol kule
-    x.moveTo(-150, 0); x.lineTo(-150, -150); x.lineTo(-140, -150); x.lineTo(-140, -168); x.lineTo(-128, -168); x.lineTo(-128, -150);
-    x.lineTo(-116, -150); x.lineTo(-116, -168); x.lineTo(-104, -168); x.lineTo(-104, -150); x.lineTo(-96, -150); x.lineTo(-96, -96);
+    x.moveTo(-150, 0); x.lineTo(-150, -150); x.lineTo(-154, -150); x.lineTo(-154, -156); x.lineTo(-123, -228); x.lineTo(-92, -156); x.lineTo(-92, -150); x.lineTo(-96, -150); x.lineTo(-96, -96);
     // sur ve kemer
     x.lineTo(-62, -96); x.lineTo(-62, -120); x.quadraticCurveTo(0, -205, 62, -120); x.lineTo(62, -96);
     // sağ kule
-    x.lineTo(96, -96); x.lineTo(96, -150); x.lineTo(104, -150); x.lineTo(104, -168); x.lineTo(116, -168); x.lineTo(116, -150);
-    x.lineTo(128, -150); x.lineTo(128, -168); x.lineTo(140, -168); x.lineTo(140, -150); x.lineTo(150, -150); x.lineTo(150, 0);
+    x.lineTo(96, -96); x.lineTo(96, -150); x.lineTo(92, -150); x.lineTo(92, -156); x.lineTo(123, -228); x.lineTo(154, -156); x.lineTo(154, -150); x.lineTo(150, -150); x.lineTo(150, 0);
     x.closePath(); x.fill();
     // kapı kanatları (biraz daha açık), ortadaki aralık
     var k = x.createLinearGradient(0, -186, 0, 0);
@@ -69,6 +104,9 @@
     i.addColorStop(0, 'rgba(217,188,130,.5)'); i.addColorStop(1, 'rgba(217,188,130,0)');
     x.strokeStyle = i; x.lineWidth = 1.6;
     x.beginPath(); x.moveTo(0, -150); x.lineTo(0, -20); x.stroke();
+    // kule pencereleri: dar, kemerli ışık yarıkları
+    x.fillStyle = 'rgba(228,200,140,.55)';
+    [[-127, -138], [-127, -112], [119, -138], [119, -112]].forEach(function (p) { x.beginPath(); x.moveTo(p[0], p[1] + 10); x.lineTo(p[0], p[1] + 2); x.quadraticCurveTo(p[0] + 4, p[1] - 3, p[0] + 8, p[1] + 2); x.lineTo(p[0] + 8, p[1] + 10); x.closePath(); x.fill(); });
     x.strokeStyle = 'rgba(217,188,130,.2)'; x.lineWidth = 1.2;
     x.beginPath(); x.moveTo(-50, -112); x.quadraticCurveTo(0, -186, 50, -112); x.stroke();
     x.restore();
@@ -81,9 +119,11 @@
     function tercih() { q = window.__ltfTercih.kalite(); azalt = window.__ltfTercih.azalt(); hareketli = !azalt && q !== 'dusuk';
       dpr = Math.min(window.devicePixelRatio || 1, q === 'yuksek' ? 2 : 1.25); }
     tercih();
-    var W = 0, H = 0, yildizlar = [], bulut = [], r = rnd(7331);
+    var W = 0, H = 0, yildizlar = [], bulut = [], siluet = [], r = rnd(7331);
     var mx = 0, my = 0, tx = 0, ty = 0, raf = 0, calis = false, t0 = performance.now();
     var kapiAcik = opt.kapi !== false;
+    // geniş ekranda giriş paneli sağa geçer; kapı sol-ortada görünür kalır
+    function kapiX() { return opt.kapiSol && W >= 1000 ? W * .36 : W / 2; }
 
     function kur() {
       W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight;
@@ -101,6 +141,13 @@
         { c: bulutKatmani(bw, Math.round(H * .5), 5, '76,72,130', .16, r), y: H * .38, v: 3, d: 10 },
         { c: bulutKatmani(bw, Math.round(H * .45), 6, '58,55,102', .26, r), y: H * .55, v: 6, d: 16 },
         { c: bulutKatmani(bw, Math.round(H * .4), 6, '24,28,58', .55, r), y: H * .68, v: 10, d: 24 }
+      ];
+      // siluet katmanları: uzak (soluk, alacakaranlık tonu) ve orta (koyu, kapının iki yanında boşluklu)
+      var sh1 = Math.round(H * .2), sh2 = Math.round(H * .2), sw = Math.round(W + 80);
+      var orta = kapiX() + 40, bos = (W < 700 ? 120 : 230);
+      siluet = [
+        { c: silKatmani(sw, sh1, rnd(911), 'rgba(48,46,92,.85)', '217,188,130', null), y: H * .86 - sh1, d: 6 },
+        { c: silKatmani(sw, sh2, rnd(4242), 'rgba(22,26,56,.96)', '228,200,140', [orta - bos, orta + bos]), y: H - sh2 + 6, d: 12 }
       ];
     }
 
@@ -131,7 +178,14 @@
       for (var b = 0; b < bulut.length; b++) {
         var L = bulut[b], cw = L.c.width, off = hareketli ? (t * L.v) % cw : 0;
         var bx = -off - tx * L.d, by = L.y - L.c.height / 2 - ty * L.d * .5;
-        if (b === 2 && kapiAcik) kapi(x, W / 2 - tx * 8, H * .9 - ty * 4, W < 700 ? Math.min(W / 760, H / 900, 1.1) : Math.min(W / 760, H / 560, 2.2), W < 700 ? 1 : 1.75);   // geniş ekranda kuleler pencerenin iki yanından görünsün
+        if (b === 1 && siluet[0]) {
+          var sy0 = siluet[0].y - ty * 2, zb = sy0 + siluet[0].c.height - 1;
+          x.drawImage(siluet[0].c, -40 - tx * siluet[0].d, sy0);
+          var zgr = x.createLinearGradient(0, zb, 0, H); zgr.addColorStop(0, 'rgba(48,46,92,.85)'); zgr.addColorStop(1, 'rgba(16,22,43,1)');
+          x.fillStyle = zgr; x.fillRect(0, zb, W, H - zb);   // siluetin altı: uzak ova, ışık bandı kalmasın
+        }
+        if (b === 2 && siluet[1]) x.drawImage(siluet[1].c, -40 - tx * siluet[1].d, siluet[1].y - ty * 3);
+        if (b === 2 && kapiAcik) kapi(x, kapiX() - tx * 8, H * .9 - ty * 4, W < 700 ? Math.min(W / 760, H / 900, 1.1) : Math.min(W / 760, H / 560, 2.2), W < 700 ? 1 : 1.2);   // geniş ekranda kuleler pencerenin iki yanından görünsün
         for (var ox = bx - cw; ox < W + cw; ox += cw) x.drawImage(L.c, ox, by);
       }
       // en önde zemin sisi

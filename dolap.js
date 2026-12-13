@@ -18,27 +18,35 @@ import { supabase } from './config.js';
   const COL = { pcer: 'pf_cerceve', tema: 'pf_tema', rozet: 'rozet' };
   const TITLE = { pcer: 'Profil çerçeveleri', tema: 'Profil temaları', rozet: 'Rozetler' };
   const css = document.createElement('style');
+  // Karakter/Görünüm düzeni: telefonda alt sayfa; geniş ekranda sağda panel, solda canlı profil önizlemesi açık kalır.
   css.textContent =
     '.dl-open{margin-top:8px}' +
-    '.dl-sh{position:fixed;inset:0;z-index:76;display:flex;align-items:flex-end;justify-content:center}.dl-sh[hidden]{display:none}' +
-    '.dl-bd{position:absolute;inset:0;background:rgba(0,0,0,.55)}' +
-    '.dl-card{position:relative;width:min(100%,520px);max-height:88dvh;overflow-y:auto;padding:16px 16px calc(14px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:#0e0e10;border:1px solid rgba(255,255,255,.1);color:#fff}' +
-    '@media (min-width:700px){.dl-sh{align-items:center}.dl-card{border-radius:24px}}' +
-    '.dl-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;font-size:16px}' +
-    '.dl-hd span{font-size:12px;color:#9ca3af}.dl-hd span.err{color:#ffb3b3}' +
-    '.dl-h{margin:14px 2px 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9ca3af}' +
+    '.dl-sh{position:fixed;inset:0;z-index:var(--z-modal);display:flex;align-items:flex-end;justify-content:center}.dl-sh[hidden]{display:none}' +
+    '.dl-bd{position:absolute;inset:0;background:color-mix(in srgb,var(--gece-0) 62%,transparent)}' +
+    '.dl-card{position:relative;width:min(100%,520px);max-height:88dvh;overflow-y:auto;padding:18px 16px calc(14px + env(safe-area-inset-bottom));border-radius:var(--r-panel) var(--r-panel) 0 0;background:var(--gece-1);border:1px solid var(--cizgi-koyu);border-top:1px solid var(--altin-2);color:var(--yazi-1);animation:dlUp var(--t-orta) var(--e-cik) both}' +
+    '@keyframes dlUp{from{transform:translateY(24px);opacity:0}}@keyframes dlSag{from{transform:translateX(28px);opacity:0}}' +
+    '@media (min-width:900px){.dl-sh{justify-content:flex-end;align-items:stretch}.dl-bd{background:linear-gradient(90deg,transparent 0 40%,color-mix(in srgb,var(--gece-0) 55%,transparent))}' +
+    '.dl-card{width:440px;max-height:none;height:100%;border-radius:0;border-width:0 0 0 1px;border-left-color:var(--altin-2);padding:28px 24px;display:flex;flex-direction:column;animation-name:dlSag}#dlBody{flex:1}}' +
+    '.dl-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px;padding-bottom:10px;border-bottom:1px solid var(--cizgi-koyu)}' +
+    '.dl-hd b{font:600 var(--f-20,20px)/1.1 var(--serif);color:var(--altin-0);letter-spacing:.02em}' +
+    '.dl-hd span{font-size:12px;color:var(--yazi-2)}.dl-hd span.err{color:var(--tehlike)}' +
+    '.dl-h{display:flex;align-items:center;gap:8px;margin:16px 2px 8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--altin-1)}' +
+    '.dl-h::after{content:"";flex:1;height:1px;background:var(--cizgi-koyu)}' +
     '.dl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}' +
     '.dl-g.wide{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}' +
-    '.dl-it{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#e5e7eb;font:inherit;font-size:12px;cursor:pointer;min-width:0}' +
-    '.dl-it.on{border-color:#fff;background:rgba(255,255,255,.1)}' +
-    '.dl-it:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+    '.dl-it{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;padding:8px 6px;border-radius:var(--r-panel);border:1px solid var(--cizgi-koyu);background:var(--gece-2);color:var(--yazi-1);font:inherit;font-size:12px;cursor:pointer;min-width:0;transition:border-color var(--t-hizli),transform var(--t-hizli) var(--e-cik)}' +
+    '.dl-it:hover{border-color:var(--altin-2)}.dl-it:active{transform:scale(.97)}' +
+    '.dl-it.on{border-color:var(--altin-1);box-shadow:inset 0 0 0 1px var(--altin-1);background:color-mix(in srgb,var(--altin-1) 10%,var(--gece-2))}' +
+    '.dl-it.on::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--altin-1);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}' +
+    '.dl-it:focus-visible{outline:2px solid var(--yildiz);outline-offset:2px}' +
     '.dl-it canvas{display:block;max-width:100%}.dl-it .tk{width:34px;height:34px}.dl-it .tk svg{display:block;width:100%;height:100%}' +
-    '.dl-it .no{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px dashed rgba(255,255,255,.3);color:#9ca3af}' +
+    '.dl-it .no{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px dashed var(--cizgi-acik);color:var(--yazi-2)}' +
     '.dl-it b{font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
-    '.dl-empty{padding:18px 6px;text-align:center;font-size:14px;color:#9ca3af;line-height:1.5}' +
-    '.dl-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}' +
-    '.dl-b{height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}' +
-    '.dl-b.pri{background:#fff;color:#111;border-color:#fff;font-weight:600}.dl-b:disabled{opacity:.5}';
+    '.dl-empty{padding:18px 6px;text-align:center;font-size:14px;color:var(--yazi-2);line-height:1.5}' +
+    '.dl-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--cizgi-koyu)}' +
+    '.dl-b{min-height:44px;padding:0 18px;border-radius:var(--r-hap);border:1px solid var(--cizgi-acik);background:transparent;color:var(--yazi-1);font:inherit;font-size:14px;cursor:pointer;transition:transform var(--t-hizli) var(--e-cik)}.dl-b:active{transform:scale(.97)}' +
+    '.dl-b.pri{background:var(--fildisi-1);color:var(--murekkep-1);border-color:var(--altin-1);font-weight:700}.dl-b:disabled{opacity:.5}' +
+    '@media (prefers-reduced-motion:reduce){.dl-card{animation:none}}';
   document.head.appendChild(css);
 
   const btn = document.createElement('button');
@@ -49,7 +57,7 @@ import { supabase } from './config.js';
   sh.className = 'dl-sh ux-noswipe'; sh.hidden = true;
   sh.innerHTML = '<div class="dl-bd"></div><div class="dl-card" role="dialog" aria-modal="true" aria-label="Profil tasarımı">' +
     '<div class="dl-hd"><b>Profil tasarımı</b><span id="dlMsg" role="status"></span></div><div id="dlBody"></div>' +
-    '<div class="dl-ft"><button type="button" class="dl-b" id="dlShop">Mağazaya git</button><button type="button" class="dl-b" id="dlCancel">İptal</button><button type="button" class="dl-b pri" id="dlSave">Kaydet</button></div></div>';
+    '<div class="dl-ft"><button type="button" class="dl-b" id="dlShop">Mağazaya git</button><button type="button" class="dl-b" id="dlCancel">İptal</button><button type="button" class="dl-b pri" id="dlSave" data-ses-tur="anaBtn">Kaydet</button></div></div>';
   document.body.appendChild(sh);
   const body = $('#dlBody', sh), msg = $('#dlMsg', sh), saveB = $('#dlSave', sh);
   const say = (t, err) => { msg.textContent = t || ''; msg.className = err ? 'err' : ''; };

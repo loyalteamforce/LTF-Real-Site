@@ -1,0 +1,24 @@
+{
+ "ekran": "31-kayit",
+ "w": 360,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [],
+ "kucukSay": 0,
+ "kaplama": [
+  {
+   "s": "#gok",
+   "z": "0"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 1,
+ "ses": {
+  "t": 1.6,
+  "duraklat": false,
+  "ses": 0.25
+ }
+}

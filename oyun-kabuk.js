@@ -15,6 +15,7 @@ if (app) {
     if (document.querySelector('link[href="' + h + '"]')) return;
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
   });
+  if (!window.__lk) { const k = document.createElement('script'); k.src = 'tema/bilesenler.js'; document.head.appendChild(k); }
 
   const css = document.createElement('style');
   css.textContent = `
@@ -30,7 +31,7 @@ html.ltf-oyun .view.on{ animation:kbGir 300ms var(--yay) both; }
   animation:kbMaske 320ms var(--yay) forwards; }
 @keyframes kbMaske{ 0%{ opacity:.0; transform:scale(.2) rotate(0deg); } 30%{ opacity:.35; } 100%{ opacity:0; transform:scale(2.4) rotate(45deg); } }
 /* alt menü */
-html.ltf-oyun .dock-bar{ background:rgba(16,22,43,.86); border:1px solid rgba(217,188,130,.28);
+html.ltf-oyun .dock-bar{ background:rgba(16,22,43,.86); border:1px solid color-mix(in srgb,var(--altin-1) 28%,transparent);
   box-shadow:0 0 0 1px rgba(4,6,18,.5), 0 12px 30px -8px rgba(4,6,18,.8); gap:6px; padding:6px 8px; }
 html.ltf-oyun .dock-btn{ width:54px; height:46px; color:rgba(241,235,221,.55); transition:color .2s, transform 100ms ease-out; }
 html.ltf-oyun .dock-btn:hover{ background:transparent; color:var(--fildisi); }

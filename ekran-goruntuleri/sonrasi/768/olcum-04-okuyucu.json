@@ -1,0 +1,27 @@
+{
+ "ekran": "04-okuyucu",
+ "w": 768,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.mg-cover.bk 6x196",
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43"
+ ],
+ "kucukSay": 3,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 10,
+ "ses": null,
+ "escSonra": [
+  "canvas.kb-gok"
+ ]
+}

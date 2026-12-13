@@ -10,8 +10,11 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 export { THREE };
 
+let _gl = null;   // sonuç önbelleğe alınır; deneme bağlamı hemen serbest bırakılır (tarayıcının WebGL sınırı dolmasın)
 export function supported() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; }
+  if (_gl !== null) return _gl;
+  try { const c = document.createElement('canvas'); const g = c.getContext('webgl2') || c.getContext('webgl'); _gl = !!g; const e = g && g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); } catch (_) { _gl = false; }
+  return _gl;
 }
 
 export function glowTexture() {

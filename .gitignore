@@ -1,0 +1,5 @@
+
+# 1. aşama ham ekran görüntüleri (büyük, yerelde kalır)
+ekran-goruntuleri/oncesi/*/
+ekran-goruntuleri/**/*.png
+ekran-goruntuleri/ara/

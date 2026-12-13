@@ -1,27 +1,12 @@
 // ============================================================
-// SUPABASE AYARLARI — Tüm site bu dosyadaki bağlantıyı kullanır.
-// Bilgilerini değiştirmen gerekirse SADECE burayı güncelle.
+// SİTE YÜKLEYİCİ — Supabase istemcisi config-temel.js'te; burada yeniden dışa verilir
+// ve uygulama modülleri yüklenir. Bilgileri değiştirmek için config-temel.js'i güncelle.
 // ============================================================
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL = "https://mbyyuovlipbpioxtkjcp.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_LTLO2qA7KorZC944aF27fg_kKPJ-71Q";
-
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-export const FUNCTIONS_URL = SUPABASE_URL + '/functions/v1'; // Ardevyl için
-export { SUPABASE_ANON_KEY };
-
-const EMAIL_DOMAIN = '@lefmembers.com';
-
-export function usernameToEmail(username){
-  return username.trim().toLowerCase().replace(/[^a-z0-9_.]/g, '') + EMAIL_DOMAIN;
-}
-
-export function escapeHtml(str){
-  const div = document.createElement('div');
-  div.textContent = str ?? '';
-  return div.innerHTML;
-}
+export { supabase, FUNCTIONS_URL, SUPABASE_ANON_KEY, usernameToEmail, escapeHtml } from './config-temel.js';
+import './ag-durum.js';
+// Kullanıcı eylemiyle açılan ağır modüller sayfa yüklendikten sonra boşta yüklenir (ilk boyama hızlanır).
+const ertele = f => { const yap = () => { const ri = window.requestIdleCallback || (g => setTimeout(g, 200)); ri(() => { try { f().catch(() => {}); } catch (_) {} }, { timeout: 2500 }); };
+  if (document.readyState === 'complete') yap(); else addEventListener('load', yap, { once: true }); };
 
 // Açılış ekranı: uzayda kırılan yıldız treni ve LTF arması (oturumda bir kez, dokununca geçilir).
 import('./acilis.js').catch(() => {});
@@ -32,6 +17,8 @@ import('./oyun-kabuk.js').catch(() => {});
 import('./kisayollar.js').catch(() => {});
 // Ana sayfa vitrini: öne çıkan afişler, giriş takvimi, okumaya devam et
 import('./ana-vitrin.js').catch(() => {});
+// Ana menü üst çubuğu: profil, kaynak çubuğu, posta, ayarlar
+import('./ana-menu.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
@@ -59,11 +46,11 @@ import('./profil-cerceve.js').catch(() => {});
 import('./dolap.js').catch(() => {});
 
 // 3D: kitaplar, dönen öne çıkanlar halkası, kart eğilmesi, altın tozu, mağaza ve podyum.
-import('./uc-boyut.js').catch(() => {});
+ertele(() => import('./uc-boyut.js'));
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.
-import('./hareket-3d.js').catch(() => {});
+ertele(() => import('./hareket-3d.js'));
 // Oyun tarzı animasyonlar: satın almada dilek açılışı, profil açılışı, liderlik ışık sütunu, sekme geçişi, hikâye başlık kartı.
-import('./hoyo-fx.js').catch(() => {});
+ertele(() => import('./hoyo-fx.js'));
 // Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
 import('./kart-resim.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
@@ -79,41 +66,20 @@ import('./guncelle.js').catch(() => {});
 // Ayarlar: bölümler + yeni tercihler (bildirim, sohbet gizliliği, titreşim, animasyon, güncelleme).
 import('./ayarlar.js').catch(() => {});
 // Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
-import('./egitim.js').catch(() => {});
+ertele(() => import('./egitim.js'));
 // Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.
 import('./gorevler.js').catch(() => {});
 // Ödül alma animasyonu (Görevler'de Al / sandık).
 import('./odul.js').catch(() => {});
-import('./odul-3d.js').catch(() => {});
+ertele(() => import('./odul-3d.js'));
 import('./foto-ayar.js').catch(() => {});
 // Sınırlı etkinlik paneli (Kış Masalları): etkinlik kartı ödülü.
 import('./etkinlik.js').catch(() => {});
-import('./etkinlik-merkezi.js').catch(() => {});
+ertele(() => import('./etkinlik-merkezi.js'));
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 
 // Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
-import('./kapaklar.js').catch(() => {});
+ertele(() => import('./kapaklar.js'));
 
-// Çevrimdışı destek (sw.js: önce ağ, bağlantı yoksa kayıtlı sürüm) + bağlantı durumu bildirimi.
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
-(() => {
-  const T = s => (window.__lefT ? window.__lefT(s) : s);
-  let el = null, t = 0;
-  const goster = (yaz, kal) => {
-    if (!el) {
-      el = document.createElement('div');
-      el.setAttribute('role', 'status');
-      el.style.cssText = 'position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:9999;transform:translate(-50%,-140%);transition:transform .25s cubic-bezier(.2,.8,.2,1);padding:8px 14px;border-radius:999px;background:#17171b;border:1px solid rgba(255,255,255,.12);color:#e5e7eb;font:600 12.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap';
-      document.body.appendChild(el);
-    }
-    el.textContent = T(yaz);
-    requestAnimationFrame(() => { el.style.transform = 'translate(-50%,0)'; });
-    clearTimeout(t);
-    if (!kal) t = setTimeout(() => { el.style.transform = 'translate(-50%,-140%)'; }, 2600);
-  };
-  window.addEventListener('offline', () => goster('Çevrimdışısın · kayıtlı sürüm açık', true));
-  window.addEventListener('online', () => goster('Bağlantı geri geldi'));
-})();
+

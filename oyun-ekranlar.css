@@ -6,35 +6,35 @@
 /* ---------- açılır paneller (Ayarlar, liderlik, mağaza kartı vb.) ---------- */
 html.ltf-oyun .st{ background:rgba(6,8,20,.62); }
 html.ltf-oyun .st-card{ position:relative; background:var(--gece-2); color:var(--fildisi); border:0; border-radius:6px 6px 0 0;
-  box-shadow:0 -1px 0 rgba(217,188,130,.45), 0 -20px 50px -10px rgba(4,6,18,.8); }
+  box-shadow:0 -1px 0 color-mix(in srgb,var(--altin-1) 45%,transparent), 0 -20px 50px -10px rgba(4,6,18,.8); }
 html.ltf-oyun .st.on .st-card{ animation:oeAc 280ms var(--yay) both; }
 @keyframes oeAc{ from{ transform:translateY(24px); opacity:0; } to{ transform:none; opacity:1; } }
 html.ltf-oyun .st-top{ background:var(--gece-2); }
 html.ltf-oyun .st-top h3{ font-size:22px; }
-html.ltf-oyun .st-row{ border-color:rgba(217,188,130,.12) !important; }
+html.ltf-oyun .st-row{ border-color:color-mix(in srgb,var(--altin-1) 12%,transparent) !important; }
 html.ltf-oyun .st-h{ color:var(--altin); font-family:var(--sans); }
-html.ltf-oyun .st-h::after{ background:linear-gradient(90deg,rgba(217,188,130,.4),transparent); }
+html.ltf-oyun .st-h::after{ background:linear-gradient(90deg,color-mix(in srgb,var(--altin-1) 40%,transparent),transparent); }
 html.ltf-oyun .st-row small.st-a{ color:rgba(241,235,221,.6); }
 /* anahtar: küçük kilit — kapalıyken koyu, açıkken altın */
-html.ltf-oyun .st-sw{ background:rgba(241,235,221,.1); box-shadow:inset 0 0 0 1px rgba(217,188,130,.35); transition:background .18s; }
+html.ltf-oyun .st-sw{ background:rgba(241,235,221,.1); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-1) 35%,transparent); transition:background .18s; }
 html.ltf-oyun .st-sw::after{ background:var(--fildisi); box-shadow:0 1px 3px rgba(0,0,0,.4); transition:transform 220ms var(--yay); }
 html.ltf-oyun .st-sw[aria-checked="true"]{ background:var(--altin); box-shadow:none; }
 html.ltf-oyun .st-sw[aria-checked="true"]::after{ background:var(--gece); }
 html.ltf-oyun .st-sw:focus-visible{ outline:2px solid var(--yildiz); outline-offset:2px; }
-html.ltf-oyun .st-seg{ background:rgba(241,235,221,.08); box-shadow:inset 0 0 0 1px rgba(217,188,130,.2); }
+html.ltf-oyun .st-seg{ background:rgba(241,235,221,.08); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-1) 20%,transparent); }
 html.ltf-oyun .st-seg button{ color:rgba(241,235,221,.7); min-height:32px; }
 html.ltf-oyun .st-seg button.on{ background:var(--fildisi); color:var(--murekkep); }
-html.ltf-oyun .st-btn{ border-color:rgba(217,188,130,.45); background:transparent; color:var(--fildisi); transition:transform 100ms; }
+html.ltf-oyun .st-btn{ border-color:color-mix(in srgb,var(--altin-1) 45%,transparent); background:transparent; color:var(--fildisi); transition:transform 100ms; }
 html.ltf-oyun .st-btn:active{ transform:scale(.97); }
 html.ltf-oyun .st-out{ border-radius:999px; }
 html.ltf-oyun .st-x, html.ltf-oyun .lb-x{ background:rgba(241,235,221,.08); color:var(--fildisi); }
 
 /* ---------- ana sayfa ---------- */
-html.ltf-oyun .av-sl{ border-radius:6px; box-shadow:0 0 0 1px rgba(217,188,130,.28), 0 14px 30px -12px rgba(4,6,18,.8); }
+html.ltf-oyun .av-sl{ border-radius:6px; box-shadow:0 0 0 1px color-mix(in srgb,var(--altin-1) 28%,transparent), 0 14px 30px -12px rgba(4,6,18,.8); }
 html.ltf-oyun .av-go{ background:var(--fildisi) !important; color:var(--murekkep) !important; font-weight:700; }
-html.ltf-oyun .av-cal, html.ltf-oyun .av-dev{ position:relative; border-radius:6px; background:rgba(16,22,43,.72); border:1px solid rgba(217,188,130,.22); }
+html.ltf-oyun .av-cal, html.ltf-oyun .av-dev{ position:relative; border-radius:6px; background:rgba(16,22,43,.72); border:1px solid color-mix(in srgb,var(--altin-1) 22%,transparent); }
 html.ltf-oyun .av-pb{ background:rgba(241,235,221,.12); }
-html.ltf-oyun .pc-act{ border-radius:999px; border:1px solid rgba(217,188,130,.3); background:rgba(16,22,43,.55); transition:transform 100ms; }
+html.ltf-oyun .pc-act{ border-radius:999px; border:1px solid color-mix(in srgb,var(--altin-1) 30%,transparent); background:rgba(16,22,43,.55); transition:transform 100ms; }
 html.ltf-oyun .pc-act:active{ transform:scale(.97); }
 html.ltf-oyun .pc-tabs{ background:rgba(241,235,221,.07); }
 
@@ -44,15 +44,15 @@ html.ltf-oyun .lb-tab{ color:rgba(241,235,221,.6); }
 html.ltf-oyun .lb-skl, html.ltf-oyun .sk, html.ltf-oyun .pf-ld{ background:rgba(241,235,221,.07); }
 
 /* ---------- hikâyeler: üst şerit ve okuyucu ---------- */
-html.ltf-oyun .mg-sticky{ background:rgba(16,22,43,.9) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid rgba(217,188,130,.18); }
-html.ltf-oyun .mg-search{ background:rgba(241,235,221,.07); border-color:rgba(217,188,130,.22); }
+html.ltf-oyun .mg-sticky{ background:rgba(16,22,43,.9) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid color-mix(in srgb,var(--altin-1) 18%,transparent); }
+html.ltf-oyun .mg-search{ background:rgba(241,235,221,.07); border-color:color-mix(in srgb,var(--altin-1) 22%,transparent); }
 html.ltf-oyun .mg-rd{ background:var(--gece); }
-html.ltf-oyun .mg-rd-bar{ background:var(--gece-2); border-color:rgba(217,188,130,.2); }
+html.ltf-oyun .mg-rd-bar{ background:var(--gece-2); border-color:color-mix(in srgb,var(--altin-1) 20%,transparent); }
 
 /* ---------- profil ---------- */
-html.ltf-oyun .bio{ border-radius:6px; background:rgba(16,22,43,.6); border-color:rgba(217,188,130,.2); }
-html.ltf-oyun .bio-btn{ border-color:rgba(217,188,130,.45); }
-html.ltf-oyun .pf-menu, html.ltf-oyun .pf-res{ background:rgba(16,22,43,.96); border:1px solid rgba(217,188,130,.25); border-radius:6px; }
+html.ltf-oyun .bio{ border-radius:6px; background:rgba(16,22,43,.6); border-color:color-mix(in srgb,var(--altin-1) 20%,transparent); }
+html.ltf-oyun .bio-btn{ border-color:color-mix(in srgb,var(--altin-1) 45%,transparent); }
+html.ltf-oyun .pf-menu, html.ltf-oyun .pf-res{ background:rgba(16,22,43,.96); border:1px solid color-mix(in srgb,var(--altin-1) 25%,transparent); border-radius:6px; }
 
 /* ---------- düşük grafik: bulanıklık kapanır ---------- */
 html.ltf-dusuk.ltf-oyun *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
@@ -61,20 +61,20 @@ html.ltf-dusuk.ltf-oyun .dock-bar{ background:rgba(16,22,43,.97); }
 /* ---------- Profil (karakter ekranı) ---------- */
 /* Satın alınmış profil teması (.tm) yoksa siyah perde yerine gece göğü görünsün */
 html.ltf-oyun #pfBg:not(.tm){ background:linear-gradient(180deg,rgba(16,22,43,0) 0%,rgba(16,22,43,.55) 60%,rgba(16,22,43,.8) 100%); }
-html.ltf-oyun .pz-ana button{ border-radius:999px; border:1px solid rgba(217,188,130,.35); background:rgba(16,22,43,.6); color:var(--fildisi); transition:transform 100ms var(--yay),background .15s; }
-html.ltf-oyun .pz-ana button[data-pz="sohbet"]{ background:rgba(16,22,43,.6); border-color:rgba(217,188,130,.45); color:var(--fildisi); }
+html.ltf-oyun .pz-ana button{ border-radius:999px; border:1px solid color-mix(in srgb,var(--altin-1) 35%,transparent); background:rgba(16,22,43,.6); color:var(--fildisi); transition:transform 100ms var(--yay),background .15s; }
+html.ltf-oyun .pz-ana button[data-pz="sohbet"]{ background:rgba(16,22,43,.6); border-color:color-mix(in srgb,var(--altin-1) 45%,transparent); color:var(--fildisi); }
 html.ltf-oyun .pz-ana button[data-pz="pri"]{ background:var(--fildisi); color:var(--murekkep); border-color:var(--altin-koyu); }
-html.ltf-oyun .pz-iz button{ border-radius:8px; border:1px solid rgba(217,188,130,.22); background:rgba(16,22,43,.55); color:var(--fildisi); }
-html.ltf-oyun .pz-iz button:hover{ background:rgba(58,55,102,.5); border-color:rgba(217,188,130,.45); }
+html.ltf-oyun .pz-iz button{ border-radius:8px; border:1px solid color-mix(in srgb,var(--altin-1) 22%,transparent); background:rgba(16,22,43,.55); color:var(--fildisi); }
+html.ltf-oyun .pz-iz button:hover{ background:rgba(58,55,102,.5); border-color:color-mix(in srgb,var(--altin-1) 45%,transparent); }
 html.ltf-oyun .pz-iz button svg, html.ltf-oyun .pz-iz .pz-ik{ color:var(--altin); }
-html.ltf-oyun #v-profil:not([data-tema]) .bio{ background:rgba(16,22,43,.6); border:1px solid rgba(217,188,130,.22); border-radius:8px; }
+html.ltf-oyun #v-profil:not([data-tema]) .bio{ background:rgba(16,22,43,.6); border:1px solid color-mix(in srgb,var(--altin-1) 22%,transparent); border-radius:8px; }
 html.ltf-oyun #v-profil:not([data-tema]) .bio-top span{ font-family:var(--serif); font-size:17px; font-weight:700; letter-spacing:.02em; color:var(--altin); }
 html.ltf-oyun #pfNick{ font-family:var(--serif); font-weight:700; letter-spacing:.01em; }
-html.ltf-oyun .pf-role{ color:var(--altin) !important; border-color:rgba(217,188,130,.6) !important; background:rgba(217,188,130,.08) !important; }
-html.ltf-oyun .pf-gear, html.ltf-oyun .pf-sh{ border-color:rgba(217,188,130,.3) !important; background:rgba(16,22,43,.6) !important; }
+html.ltf-oyun .pf-role{ color:var(--altin) !important; border-color:color-mix(in srgb,var(--altin-1) 60%,transparent) !important; background:color-mix(in srgb,var(--altin-1) 8%,transparent) !important; }
+html.ltf-oyun .pf-gear, html.ltf-oyun .pf-sh{ border-color:color-mix(in srgb,var(--altin-1) 30%,transparent) !important; background:rgba(16,22,43,.6) !important; }
 
 /* ---------- Keşfet ---------- */
-html.ltf-oyun .ka{ background:rgba(16,22,43,.88) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid rgba(217,188,130,.15); }
+html.ltf-oyun .ka{ background:rgba(16,22,43,.88) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid color-mix(in srgb,var(--altin-1) 15%,transparent); }
 html.ltf-oyun .ka-h, html.ltf-oyun .ka-games{ font-family:var(--serif); font-size:16px; font-weight:700; color:var(--altin); letter-spacing:.02em; }
 html.ltf-oyun .ka-empty{ color:rgba(241,235,221,.6); }
 html.ltf-dusuk .ka{ -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--gece) !important; }
@@ -83,20 +83,17 @@ html.ltf-dusuk .ka{ -webkit-backdrop-filter:none; backdrop-filter:none; backgrou
 html.ltf-oyun .ltf-ses{ display:none !important; }
 
 /* Avatar yer tutucuları: siyah yerine gece mavisi, ince altın halka */
-html.ltf-oyun .ka-it img, html.ltf-oyun .ka-it i, html.ltf-oyun .ka-sr .ac img, html.ltf-oyun .ka-sr .ac i{ background:var(--gece-2) !important; color:var(--altin) !important; box-shadow:0 0 0 1px rgba(217,188,130,.35); }
-html.ltf-oyun #v-profil:not([data-tema]) .pf-av{ background:var(--gece-2); border-color:var(--gece) !important; box-shadow:0 0 0 1px rgba(217,188,130,.45); }
+html.ltf-oyun .ka-it img, html.ltf-oyun .ka-it i, html.ltf-oyun .ka-sr .ac img, html.ltf-oyun .ka-sr .ac i{ background:var(--gece-2) !important; color:var(--altin) !important; box-shadow:0 0 0 1px color-mix(in srgb,var(--altin-1) 35%,transparent); }
+html.ltf-oyun #v-profil:not([data-tema]) .pf-av{ background:var(--gece-2); border-color:var(--gece) !important; box-shadow:0 0 0 1px color-mix(in srgb,var(--altin-1) 45%,transparent); }
 
 /* ---------- Hikâyeler süzgeci ---------- */
-html.ltf-oyun .mg-chips button{ border-color:rgba(217,188,130,.3) !important; background:rgba(16,22,43,.55) !important; color:var(--fildisi) !important; }
+html.ltf-oyun .mg-chips button{ border-color:color-mix(in srgb,var(--altin-1) 30%,transparent) !important; background:rgba(16,22,43,.55) !important; color:var(--fildisi) !important; }
 html.ltf-oyun .mg-chips button.on{ background:var(--fildisi) !important; color:var(--murekkep) !important; border-color:var(--altin-koyu) !important; }
 
 /* ---------- Sohbet (Mesajlar) ---------- */
 html.ltf-oyun .sh-l{ background:linear-gradient(180deg,var(--gece) 0%,#161d38 100%) !important; }
 html.ltf-oyun .sh-lh{ font-family:var(--serif); font-size:21px; letter-spacing:.02em; color:var(--fildisi); }
 
-/* ---------- Ana sayfa puan kartı arka yüzü: gri-siyah yerine gece mavisi, ince altın çerçeve ---------- */
-html.ltf-oyun .pc-back{ background-image:url("crest.webp"),radial-gradient(circle at 50% 34%,rgba(143,211,232,.12),transparent 60%),linear-gradient(160deg,#1a2142 0%,var(--gece) 60%,#151b36 100%) !important;
-  box-shadow:inset 0 0 0 1px rgba(217,188,130,.45), inset 0 0 0 7px rgba(16,22,43,.6), inset 0 0 0 8px rgba(217,188,130,.18) !important; }
 
 /* ---------- Posta kutusu ve ödül penceresi: gri perde yerine gece mavisi ---------- */
 html.ltf-oyun .pm-w{ background:rgba(16,22,43,.84) !important; font-family:var(--sans) !important; }
@@ -104,7 +101,7 @@ html.ltf-oyun .od2{ background:rgba(16,22,43,.84) !important; font-family:var(--
 html.ltf-dusuk .pm-w, html.ltf-dusuk .od2{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:rgba(16,22,43,.97) !important; }
 
 /* ---------- Görev rehberi: parlak sarı yerine temanın altını ---------- */
-html.ltf-oyun .gv-s.hazir i{ background:var(--altin); color:var(--gece); box-shadow:0 0 0 2px var(--fildisi),0 0 10px rgba(217,188,130,.8); }
+html.ltf-oyun .gv-s.hazir i{ background:var(--altin); color:var(--gece); box-shadow:0 0 0 2px var(--fildisi),0 0 10px color-mix(in srgb,var(--altin-1) 80%,transparent); }
 html.ltf-oyun .gv-b.al{ background:var(--altin); color:var(--gece); }
 html.ltf-oyun .gv-b.al .c{ background:var(--gece); color:var(--altin); }
 
@@ -112,9 +109,21 @@ html.ltf-oyun .gv-b.al .c{ background:var(--gece); color:var(--altin); }
 html.ltf-oyun .eg{ background:var(--gece) !important; color:var(--fildisi) !important; }
 html.ltf-oyun .eg canvas{ filter:hue-rotate(-62deg) saturate(.7) brightness(.95); }
 html.ltf-oyun .eg-m[aria-selected="true"]{ background:var(--fildisi) !important; color:var(--murekkep) !important; }
-html.ltf-oyun .eg-m::before{ background:var(--gece) !important; border-color:rgba(217,188,130,.6) !important; }
-html.ltf-oyun .eg-p{ background:linear-gradient(135deg,rgba(58,55,102,.55),rgba(16,22,43,.6)) !important; border-color:rgba(217,188,130,.35) !important; }
+html.ltf-oyun .eg-m::before{ background:var(--gece) !important; border-color:color-mix(in srgb,var(--altin-1) 60%,transparent) !important; }
+html.ltf-oyun .eg-p{ background:linear-gradient(135deg,rgba(58,55,102,.55),rgba(16,22,43,.6)) !important; border-color:color-mix(in srgb,var(--altin-1) 35%,transparent) !important; }
 html.ltf-oyun .eg-p:hover{ background:linear-gradient(135deg,rgba(58,55,102,.7),rgba(16,22,43,.7)) !important; }
-html.ltf-oyun .eg-bal i, html.ltf-oyun .eg-uc::before{ background:linear-gradient(135deg,#f1dcae,var(--altin-koyu)) !important; box-shadow:0 0 6px rgba(217,188,130,.6) !important; }
-html.ltf-oyun .eg-ik{ background:linear-gradient(135deg,#4a4f86,#232a52) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px rgba(217,188,130,.55) !important; }
-html.ltf-oyun .eg-geri{ background:rgba(16,22,43,.7) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px rgba(217,188,130,.4) !important; }
+html.ltf-oyun .eg-bal i, html.ltf-oyun .eg-uc::before{ background:linear-gradient(135deg,var(--altin-0),var(--altin-koyu)) !important; box-shadow:0 0 6px color-mix(in srgb,var(--altin-1) 60%,transparent) !important; }
+html.ltf-oyun .eg-ik{ background:linear-gradient(135deg,#4a4f86,#232a52) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-1) 55%,transparent) !important; }
+html.ltf-oyun .eg-geri{ background:rgba(16,22,43,.7) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-1) 40%,transparent) !important; }
+
+/* Profil parıltısı (#pfGlow) tablette sayfayı yatay taşırıyordu: süs taşması kırpılır, yapışkan öğeler bozulmaz. */
+html.ltf-oyun body{overflow-x:clip}
+
+/* Dokunma hedefleri: arama kutuları ve kapat düğmeleri en az 44 px */
+html.ltf-oyun #kaQ,html.ltf-oyun #mgQ{min-height:44px}
+html.ltf-oyun button[aria-label="Kapat"]{min-width:44px;min-height:44px}
+
+/* Aşama 8–9: basınca 0,97 küçülme (dönüşüm kullanmayan düğmeler), görünür klavye odağı */
+html.ltf-oyun :is(.x-btn,.fx-open,.pm-ac,.kc-link,.kc-btn,.wp-gb,.dl-b,.am-ik,.am-kaynak,.et-tl,.em-geri,.lb-tab,.st-seg button):not(:disabled):active{ transform:scale(.97); }
+html.ltf-oyun :is(button,a,[role="button"],input,select,textarea):focus-visible{ outline:2px solid var(--yildiz); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){ html.ltf-oyun :is(.x-btn,.fx-open,.pm-ac,.kc-link,.kc-btn,.wp-gb,.dl-b,.am-ik,.am-kaynak,.et-tl,.em-geri,.lb-tab,.st-seg button):active{ transform:none; } }

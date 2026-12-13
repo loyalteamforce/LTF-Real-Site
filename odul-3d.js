@@ -9,6 +9,12 @@
    - window.__lefOdul.show({...}) çağrılarını üstlenir; WebGL yoksa, "hareketi azalt" açıksa ya da bir
      hata olursa eski ekran (odul.js) çalışır.
    ============================================================ */
+// Renkler tema tokenlarından okunur (canvas ve three.js var() okuyamaz)
+const TKV = n => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#D9BC82').replace('#', '');
+const TK = {}, TKN = {};
+[['a0', '--altin-0'], ['a1', '--altin-1'], ['a2', '--altin-2'], ['g0', '--gece-0'], ['g1', '--gece-1'], ['g3', '--gece-3']].forEach(([k, n]) => {
+  const h = TKV(n); TKN[k] = parseInt(h, 16); TK[k] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
+});
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const MODEL_URL = new URL('./odul-modeller.json', import.meta.url).href;
 const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -25,44 +31,45 @@ function yukle() {
   if (!yuk) yuk = Promise.all([import(THREE_URL), fetch(MODEL_URL).then(r => { if (!r.ok) throw new Error('model'); return r.json(); })]).then(([a, b]) => { T = a; M = b; });
   return yuk;
 }
-function webgl() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; } }
+let _gl = null;
+function webgl() { if (_gl !== null) return _gl; try { const c = document.createElement('canvas'); const g = c.getContext('webgl2') || c.getContext('webgl'); _gl = !!g; const e = g && g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); } catch (_) { _gl = false; } return _gl; }
 
 const css = document.createElement('style');
 css.textContent = `
-.o3{ position:fixed; inset:0; z-index:97; overflow:hidden; color:#fff; font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none;
-  background:radial-gradient(120% 80% at 50% 38%,#3a1670 0%,#170a33 45%,#07040f 100%); opacity:0; transition:opacity .35s; }
+.o3{ position:fixed; inset:0; z-index:97; overflow:hidden; color:var(--yazi-1); font-family:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none;
+  background:radial-gradient(120% 80% at 50% 38%,var(--altin-2) 0%,var(--gece-3) 45%,var(--gece-0) 100%); opacity:0; transition:opacity .35s; }
 .o3.on{ opacity:1; } .o3.son{ opacity:0; transition:opacity .45s .2s; }
 .o3 canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
-.o3-fl{ position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 50% 50%,#fff,rgba(220,190,255,.7) 25%,transparent 65%); opacity:0; }
+.o3-fl{ position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 50% 50%,var(--fildisi-1),color-mix(in srgb,var(--altin-0) 70%,transparent) 25%,transparent 65%); opacity:0; }
 .o3-fl.go{ animation:o3Fl .6s ease-out both; } @keyframes o3Fl{ 12%{ opacity:1 } 100%{ opacity:0 } }
 .o3-ust{ position:absolute; left:0; right:0; top:calc(18px + env(safe-area-inset-top,0px)); display:flex; justify-content:space-between; align-items:center; padding:0 16px; pointer-events:none; }
-.o3-et{ font-size:11px; letter-spacing:.34em; color:rgba(230,215,255,.75); opacity:0; transition:opacity .4s; } .o3.yazi .o3-et{ opacity:1; }
-.o3-bak{ display:flex; align-items:center; gap:6px; padding:5px 12px 5px 8px; border-radius:999px; border:1px solid rgba(210,180,255,.55); background:rgba(20,8,40,.7); font-weight:800; font-size:14px; color:#f3e9ff; font-variant-numeric:tabular-nums; opacity:0; transition:opacity .3s; }
-.o3-bak i{ width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff6d0,#f0b840 55%,#8a5a10); box-shadow:0 0 8px rgba(255,200,90,.8); }
-.o3.yazi .o3-bak{ opacity:1; } .o3-bak.vur{ animation:o3Vur .5s cubic-bezier(.2,1.6,.4,1); box-shadow:0 0 24px rgba(200,150,255,.9); } @keyframes o3Vur{ 40%{ transform:scale(1.2) } }
+.o3-et{ font-size:11px; letter-spacing:.34em; color:color-mix(in srgb,var(--altin-0) 75%,transparent); opacity:0; transition:opacity .4s; } .o3.yazi .o3-et{ opacity:1; }
+.o3-bak{ display:flex; align-items:center; gap:6px; padding:5px 12px 5px 8px; border-radius:999px; border:1px solid color-mix(in srgb,var(--altin-1) 55%,transparent); background:color-mix(in srgb,var(--gece-1) 70%,transparent); font-weight:800; font-size:14px; color:var(--yazi-1); font-variant-numeric:tabular-nums; opacity:0; transition:opacity .3s; }
+.o3-bak i{ width:16px; height:16px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff6d0,var(--altin-1) 55%,#8a5a10); box-shadow:0 0 8px color-mix(in srgb,var(--altin-1) 80%,transparent); }
+.o3.yazi .o3-bak{ opacity:1; } .o3-bak.vur{ animation:o3Vur .5s cubic-bezier(.2,1.6,.4,1); box-shadow:0 0 24px color-mix(in srgb,var(--altin-1) 90%,transparent); } @keyframes o3Vur{ 40%{ transform:scale(1.2) } }
 .o3-alt{ position:absolute; left:0; right:0; bottom:calc(9% + env(safe-area-inset-bottom,0px)); text-align:center; pointer-events:none; }
 .o3-alt > *{ opacity:0; transform:translateY(16px); transition:opacity .5s,transform .6s cubic-bezier(.2,1,.3,1); }
 .o3.yazi .o3-alt > *{ opacity:1; transform:none; } .o3.yazi .o3-alt > :nth-child(2){ transition-delay:.08s } .o3.yazi .o3-alt > :nth-child(3){ transition-delay:.16s } .o3.yazi .o3-alt > :nth-child(4){ transition-delay:.5s }
-.o3-ad{ display:block; font-size:16px; font-weight:700; text-shadow:0 2px 10px #000; }
-.o3-yz{ display:block; margin-top:4px; font-size:15px; letter-spacing:3px; color:#ffd36b; text-shadow:0 0 10px rgba(255,200,90,.8); }
-.o3-mik{ display:block; margin-top:6px; font:italic 900 56px/1 Georgia,'Times New Roman',serif; background:linear-gradient(180deg,#ffffff,#eadcff 40%,#b48cff 75%,#6a3fc0); -webkit-background-clip:text; background-clip:text; color:transparent;
-  filter:drop-shadow(0 3px 0 rgba(0,0,0,.6)) drop-shadow(0 0 20px rgba(170,120,255,.6)); font-variant-numeric:tabular-nums; }
+.o3-ad{ display:block; font-size:16px; font-weight:700; text-shadow:0 2px 10px var(--gece-0); }
+.o3-yz{ display:block; margin-top:4px; font-size:15px; letter-spacing:3px; color:var(--altin-1); text-shadow:0 0 10px color-mix(in srgb,var(--altin-1) 80%,transparent); }
+.o3-mik{ display:block; margin-top:6px; font:italic 900 56px/1 Georgia,'Times New Roman',serif; background:linear-gradient(180deg,var(--fildisi-1),var(--fildisi-1) 40%,var(--altin-1) 75%,var(--altin-2)); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(0,0,0,.6)) drop-shadow(0 0 20px color-mix(in srgb,var(--altin-1) 60%,transparent)); font-variant-numeric:tabular-nums; }
 .o3-mik small{ font-size:15px; letter-spacing:.32em; margin-left:6px; }
-.o3-dk{ display:block; margin-top:16px; font-size:12px; letter-spacing:.24em; color:rgba(230,215,255,.7); }
+.o3-dk{ display:block; margin-top:16px; font-size:12px; letter-spacing:.24em; color:color-mix(in srgb,var(--altin-0) 70%,transparent); }
 .o3.yazi .o3-dk{ animation:o3Dk 1.4s ease-in-out .8s infinite alternate; } @keyframes o3Dk{ from{ opacity:.25 } to{ opacity:.9 } }
 `;
 document.head.appendChild(css);
 
 /* ---------- yardımcı dokular (canvas) ---------- */
 function doku(w, h, ciz) { const c = document.createElement('canvas'); c.width = w; c.height = h; ciz(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
-const nokta = () => doku(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,240,255,.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
+const nokta = () => doku(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, `rgba(255,255,255,1)`); g.addColorStop(.25, `rgba(${TK.a0},.8)`); g.addColorStop(1, `rgba(255,255,255,0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
 const sutDoku = () => doku(128, 256, (x, w, h) => {
-  const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
-  x.globalCompositeOperation = 'destination-in'; const v = x.createLinearGradient(0, 0, 0, h); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(.25, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,.9)'); x.fillStyle = v; x.fillRect(0, 0, w, h);
+  const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, `rgba(255,255,255,0)`); g.addColorStop(.5, `rgba(255,255,255,1)`); g.addColorStop(1, `rgba(255,255,255,0)`); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.globalCompositeOperation = 'destination-in'; const v = x.createLinearGradient(0, 0, 0, h); v.addColorStop(0, `rgba(0,0,0,0)`); v.addColorStop(.25, `rgba(0,0,0,1)`); v.addColorStop(1, `rgba(0,0,0,.9)`); x.fillStyle = v; x.fillRect(0, 0, w, h);
 });
 const zeminDoku = () => doku(512, 512, (x) => {
-  const g = x.createRadialGradient(256, 256, 0, 256, 256, 256); g.addColorStop(0, 'rgba(190,140,255,.9)'); g.addColorStop(.3, 'rgba(120,60,220,.35)'); g.addColorStop(1, 'rgba(40,10,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 512, 512);
-  x.strokeStyle = 'rgba(220,190,255,.55)'; x.lineWidth = 2;
+  const g = x.createRadialGradient(256, 256, 0, 256, 256, 256); g.addColorStop(0, `rgba(${TK.a1},.9)`); g.addColorStop(.3, `rgba(${TK.a2},.35)`); g.addColorStop(1, `rgba(${TK.a2},0)`); x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  x.strokeStyle = `rgba(${TK.a0},.55)`; x.lineWidth = 2;
   [120, 160, 230].forEach((r, i) => { x.setLineDash(i === 1 ? [6, 10] : []); x.beginPath(); x.arc(256, 256, r, 0, 7); x.stroke(); });
   x.setLineDash([]); for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; x.beginPath(); x.moveTo(256 + Math.cos(a) * 165, 256 + Math.sin(a) * 165); x.lineTo(256 + Math.cos(a) * 222, 256 + Math.sin(a) * 222); x.stroke(); }
 });
@@ -84,13 +91,13 @@ function sahne(o) {
     const yildiz = Math.max(3, Math.min(5, Number(o.yildiz) || 3)), puan = Number(o.puan) || 0;
     const once = o.once != null ? Number(o.once) : null;
     d.innerHTML = `<div class="o3-fl"></div><div class="o3-ust"><span class="o3-et">ÖDÜL</span>${once != null ? `<span class="o3-bak"><i></i><b>${fmt(once)}</b></span>` : '<span></span>'}</div>
-      <div class="o3-alt"><span class="o3-ad">${esc(o.ad || o.alt || 'Ödül')}</span><span class="o3-yz">${'★'.repeat(yildiz)}</span>${puan ? `<span class="o3-mik">+0<small>PUAN</small></span>` : `<span class="o3-ad" style="font-weight:500;font-size:13px;color:#d9c8ff">${esc(o.alt || '')}</span>`}<span class="o3-dk">Devam etmek için dokun</span></div>`;
+      <div class="o3-alt"><span class="o3-ad">${esc(o.ad || o.alt || 'Ödül')}</span><span class="o3-yz">${'★'.repeat(yildiz)}</span>${puan ? `<span class="o3-mik">+0<small>PUAN</small></span>` : `<span class="o3-ad" style="font-weight:500;font-size:13px;color:var(--altin-0)">${esc(o.alt || '')}</span>`}<span class="o3-dk">Devam etmek için dokun</span></div>`;
     let R;
     try { R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return red(e); }
     R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.setSize(innerWidth, innerHeight); R.outputColorSpace = T.SRGBColorSpace;
     R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = .95; R.localClippingEnabled = true;
     d.prepend(R.domElement); document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
-    const S = new T.Scene(); S.fog = new T.FogExp2(0x12062a, .045);
+    const S = new T.Scene(); S.fog = new T.FogExp2(TKN.g1, .045);
     const K = new T.PerspectiveCamera(innerWidth < innerHeight ? 44 : 34, innerWidth / innerHeight, .1, 80);
 
     // ortam yansıması: mor tonlu sahneden PMREM
@@ -102,11 +109,11 @@ function sahne(o) {
     const PM = new T.PMREMGenerator(R); const env = PM.fromScene(ES, .03).texture; S.environment = env; PM.dispose();
 
     // ışıklar
-    S.add(new T.HemisphereLight(0xb79cff, 0x12051f, .6));
-    const ust = new T.PointLight(0xc9a2ff, 0, 22, 1.6); ust.position.set(0, 6, 1.5); S.add(ust);
+    S.add(new T.HemisphereLight(TKN.a1, TKN.g1, .6));
+    const ust = new T.PointLight(TKN.a1, 0, 22, 1.6); ust.position.set(0, 6, 1.5); S.add(ust);
     const on = new T.DirectionalLight(0xfff1e0, 1.3); on.position.set(2.5, 4, 6); S.add(on);
-    const arka = new T.DirectionalLight(0xa070ff, 2.2); arka.position.set(-3, 3, -5); S.add(arka);
-    const darbeIsik = new T.PointLight(0xe6d2ff, 0, 10, 2); darbeIsik.position.set(0, 1.6, 1.2); S.add(darbeIsik);
+    const arka = new T.DirectionalLight(TKN.a1, 2.2); arka.position.set(-3, 3, -5); S.add(arka);
+    const darbeIsik = new T.PointLight(TKN.a0, 0, 10, 2); darbeIsik.position.set(0, 1.6, 1.2); S.add(darbeIsik);
 
     // zemin ve sunak
     const zt = zeminDoku(), zemin = new T.Mesh(new T.PlaneGeometry(14, 14), new T.MeshBasicMaterial({ map: zt, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: .0 }));
@@ -116,10 +123,10 @@ function sahne(o) {
     // ışık sütunu (iki katman) ve hüzmeler
     const st = sutDoku();
     const sutG = new T.CylinderGeometry(1.05, 1.35, 16, 48, 1, true); sutG.translate(0, -8, 0);
-    const sut = new T.Mesh(sutG, new T.MeshBasicMaterial({ map: st, color: 0xb98cff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, opacity: .9 }));
+    const sut = new T.Mesh(sutG, new T.MeshBasicMaterial({ map: st, color: TKN.a1, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, opacity: .9 }));
     const sut2 = new T.Mesh(new T.CylinderGeometry(.35, .5, 16, 32, 1, true).translate(0, -8, 0), new T.MeshBasicMaterial({ map: st, color: 0xffffff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: .9 }));
     sut.position.y = sut2.position.y = 16.7; sut.scale.y = sut2.scale.y = .001; S.add(sut, sut2);
-    const huzme = new T.Group(); for (let i = 0; i < 14; i++) { const p = new T.Mesh(new T.PlaneGeometry(.22 + (i % 3) * .12, 18), new T.MeshBasicMaterial({ map: st, color: i % 2 ? 0x9a6bff : 0xe2cfff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
+    const huzme = new T.Group(); for (let i = 0; i < 14; i++) { const p = new T.Mesh(new T.PlaneGeometry(.22 + (i % 3) * .12, 18), new T.MeshBasicMaterial({ map: st, color: i % 2 ? TKN.a1 : TKN.a0, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }));
       p.position.y = 1.6; p.rotation.z = (i / 14) * Math.PI * 2; p.position.z = -2.6; huzme.add(p); } S.add(huzme);
 
     // ödül nesnesi
@@ -127,7 +134,7 @@ function sahne(o) {
     const ad3 = { para: 'sikke', kristal: 'kristal', yildiz: 'yildiz', parsomen: 'parsomen', sandik: 'sandik' }[ik];
     const odul = new T.Group(); S.add(odul); let kapak = null, olcek = 1;
     if (ik === 'kart') {
-      const kt = new T.MeshStandardMaterial({ color: 0x3b2470, metalness: .3, roughness: .4 });
+      const kt = new T.MeshStandardMaterial({ color: TKN.a2, metalness: .3, roughness: .4 });
       const on2 = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .45, metalness: .05 }), kenar = new T.MeshStandardMaterial({ color: 0xf3c45a, metalness: 1, roughness: .25 });
       const kart = new T.Mesh(new T.BoxGeometry(1.4, 2.1, .05), [kenar, kenar, kenar, kenar, on2, kt]); odul.add(kart);
       try { const u = window.__kartResim && window.__kartResim(o.kart); (u && u.then ? u : Promise.resolve(null)).then(url => { if (!url) return; new T.TextureLoader().load(url, tx => { tx.colorSpace = T.SRGBColorSpace; on2.map = tx; on2.needsUpdate = true; }); }); } catch (_) {}
@@ -139,7 +146,7 @@ function sahne(o) {
     }
     const ic = new T.Group(); ic.add(...odul.children); odul.add(ic); if (ad3 === 'sikke' || ad3 === 'yildiz') ic.rotation.x = Math.PI / 2;
     odul.scale.setScalar(olcek);
-    const parlama = new T.Sprite(new T.SpriteMaterial({ map: nokta(), color: 0xd8b8ff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); parlama.scale.setScalar(4); parlama.renderOrder = -1; S.add(parlama);
+    const parlama = new T.Sprite(new T.SpriteMaterial({ map: nokta(), color: TKN.a0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); parlama.scale.setScalar(4); parlama.renderOrder = -1; S.add(parlama);
     const hedefY = ad3 === 'sandik' ? .73 : 1.95, sandik = ad3 === 'sandik';
 
 
@@ -148,11 +155,11 @@ function sahne(o) {
     const TOZ = 260, tp = new Float32Array(TOZ * 3), tv = [];
     for (let i = 0; i < TOZ; i++) { const a = Math.random() * 6.3, r = .4 + Math.random() * 3.4; tp[i * 3] = Math.cos(a) * r; tp[i * 3 + 1] = Math.random() * 7; tp[i * 3 + 2] = Math.sin(a) * r - .5; tv.push(.006 + Math.random() * .02); }
     const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.BufferAttribute(tp, 3));
-    const toz = new T.Points(tg, new T.PointsMaterial({ map: nt, size: .09, color: 0xd9c2ff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0, sizeAttenuation: true })); S.add(toz);
+    const toz = new T.Points(tg, new T.PointsMaterial({ map: nt, size: .09, color: TKN.a0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0, sizeAttenuation: true })); S.add(toz);
     const KV = yildiz === 5 ? 520 : yildiz === 4 ? 380 : 260, kp = new Float32Array(KV * 3), kv = new Float32Array(KV * 3);
     const kg = new T.BufferGeometry(); kg.setAttribute('position', new T.BufferAttribute(kp, 3));
-    const kiv = new T.Points(kg, new T.PointsMaterial({ map: nt, size: .12, color: yildiz === 5 ? 0xffe2a0 : 0xeadbff, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); S.add(kiv);
-    const dalga = [0, 1].map(i => { const m = new T.Mesh(new T.RingGeometry(.92, 1, 96), new T.MeshBasicMaterial({ color: i ? 0xffffff : 0xb68cff, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.y = .74; S.add(m); return m; });
+    const kiv = new T.Points(kg, new T.PointsMaterial({ map: nt, size: .12, color: yildiz === 5 ? 0xffe2a0 : TKN.a0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, opacity: 0 })); S.add(kiv);
+    const dalga = [0, 1].map(i => { const m = new T.Mesh(new T.RingGeometry(.92, 1, 96), new T.MeshBasicMaterial({ color: i ? 0xffffff : TKN.a1, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.y = .74; S.add(m); return m; });
     const patla = () => {
       for (let i = 0; i < KV; i++) { const a = Math.random() * 6.3, b = Math.random() * 1.2 - .1, h = .05 + Math.random() * .16; kp[i * 3] = 0; kp[i * 3 + 1] = hedefY; kp[i * 3 + 2] = 0; kv[i * 3] = Math.cos(a) * Math.cos(b) * h; kv[i * 3 + 1] = Math.sin(b) * h + .04; kv[i * 3 + 2] = Math.sin(a) * Math.cos(b) * h; }
       kg.attributes.position.needsUpdate = true; kiv.material.opacity = 1;

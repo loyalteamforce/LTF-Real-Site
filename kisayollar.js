@@ -35,7 +35,7 @@
   css.textContent =
     '.dock-out{display:none!important}' +
     '.ks-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px;max-width:560px}' +
-    '.ks-b{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}' +
+    '.ks-b{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--yazi-1);font:inherit;font-size:14px;font-weight:600;cursor:pointer}' +
     '.ks-b:hover{background:rgba(255,255,255,.12)}' +
     '.ks-b svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}' +
     '.ks-b .ks-dot{fill:currentColor;stroke:none}.ks-b svg.ks-lg{width:20px;height:22px;stroke:none}';

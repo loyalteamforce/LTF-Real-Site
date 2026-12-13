@@ -17,7 +17,7 @@
 /* Aktif sekme yokken (örn. Müzik sayfası) gösterge boşta kalmasın */
 .dock-bar:not(:has(.dock-btn[aria-current="page"])) .dock-ind{ opacity:0 !important; }
 /* Ardevyl sohbeti açıkken aktif sekme beyaz kalsın */
-.dock-bar:has(.ag-dockbtn[aria-expanded="true"]) .dock-btn[aria-current="page"]{ color:#fff; }
+.dock-bar:has(.ag-dockbtn[aria-expanded="true"]) .dock-btn[aria-current="page"]{ color:var(--yazi-1); }
 
 /* Ardevyl sohbet paneli ve maskot, büyük menünün üstünde dursun */
 .agc{ bottom:calc(84px + env(safe-area-inset-bottom)); height:min(740px, calc(100dvh - 120px)); }

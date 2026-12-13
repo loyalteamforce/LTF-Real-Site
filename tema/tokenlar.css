@@ -1,0 +1,102 @@
+/* ======================================================================
+   LTF TASARIM TOKENLARI — tek kaynak
+   Bütün renk, yazı, boşluk, köşe, gölge, hareket ve katman değerleri buradan gelir.
+   JS ile CSS enjekte eden modüller de sabit değer değil var(--...) kullanır.
+   Bu dosya araclar/tema-denetim.mjs taramasının dışında tutulur (sabit renklerin tek yeri).
+   ====================================================================== */
+:root{
+  /* ---------- Zemin (gece ailesi) ---------- */
+  --gece-0:#0A0F22;   /* en derin zemin */
+  --gece-1:#10162B;   /* ana zemin */
+  --gece-2:#1A2140;   /* yükseltilmiş koyu panel */
+  --gece-3:#262E52;   /* koyu panel çerçeve / hover */
+  --alaca:#3A3766;    /* gökyüzü geçişi, derinlik */
+
+  /* ---------- Açık panel (fildişi ailesi) ---------- */
+  --fildisi-0:#F7F2E6;
+  --fildisi-1:#F1EBDD;
+  --fildisi-2:#E4DCC8;
+  --murekkep-1:#2C3145;   /* açık panelde ana yazı */
+  --murekkep-2:#5B6078;   /* açık panelde ikincil yazı */
+
+  /* ---------- Altın ---------- */
+  --altin-0:#F3E2B5;  /* parıltı */
+  --altin-1:#D9BC82;  /* ana altın */
+  --altin-2:#B08F55;  /* koyu altın / çizgi */
+
+  /* ---------- Işık ve durum ---------- */
+  --yildiz:#8FD3E8;   /* yalnızca ışık, odak, parıltı */
+  --tehlike:#D4675A;
+  --tehlike-koyu:#A3443A; /* açık panel üstünde hata yazısı (AA kontrast) */
+  --basari:#7DBE8A;
+  --uyari:#E4B95B;
+
+  /* ---------- Koyu zeminde yazı ---------- */
+  --yazi-1:var(--fildisi-1);
+  --yazi-2:rgba(241,235,221,.68);
+  --yazi-3:rgba(241,235,221,.45);
+  --cizgi-koyu:rgba(217,188,130,.22);   /* koyu panelde ince altın çizgi */
+  --cizgi-acik:rgba(176,143,85,.40);    /* açık panelde ince altın çizgi */
+
+  /* ---------- Nadirlik (çekiliş, ödül, eşya: hepsi AYNI tokenlar) ---------- */
+  --nadir-3:#6FA8DC;
+  --nadir-3-zemin:linear-gradient(160deg,#2B4A6E 0%,#1A2B45 55%,#10162B 100%);
+  --nadir-3-cerceve:rgba(111,168,220,.75);
+  --nadir-3-isik:rgba(111,168,220,.55);
+  --nadir-3-yildiz:#A9CDEE;
+
+  --nadir-4:#A685E2;
+  --nadir-4-zemin:linear-gradient(160deg,#4A3A78 0%,#2B2550 55%,#10162B 100%);
+  --nadir-4-cerceve:rgba(166,133,226,.78);
+  --nadir-4-isik:rgba(166,133,226,.55);
+  --nadir-4-yildiz:#CDB8F2;
+
+  --nadir-5:#E8B860;
+  --nadir-5-zemin:linear-gradient(160deg,#7A5A2A 0%,#43341F 55%,#10162B 100%);
+  --nadir-5-cerceve:rgba(232,184,96,.85);
+  --nadir-5-isik:rgba(232,184,96,.60);
+  --nadir-5-yildiz:#F3E2B5;
+
+  /* ---------- Yazı ---------- */
+  --serif:'LTF Serif','Cormorant Garamond',Georgia,serif;
+  --sans:'LTF Sans','Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-12:12px; --f-14:14px; --f-16:16px; --f-18:18px;
+  --f-22:22px; --f-28:28px; --f-36:36px; --f-48:48px;
+
+  /* ---------- Boşluk ---------- */
+  --b-4:4px; --b-8:8px; --b-12:12px; --b-16:16px;
+  --b-24:24px; --b-32:32px; --b-48:48px; --b-64:64px;
+
+  /* ---------- Köşe ---------- */
+  --r-panel:6px;
+  --r-hap:999px;
+  --r-ikon:50%;
+
+  /* ---------- Gölge: koyu zeminde gölge yerine iç çerçeve + hafif ışık ---------- */
+  --g-koyu:inset 0 0 0 1px var(--cizgi-koyu), inset 0 1px 0 rgba(243,226,181,.10);
+  --g-acik:0 18px 44px -18px rgba(4,6,18,.70), 0 0 0 1px rgba(16,22,43,.30);
+  --g-odak:0 0 0 2px var(--gece-1), 0 0 0 4px var(--yildiz);
+
+  /* ---------- Hareket ---------- */
+  --e-cik:cubic-bezier(.16,1,.3,1);     /* çıkış (açılış, yerleşme) */
+  --e-gir:cubic-bezier(.7,0,.84,0);     /* giriş (kapanış, kaybolma) */
+  --e-yay:cubic-bezier(.34,1.56,.64,1); /* yaylı dönüş */
+  --t-hizli:120ms; --t-orta:240ms; --t-yavas:420ms;
+
+  /* ---------- Katman ölçeği (z-index başka değer almaz) ---------- */
+  --z-zemin:0; --z-icerik:10; --z-dock:40; --z-menu:50;
+  --z-modal:70; --z-sinematik:90; --z-bildirim:95; --z-acilis:100;
+
+  /* ---------- Geçiş takma adları (eski oyun-tema.css adları; 3. aşamada kalkar) ---------- */
+  --gece:var(--gece-1);
+  --mor:var(--alaca);
+  --altin:var(--altin-1);
+  --altin-koyu:var(--altin-2);
+  --fildisi:var(--fildisi-1);
+  --murekkep:var(--murekkep-1);
+  --hata:var(--tehlike-koyu);
+  --yay:var(--e-cik);
+}
+
+/* Rakamlar her yerde eşit genişlikte */
+.lk-sayi, [data-sayi]{ font-variant-numeric:tabular-nums; }
