@@ -373,7 +373,8 @@ const muzik = (() => {
     if (!el) return;
     if (document.hidden) { sakla(); sol(0, 400, () => el && el.pause()); } else if (istendi) baslat();
   });
-  return { baslat, seviye: seviye_ };
+  const durum = () => el ? { t: +el.currentTime.toFixed(1), duraklat: el.paused, ses: +el.volume.toFixed(2) } : (bozuk ? 'bozuk' : null);
+  return { baslat, seviye: seviye_, durum };
 })();
 
 /* ---------- sessize alma düğmesi (giriş/açılış sayfalarında sol üstte) ---------- */
