@@ -31,7 +31,8 @@ function yukle() {
   if (!yuk) yuk = Promise.all([import(THREE_URL), fetch(MODEL_URL).then(r => { if (!r.ok) throw new Error('model'); return r.json(); })]).then(([a, b]) => { T = a; M = b; });
   return yuk;
 }
-function webgl() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; } }
+let _gl = null;
+function webgl() { if (_gl !== null) return _gl; try { const c = document.createElement('canvas'); const g = c.getContext('webgl2') || c.getContext('webgl'); _gl = !!g; const e = g && g.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); } catch (_) { _gl = false; } return _gl; }
 
 const css = document.createElement('style');
 css.textContent = `

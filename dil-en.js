@@ -1597,5 +1597,10 @@ export default {
 "Mühür al": "Claim your seal",
 "Yeni hesap oluştur": "Create a new account",
 "Giriş yapıldı": "Signed in",
-"Kopya kartlar puan iade eder: 3★ #, 4★ #, 5★ # puan.": "Duplicates refund points: 3★ #, 4★ #, 5★ # points."
+"Kopya kartlar puan iade eder: 3★ #, 4★ #, 5★ # puan.": "Duplicates refund points: 3★ #, 4★ #, 5★ # points.",
+"Çekiliş geçmişi": "Draw history",
+"Bu cihazdaki son çekilişler": "Recent draws on this device",
+"Önceki": "Previous",
+"Sonraki": "Next",
+"Henüz çekiliş yok.": "No draws yet."
 };

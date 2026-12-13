@@ -311,6 +311,15 @@ const SFX = {
     pad([N(50), N(57), N(62), N(66), N(69)], t + .45, 1.6, .03, 3400);                                     // yaylı yükseliş
     [74, 78, 81, 86, 90].forEach((n, i) => bell(N(n), t + .55 + i * .09, 1.4, .04 - i * .004, -.4 + i * .2, 1));
   },
+  kilitSars(t) {   // giriş hatası: kilit sarsılır — iki kısa metal tıkırtı, yankısız
+    [0, .07, .13].forEach((d, i) => noise(t + d, .035, 2400 - i * 300, 1800, .07 - i * .015, { type: 'bandpass', q: 4, wet: 0, swet: .04, at: .1 }));
+    tap(420, t + .02, .06, -.15); tap(380, t + .11, .05, .15);
+  },
+  kapi(t) {   // çekiliş: anahtar deliği ışığı — kısa kilit dönüşü ve yumuşak ışık kabarması
+    noise(t, .04, 2800, 1700, .05, { type: 'bandpass', q: 3, wet: 0, swet: .08, at: .1 });
+    noise(t + .12, .55, 500, 7000, .035, { q: .8, pan1: -.3, pan2: .3, wet: .7, at: .8 });
+    bell(N(81), t + .3, 1.4, .03, 0, .9, 'cam');
+  },
   acilis(t) {   // açılış dokunuşu: geniş yankılı tek kristal vuruş
     bell(N(86), t, 3, .07, 0, 1.6, 'cam'); bell(N(74), t, 3.2, .035, 0, 1.6);
     noise(t, .9, 7000, 11000, .015, { type: 'highpass', q: .5, wet: 1.6, at: .05 });
@@ -321,9 +330,23 @@ const SFX = {
 const VARS = { ana: 1, muzik: .25, efekt: .45 };
 function seviye() { try { return Object.assign({}, VARS, JSON.parse(localStorage.getItem('lefSesSeviye') || '{}')); } catch (_) { return Object.assign({}, VARS); } }
 function efektKazanc() { const v = seviye(); return .6 * v.ana * (v.efekt / .45); }   // %45 = eski ses düzeyi
+/* Adlandırılmış sesler (aşama 7): anlamlı adlar mevcut sentezlere bağlanır. */
+const AD = {
+  'ui.hover': 'uzerine', 'ui.tik': 'tik', 'ui.onay': 'anaBtn', 'ui.geri': 'geri', 'ui.sekme': 'sekme',
+  'ui.panel.ac': 'ac', 'ui.panel.kapat': 'kapat', 'ui.hata': 'hata', 'ui.basari': 'basari', 'ui.bildirim': 'bildirim',
+  'ui.anahtar.ac': 'toggleAc', 'ui.anahtar.kapat': 'toggleKapa', 'ui.kart': 'kart',
+  'giris.kilit': 'kilitSars', 'giris.basari': 'girisOK', 'acilis.arma': 'acilis',
+  'cekilis.kapi': 'kapi', 'cekilis.yildiz': 'wpGec', 'cekilis.patlama': 'wpCarp', 'cekilis.kart': 'belir',
+  'cekilis.nadir3': 'wp3', 'cekilis.nadir4': 'wp4', 'cekilis.nadir5': 'wp5',
+  'odul.al': 'odul', 'magaza.satin': 'satin', 'mesaj.gonder': 'gonder', 'mesaj.gelen': 'mesaj'
+};
+// Büyük anlarda müzik kısılır (ducking), ses bitince yumuşakça geri gelir.
+const KIS = { wpGec: 1600, wpCarp: 1200, wp4: 1400, wp5: 2200, odul: 2000, girisOK: 1800, kapi: 1100, acilis: 1500 };
 let last = {};
 function play(name, delay) {
+  name = AD[name] || name;
   if (!on() || !SFX[name]) return;
+  if (KIS[name]) try { muzik.kis(KIS[name]); } catch (_) {}
   const now = performance.now();
   if (last[name] && now - last[name] < (name === 'uzerine' ? 80 : 45)) return;   // aynı ses üst üste binmesin
   last[name] = now;
@@ -373,8 +396,10 @@ const muzik = (() => {
     if (!el) return;
     if (document.hidden) { sakla(); sol(0, 400, () => el && el.pause()); } else if (istendi) baslat();
   });
+  let kisT = 0;
+  function kis(ms) { if (!el || el.paused) return; clearTimeout(kisT); sol(hedefSes() * .35, 180); kisT = setTimeout(() => { if (el && !el.paused) sol(hedefSes(), 900); }, ms); }
   const durum = () => el ? { t: +el.currentTime.toFixed(1), duraklat: el.paused, ses: +el.volume.toFixed(2) } : (bozuk ? 'bozuk' : null);
-  return { baslat, seviye: seviye_, durum };
+  return { baslat, seviye: seviye_, durum, kis };
 })();
 
 /* ---------- sessize alma düğmesi (giriş/açılış sayfalarında sol üstte) ---------- */
@@ -388,7 +413,7 @@ if (document.documentElement.dataset.oyun === '1') {
   (document.body ? Promise.resolve() : new Promise(r => addEventListener('DOMContentLoaded', r))).then(() => document.body.appendChild(b));
 }
 
-window.__lefSes = { play, on, seviye, ayarla, sesAc, muzik };
+window.__lefSes = { play, on, seviye, ayarla, sesAc, muzik, adlar: () => Object.keys(AD), sentezler: () => Object.keys(SFX) };
 
 /* ---------- kendiliğinden bağlanan sesler ---------- */
 // telefonda ilk dokunuşta ses motorunu aç
