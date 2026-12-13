@@ -107,3 +107,14 @@ html.ltf-dusuk .pm-w, html.ltf-dusuk .od2{ -webkit-backdrop-filter:none !importa
 html.ltf-oyun .gv-s.hazir i{ background:var(--altin); color:var(--gece); box-shadow:0 0 0 2px var(--fildisi),0 0 10px rgba(217,188,130,.8); }
 html.ltf-oyun .gv-b.al{ background:var(--altin); color:var(--gece); }
 html.ltf-oyun .gv-b.al .c{ background:var(--gece); color:var(--altin); }
+
+/* ---------- Eğitim Salonu: mor sahne gece mavisine, paneller lacivert-altın ---------- */
+html.ltf-oyun .eg{ background:var(--gece) !important; color:var(--fildisi) !important; }
+html.ltf-oyun .eg canvas{ filter:hue-rotate(-62deg) saturate(.7) brightness(.95); }
+html.ltf-oyun .eg-m[aria-selected="true"]{ background:var(--fildisi) !important; color:var(--murekkep) !important; }
+html.ltf-oyun .eg-m::before{ background:var(--gece) !important; border-color:rgba(217,188,130,.6) !important; }
+html.ltf-oyun .eg-p{ background:linear-gradient(135deg,rgba(58,55,102,.55),rgba(16,22,43,.6)) !important; border-color:rgba(217,188,130,.35) !important; }
+html.ltf-oyun .eg-p:hover{ background:linear-gradient(135deg,rgba(58,55,102,.7),rgba(16,22,43,.7)) !important; }
+html.ltf-oyun .eg-bal i, html.ltf-oyun .eg-uc::before{ background:linear-gradient(135deg,#f1dcae,var(--altin-koyu)) !important; box-shadow:0 0 6px rgba(217,188,130,.6) !important; }
+html.ltf-oyun .eg-ik{ background:linear-gradient(135deg,#4a4f86,#232a52) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px rgba(217,188,130,.55) !important; }
+html.ltf-oyun .eg-geri{ background:rgba(16,22,43,.7) !important; color:var(--fildisi) !important; box-shadow:inset 0 0 0 1px rgba(217,188,130,.4) !important; }
