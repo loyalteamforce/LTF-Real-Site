@@ -10,6 +10,8 @@
    ============================================================ */
 import { supabase } from './config.js';
 
+// Lucide ikonları (ISC): kar tanesi, mücevher, elmas
+const ETIK = ["<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"2\" x2=\"22\" y1=\"12\" y2=\"12\" /> <line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"22\" /> <path d=\"m20 16-4-4 4-4\" /> <path d=\"m4 8 4 4-4 4\" /> <path d=\"m16 4-4 4-4-4\" /> <path d=\"m8 20 4-4 4 4\" /></svg>", "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12l4 6-10 13L2 9Z\" /> <path d=\"M11 3 8 9l4 13 4-13-3-6\" /> <path d=\"M2 9h20\" /></svg>", "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z\" /></svg>"];
 const ETK = { anahtar: 'kis-2026', ad: 'Kış Masalları', kart: 'ay-isiginda-soz--ela', bitis: new Date('2027-01-01T00:00:00+03:00') };
 const ses = n => { try { if (window.__lefSes) window.__lefSes.play(n); } catch (_) {} };
 const GV = () => window.__lefGorevler, G = () => window.__lefGorev;
@@ -107,7 +109,7 @@ function ciz() {
   list.forEach((g, i) => {
     const bitti = g.n(S) >= g.h, a = GV().alindi(S, 'sinirli', g);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'et-tl' + (a ? ' alindi bitti' : bitti ? ' hazir bitti' : '');
-    b.innerHTML = `<span class="kt" aria-hidden="true">${['❄', '✧', '◆'][i]}<b>+${g.p}</b></span><span class="nk"></span><small></small>`;
+    b.innerHTML = `<span class="kt" aria-hidden="true">${ETIK[i] || ''}<b>+${g.p}</b></span><span class="nk"></span><small></small>`;
     b.querySelector('small').textContent = g.ac; b.setAttribute('aria-label', g.ac + (a ? ', ödül alındı' : bitti ? ', ödül alınabilir' : ', git'));
     b.addEventListener('click', () => {
       const S2 = GV().durum();
@@ -168,7 +170,7 @@ window.__lefEtkinlik = { open };
 function kutu() {
   const g = document.querySelector('#v-kesfet .x-grid'); if (!g || g.querySelector('[data-f="etkinlik"]')) return;
   const b = document.createElement('button'); b.className = 'x-tile-hub'; b.dataset.f = 'etkinlik';
-  b.innerHTML = '<b>❄</b><span>Etkinlik: ' + ETK.ad + '</span><small>Görevleri bitir, Nefertari kartını al</small>';
+  b.innerHTML = '<b>' + ETIK[0] + '</b><span>Etkinlik: ' + ETK.ad + '</span><small>Görevleri bitir, Nefertari kartını al</small>';
   b.addEventListener('click', ev => { ev.stopPropagation(); open(); }, true);
   g.prepend(b);
 }

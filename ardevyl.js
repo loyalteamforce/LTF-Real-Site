@@ -1268,11 +1268,11 @@
 
   window.addEventListener('lef-x', function (e) {
     var d = e.detail || {}, w = d.why || '';
-    if (w === 'Çark') { sayPool('xwheel', { prio: 2, vars: { n: d.n } }); if (d.n >= 25) setTimeout(function () { fx('🎉'); }, 500); else setTimeout(function () { fx('⭐'); }, 500); }
-    else if (w === 'Sınav') { sayPool(d.n >= 16 ? 'xq1' : d.n >= 8 ? 'xq2' : 'xq3', { prio: 2, vars: { n: Math.round(d.n / 4) } }); if (d.n >= 16) setTimeout(function () { fx('🎉'); }, 500); }
+    if (w === 'Çark') { sayPool('xwheel', { prio: 2, vars: { n: d.n } }); if (d.n >= 25) setTimeout(function () { fx(''); }, 500); else setTimeout(function () { fx('⭐'); }, 500); }
+    else if (w === 'Sınav') { sayPool(d.n >= 16 ? 'xq1' : d.n >= 8 ? 'xq2' : 'xq3', { prio: 2, vars: { n: Math.round(d.n / 4) } }); if (d.n >= 16) setTimeout(function () { fx(''); }, 500); }
     else if (w === 'XO' || w === 'Hafıza oyunu' || w === 'Refleks') { sayPool('xgame', { prio: 2, vars: { n: d.n, g: w } }); setTimeout(function () { fx('✨'); }, 500); }
     else if (w === 'XO-kayıp') sayPool('xlose', { prio: 2 });
-    else if (w === 'Tüm görevler tamam!') { sayPool('xall', { prio: 3 }); setTimeout(function () { fx('🏆'); }, 500); }
+    else if (w === 'Tüm görevler tamam!') { sayPool('xall', { prio: 3 }); setTimeout(function () { fx(''); }, 500); }
     else if (w === 'Kütüphaneye bir şey ekle') sayPool('xlib', { prio: 2 });
   });
 
@@ -1312,7 +1312,7 @@
     }
     var x = X(), day = new Date().toISOString().slice(0, 10);
     if (x && [3, 7, 14, 30, 60, 100].indexOf(x.streak) !== -1 && store('ag_streak_day') !== day) {
-      store('ag_streak_day', day); sayPool('xstreak', { prio: 2, vars: { s: x.streak } }); setTimeout(function () { fx('🔥'); }, 500);
+      store('ag_streak_day', day); sayPool('xstreak', { prio: 2, vars: { s: x.streak } }); setTimeout(function () { fx(''); }, 500);
     }
   }, 4500);
 

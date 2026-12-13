@@ -74,7 +74,7 @@ function kur() {
   const dilRow = (() => {
     const seg = h('div', 'st-seg'); seg.setAttribute('data-dil-yok', '');
     const cur = window.__lefDil || 'tr';
-    [['tr', '🇹🇷 Türkçe'], ['en', '🇬🇧 English']].forEach(([k, ad]) => { const b = h('button', k === cur ? 'on' : '', ad); b.type = 'button';
+    [['tr', 'Türkçe'], ['en', 'English']].forEach(([k, ad]) => { const b = h('button', k === cur ? 'on' : '', ad); b.type = 'button';
       b.addEventListener('click', () => { if (k === cur) return; if (window.__lefDilSec) window.__lefDilSec(k); else { try { localStorage.setItem('lefDil', k); } catch (_) {} location.reload(); } }); seg.appendChild(b); });
     return satir('Dil / Language', 'Sayfa yeni dilde yeniden açılır', seg);
   })();

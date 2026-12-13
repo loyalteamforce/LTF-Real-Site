@@ -761,7 +761,7 @@ import * as CK from './cikartmalar.js';
     sallaKutu(); ses('tik');
     if (o.n >= 3) { o.sus = Date.now() + 60e3 * Math.min(10, o.n - 2); kfYaz(o); susSay(); return; }
     kfYaz(o);
-    if (o.n === 1) uyariGoster('Bu mesaj gönderilemez', 'Küfür ve hakaret içeren mesajlara izin vermiyoruz. Lütfen kibar ol 🙏', 1);
+    if (o.n === 1) uyariGoster('Bu mesaj gönderilemez', 'Küfür ve hakaret içeren mesajlara izin vermiyoruz. Lütfen kibar ol', 1);
     else uyariGoster('Son uyarı!', 'Bir daha küfür edersen bir süre mesaj gönderemeyeceksin.', 2);
   }
   // gönderilebilir mi? (susturma + küfür)
