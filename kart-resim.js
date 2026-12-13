@@ -140,7 +140,7 @@ async function ciz(k) {
   const seed = hash(k.id), r = rng(seed), n = k.nadirlik, yol = yolOf(k);
   const ar = PALET[yol] || PALET.savas, band = ar[Math.floor(r() * ar.length)], hue = band[0] + r() * (band[1] - band[0]);
   const hue2 = (hue + 25 + r() * 40) % 360;
-  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true });
 
   // 1) hikâye sahnesi, kartın rengine boyanmış
   x.fillStyle = hsl(hue, 45, 10); x.fillRect(0, 0, W, H);
@@ -199,7 +199,7 @@ async function ciz(k) {
   const v = x.createRadialGradient(W / 2, H * .45, H * .2, W / 2, H * .5, H * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)');
   x.fillStyle = v; x.fillRect(0, 0, W, H);
   isimKarti(c, x, n, seed);
-  return c.toDataURL('image/jpeg', .88);
+  return new Promise(res => c.toBlob(b => res(b), 'image/jpeg', .88));
 }
 
 /* ---------- 7) isim kartı görünümü: tek renk ailesi (ton eşleme) + yumuşak ışıma + dört uçlu yıldızlar ----------
@@ -236,4 +236,25 @@ function isimKarti(c, x, n, seed) {
 
 // hazır çizimi olan kartlar (kartlar-yeni/<ad>.webp)
 const HAZIR = { 'ltf--yuzuki': 'yuzuki', 'ltf--konoha': 'konoha', 'ltf--rin': 'rin', 'ltf--kikyou': 'kikyou', 'ltf--ruri': 'ruri', 'ltf--mamori': 'mamori', 'ltf--tsukiyo': 'tsukiyo', 'ltf--hoshina': 'hoshina', 'ltf--hanami': 'hanami', 'ltf--kagari': 'kagari', 'ltf--hakari': 'hakari', 'ltf--asahi': 'asahi' };
-window.__kartResim = k => CACHE[k.id] || (CACHE[k.id] = HAZIR[k.id] ? Promise.resolve(new URL('kartlar-yeni/' + HAZIR[k.id] + '.webp', document.baseURI).href) : ciz(k).catch(() => null));
+/* Üretim sırası: kartlar tek tek, aralarında ana iş parçacığı serbest bırakılarak çizilir (donma olmasın).
+   Son istenen önce çizilir (açık olan ekran öne geçer). Çizilen resim cihazda saklanır; bir daha çizilmez. */
+const SURUM = 'kr1', KUYRUK = [];
+let calisiyor = false, depo = null;
+const depoAc = () => depo || (depo = (self.caches ? caches.open('ltf-kart-resim').catch(() => null) : Promise.resolve(null)));
+const anahtar = id => new URL('__kart-resim/' + SURUM + '/' + encodeURIComponent(id) + '.jpg', document.baseURI).href;
+const nefes = () => new Promise(r => setTimeout(r, 0));
+async function uret(k) {
+  const d = await depoAc();
+  if (d) { try { const r = await d.match(anahtar(k.id)); if (r) return URL.createObjectURL(await r.blob()); } catch (_) {} }
+  const b = await ciz(k); if (!b) return null;
+  if (d) d.put(anahtar(k.id), new Response(b, { headers: { 'Content-Type': 'image/jpeg' } })).catch(() => {});
+  return URL.createObjectURL(b);
+}
+async function isle() {
+  if (calisiyor) return; calisiyor = true;
+  while (KUYRUK.length) { const j = KUYRUK.pop(); try { j.res(await uret(j.k)); } catch (_) { j.res(null); } await nefes(); }
+  calisiyor = false;
+}
+window.__kartResim = k => CACHE[k.id] || (CACHE[k.id] = HAZIR[k.id]
+  ? Promise.resolve(new URL('kartlar-yeni/' + HAZIR[k.id] + '.webp', document.baseURI).href)
+  : new Promise(res => { KUYRUK.push({ k, res }); isle(); }));

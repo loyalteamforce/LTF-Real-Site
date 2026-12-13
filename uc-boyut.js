@@ -177,17 +177,23 @@ function dust(hero) {
   const P = Array.from({ length: 70 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: .2 + Math.random() * .8, s: .4 + Math.random() * 1.2, v: .0006 + Math.random() * .0012, ph: Math.random() * 6.28 }));
   const size = () => { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
   window.addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * 2; ty = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
+  // tek ışıma resmi bir kez çizilir; her parçacık bunu kopyalar (eskiden her karede 70 gradyan yaratılıyordu)
+  const spr = document.createElement('canvas'); spr.width = spr.height = 64;
+  { const g = spr.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,226,150,1)'); gr.addColorStop(1, 'rgba(255,226,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
+  let son = 0;
   const frame = t => {
     raf = 0; if (!visible || document.hidden) return;
+    if (t - son < 30) { raf = requestAnimationFrame(frame); return; }   // ~30 kare yeterli
+    son = t;
     mx += (tx - mx) * .04; my += (ty - my) * .04;
     x.clearRect(0, 0, W, H);
     for (const p of P) {
       p.y -= p.v; if (p.y < -1.1) { p.y = 1.1; p.x = Math.random() * 2 - 1; }
       const k = 1 / p.z, px = W / 2 + (p.x + mx * .12 * k) * W * .55 * Math.min(k, 2.2) * .5, py = H / 2 + (p.y + my * .12 * k) * H * .5;
       const tw = .55 + .45 * Math.sin(t / 700 + p.ph), r = p.s * k * .9, a = Math.min(1, .15 + (1 - p.z) * .8) * tw;
-      const g = x.createRadialGradient(px, py, 0, px, py, r * 3); g.addColorStop(0, 'rgba(255,226,150,' + a + ')'); g.addColorStop(1, 'rgba(255,226,150,0)');
-      x.fillStyle = g; x.beginPath(); x.arc(px, py, r * 3, 0, 6.2832); x.fill();
+      x.globalAlpha = a; x.drawImage(spr, px - r * 3, py - r * 3, r * 6, r * 6);
     }
+    x.globalAlpha = 1;
     raf = requestAnimationFrame(frame);
   };
   if (window.ResizeObserver) new ResizeObserver(size).observe(c); size();

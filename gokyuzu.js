@@ -194,7 +194,8 @@
       x.fillStyle = zg; x.fillRect(0, H * .8, W, H * .2);
     }
 
-    function dongu(now) { ciz(now); if (calis) raf = requestAnimationFrame(dongu); }
+    var sonKare = 0;
+    function dongu(now) { if (now - sonKare > 30) { sonKare = now; ciz(now); } if (calis) raf = requestAnimationFrame(dongu); }   // ~30 kare: yavaş süzülen arka plan için yeterli, ana iş parçacığı serbest kalır
     function devam() { if (calis || !hareketli) { if (!hareketli) ciz(performance.now()); return; } calis = true; raf = requestAnimationFrame(dongu); }
     function dur() { calis = false; cancelAnimationFrame(raf); }
 
