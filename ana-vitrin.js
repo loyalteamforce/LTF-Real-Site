@@ -82,7 +82,7 @@
   const tr = car.firstChild, dots = car.lastChild;
   SLIDES.forEach((s, i) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'av-sl'; b.setAttribute('role', 'listitem');
-    b.setAttribute('aria-label', s.t + ' — ' + s.d);
+    b.setAttribute('aria-label', T(s.t) + ' — ' + T(s.d));
     b.innerHTML = ART[s.a] + `<div class="av-k"></div><div class="av-t"></div><div class="av-d"></div><span class="av-go">${T('Git')}</span>`;
     b.querySelector('.av-k').textContent = T(s.k); b.querySelector('.av-t').textContent = T(s.t); b.querySelector('.av-d').textContent = T(s.d);
     b.addEventListener('click', () => { try { s.f(); } catch (_) {} });
