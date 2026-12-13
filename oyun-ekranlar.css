@@ -102,3 +102,8 @@ html.ltf-oyun .pc-back{ background-image:url("crest.webp"),radial-gradient(circl
 html.ltf-oyun .pm-w{ background:rgba(16,22,43,.84) !important; font-family:var(--sans) !important; }
 html.ltf-oyun .od2{ background:rgba(16,22,43,.84) !important; font-family:var(--sans) !important; }
 html.ltf-dusuk .pm-w, html.ltf-dusuk .od2{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:rgba(16,22,43,.97) !important; }
+
+/* ---------- Görev rehberi: parlak sarı yerine temanın altını ---------- */
+html.ltf-oyun .gv-s.hazir i{ background:var(--altin); color:var(--gece); box-shadow:0 0 0 2px var(--fildisi),0 0 10px rgba(217,188,130,.8); }
+html.ltf-oyun .gv-b.al{ background:var(--altin); color:var(--gece); }
+html.ltf-oyun .gv-b.al .c{ background:var(--gece); color:var(--altin); }
