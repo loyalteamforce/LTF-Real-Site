@@ -43,8 +43,8 @@
   }
 
   // uzakta mühürlü kapı: iki kule, kemerli büyük kapı, ortasında anahtar deliği ışığı
-  function kapi(x, cx, by, s) {
-    x.save(); x.translate(cx, by); x.scale(s, s);
+  function kapi(x, cx, by, s, en) {
+    x.save(); x.translate(cx, by); x.scale(s * (en || 1), s);
     // Alttan sise karışarak kaybolan uzak siluet (zemine yapışık blok gibi durmasın)
     var g = x.createLinearGradient(0, -205, 0, 0);
     g.addColorStop(0, 'rgba(14,16,38,.88)'); g.addColorStop(.55, 'rgba(14,16,38,.7)'); g.addColorStop(1, 'rgba(14,16,38,0)');
@@ -131,7 +131,7 @@
       for (var b = 0; b < bulut.length; b++) {
         var L = bulut[b], cw = L.c.width, off = hareketli ? (t * L.v) % cw : 0;
         var bx = -off - tx * L.d, by = L.y - L.c.height / 2 - ty * L.d * .5;
-        if (b === 2 && kapiAcik) kapi(x, W / 2 - tx * 8, H * .9 - ty * 4, Math.min(W / 760, H / 900, 1.1));
+        if (b === 2 && kapiAcik) kapi(x, W / 2 - tx * 8, H * .9 - ty * 4, W < 700 ? Math.min(W / 760, H / 900, 1.1) : Math.min(W / 760, H / 560, 2.2), W < 700 ? 1 : 1.75);   // geniş ekranda kuleler pencerenin iki yanından görünsün
         for (var ox = bx - cw; ox < W + cw; ox += cw) x.drawImage(L.c, ox, by);
       }
       // en önde zemin sisi
