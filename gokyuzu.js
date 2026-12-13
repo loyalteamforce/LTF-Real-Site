@@ -45,7 +45,10 @@
   // uzakta mühürlü kapı: iki kule, kemerli büyük kapı, ortasında anahtar deliği ışığı
   function kapi(x, cx, by, s) {
     x.save(); x.translate(cx, by); x.scale(s, s);
-    x.fillStyle = 'rgba(14,16,38,.92)';
+    // Alttan sise karışarak kaybolan uzak siluet (zemine yapışık blok gibi durmasın)
+    var g = x.createLinearGradient(0, -205, 0, 0);
+    g.addColorStop(0, 'rgba(14,16,38,.88)'); g.addColorStop(.55, 'rgba(14,16,38,.7)'); g.addColorStop(1, 'rgba(14,16,38,0)');
+    x.fillStyle = g;
     x.beginPath();
     // sol kule
     x.moveTo(-150, 0); x.lineTo(-150, -150); x.lineTo(-140, -150); x.lineTo(-140, -168); x.lineTo(-128, -168); x.lineTo(-128, -150);
@@ -57,10 +60,16 @@
     x.lineTo(128, -150); x.lineTo(128, -168); x.lineTo(140, -168); x.lineTo(140, -150); x.lineTo(150, -150); x.lineTo(150, 0);
     x.closePath(); x.fill();
     // kapı kanatları (biraz daha açık), ortadaki aralık
-    x.fillStyle = 'rgba(30,32,64,.95)';
+    var k = x.createLinearGradient(0, -186, 0, 0);
+    k.addColorStop(0, 'rgba(34,36,72,.9)'); k.addColorStop(1, 'rgba(34,36,72,0)');
+    x.fillStyle = k;
     x.beginPath(); x.moveTo(-50, 0); x.lineTo(-50, -112); x.quadraticCurveTo(0, -186, 50, -112); x.lineTo(50, 0); x.closePath(); x.fill();
-    x.strokeStyle = 'rgba(217,188,130,.22)'; x.lineWidth = 1.2;
-    x.beginPath(); x.moveTo(0, -150); x.lineTo(0, 0); x.stroke();
+    // kanatların arasından sızan ince sıcak ışık
+    var i = x.createLinearGradient(0, -150, 0, -20);
+    i.addColorStop(0, 'rgba(217,188,130,.5)'); i.addColorStop(1, 'rgba(217,188,130,0)');
+    x.strokeStyle = i; x.lineWidth = 1.6;
+    x.beginPath(); x.moveTo(0, -150); x.lineTo(0, -20); x.stroke();
+    x.strokeStyle = 'rgba(217,188,130,.2)'; x.lineWidth = 1.2;
     x.beginPath(); x.moveTo(-50, -112); x.quadraticCurveTo(0, -186, 50, -112); x.stroke();
     x.restore();
   }
