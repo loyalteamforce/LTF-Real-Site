@@ -392,8 +392,22 @@ window.__lefSes = { play, on, seviye, ayarla, sesAc, muzik };
 
 /* ---------- kendiliğinden bağlanan sesler ---------- */
 // telefonda ilk dokunuşta ses motorunu aç
-const unlock = () => { if (on()) ctx(); try { sessionStorage.setItem('lefSesIzin', '1'); } catch (_) {} if (document.documentElement.dataset.muzik === '1') muzik.baslat(); removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); };
-addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
+// Not: dokunmatik ekranda tarayıcılar yalnızca touchend/click'i kullanıcı izni sayar (pointerdown'da play() reddedilir).
+// Bu yüzden hepsini dinleriz ve müzik gerçekten çalana (ve ses motoru açılana) kadar dinlemeyi bırakmayız.
+const KILIT_OLAY = ['pointerdown', 'touchend', 'click', 'keydown'];
+const muzikli = () => document.documentElement.dataset.muzik === '1';
+const unlock = () => {
+  if (on()) ctx();
+  try { sessionStorage.setItem('lefSesIzin', '1'); } catch (_) {}
+  if (muzikli()) muzik.baslat();
+  setTimeout(() => {
+    const d = muzik.durum();
+    const muzikTamam = !muzikli() || d === 'bozuk' || (d && !d.duraklat) || !on();
+    const motorTamam = !ac || ac.state === 'running';
+    if (muzikTamam && motorTamam) KILIT_OLAY.forEach(o => removeEventListener(o, unlock, true));
+  }, 400);
+};
+KILIT_OLAY.forEach(o => addEventListener(o, unlock, true));
 // aynı oturumda izin verilmişse (sayfa değişti) müziği hemen sürdürmeyi dene; tarayıcı izin vermezse ilk dokunuşta başlar
 try { if (sessionStorage.getItem('lefSesIzin') && document.documentElement.dataset.muzik === '1') muzik.baslat(); } catch (_) {}
 
