@@ -107,7 +107,8 @@
     window.__lefFallback = setTimeout(function(){ window.location.replace('login.html'); }, 8000);
   </script>
   <script type="module">
-    import { supabase } from './config.js';
+    import { supabase } from './config-temel.js';
+    import('./ses.js').catch(() => {}); import('./ag-durum.js').catch(() => {});
     const ac = document.getElementById('ac');
     // oturum kontrolü açılışla paralel yapılır
     const hedef = supabase.auth.getSession().then(r => r.data.session ? 'app.html' : 'login.html').catch(() => 'login.html');
