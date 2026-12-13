@@ -1,0 +1,32 @@
+{
+ "ekran": "24-egitim",
+ "w": 390,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43",
+  "#agDeep 38x39",
+  "button.eg-art 20x20"
+ ],
+ "kucukSay": 4,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  },
+  {
+   "s": "div.eg",
+   "z": "72"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 11,
+ "ses": null,
+ "escSonra": [
+  "canvas.kb-gok"
+ ]
+}
