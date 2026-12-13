@@ -112,13 +112,21 @@
     '.mg-cover.has-kp .mg-big{color:rgba(255,255,255,.22);text-shadow:0 2px 8px rgba(0,0,0,.5)}' +
     '.mg-cover.has-kp b{text-shadow:0 2px 6px rgba(0,0,0,.7)}';
   document.head.appendChild(css);
+  function koy(c) {
+    if (c.classList.contains('has-kp')) return;
+    const t = (c.querySelector('b') || {}).textContent; if (!t) return;
+    const story = (window.MANGALAR || []).find(m => m.t === t);
+    const src = (story && story.kapak) || kapak(t); if (!src) return;
+    const im = document.createElement('img'); im.className = 'kp'; im.alt = ''; im.decoding = 'async'; im.src = src;
+    c.prepend(im); c.classList.add('has-kp');
+  }
+  // Kapak, kart ekrana yaklaşınca çizilir: hikâyeler sayfası gizliyken açılışta 30 kapak birden çizilmez.
+  const io = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); koy(e.target); } }), { rootMargin: '400px' }) : null;
+  const izlenen = new WeakSet();
   function decorate(root) {
     root.querySelectorAll('.mg-cover:not(.has-kp)').forEach(c => {
-      const t = (c.querySelector('b') || {}).textContent; if (!t) return;
-      const story = (window.MANGALAR || []).find(m => m.t === t);
-      const src = (story && story.kapak) || kapak(t); if (!src) return;
-      const im = document.createElement('img'); im.className = 'kp'; im.alt = ''; im.decoding = 'async'; im.src = src;
-      c.prepend(im); c.classList.add('has-kp');
+      if (!io) return koy(c);
+      if (izlenen.has(c)) return; izlenen.add(c); io.observe(c);
     });
   }
   function scan() { ['mgGrid', 'mgTrack'].forEach(id => { const e = document.getElementById(id); if (e) decorate(e); }); }

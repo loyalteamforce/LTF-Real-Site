@@ -513,7 +513,14 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; touch-action:manipul
 
     // ---------- Kayan gösterge: aktif sekmenin arkasındaki dikdörtgen, sekme değişince kayar ----------
     var ind = document.getElementById('dockInd');
+    // Art arda gelen çağrılar tek karede birleşir (açılışta birçok modül çağırıyor; her biri ayrı yerleşim hesabı zorluyordu)
+    var indBekle = 0, indAni = false;
     function placeInd(instant){
+      if(instant) indAni = true;
+      if(indBekle) return;
+      indBekle = requestAnimationFrame(function(){ var ani = indAni; indBekle = 0; indAni = false; placeIndHemen(ani); });
+    }
+    function placeIndHemen(instant){
       var a = bar.querySelector('.dock-btn[aria-expanded="true"]') || bar.querySelector('.dock-btn[aria-current="page"]');
       if(!a || !ind) return;
       if(instant) ind.classList.add('no-anim');

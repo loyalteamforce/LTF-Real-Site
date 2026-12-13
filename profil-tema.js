@@ -91,7 +91,15 @@ function motifUrl(k) {
   const c = document.createElement('canvas'); paintMotif(c, k, 900, 1400);
   return (imgCache[k] = c.toDataURL('image/png'));
 }
+// önizleme, tuval ekrana yaklaşınca çizilir (mağaza gizliyken açılışta hepsi birden çizilmez); boyut hemen verilir
+const swIO = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; swIO.unobserve(e.target); const a = e.target.__sw; delete e.target.__sw; if (a) swatchCiz(e.target, ...a); }), { rootMargin: '300px' }) : null;
 function swatch(canvas, k, w, h) {    // mağaza önizlemesi
+  if (!TEMA[k]) return;
+  canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+  if (!swIO) return swatchCiz(canvas, k, w, h);
+  canvas.__sw = [k, w, h]; swIO.observe(canvas);
+}
+function swatchCiz(canvas, k, w, h) {
   const T = TEMA[k]; if (!T) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.width = w * dpr; canvas.height = h * dpr; canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
   const x = canvas.getContext('2d'); x.scale(dpr, dpr);

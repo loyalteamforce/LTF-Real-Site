@@ -10,7 +10,7 @@
 import { supabase, escapeHtml as E } from './config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
-const fmt = n => Number(n || 0).toLocaleString('tr-TR');
+const NF = new Intl.NumberFormat('tr-TR'), fmt = n => NF.format(Number(n || 0));   // toLocaleString her çağrıda biçimleyici kuruyordu (yavaş)
 const ERR = {
   insufficient: 'Yeterli puanın yok.', self: 'Kendine puan gönderemezsin.', not_found: 'Kullanıcı ya da ürün bulunamadı.',
   invalid: 'Geçersiz miktar.', owned: 'Bunu zaten açtın.', limit: 'Günlük sınıra ulaştın.', auth: 'Oturum bulunamadı.'
