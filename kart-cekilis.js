@@ -701,8 +701,8 @@ const KW_CSS = `
 `;
 const AFIS = [
   { k: 'ltf', ad: 'Sınırlı Seri', tag: 'Sınırlı Seri Çekilişi', kisa: 'Yeni',
-    p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: '5★ çıktığında %8 ihtimalle bu altı karttan biri gelir. Hiç çıkmazsa en geç 250. çekilişte kesin gelir.', ss: true,
-    yuz: ['ltf--ruri', 'ltf--rin', 'ltf--mamori'], ek: ['ltf--yuzuki', 'ltf--konoha', 'ltf--kikyou'] },
+    p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: '5★ çıktığında %8 ihtimalle Sınırlı Seri kartlarından biri gelir. Hiç çıkmazsa en geç 250. çekilişte kesin gelir.', ss: true,
+    yuz: ['ltf--tsukiyo', 'ltf--kagari', 'ltf--asahi'], ek: ['ltf--hoshina', 'ltf--hanami', 'ltf--hakari', 'ltf--ruri', 'ltf--rin', 'ltf--mamori', 'ltf--yuzuki', 'ltf--konoha', 'ltf--kikyou'] },
   { k: 'tarih', ad: 'Yıldız Çekilişi', tag: 'Kalıcı Çekiliş', kisa: '',
     p: 'Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.', sb: 'Kalıcı · tarih kartları', yuz: null }
 ];

@@ -13,3 +13,6 @@
 | Ortam müziği `muzik/tema.mp3` | Site için özgün beste; `araclar/muzik-uret.py` ile kodla sentezlendi (hazır örnek/sample yok). Re majör, 70 BPM, 55 sn dikişsiz döngü | Sitenin kendi eseri; telif sitede |
 
 HoYoverse oyunlarından hiçbir ses, müzik, görsel, ikon, font veya logo kullanılmamıştır; yalnızca genel tasarım dilinden ilham alınmıştır. Bu site resmî bir HoYoverse ürünü değildir.
+
+## Sınırlı Seri kart görselleri
+- `kartlar-yeni/*.webp`: site sahibinin sağladığı görseller (Yuzuki, Konoha, Rin, Kikyou, Ruri, Mamori, Tsukiyo, Hoshina, Hanami, Kagari, Hakari, Asahi).
