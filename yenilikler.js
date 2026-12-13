@@ -7,8 +7,8 @@
    ============================================================ */
 (function () {
   if (window.__lefYenilik) return;
-  const SURUM = '2026-12-12';
-  const SURUM_ID = SURUM + '.2';   // aynı gün ikinci güncelleme
+  const SURUM = '2026-12-13';
+  const SURUM_ID = SURUM;
   const T = s => (window.__lefT ? window.__lefT(s) : s);
   const ses = n => { try { window.__lefSes && window.__lefSes.play(n); } catch (_) {} };
   const I = {
@@ -21,6 +21,9 @@
     ses: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'
   };
   const NOTLAR = [
+    ['bulut', 'Yeni görünüm: gece krallığı', 'Açılış, giriş ve tüm ekranlar canlı gece göğü, fildişi pencereler ve altın çizgilerle yenilendi.'],
+    ['ses', 'Ses ayarları', 'Ayarlar > Ses bölümünden ana ses, müzik ve efekt seviyelerini ayrı ayrı ayarlayabilirsin.'],
+    ['aa', 'Grafik kalitesi', 'Ayarlar > Görünüm bölümünden Yüksek, Orta ya da Düşük seç; düşükte pil dostu çalışır.'],
     ['kupa', 'Daha çok puan', 'Günlük giriş, çark, görevler ve oyun ödülleri yaklaşık iki katına çıktı.'],
     ['paylas', 'Kopya kart iadesi', 'Elindeki kartı tekrar çekersen puan geri gelir: 3★ 5, 4★ 40, 5★ 160 puan.'],
     ['takvim', 'Ucuz güçlendirme', 'Kart güçlendirme ücretleri dörtte birine indi.'],
