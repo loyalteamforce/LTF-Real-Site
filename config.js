@@ -14,6 +14,8 @@ import('./oyun-kabuk.js').catch(() => {});
 import('./kisayollar.js').catch(() => {});
 // Ana sayfa vitrini: öne çıkan afişler, giriş takvimi, okumaya devam et
 import('./ana-vitrin.js').catch(() => {});
+// Ana menü üst çubuğu: profil, kaynak çubuğu, posta, ayarlar
+import('./ana-menu.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});

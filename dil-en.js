@@ -1602,5 +1602,6 @@ export default {
 "Bu cihazdaki son çekilişler": "Recent draws on this device",
 "Önceki": "Previous",
 "Sonraki": "Next",
-"Henüz çekiliş yok.": "No draws yet."
+"Henüz çekiliş yok.": "No draws yet.",
+"Cüzdan": "Wallet"
 };
