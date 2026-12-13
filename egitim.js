@@ -51,7 +51,7 @@ const BOL = [
 
 const css = document.createElement('style');
 css.textContent = `
-.eg{ position:fixed; inset:0; z-index:72; display:flex; flex-direction:column; color:#fbefff; background:#0a0512; overflow:hidden; animation:egIn .35s ease both; font-family:inherit; }
+.eg{ position:fixed; inset:0; z-index:72; display:flex; flex-direction:column; color:var(--yazi-1); background:var(--gece-1); overflow:hidden; animation:egIn .35s ease both; font-family:inherit; }
 @keyframes egIn{ from{ opacity:0; transform:scale(1.03); } }
 .eg canvas{ position:absolute; inset:0; width:100%; height:100%; }
 .eg-top{ position:relative; z-index:2; display:flex; align-items:center; gap:12px; padding:calc(12px + env(safe-area-inset-top,0px)) 18px 8px; }
@@ -66,25 +66,25 @@ css.textContent = `
 .eg-sol{ position:relative; flex:0 0 190px; display:flex; flex-direction:column; gap:6px; padding-left:16px; }
 .eg-sol::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.1)); }
 .eg-m{ position:relative; display:flex; align-items:center; gap:10px; padding:8px 12px 8px 10px; border:0; border-radius:3px; background:transparent; color:rgba(245,230,255,.8); font:inherit; font-size:15px; text-align:left; cursor:pointer; }
-.eg-m::before{ content:""; position:absolute; left:-15px; top:50%; width:9px; height:9px; margin-top:-5px; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:#0a0512; }
+.eg-m::before{ content:""; position:absolute; left:-15px; top:50%; width:9px; height:9px; margin-top:-5px; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:var(--gece-1); }
 .eg-m svg{ flex:none; width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
 .eg-m[aria-selected="true"]{ background:linear-gradient(90deg,rgba(245,215,255,.95),rgba(215,170,240,.75)); color:#22102c; clip-path:polygon(0 0,100% 0,96% 100%,0 100%); }
-.eg-m[aria-selected="true"]::before{ background:#fff; box-shadow:0 0 8px #f0c8ff; }
+.eg-m[aria-selected="true"]::before{ background:var(--fildisi-1); box-shadow:0 0 8px #f0c8ff; }
 .eg-m:focus-visible,.eg-p:focus-visible,.eg-geri:focus-visible{ outline:2px solid #f0c8ff; outline-offset:2px; }
 .eg-orta{ flex:1; }
 .eg-sag{ flex:0 0 min(360px,38%); display:flex; flex-direction:column; gap:10px; justify-content:flex-start; }
 .eg-p{ position:relative; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; min-height:82px; padding:12px 14px; border-radius:8px; border:1px solid rgba(240,195,255,.55);
-  background:linear-gradient(135deg,rgba(170,80,200,.38),rgba(70,25,100,.28)); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#fff; font:inherit; text-align:left; cursor:pointer;
+  background:linear-gradient(135deg,rgba(170,80,200,.38),rgba(70,25,100,.28)); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--yazi-1); font:inherit; text-align:left; cursor:pointer;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 24px -12px rgba(0,0,0,.6); animation:egP .45s cubic-bezier(.2,.9,.25,1) var(--d) both; transition:transform .15s,background .15s; }
 .eg-p:hover{ transform:translateX(-4px); background:linear-gradient(135deg,rgba(190,100,220,.5),rgba(85,30,120,.38)); }
 @keyframes egP{ from{ opacity:0; transform:translateX(30px); } }
 .eg-p b{ display:block; font-size:16px; font-weight:600; } .eg-p small{ display:block; margin-top:2px; font-size:12px; color:rgba(245,225,255,.75); }
 .eg-p::before{ content:""; position:absolute; left:14px; top:12px; width:40px; height:12px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 4px); opacity:.5; }
 .eg-ik{ display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:6px; font-size:22px; color:#fff5d6;
-  background:linear-gradient(135deg,#d9a644,#7a4a10); box-shadow:inset 0 0 0 1px rgba(255,240,200,.6),0 0 14px rgba(255,200,100,.35); align-self:center; margin-bottom:12px; }
-.eg-p:nth-child(2) .eg-ik{ background:linear-gradient(135deg,#4f78d9,#1d2f78); color:#e5eeff; box-shadow:inset 0 0 0 1px rgba(255,215,250,.6),0 0 14px rgba(120,160,255,.35); }
-.eg-p:nth-child(3) .eg-ik{ background:linear-gradient(135deg,#8a5cd6,#3b1f78); color:#efe5ff; box-shadow:inset 0 0 0 1px rgba(230,210,255,.6),0 0 14px rgba(180,130,255,.35); }
-.eg-uc{ position:absolute; right:12px; bottom:8px; display:flex; align-items:center; gap:4px; font-size:12px; color:#fbe6ff; }
+  background:linear-gradient(135deg,var(--altin-2),#7a4a10); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--altin-0) 60%,transparent),0 0 14px color-mix(in srgb,var(--altin-1) 35%,transparent); align-self:center; margin-bottom:12px; }
+.eg-p:nth-child(2) .eg-ik{ background:linear-gradient(135deg,#4f78d9,#1d2f78); color:var(--yazi-1); box-shadow:inset 0 0 0 1px rgba(255,215,250,.6),0 0 14px rgba(120,160,255,.35); }
+.eg-p:nth-child(3) .eg-ik{ background:linear-gradient(135deg,#8a5cd6,#3b1f78); color:var(--yazi-1); box-shadow:inset 0 0 0 1px rgba(230,210,255,.6),0 0 14px rgba(180,130,255,.35); }
+.eg-uc{ position:absolute; right:12px; bottom:8px; display:flex; align-items:center; gap:4px; font-size:12px; color:var(--yazi-1); }
 .eg-uc::before{ content:""; width:10px; height:10px; transform:rotate(45deg); background:linear-gradient(135deg,#ffb8f0,#a03cc8); }
 .eg-p .eg-tx{ flex:1; min-width:0; padding-top:14px; }
 @media (max-width:760px){
@@ -95,7 +95,7 @@ css.textContent = `
   .eg-orta{ flex:none; height:34vh; } .eg-sag{ flex:none; } .eg-not{ display:none; }
 }
 .eg-kl{ opacity:.45; cursor:not-allowed; } .eg-kl span{ display:flex; flex-direction:column; } .eg-kl em{ font-style:normal; font-size:10px; letter-spacing:.08em; opacity:.8; }
-.eg-art{ display:grid; place-items:center; width:20px; height:20px; margin-left:4px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:rgba(255,255,255,.12); color:#fff; font:inherit; font-size:14px; line-height:1; cursor:pointer; }
+.eg-art{ display:grid; place-items:center; width:20px; height:20px; margin-left:4px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:rgba(255,255,255,.12); color:var(--yazi-1); font:inherit; font-size:14px; line-height:1; cursor:pointer; }
 @media (prefers-reduced-motion:reduce){ .eg,.eg-p{ animation:none; } }
 `;
 document.head.appendChild(css);

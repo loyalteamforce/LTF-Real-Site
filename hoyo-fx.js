@@ -58,7 +58,7 @@ css.textContent = `
 /* ---------- 2) profil açılışı ---------- */
 .hy-sweep{ position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; border-radius:inherit; }
 .hy-sweep::before{ content:""; position:absolute; top:-20%; bottom:-20%; width:38%; left:-45%; transform:skewX(-18deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),rgba(255,240,200,.25),transparent); }
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),color-mix(in srgb,var(--altin-0) 25%,transparent),transparent); }
 #v-profil.hy-pf .hy-sweep::before{ animation:hySweep 1.1s cubic-bezier(.3,.6,.2,1) .15s; }
 @keyframes hySweep{ to{ left:120%; } }
 #v-profil.hy-pf .pf-info > *{ animation:hySlide .6s cubic-bezier(.2,.85,.25,1) backwards; }
@@ -70,20 +70,20 @@ css.textContent = `
 .lb-pod.p1{ position:relative; }
 .lb-pod.gl3-on .hy-col,.lb-pod.gl3-on .hy-rain{ display:none; }
 .hy-col{ position:absolute; z-index:0; left:50%; bottom:0; width:70%; height:220%; transform:translateX(-50%); pointer-events:none;
-  background:linear-gradient(0deg,rgba(255,211,107,.35),rgba(255,211,107,0) 85%); filter:blur(6px); border-radius:50% 50% 0 0; animation:hyCol 2.4s ease-in-out infinite alternate; }
+  background:linear-gradient(0deg,color-mix(in srgb,var(--altin-1) 35%,transparent),color-mix(in srgb,var(--altin-1) 0%,transparent) 85%); filter:blur(6px); border-radius:50% 50% 0 0; animation:hyCol 2.4s ease-in-out infinite alternate; }
 @keyframes hyCol{ from{ opacity:.55; } to{ opacity:1; } }
 .lb-pod.p1 > :not(.hy-col):not(.hy-rain){ position:relative; z-index:1; }
 .hy-rain{ position:absolute; z-index:2; inset:-60% -10% 30%; pointer-events:none; overflow:hidden; }
-.hy-rain i{ position:absolute; top:-10px; width:5px; height:5px; background:#ffe6a3; transform:rotate(45deg); box-shadow:0 0 8px #ffd36b; opacity:0; animation:hyFall var(--d,1.8s) linear var(--w,0s) infinite; }
+.hy-rain i{ position:absolute; top:-10px; width:5px; height:5px; background:var(--altin-0); transform:rotate(45deg); box-shadow:0 0 8px var(--altin-1); opacity:0; animation:hyFall var(--d,1.8s) linear var(--w,0s) infinite; }
 @keyframes hyFall{ 0%{ opacity:0; transform:translateY(0) rotate(45deg) scale(.6); } 15%{ opacity:1; } 100%{ opacity:0; transform:translateY(150px) rotate(225deg) scale(1); } }
 .lb-list .lb-row{ position:relative; }
 .lb-list .lb-row::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; pointer-events:none;
-  background:linear-gradient(90deg,transparent,#e9c46a,transparent); transform:scaleX(0); opacity:0; animation:hyLine 1s ease-out var(--hl,0s); }
+  background:linear-gradient(90deg,transparent,var(--altin-1),transparent); transform:scaleX(0); opacity:0; animation:hyLine 1s ease-out var(--hl,0s); }
 @keyframes hyLine{ 0%{ transform:scaleX(0); opacity:1; } 60%{ opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
 
 /* ---------- 4) sekme geçişi ---------- */
 .hy-tr{ position:fixed; inset:0; z-index:60; pointer-events:none; -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px); background:rgba(5,7,13,.25); animation:hyTr .5s ease-out forwards; }
-.hy-tr::before,.hy-tr::after{ content:""; position:absolute; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,#e9c46a,transparent); transform:scaleX(0); animation:hyTrL .5s ease-out forwards; }
+.hy-tr::before,.hy-tr::after{ content:""; position:absolute; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--altin-1),transparent); transform:scaleX(0); animation:hyTrL .5s ease-out forwards; }
 .hy-tr::before{ top:calc(50% - 22px); } .hy-tr::after{ top:calc(50% + 22px); }
 @keyframes hyTr{ 0%{ opacity:1; } 100%{ opacity:0; -webkit-backdrop-filter:blur(0); backdrop-filter:blur(0); } }
 @keyframes hyTrL{ 0%{ transform:scaleX(0); opacity:1; } 70%{ opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
@@ -92,13 +92,13 @@ css.textContent = `
 .hy-tc{ position:fixed; inset:0; z-index:85; display:grid; place-items:center; pointer-events:none; background:radial-gradient(ellipse at 50% 50%,#15131c,#050507 75%); animation:hyTc 2.3s ease forwards; }
 @keyframes hyTc{ 0%{ opacity:0; } 12%{ opacity:1; } 78%{ opacity:1; } 100%{ opacity:0; } }
 .hy-tc div{ text-align:center; color:#fff; padding:0 24px; }
-.hy-tc small{ display:block; font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:#e9c46a; opacity:0; animation:hyFade .6s .3s forwards; }
+.hy-tc small{ display:block; font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--altin-1); opacity:0; animation:hyFade .6s .3s forwards; }
 .hy-tc h2{ margin:12px 0; font-size:clamp(26px,7vw,40px); font-weight:700; letter-spacing:.04em; opacity:0; animation:hyTitle .9s cubic-bezier(.2,.85,.25,1) .45s forwards; }
 @keyframes hyTitle{ from{ opacity:0; letter-spacing:.4em; filter:blur(6px); } to{ opacity:1; letter-spacing:.04em; filter:blur(0); } }
 .hy-tc .hy-ln{ display:flex; align-items:center; justify-content:center; gap:10px; }
-.hy-tc .hy-ln span{ width:min(28vw,130px); height:1px; background:linear-gradient(90deg,transparent,#e9c46a); transform:scaleX(0); animation:hyGrow .8s .6s ease-out forwards; }
-.hy-tc .hy-ln span:last-child{ background:linear-gradient(270deg,transparent,#e9c46a); }
-.hy-tc .hy-ln b{ width:8px; height:8px; border:1px solid #e9c46a; transform:rotate(45deg); }
+.hy-tc .hy-ln span{ width:min(28vw,130px); height:1px; background:linear-gradient(90deg,transparent,var(--altin-1)); transform:scaleX(0); animation:hyGrow .8s .6s ease-out forwards; }
+.hy-tc .hy-ln span:last-child{ background:linear-gradient(270deg,transparent,var(--altin-1)); }
+.hy-tc .hy-ln b{ width:8px; height:8px; border:1px solid var(--altin-1); transform:rotate(45deg); }
 @keyframes hyGrow{ to{ transform:scaleX(1); } }
 .hy-tc em{ display:block; margin-top:12px; font-style:normal; font-size:13px; color:rgba(255,255,255,.6); opacity:0; animation:hyFade .6s .9s forwards; }
 `;

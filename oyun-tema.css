@@ -4,23 +4,12 @@
    HoYoverse menülerinden ilham alır; hiçbir oyun varlığı kullanılmaz.
    ====================================================================== */
 @import url('fontlar/fontlar.css');
+@import url('tema/tokenlar.css');
+@import url('tema/bilesenler.css');
 
 :root{
-  --gece:#10162B;          /* ana zemin */
-  --gece-2:#161d38;
-  --mor:#3A3766;           /* gökyüzü geçişleri, derinlik */
-  --altin:#D9BC82;         /* süs çizgisi, seçili durum, önemli eylem */
-  --altin-koyu:#9c8250;    /* açık panelde altın çizgi */
-  --fildisi:#F1EBDD;       /* açık panel, koyu zeminde ana metin */
-  --fildisi-2:#e6ddca;
-  --murekkep:#2C3145;      /* açık paneldeki metin */
-  --murekkep-2:#5a5f73;
-  --yildiz:#8FD3E8;        /* yalnızca ışık, odak, parıltı */
-  --hata:#b5473f;
-  --serif:'LTF Serif', 'Cormorant Garamond', Georgia, serif;
-  --sans:'LTF Sans', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --yay:cubic-bezier(0.16, 1, 0.3, 1);
-  --t-ac:280ms;            /* panel açılışı */
+  /* Bütün değerler tema/tokenlar.css'te (tek kaynak). Burada yalnızca eski kısa adlar kalır. */
+  --t-ac:var(--t-orta);    /* panel açılışı */
   --t-kapa:180ms;          /* kapanış açılıştan hızlı */
 }
 
@@ -77,18 +66,8 @@
 .ltf-alan:focus-within::after{ transform:scaleX(1); }
 .ltf-alan:focus-within > svg{ color:var(--murekkep); }
 
-/* ---------- Ses düğmesi (her sayfada, tek tık) ---------- */
-.ltf-ses{ position:fixed; z-index:9999; top:calc(12px + env(safe-area-inset-top,0px)); left:12px;
-  width:44px; height:44px; display:grid; place-items:center; border-radius:50%; cursor:pointer;
-  background:rgba(16,22,43,.55); color:var(--fildisi); border:1px solid rgba(217,188,130,.35);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); transition:transform 100ms; }
-.ltf-ses svg{ width:19px; height:19px; }
-.ltf-ses:active{ transform:scale(.94); }
-.ltf-ses:focus-visible{ outline:2px solid var(--yildiz); outline-offset:3px; }
-html.ltf-dusuk .ltf-ses{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(16,22,43,.9); }
-
 /* ---------- Yıldız parçacıkları (önemli tıklamalar) ---------- */
-.ltf-kivilcim{ position:fixed; z-index:100001; width:7px; height:7px; pointer-events:none; background:var(--altin);
+.ltf-kivilcim{ position:fixed; z-index:var(--z-acilis); width:7px; height:7px; pointer-events:none; background:var(--altin);
   clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
   animation:ltfKiv 520ms var(--yay) forwards; }
 @keyframes ltfKiv{ from{ transform:translate(-50%,-50%) scale(1); opacity:1; }

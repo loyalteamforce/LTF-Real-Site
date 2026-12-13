@@ -18,17 +18,17 @@ if (pv) (function () {
 .pz-ana .fr-msg{ order:9; flex:1 0 100%; margin:0; text-align:center; } .pz-ana .fr-msg:empty{ display:none; }
 .pz-ana button{ flex:1 1 0; min-width:0; height:46px; margin:0; padding:0 12px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; gap:8px;
   font:inherit; font-size:14.5px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-  background:rgba(255,255,255,.07); color:#fff; border:1px solid rgba(255,255,255,.16); box-shadow:none; cursor:pointer; transition:transform .12s,background .15s; }
+  background:rgba(255,255,255,.07); color:var(--yazi-1); border:1px solid rgba(255,255,255,.16); box-shadow:none; cursor:pointer; transition:transform .12s,background .15s; }
 .pz-ana button:active{ transform:scale(.97); }
-.pz-ana button[data-pz="sohbet"]{ order:-1; flex-grow:1.3; color:#fff; background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.28); }
-.pz-ana button[data-pz="pri"]{ background:#fff; color:#111; border-color:#fff; }
+.pz-ana button[data-pz="sohbet"]{ order:-1; flex-grow:1.3; color:var(--yazi-1); background:rgba(255,255,255,.13); border-color:rgba(255,255,255,.28); }
+.pz-ana button[data-pz="pri"]{ background:var(--fildisi-1); color:var(--murekkep-1); border-color:var(--fildisi-1); }
 .pz-ana button[data-pz="kucuk"]{ flex:0 0 auto; padding:0 16px; color:rgba(255,255,255,.75); }
 .pz-ana button:disabled{ opacity:1; cursor:default; color:rgba(255,255,255,.8); }
 .pz-ana button svg{ flex:none; width:18px; height:18px; }
 .pz-ana .fr-dot{ margin-left:2px; }
 .pz-iz{ display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:8px; }
 .pz-iz button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:auto; height:68px; margin:0 !important; padding:6px 4px;
-  border-radius:14px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.045); color:#e9e9ee; font:inherit; font-size:12.5px; font-weight:600; line-height:1.15; text-align:center; cursor:pointer;
+  border-radius:14px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.045); color:var(--yazi-1); font:inherit; font-size:12.5px; font-weight:600; line-height:1.15; text-align:center; cursor:pointer;
   transition:transform .12s,background .15s,border-color .15s; }
 .pz-iz button:hover{ background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.22); }
 .pz-iz button:active{ transform:scale(.96); }
@@ -36,7 +36,7 @@ if (pv) (function () {
 .pz-iz .pz-ik{ display:block; width:20px; height:20px; }
 .pz-iz .pz-ik svg{ width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 #pfBack.pz-geri{ position:absolute; z-index:6; top:calc(12px + env(safe-area-inset-top,0px)); left:12px; margin:0; height:34px; padding:0 14px 0 10px; display:inline-flex; align-items:center; gap:4px;
-  border-radius:17px; border:1px solid rgba(255,255,255,.22); background:rgba(10,10,14,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:#fff; font-size:13px; font-weight:600; }
+  border-radius:17px; border:1px solid rgba(255,255,255,.22); background:rgba(10,10,14,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--yazi-1); font-size:13px; font-weight:600; }
 #pfBack.pz-geri[hidden]{ display:none; }
 .pf-bwrap{ position:relative; }
 /* başkasının profilinde ses butonu sağ üstte: 'Profilim' ile çakışmasın */

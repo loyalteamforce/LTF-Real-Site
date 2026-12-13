@@ -13,11 +13,11 @@ css.textContent = `
 .ak-w{ position:relative; display:inline-flex; flex:none; line-height:0; }
 .ak-d{ display:block; position:absolute; z-index:2; right:2%; bottom:2%; width:24%; height:24%; min-width:7px; min-height:7px; max-width:11px; max-height:11px; border-radius:50%;
   background:#3fb96a; box-shadow:0 0 0 2px var(--ak-hal,#10121a); pointer-events:none; }
-.ak-pd{ display:none !important; position:absolute; z-index:3; width:16px; height:16px; border-radius:50%; background:#3fb96a; box-shadow:0 0 0 3px var(--ak-hal,#0d0f16); pointer-events:none; }
+.ak-pd{ display:none !important; position:absolute; z-index:3; width:16px; height:16px; border-radius:50%; background:#3fb96a; box-shadow:0 0 0 3px var(--ak-hal,var(--gece-0)); pointer-events:none; }
 .sh{ --ak-hal:#efe9df; }
 .ak-pd[hidden]{ display:none; }
 .ak-st{ display:flex; align-items:center; gap:6px; margin-top:4px; font-size:12.5px; color:rgba(255,255,255,.6); }
-.ak-st i{ width:8px; height:8px; border-radius:50%; background:#5d6372; }
+.ak-st i{ width:8px; height:8px; border-radius:50%; background:var(--murekkep-2); }
 .ak-st.on{ color:#7fd9a0; } .ak-st.on i{ background:#3fb96a; }
 `;
 document.head.appendChild(css);

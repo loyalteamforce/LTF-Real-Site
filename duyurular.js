@@ -18,16 +18,16 @@ import { supabase } from './config.js';
   css.textContent =
     '.dy-card{margin-top:14px;max-width:560px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}' +
     '.dy-card[hidden]{display:none}' +
-    '.dy-h{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#9ca3af}' +
+    '.dy-h{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--yazi-2)}' +
     '.dy-h svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
     '.dy-it{border-top:1px solid rgba(255,255,255,.07)}.dy-it:first-of-type{border-top:0}' +
-    '.dy-b{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border:0;background:none;color:#f3f4f6;font:inherit;text-align:left;cursor:pointer}' +
-    '.dy-b:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}' +
+    '.dy-b{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border:0;background:none;color:var(--yazi-1);font:inherit;text-align:left;cursor:pointer}' +
+    '.dy-b:focus-visible{outline:2px solid var(--fildisi-1);outline-offset:2px;border-radius:8px}' +
     '.dy-t{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '.dy-it.open .dy-t{white-space:normal}' +
-    '.dy-d{flex:none;font-size:12px;color:#8b919b;font-variant-numeric:tabular-nums}' +
-    '.dy-new{flex:none;padding:2px 7px;border-radius:999px;background:#fff;color:#111;font-size:10px;font-weight:700;letter-spacing:.06em}' +
-    '.dy-c{display:none;padding:0 0 12px;font-size:14px;line-height:1.6;color:#cfd3da;white-space:pre-line;overflow-wrap:anywhere}' +
+    '.dy-d{flex:none;font-size:12px;color:var(--yazi-2);font-variant-numeric:tabular-nums}' +
+    '.dy-new{flex:none;padding:2px 7px;border-radius:999px;background:var(--fildisi-1);color:var(--murekkep-1);font-size:10px;font-weight:700;letter-spacing:.06em}' +
+    '.dy-c{display:none;padding:0 0 12px;font-size:14px;line-height:1.6;color:var(--yazi-1);white-space:pre-line;overflow-wrap:anywhere}' +
     '.dy-it.open .dy-c{display:block}';
   document.head.appendChild(css);
 

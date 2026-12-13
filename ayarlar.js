@@ -31,15 +31,15 @@ css.textContent = `
 html.lef-az *,html.lef-az *::before,html.lef-az *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; animation-delay:0s !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
 .st-card{ max-height:min(88dvh,760px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
 .st-card::-webkit-scrollbar{ display:none; }
-.st-top{ position:sticky; top:-18px; z-index:2; margin:-18px -18px 4px; padding:18px 18px 10px; background:#1b1b1f; }
-.st-h{ display:flex; align-items:center; gap:8px; margin:18px 0 2px; font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#d4af37; }
+.st-top{ position:sticky; top:-18px; z-index:2; margin:-18px -18px 4px; padding:18px 18px 10px; background:var(--gece-2); }
+.st-h{ display:flex; align-items:center; gap:8px; margin:18px 0 2px; font-size:11.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--altin-2); }
 .st-h svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.st-h::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(212,175,55,.35),transparent); }
-.st-row small.st-a{ display:block; margin-top:2px; color:#9ca3af; font-size:12px; line-height:1.35; }
+.st-h::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,color-mix(in srgb,var(--altin-2) 35%,transparent),transparent); }
+.st-row small.st-a{ display:block; margin-top:2px; color:var(--yazi-2); font-size:12px; line-height:1.35; }
 .st-row > span{ min-width:0; }
-.st-btn{ flex:none; height:34px; padding:0 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:#fff; font:inherit; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.st-btn{ flex:none; height:34px; padding:0 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:var(--yazi-1); font:inherit; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
 .st-btn:active{ transform:scale(.97); } .st-btn:disabled{ opacity:.55; cursor:default; }
-.st-ver{ margin:14px 0 0; text-align:center; font-size:11.5px; color:#6b7280; }
+.st-ver{ margin:14px 0 0; text-align:center; font-size:11.5px; color:var(--murekkep-2); }
 `;
 document.head.appendChild(css);
 

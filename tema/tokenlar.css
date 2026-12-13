@@ -27,6 +27,7 @@
   /* ---------- Işık ve durum ---------- */
   --yildiz:#8FD3E8;   /* yalnızca ışık, odak, parıltı */
   --tehlike:#D4675A;
+  --tehlike-koyu:#A3443A; /* açık panel üstünde hata yazısı (AA kontrast) */
   --basari:#7DBE8A;
   --uyari:#E4B95B;
 
@@ -93,7 +94,7 @@
   --altin-koyu:var(--altin-2);
   --fildisi:var(--fildisi-1);
   --murekkep:var(--murekkep-1);
-  --hata:var(--tehlike);
+  --hata:var(--tehlike-koyu);
   --yay:var(--e-cik);
 }
 
