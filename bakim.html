@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-oyun="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -45,8 +45,25 @@ html,body{height:100%;overflow:hidden;background:#123a8c;font-family:Inter,syste
 .chip{padding:8px 16px;border-radius:999px;border:1px solid rgba(220,235,255,.45);background:rgba(0,0,0,.5);color:#d4d4d4;font-size:12px;cursor:pointer}
 .chip:hover{background:rgba(255,255,255,.22);color:#fff}
 </style>
+<link rel="stylesheet" href="oyun-tema.css">
+<script src="gokyuzu.js"></script>
+<style>
+/* "Kilidin Ardındaki Krallık" görünümü: canlı gece göğü, serif başlık, altın vurgu */
+html,body{ background:var(--gece) !important; font-family:var(--sans) !important; }
+.bgc,.bgi,.scrim{ display:none !important; }
+.gok{ position:fixed; inset:0; width:100%; height:100%; z-index:0; }
+h1{ font-family:var(--serif) !important; font-weight:700 !important; letter-spacing:.06em !important; color:var(--fildisi) !important; }
+.hero h2{ font-family:var(--serif) !important; }
+.b.u{ background:var(--fildisi) !important; color:var(--murekkep) !important; border-color:rgba(156,130,80,.6) !important; }
+.b.a{ background:rgba(16,22,43,.8) !important; border-color:rgba(217,188,130,.3) !important; }
+.box{ background:rgba(16,22,43,.85) !important; border-color:rgba(217,188,130,.4) !important; border-radius:6px !important; }
+#btn{ background:var(--altin) !important; color:var(--gece) !important; }
+#btn:focus-visible,.box textarea:focus-visible{ outline:2px solid var(--yildiz); }
+</style>
 </head>
 <body>
+<canvas class="gok" id="gok" aria-hidden="true"></canvas>
+<script>if (window.__ltfGok) window.__ltfGok(document.getElementById("gok"));</script>
 <div class="bgc"></div><div class="bgi"></div><div class="scrim"></div>
 <main id="wrap">
   <header class="head">

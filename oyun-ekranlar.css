@@ -1,0 +1,59 @@
+/* ======================================================================
+   OYUN EKRANLARI — uygulama içindeki mevcut bileşenlerin "Kilidin Ardındaki Krallık" görünümü
+   Yalnızca görünüm: hiçbir işlev değişmez. oyun-kabuk.js yükler (html.ltf-oyun).
+   ====================================================================== */
+
+/* ---------- açılır paneller (Ayarlar, liderlik, mağaza kartı vb.) ---------- */
+html.ltf-oyun .st{ background:rgba(6,8,20,.62); }
+html.ltf-oyun .st-card{ position:relative; background:var(--gece-2); color:var(--fildisi); border:0; border-radius:6px 6px 0 0;
+  box-shadow:0 -1px 0 rgba(217,188,130,.45), 0 -20px 50px -10px rgba(4,6,18,.8); }
+html.ltf-oyun .st.on .st-card{ animation:oeAc 280ms var(--yay) both; }
+@keyframes oeAc{ from{ transform:translateY(24px); opacity:0; } to{ transform:none; opacity:1; } }
+html.ltf-oyun .st-top{ background:var(--gece-2); }
+html.ltf-oyun .st-top h3{ font-size:22px; }
+html.ltf-oyun .st-row{ border-color:rgba(217,188,130,.12) !important; }
+html.ltf-oyun .st-h{ color:var(--altin); font-family:var(--sans); }
+html.ltf-oyun .st-h::after{ background:linear-gradient(90deg,rgba(217,188,130,.4),transparent); }
+html.ltf-oyun .st-row small.st-a{ color:rgba(241,235,221,.6); }
+/* anahtar: küçük kilit — kapalıyken koyu, açıkken altın */
+html.ltf-oyun .st-sw{ background:rgba(241,235,221,.1); box-shadow:inset 0 0 0 1px rgba(217,188,130,.35); transition:background .18s; }
+html.ltf-oyun .st-sw::after{ background:var(--fildisi); box-shadow:0 1px 3px rgba(0,0,0,.4); transition:transform 220ms var(--yay); }
+html.ltf-oyun .st-sw[aria-checked="true"]{ background:var(--altin); box-shadow:none; }
+html.ltf-oyun .st-sw[aria-checked="true"]::after{ background:var(--gece); }
+html.ltf-oyun .st-sw:focus-visible{ outline:2px solid var(--yildiz); outline-offset:2px; }
+html.ltf-oyun .st-seg{ background:rgba(241,235,221,.08); box-shadow:inset 0 0 0 1px rgba(217,188,130,.2); }
+html.ltf-oyun .st-seg button{ color:rgba(241,235,221,.7); min-height:32px; }
+html.ltf-oyun .st-seg button.on{ background:var(--fildisi); color:var(--murekkep); }
+html.ltf-oyun .st-btn{ border-color:rgba(217,188,130,.45); background:transparent; color:var(--fildisi); transition:transform 100ms; }
+html.ltf-oyun .st-btn:active{ transform:scale(.97); }
+html.ltf-oyun .st-out{ border-radius:999px; }
+html.ltf-oyun .st-x, html.ltf-oyun .lb-x{ background:rgba(241,235,221,.08); color:var(--fildisi); }
+
+/* ---------- ana sayfa ---------- */
+html.ltf-oyun .av-sl{ border-radius:6px; box-shadow:0 0 0 1px rgba(217,188,130,.28), 0 14px 30px -12px rgba(4,6,18,.8); }
+html.ltf-oyun .av-go{ background:var(--fildisi) !important; color:var(--murekkep) !important; font-weight:700; }
+html.ltf-oyun .av-cal, html.ltf-oyun .av-dev{ position:relative; border-radius:6px; background:rgba(16,22,43,.72); border:1px solid rgba(217,188,130,.22); }
+html.ltf-oyun .av-pb{ background:rgba(241,235,221,.12); }
+html.ltf-oyun .pc-act{ border-radius:999px; border:1px solid rgba(217,188,130,.3); background:rgba(16,22,43,.55); transition:transform 100ms; }
+html.ltf-oyun .pc-act:active{ transform:scale(.97); }
+html.ltf-oyun .pc-tabs{ background:rgba(241,235,221,.07); }
+
+/* ---------- liderlik ---------- */
+html.ltf-oyun .lb-track{ background:rgba(241,235,221,.08); }
+html.ltf-oyun .lb-tab{ color:rgba(241,235,221,.6); }
+html.ltf-oyun .lb-skl, html.ltf-oyun .sk, html.ltf-oyun .pf-ld{ background:rgba(241,235,221,.07); }
+
+/* ---------- hikâyeler: üst şerit ve okuyucu ---------- */
+html.ltf-oyun .mg-sticky{ background:rgba(16,22,43,.9) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid rgba(217,188,130,.18); }
+html.ltf-oyun .mg-search{ background:rgba(241,235,221,.07); border-color:rgba(217,188,130,.22); }
+html.ltf-oyun .mg-rd{ background:var(--gece); }
+html.ltf-oyun .mg-rd-bar{ background:var(--gece-2); border-color:rgba(217,188,130,.2); }
+
+/* ---------- profil ---------- */
+html.ltf-oyun .bio{ border-radius:6px; background:rgba(16,22,43,.6); border-color:rgba(217,188,130,.2); }
+html.ltf-oyun .bio-btn{ border-color:rgba(217,188,130,.45); }
+html.ltf-oyun .pf-menu, html.ltf-oyun .pf-res{ background:rgba(16,22,43,.96); border:1px solid rgba(217,188,130,.25); border-radius:6px; }
+
+/* ---------- düşük grafik: bulanıklık kapanır ---------- */
+html.ltf-dusuk.ltf-oyun *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+html.ltf-dusuk.ltf-oyun .dock-bar{ background:rgba(16,22,43,.97); }

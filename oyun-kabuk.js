@@ -11,9 +11,10 @@ const app = document.getElementById('app');
 if (app) {
   const root = document.documentElement;
   root.classList.add('ltf-oyun');
-  if (!document.querySelector('link[href="oyun-tema.css"]')) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'oyun-tema.css'; document.head.appendChild(l);
-  }
+  ['oyun-tema.css', 'oyun-ekranlar.css'].forEach(h => {
+    if (document.querySelector('link[href="' + h + '"]')) return;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l);
+  });
 
   const css = document.createElement('style');
   css.textContent = `

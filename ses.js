@@ -409,6 +409,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('button,[role="button"],a[href],.mg-cover,.kc-card,.lb-row,.sh-row');
   if (!b || b.disabled || b.closest('[data-ses="0"]')) return;
   if (b.closest('.dock')) return;                    // alt menünün kendi sesi var
+  if (b.getAttribute('role') === 'switch') { play(b.getAttribute('aria-checked') === 'true' ? 'toggleKapa' : 'toggleAc'); return; }   // tıklamadan önceki durum
+  if (b.matches('.st-x,.lb-x,[aria-label="Kapat"],[aria-label="Geri"]')) { play('geri'); return; }
   play(b.dataset.sesTur || (b.classList.contains('ltf-btn') ? 'anaBtn' : 'tik'));
 }, true);
 
