@@ -235,5 +235,5 @@ function isimKarti(c, x, n, seed) {
 }
 
 // hazır çizimi olan kartlar (kartlar-yeni/<ad>.webp)
-const HAZIR = { 'ltf--yuzuki': 'yuzuki', 'ltf--konoha': 'konoha', 'ltf--rin': 'rin', 'ltf--kikyou': 'kikyou', 'ltf--ruri': 'ruri', 'ltf--mamori': 'mamori' };
+const HAZIR = { 'ltf--yuzuki': 'yuzuki', 'ltf--konoha': 'konoha', 'ltf--rin': 'rin', 'ltf--kikyou': 'kikyou', 'ltf--ruri': 'ruri', 'ltf--mamori': 'mamori', 'ltf--tsukiyo': 'tsukiyo', 'ltf--hoshina': 'hoshina', 'ltf--hanami': 'hanami', 'ltf--kagari': 'kagari', 'ltf--hakari': 'hakari', 'ltf--asahi': 'asahi' };
 window.__kartResim = k => CACHE[k.id] || (CACHE[k.id] = HAZIR[k.id] ? Promise.resolve(new URL('kartlar-yeni/' + HAZIR[k.id] + '.webp', document.baseURI).href) : ciz(k).catch(() => null));
