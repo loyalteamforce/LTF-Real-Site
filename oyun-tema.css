@@ -1,0 +1,103 @@
+/* ======================================================================
+   LTF OYUN TEMASI — "Kilidin Ardındaki Krallık"
+   Ortak renkler, yazı tipleri ve bileşenler (panel, buton, ayraç, alan, yıldız).
+   HoYoverse menülerinden ilham alır; hiçbir oyun varlığı kullanılmaz.
+   ====================================================================== */
+@import url('fontlar/fontlar.css');
+
+:root{
+  --gece:#10162B;          /* ana zemin */
+  --gece-2:#161d38;
+  --mor:#3A3766;           /* gökyüzü geçişleri, derinlik */
+  --altin:#D9BC82;         /* süs çizgisi, seçili durum, önemli eylem */
+  --altin-koyu:#9c8250;    /* açık panelde altın çizgi */
+  --fildisi:#F1EBDD;       /* açık panel, koyu zeminde ana metin */
+  --fildisi-2:#e6ddca;
+  --murekkep:#2C3145;      /* açık paneldeki metin */
+  --murekkep-2:#5a5f73;
+  --yildiz:#8FD3E8;        /* yalnızca ışık, odak, parıltı */
+  --hata:#b5473f;
+  --serif:'LTF Serif', 'Cormorant Garamond', Georgia, serif;
+  --sans:'LTF Sans', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --yay:cubic-bezier(0.16, 1, 0.3, 1);
+  --t-ac:280ms;            /* panel açılışı */
+  --t-kapa:180ms;          /* kapanış açılıştan hızlı */
+}
+
+/* ---------- Dört köşeli yıldız (tek şekil, her yerde) ---------- */
+.ltf-yildiz{ display:inline-block; width:10px; height:10px; background:currentColor;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+
+/* ---------- Ayraç: uçlara doğru incelen çizgi, ortada yıldız ---------- */
+.ltf-ayrac{ display:flex; align-items:center; gap:10px; width:100%; color:var(--altin-koyu); border:0; }
+.ltf-ayrac::before,.ltf-ayrac::after{ content:""; flex:1; height:1px; }
+.ltf-ayrac::before{ background:linear-gradient(90deg,transparent,currentColor); }
+.ltf-ayrac::after{ background:linear-gradient(90deg,currentColor,transparent); }
+.ltf-ayrac > i{ width:9px; height:9px; flex:none; background:currentColor;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+
+/* ---------- Panel: ince çift çerçeve, köşelerde küçük filigran ---------- */
+.ltf-panel{ position:relative; background:var(--fildisi); color:var(--murekkep);
+  border-radius:4px; box-shadow:0 30px 70px -20px rgba(4,6,18,.75), 0 0 0 1px rgba(16,22,43,.35);
+  /* hafif kâğıt dokusu */
+  background-image:radial-gradient(rgba(44,49,69,.035) 1px, transparent 1.2px);
+  background-size:5px 5px; }
+.ltf-panel::before{ content:""; position:absolute; inset:7px; pointer-events:none;
+  border:1px solid rgba(156,130,80,.55); outline:1px solid rgba(156,130,80,.22); outline-offset:3px; border-radius:2px; }
+.ltf-kose{ position:absolute; width:12px; height:12px; color:var(--altin-koyu); pointer-events:none; }
+.ltf-kose::before{ content:""; position:absolute; inset:0; background:currentColor;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+.ltf-kose.k1{ left:1px; top:1px; } .ltf-kose.k2{ right:1px; top:1px; }
+.ltf-kose.k3{ left:1px; bottom:1px; } .ltf-kose.k4{ right:1px; bottom:1px; }
+
+/* ---------- Ana buton: geniş hap, solda daire içinde ikon, dışa açılan halka ---------- */
+.ltf-btn{ position:relative; display:flex; align-items:center; gap:12px; width:100%; min-height:50px;
+  padding:5px 22px 5px 5px; border:0; border-radius:999px; cursor:pointer;
+  background:var(--murekkep); color:var(--fildisi); font:600 15px/1 var(--sans); letter-spacing:.02em;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:transform 100ms ease-out, background .2s; }
+.ltf-btn > .ik{ width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:50%;
+  background:var(--fildisi); color:var(--murekkep); box-shadow:inset 0 0 0 1px rgba(156,130,80,.7); }
+.ltf-btn > .ik svg{ width:19px; height:19px; }
+.ltf-btn > .yz{ flex:1; text-align:center; padding-right:40px; }
+.ltf-btn::after{ content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
+  box-shadow:0 0 0 1px var(--altin); opacity:0; transform:scale(.98); transition:opacity .22s, transform .28s var(--yay); }
+.ltf-btn:hover::after, .ltf-btn:focus-visible::after{ opacity:1; transform:scale(1.035, 1.12); }
+.ltf-btn:active{ transform:scale(.97); transition-duration:90ms; }
+.ltf-btn:not(:active){ transition:transform 260ms cubic-bezier(.34,1.56,.64,1), background .2s; }   /* yaylı dönüş */
+.ltf-btn:disabled{ opacity:.6; cursor:progress; }
+.ltf-btn:focus-visible{ outline:2px solid var(--yildiz); outline-offset:4px; }
+
+/* ---------- Alan: alt çizgi, odakta altın çizgi ortadan iki yana açılır ---------- */
+.ltf-alan{ position:relative; display:flex; align-items:center; gap:10px; min-height:48px;
+  border-bottom:1px solid rgba(44,49,69,.28); }
+.ltf-alan > svg{ width:18px; height:18px; flex:none; color:var(--murekkep-2); transition:color .2s; }
+.ltf-alan::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--altin-koyu);
+  transform:scaleX(0); transition:transform var(--t-ac) var(--yay); }
+.ltf-alan:focus-within::after{ transform:scaleX(1); }
+.ltf-alan:focus-within > svg{ color:var(--murekkep); }
+
+/* ---------- Ses düğmesi (her sayfada, tek tık) ---------- */
+.ltf-ses{ position:fixed; z-index:9999; top:calc(12px + env(safe-area-inset-top,0px)); left:12px;
+  width:44px; height:44px; display:grid; place-items:center; border-radius:50%; cursor:pointer;
+  background:rgba(16,22,43,.55); color:var(--fildisi); border:1px solid rgba(217,188,130,.35);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); transition:transform 100ms; }
+.ltf-ses svg{ width:19px; height:19px; }
+.ltf-ses:active{ transform:scale(.94); }
+.ltf-ses:focus-visible{ outline:2px solid var(--yildiz); outline-offset:3px; }
+html.ltf-dusuk .ltf-ses{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(16,22,43,.9); }
+
+/* ---------- Yıldız parçacıkları (önemli tıklamalar) ---------- */
+.ltf-kivilcim{ position:fixed; z-index:100001; width:7px; height:7px; pointer-events:none; background:var(--altin);
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  animation:ltfKiv 520ms var(--yay) forwards; }
+@keyframes ltfKiv{ from{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+  to{ transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2) rotate(90deg); opacity:0; } }
+
+.ltf-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+@media (prefers-reduced-motion:reduce){
+  .ltf-btn, .ltf-btn::after, .ltf-alan::after{ transition:none !important; }
+  .ltf-kivilcim{ display:none; }
+}
+html.ltf-azalt .ltf-kivilcim{ display:none; }
