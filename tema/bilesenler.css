@@ -1,0 +1,337 @@
+/* ======================================================================
+   LTF BİLEŞEN KİTİ — her parça bir kez yapılır, her yerde kullanılır.
+   Bütün değerler tema/tokenlar.css'ten gelir. Önek: .lk-
+   Düşük grafik: html.ltf-dusuk  ·  Az hareket: prefers-reduced-motion / html.ltf-azalt
+   ====================================================================== */
+
+/* Durum sınıfları (.is-hover / .is-basili / .is-odak) yalnızca vitrinde durumları sabit göstermek içindir. */
+
+/* ---------- Ortak: dört köşeli yıldız ---------- */
+.lk-yildiz{ display:inline-block; width:10px; height:10px; flex:none; background:currentColor;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+.lk-ik{ width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2;
+  stroke-linecap:round; stroke-linejoin:round; }
+
+/* ---------- Ayraç: uçlara doğru incelen çizgi, ortada yıldız ---------- */
+.lk-ayrac{ display:flex; align-items:center; gap:var(--b-8); color:var(--altin-2); }
+.lk-ayrac::before, .lk-ayrac::after{ content:""; flex:1; height:1px; }
+.lk-ayrac::before{ background:linear-gradient(90deg,transparent,currentColor); }
+.lk-ayrac::after{ background:linear-gradient(90deg,currentColor,transparent); }
+
+/* ======================================================================
+   PANEL (açık)
+   ====================================================================== */
+.lk-panel{ position:relative; padding:var(--b-24); border-radius:var(--r-panel);
+  color:var(--murekkep-1); background-color:var(--fildisi-1);
+  background-image:radial-gradient(rgba(44,49,69,.035) 1px,transparent 1.2px);   /* kâğıt dokusu */
+  background-size:5px 5px; box-shadow:var(--g-acik); }
+.lk-panel::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 0 0 1px var(--cizgi-acik); }
+.lk-panel::after{ content:""; position:absolute; inset:3px; border-radius:3px; pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(176,143,85,.28); }
+.lk-kose{ position:absolute; width:9px; height:9px; color:var(--altin-2); pointer-events:none; }
+.lk-kose::before{ content:""; position:absolute; inset:0; background:currentColor;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+.lk-kose.k1{ left:-1px; top:-1px; } .lk-kose.k2{ right:-1px; top:-1px; }
+.lk-kose.k3{ left:-1px; bottom:-1px; } .lk-kose.k4{ right:-1px; bottom:-1px; }
+.lk-panel-bas{ margin:0 0 var(--b-16); text-align:center; }
+.lk-panel-bas h2, .lk-panel-bas h3{ margin:0 0 var(--b-8); font:600 var(--f-22)/1.15 var(--serif); letter-spacing:.01em; }
+.lk-panel-bas p{ margin:0 0 var(--b-12); font:400 var(--f-14)/1.45 var(--sans); color:var(--murekkep-2); }
+.lk-panel-bas .lk-ayrac{ max-width:240px; margin:0 auto; }
+
+/* ======================================================================
+   PANEL (koyu, cam)
+   ====================================================================== */
+.lk-cam{ position:relative; padding:var(--b-16); border-radius:var(--r-panel); color:var(--yazi-1);
+  background:rgba(26,33,64,.72); box-shadow:var(--g-koyu);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+.lk-cam::before{ content:""; position:absolute; left:12%; right:12%; top:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(243,226,181,.55),transparent); }
+html.ltf-dusuk .lk-cam{ -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--gece-2); }
+
+/* ======================================================================
+   ANA BUTON: geniş hap, solda daire içinde ikon
+   ====================================================================== */
+.lk-btn{ position:relative; display:inline-flex; align-items:center; gap:var(--b-12); min-height:50px; min-width:180px;
+  padding:5px 26px 5px 5px; border:0; border-radius:var(--r-hap); cursor:pointer;
+  background:var(--murekkep-1); color:var(--fildisi-1); font:600 var(--f-16)/1 var(--sans); letter-spacing:.02em;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none;
+  transition:transform var(--t-hizli) ease-out, background-color var(--t-orta); }
+.lk-btn.genis{ display:flex; width:100%; }
+.lk-btn > .ik{ position:relative; width:40px; height:40px; flex:none; display:grid; place-items:center; border-radius:var(--r-ikon);
+  background:var(--gece-1); color:var(--altin-1); box-shadow:inset 0 0 0 1px rgba(217,188,130,.55); }
+.lk-btn > .ik::after{ content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
+  box-shadow:0 0 0 1px var(--altin-1); opacity:0; transform:scale(1);
+  transition:opacity var(--t-orta), transform var(--t-yavas) var(--e-cik); }
+.lk-btn > .yz{ flex:1; text-align:center; }
+.lk-btn:hover, .lk-btn.is-hover{ background:color-mix(in srgb,var(--murekkep-1) 86%,var(--fildisi-1)); }
+.lk-btn:hover > .ik::after, .lk-btn.is-hover > .ik::after, .lk-btn:focus-visible > .ik::after, .lk-btn.is-odak > .ik::after{ opacity:1; transform:scale(1.28); }
+.lk-btn:focus-visible, .lk-btn.is-odak{ outline:none; box-shadow:var(--g-odak); }
+.lk-btn:active, .lk-btn.is-basili{ transform:scale(.97); transition-duration:80ms; }
+.lk-btn:not(:active){ transition:transform 260ms var(--e-yay), background-color var(--t-orta); }
+.lk-btn:disabled, .lk-btn[aria-disabled="true"]{ opacity:.45; cursor:not-allowed; transform:none; }
+.lk-btn:disabled > .ik::after{ opacity:0; }
+/* açık zemin üstünde koyu buton = yukarıdaki; koyu zemin üstünde açık buton: */
+.lk-btn.acik{ background:var(--fildisi-1); color:var(--murekkep-1); }
+.lk-btn.acik > .ik{ background:var(--murekkep-1); color:var(--fildisi-1); box-shadow:none; }
+.lk-btn.acik:hover, .lk-btn.acik.is-hover{ background:var(--fildisi-0); }
+/* yükleniyor: ikonun yerinde dönen yıldız */
+.lk-btn.yukleniyor{ cursor:progress; pointer-events:none; }
+.lk-btn.yukleniyor > .ik > *{ display:none; }
+.lk-btn.yukleniyor > .ik::before{ content:""; width:14px; height:14px; background:currentColor;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+  animation:lkDon 1s linear infinite; }
+
+/* ---------- İkincil buton: fildişi hap ---------- */
+.lk-btn2{ display:inline-flex; align-items:center; justify-content:center; gap:var(--b-8); min-height:44px; padding:0 var(--b-24);
+  border:0; border-radius:var(--r-hap); cursor:pointer; background:var(--fildisi-2); color:var(--murekkep-1);
+  font:600 var(--f-14)/1 var(--sans); -webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 0 0 1px rgba(176,143,85,.35); transition:transform var(--t-hizli), background-color var(--t-orta); }
+.lk-btn2 .lk-ik{ width:16px; height:16px; }
+.lk-btn2:hover, .lk-btn2.is-hover{ background:var(--fildisi-0); }
+.lk-btn2:active, .lk-btn2.is-basili{ transform:scale(.97); }
+.lk-btn2:focus-visible, .lk-btn2.is-odak{ outline:none; box-shadow:var(--g-odak); }
+.lk-btn2:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+/* koyu zeminde hayalet varyant */
+.lk-btn2.koyu{ background:transparent; color:var(--yazi-1); box-shadow:inset 0 0 0 1px var(--cizgi-koyu); }
+.lk-btn2.koyu:hover, .lk-btn2.koyu.is-hover{ background:rgba(241,235,221,.06); }
+
+/* ======================================================================
+   KAPAT DÜĞMESİ: her modalda aynı yer, aynı boyut (44px)
+   ====================================================================== */
+.lk-kapat{ position:absolute; top:var(--b-12); right:var(--b-12); z-index:2; width:44px; height:44px;
+  display:grid; place-items:center; padding:0; border:0; border-radius:var(--r-ikon); cursor:pointer;
+  background:transparent; color:inherit; -webkit-tap-highlight-color:transparent; }
+.lk-kapat::before{ content:""; position:absolute; inset:6px; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px currentColor; opacity:.45; transition:opacity var(--t-hizli), transform var(--t-orta) var(--e-cik); }
+.lk-kapat .lk-ik{ width:18px; height:18px; }
+.lk-kapat:hover::before, .lk-kapat.is-hover::before{ opacity:.9; transform:scale(1.06); }
+.lk-kapat:active{ transform:scale(.94); }
+.lk-kapat:focus-visible, .lk-kapat.is-odak{ outline:none; box-shadow:var(--g-odak); }
+
+/* ======================================================================
+   MODAL ZEMİNİ + ONAY DİYALOĞU
+   ====================================================================== */
+.lk-perde{ position:fixed; inset:0; z-index:var(--z-modal); display:grid; place-items:center;
+  padding:max(var(--b-16), env(safe-area-inset-top)) var(--b-16) max(var(--b-16), env(safe-area-inset-bottom));
+  background:rgba(10,15,34,.62); opacity:0; transition:opacity var(--t-orta) var(--e-cik); }
+.lk-perde.on{ opacity:1; }
+.lk-perde.kapaniyor{ opacity:0; transition:opacity 160ms var(--e-gir); }
+.lk-perde > .lk-panel{ width:min(420px,100%); transform:translateY(10px) scale(.98); opacity:0;
+  transition:transform var(--t-yavas) var(--e-cik), opacity var(--t-orta) var(--e-cik); }
+.lk-perde.on > .lk-panel{ transform:none; opacity:1; }
+.lk-perde.kapaniyor > .lk-panel{ transform:scale(.98); opacity:0; transition:transform 160ms var(--e-gir), opacity 160ms var(--e-gir); }
+.lk-onay-alt{ display:flex; gap:var(--b-12); margin-top:var(--b-24); }
+.lk-onay-alt > .lk-btn{ flex:1; min-width:0; padding-right:18px; }
+
+/* ======================================================================
+   ÜST ÇUBUK + KAYNAK ÇUBUĞU
+   ====================================================================== */
+.lk-ust{ position:sticky; top:0; z-index:var(--z-icerik); display:flex; align-items:center; gap:var(--b-8);
+  min-height:56px; padding:max(var(--b-8), env(safe-area-inset-top)) var(--b-12) var(--b-8) var(--b-4); color:var(--yazi-1); }
+.lk-geri{ width:44px; height:44px; display:grid; place-items:center; flex:none; padding:0; border:0; border-radius:var(--r-ikon);
+  background:transparent; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.lk-geri:active{ transform:scale(.94); }
+.lk-geri:focus-visible{ outline:none; box-shadow:var(--g-odak); }
+.lk-ust-ik{ width:28px; height:28px; display:grid; place-items:center; flex:none; border-radius:var(--r-ikon);
+  color:var(--altin-1); box-shadow:inset 0 0 0 1px var(--cizgi-koyu); }
+.lk-ust-ik .lk-ik{ width:15px; height:15px; }
+.lk-ust h1{ flex:1; min-width:0; margin:0 0 0 var(--b-4); font:600 var(--f-22)/1.1 var(--serif);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lk-kaynak{ display:flex; align-items:center; gap:var(--b-8); height:34px; padding:0 3px 0 var(--b-12); flex:none;
+  border-radius:var(--r-hap); background:rgba(10,15,34,.55); box-shadow:inset 0 0 0 1px var(--cizgi-koyu); }
+.lk-kaynak > .lk-ik{ width:16px; height:16px; color:var(--altin-1); }
+.lk-kaynak > b{ min-width:3ch; font:700 var(--f-14)/1 var(--sans); font-variant-numeric:tabular-nums; text-align:right; }
+.lk-kaynak > button{ position:relative; width:28px; height:28px; display:grid; place-items:center; padding:0; border:0; border-radius:var(--r-ikon);
+  background:var(--altin-1); color:var(--gece-1); cursor:pointer; }
+.lk-kaynak > button::after{ content:""; position:absolute; left:50%; top:50%; width:44px; height:44px; transform:translate(-50%,-50%); }
+.lk-kaynak > button .lk-ik{ width:14px; height:14px; stroke-width:2.6; }
+.lk-kaynak > button:focus-visible{ outline:none; box-shadow:var(--g-odak); }
+.lk-kaynak.artti > b{ color:var(--altin-0); }
+
+/* ======================================================================
+   SEKMELER: mobilde üstte yatay kaydırmalı, masaüstünde solda dikey ikon sekmeleri
+   ====================================================================== */
+.lk-sekmeler{ position:relative; display:flex; gap:var(--b-4); padding:var(--b-4); overflow-x:auto; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
+.lk-sekmeler::-webkit-scrollbar{ display:none; }
+.lk-sekme{ position:relative; display:flex; align-items:center; gap:var(--b-8); flex:none; min-height:44px; padding:0 var(--b-16);
+  border:0; border-radius:var(--r-hap); background:transparent; color:var(--yazi-2); cursor:pointer; scroll-snap-align:start;
+  font:600 var(--f-14)/1 var(--sans); -webkit-tap-highlight-color:transparent; transition:color var(--t-orta); }
+.lk-sekme .lk-ik{ width:18px; height:18px; }
+.lk-sekme:hover{ color:var(--yazi-1); }
+.lk-sekme[aria-selected="true"]{ color:var(--altin-1); }
+.lk-sekme:focus-visible, .lk-sekme.is-odak{ outline:none; box-shadow:var(--g-odak); }
+.lk-sekme .lk-nokta{ position:absolute; top:8px; right:8px; }
+/* kayan işaret: altın çizgi + yıldız */
+.lk-sekme-isaret{ position:absolute; left:0; bottom:2px; height:2px; width:0; pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--altin-1),transparent);
+  transition:transform var(--t-yavas) var(--e-cik), width var(--t-yavas) var(--e-cik); }
+.lk-sekme-isaret::after{ content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; transform:translate(-50%,-50%);
+  background:var(--altin-0); clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); }
+@media (min-width:900px){
+  .lk-sekmeler.dikey{ flex-direction:column; width:84px; overflow:visible; padding:var(--b-8) 0; }
+  .lk-sekmeler.dikey .lk-sekme{ flex-direction:column; justify-content:center; gap:6px; width:84px; min-height:72px; padding:0;
+    border-radius:0; font-size:var(--f-12); }
+  .lk-sekmeler.dikey .lk-sekme .lk-ik{ width:22px; height:22px; }
+  .lk-sekmeler.dikey .lk-sekme-isaret{ left:0; top:0; bottom:auto; width:2px; height:0;
+    background:linear-gradient(180deg,transparent,var(--altin-1),transparent); transition:transform var(--t-yavas) var(--e-cik), height var(--t-yavas) var(--e-cik); }
+}
+
+/* ======================================================================
+   KIRMIZI NOKTA: okunmamış / alınmamış her şey için tek bileşen
+   ====================================================================== */
+.lk-nokta{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--tehlike);
+  box-shadow:0 0 0 2px var(--gece-1); pointer-events:none; }
+.lk-nokta[data-n]{ width:auto; min-width:16px; height:16px; padding:0 4px; border-radius:var(--r-hap);
+  color:var(--fildisi-0); font:700 10px/16px var(--sans); text-align:center; font-variant-numeric:tabular-nums; }
+.lk-nokta[data-n]::before{ content:attr(data-n); }
+.lk-nokta[hidden]{ display:none; }
+
+/* ======================================================================
+   ÖĞE DETAYI: nadirlik renginde başlık + yıldızlar, fildişi açıklama
+   ====================================================================== */
+.lk-detay{ width:min(340px,100%); overflow:hidden; border-radius:var(--r-panel); box-shadow:var(--g-acik);
+  --n:var(--nadir-3); --n-zemin:var(--nadir-3-zemin); --n-cerceve:var(--nadir-3-cerceve); --n-yildiz:var(--nadir-3-yildiz); }
+.lk-detay[data-nadir="4"]{ --n:var(--nadir-4); --n-zemin:var(--nadir-4-zemin); --n-cerceve:var(--nadir-4-cerceve); --n-yildiz:var(--nadir-4-yildiz); }
+.lk-detay[data-nadir="5"]{ --n:var(--nadir-5); --n-zemin:var(--nadir-5-zemin); --n-cerceve:var(--nadir-5-cerceve); --n-yildiz:var(--nadir-5-yildiz); }
+.lk-detay-bas{ position:relative; display:flex; gap:var(--b-12); align-items:flex-end; min-height:96px; padding:var(--b-16);
+  background:var(--n-zemin); color:var(--fildisi-0); box-shadow:inset 0 -1px 0 var(--n-cerceve); }
+.lk-detay-bas h3{ margin:0 0 6px; font:600 var(--f-22)/1.1 var(--serif); }
+.lk-detay-bas small{ display:block; font:600 var(--f-12)/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--n); }
+.lk-yildizlar{ display:flex; gap:3px; margin-top:var(--b-8); color:var(--n-yildiz); }
+.lk-yildizlar .lk-yildiz{ width:12px; height:12px; }
+.lk-detay-ikon{ width:64px; height:64px; flex:none; display:grid; place-items:center; margin-left:auto; border-radius:var(--r-panel);
+  background:rgba(10,15,34,.35); box-shadow:inset 0 0 0 1px var(--n-cerceve); color:var(--n-yildiz); }
+.lk-detay-ikon .lk-ik{ width:30px; height:30px; stroke-width:1.6; }
+.lk-detay-govde{ padding:var(--b-16); background:var(--fildisi-1); color:var(--murekkep-1); font:400 var(--f-14)/1.55 var(--sans); }
+.lk-detay-govde p{ margin:0 0 var(--b-12); }
+.lk-detay-govde .alt{ display:flex; justify-content:space-between; padding-top:var(--b-12); border-top:1px solid var(--fildisi-2);
+  font-size:var(--f-12); color:var(--murekkep-2); }
+
+/* ======================================================================
+   TOAST: üst ortada inen ince şerit; birikince sıraya girer
+   ====================================================================== */
+.lk-toastlar{ position:fixed; left:50%; top:max(var(--b-12), env(safe-area-inset-top)); z-index:var(--z-bildirim);
+  display:flex; flex-direction:column; align-items:center; gap:var(--b-8); width:min(420px,calc(100vw - 32px));
+  transform:translateX(-50%); pointer-events:none; }
+.lk-toast{ position:relative; display:flex; align-items:center; gap:var(--b-12); width:100%; min-height:44px; padding:var(--b-8) var(--b-16);
+  border-radius:var(--r-panel); background:rgba(16,22,43,.94); color:var(--yazi-1); pointer-events:auto;
+  font:600 var(--f-14)/1.3 var(--sans); box-shadow:var(--g-koyu), 0 10px 30px -12px rgba(0,0,0,.6);
+  animation:lkToastIn var(--t-yavas) var(--e-cik) both; }
+.lk-toast::before, .lk-toast::after{ content:""; position:absolute; left:10%; right:10%; height:1px;
+  background:linear-gradient(90deg,transparent,var(--altin-1),transparent); }
+.lk-toast::before{ top:0; } .lk-toast::after{ bottom:0; opacity:.5; }
+.lk-toast .lk-yildiz{ color:var(--altin-1); }
+.lk-toast.basari .lk-yildiz{ color:var(--basari); }
+.lk-toast.hata .lk-yildiz{ color:var(--tehlike); }
+.lk-toast.cikiyor{ animation:lkToastOut 180ms var(--e-gir) both; }
+@keyframes lkToastIn{ from{ opacity:0; transform:translateY(-12px); } to{ opacity:1; transform:none; } }
+@keyframes lkToastOut{ to{ opacity:0; transform:translateY(-8px); } }
+
+/* ======================================================================
+   "DEVAM ETMEK İÇİN DOKUN"
+   ====================================================================== */
+.lk-dokun{ display:block; margin:0; text-align:center; color:var(--yazi-2);
+  font:600 var(--f-12)/1 var(--sans); letter-spacing:.32em; text-transform:uppercase;
+  animation:lkNefes 2.4s ease-in-out infinite; }
+@keyframes lkNefes{ 0%,100%{ opacity:.35; } 50%{ opacity:1; } }
+
+/* ======================================================================
+   YÜKLEME EKRANI: ince ilerleme çizgisi + gerçek ipucu + dönen yıldız (sahte yüzde yok)
+   ====================================================================== */
+.lk-yukleme{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:220px;
+  padding:var(--b-24) var(--b-24) max(var(--b-24), env(safe-area-inset-bottom)); color:var(--yazi-1);
+  background:radial-gradient(120% 80% at 50% 0%,var(--alaca) 0%,var(--gece-1) 60%,var(--gece-0) 100%); }
+.lk-yukleme-ipucu{ max-width:520px; margin:0 0 var(--b-16); font:400 var(--f-14)/1.5 var(--sans); color:var(--yazi-2); }
+.lk-yukleme-ipucu b{ display:block; margin-bottom:4px; font:600 var(--f-12)/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--altin-1); }
+.lk-cubuk{ position:relative; height:2px; overflow:hidden; border-radius:2px; background:rgba(241,235,221,.12); }
+.lk-cubuk > i{ position:absolute; inset:0 auto 0 0; width:calc(var(--ilerleme, 0) * 100%);
+  background:linear-gradient(90deg,var(--altin-2),var(--altin-0)); transition:width var(--t-orta) var(--e-cik); }
+.lk-cubuk.belirsiz > i{ width:30%; animation:lkKay 1.4s var(--e-cik) infinite; }
+@keyframes lkKay{ from{ transform:translateX(-100%); } to{ transform:translateX(340%); } }
+.lk-yukleme-yildiz{ position:absolute; right:var(--b-24); bottom:calc(var(--b-24) + 18px); width:16px; height:16px; color:var(--altin-1); }
+.lk-yukleme-yildiz::before{ content:""; position:absolute; inset:0; background:currentColor;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); animation:lkDon 2.4s linear infinite; }
+@keyframes lkDon{ to{ transform:rotate(360deg); } }
+
+/* ======================================================================
+   BOŞ DURUM
+   ====================================================================== */
+.lk-bos{ display:flex; flex-direction:column; align-items:center; gap:var(--b-12); padding:var(--b-32) var(--b-16); text-align:center; }
+.lk-bos-ik{ width:64px; height:64px; display:grid; place-items:center; border-radius:var(--r-ikon);
+  color:var(--altin-2); box-shadow:inset 0 0 0 1px var(--cizgi-acik); }
+.lk-bos-ik .lk-ik{ width:28px; height:28px; stroke-width:1.6; }
+.lk-bos p{ max-width:280px; margin:0; font:400 var(--f-14)/1.5 var(--sans); color:var(--murekkep-2); }
+.lk-bos strong{ font:600 var(--f-18)/1.2 var(--serif); color:var(--murekkep-1); }
+
+/* ======================================================================
+   AYAR SATIRI + KAYDIRICI + ANAHTAR + ONAY KUTUSU (oyun ayar ekranı)
+   ====================================================================== */
+.lk-satir{ display:flex; align-items:center; gap:var(--b-16); min-height:56px; padding:var(--b-8) var(--b-12);
+  border-bottom:1px solid var(--cizgi-koyu); color:var(--yazi-1); }
+.lk-satir > span{ flex:1; min-width:0; font:600 var(--f-14)/1.3 var(--sans); }
+.lk-satir > span small{ display:block; margin-top:2px; font-weight:400; font-size:var(--f-12); color:var(--yazi-3); }
+.lk-satir output{ min-width:3.2ch; text-align:right; font:700 var(--f-14)/1 var(--sans); font-variant-numeric:tabular-nums; color:var(--altin-1); }
+
+.lk-kaydirici{ -webkit-appearance:none; appearance:none; width:min(180px,40vw); height:44px; margin:0; background:transparent; cursor:pointer;
+  --d:50%; }
+.lk-kaydirici::-webkit-slider-runnable-track{ height:4px; border-radius:2px;
+  background:linear-gradient(90deg,var(--altin-1) var(--d),rgba(241,235,221,.15) var(--d)); }
+.lk-kaydirici::-moz-range-track{ height:4px; border-radius:2px; background:rgba(241,235,221,.15); }
+.lk-kaydirici::-moz-range-progress{ height:4px; border-radius:2px; background:var(--altin-1); }
+.lk-kaydirici::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; margin-top:-7px; border:0;
+  background:var(--fildisi-0); transform:rotate(45deg); border-radius:3px; box-shadow:0 0 0 3px var(--gece-1), 0 0 0 4px var(--altin-1); }
+.lk-kaydirici::-moz-range-thumb{ width:16px; height:16px; border:0; background:var(--fildisi-0); transform:rotate(45deg); border-radius:3px;
+  box-shadow:0 0 0 3px var(--gece-1), 0 0 0 4px var(--altin-1); }
+.lk-kaydirici:focus-visible{ outline:none; }
+.lk-kaydirici:focus-visible::-webkit-slider-thumb{ box-shadow:0 0 0 3px var(--gece-1), 0 0 0 5px var(--yildiz); }
+.lk-kaydirici:disabled{ opacity:.4; cursor:not-allowed; }
+
+.lk-anahtar{ position:relative; width:52px; height:44px; flex:none; padding:0; border:0; background:transparent; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; }
+.lk-anahtar::before{ content:""; position:absolute; left:0; right:0; top:50%; height:26px; transform:translateY(-50%); border-radius:var(--r-hap);
+  background:rgba(241,235,221,.10); box-shadow:inset 0 0 0 1px var(--cizgi-koyu); transition:background-color var(--t-orta); }
+.lk-anahtar::after{ content:""; position:absolute; left:4px; top:50%; width:18px; height:18px; margin-top:-9px; border-radius:50%;
+  background:var(--yazi-2); transition:transform var(--t-orta) var(--e-yay), background-color var(--t-orta); }
+.lk-anahtar[aria-checked="true"]::before{ background:rgba(217,188,130,.30); box-shadow:inset 0 0 0 1px var(--altin-1); }
+.lk-anahtar[aria-checked="true"]::after{ transform:translateX(26px); background:var(--altin-0); }
+.lk-anahtar:focus-visible{ outline:none; }
+.lk-anahtar:focus-visible::before, .lk-anahtar.is-odak::before{ box-shadow:var(--g-odak); }
+.lk-anahtar:disabled{ opacity:.4; cursor:not-allowed; }
+
+.lk-kutu{ display:inline-flex; align-items:center; gap:var(--b-12); min-height:44px; cursor:pointer; color:inherit; font:600 var(--f-14)/1.3 var(--sans); }
+.lk-kutu input{ -webkit-appearance:none; appearance:none; position:relative; width:20px; height:20px; flex:none; margin:0; cursor:pointer;
+  border-radius:3px; background:transparent; box-shadow:inset 0 0 0 1.5px var(--altin-2); transform:rotate(45deg) scale(.86);
+  transition:background-color var(--t-hizli), box-shadow var(--t-hizli); }
+.lk-kutu input::after{ content:""; position:absolute; inset:5px; border-radius:1px; background:var(--gece-1); transform:scale(0);
+  transition:transform var(--t-orta) var(--e-yay); }
+.lk-kutu input:checked{ background:var(--altin-1); box-shadow:inset 0 0 0 1.5px var(--altin-1); }
+.lk-kutu input:checked::after{ transform:scale(1); }
+.lk-kutu input:focus-visible{ outline:none; box-shadow:inset 0 0 0 1.5px var(--altin-2), 0 0 0 3px var(--yildiz); }
+.lk-kutu input:disabled{ opacity:.4; cursor:not-allowed; }
+
+/* ======================================================================
+   Az hareket
+   ====================================================================== */
+@media (prefers-reduced-motion:reduce){
+  .lk-btn, .lk-btn > .ik::after, .lk-btn2, .lk-perde, .lk-perde > .lk-panel, .lk-sekme-isaret,
+  .lk-anahtar::after, .lk-kutu input::after, .lk-cubuk > i{ transition:none !important; }
+  .lk-toast, .lk-toast.cikiyor{ animation-duration:1ms !important; }
+  .lk-dokun{ animation:none; opacity:.8; }
+  .lk-cubuk.belirsiz > i, .lk-yukleme-yildiz::before, .lk-btn.yukleniyor > .ik::before{ animation-duration:6s; }
+}
+html.ltf-azalt .lk-dokun{ animation:none; opacity:.8; }
+html.ltf-azalt .lk-perde, html.ltf-azalt .lk-perde > .lk-panel{ transition-duration:1ms; }
+
+/* ======================================================================
+   SES DÜĞMESİ (ses.js ekler; her sayfada sol üst, 44px)
+   ====================================================================== */
+.ltf-ses{ position:fixed; z-index:var(--z-menu); top:calc(12px + env(safe-area-inset-top,0px)); left:12px;
+  width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; border-radius:var(--r-ikon); cursor:pointer;
+  background:rgba(16,22,43,.55); color:var(--fildisi-1); box-shadow:inset 0 0 0 1px rgba(217,188,130,.35);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); transition:transform var(--t-hizli); }
+.ltf-ses svg{ width:19px; height:19px; }
+.ltf-ses:active{ transform:scale(.94); }
+.ltf-ses:focus-visible{ outline:none; box-shadow:var(--g-odak); }
+html.ltf-dusuk .ltf-ses{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(16,22,43,.9); }
