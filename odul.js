@@ -13,9 +13,13 @@
 // Renkler tema tokenlarından okunur (canvas ve three.js var() okuyamaz)
 const TKV = n => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#D9BC82').replace('#', '');
 const TK = {}, TKN = {};
-[['a0', '--altin-0'], ['a1', '--altin-1'], ['a2', '--altin-2'], ['g0', '--gece-0'], ['g1', '--gece-1'], ['g3', '--gece-3']].forEach(([k, n]) => {
-  const h = TKV(n); TKN[k] = parseInt(h, 16); TK[k] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
-});
+let tkHazir = false;
+function tkOku() {   // ilk ödülde okunur (modül yüklenirken okumak açılışta tüm sayfanın stil hesabını zorluyordu)
+  if (tkHazir) return; tkHazir = true;
+  [['a0', '--altin-0'], ['a1', '--altin-1'], ['a2', '--altin-2'], ['g0', '--gece-0'], ['g1', '--gece-1'], ['g3', '--gece-3']].forEach(([k, n]) => {
+    const h = TKV(n); TKN[k] = parseInt(h, 16); TK[k] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
+  });
+}
 const TAU = Math.PI * 2, R = Math.random;
 const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const ses = (n, d) => { try { if (window.__lefSes) window.__lefSes.play(n, d); } catch (_) {} };
@@ -96,6 +100,7 @@ let sira = Promise.resolve();
 function show(o) { const p = sira.then(() => oynat(o || {})); sira = p.catch(() => {}); return p; }
 
 function oynat(o) {
+  tkOku();
   return new Promise(bitir => {
     const yildiz = Math.max(1, Math.min(5, o.yildiz || 4));
     const d = document.createElement('div'); d.className = 'od'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Ödül: ' + (o.ad || ''));

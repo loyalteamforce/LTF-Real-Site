@@ -9,9 +9,9 @@
    - Sekme arka plana geçince döngü durur.
    ====================================================================== */
 // Tam ekran kaplayan bir ekran (eğitim, ödül, sohbet, Ardevyl, koleksiyon...) açıksa arka plan çizilmez.
-// Ekranın ortasındaki öğenin sabit (fixed) ve tüm ekranı kaplayan bir atası var mı diye bakılır; sonuç 400 ms saklanır.
+// Ekranın ortasındaki öğenin sabit (fixed) ve tüm ekranı kaplayan bir atası var mı diye bakılır; sonuç 600 ms saklanır.
 if (!window.__lefOrtulu) { let son = 0, deger = false;
-  window.__lefOrtulu = () => { const t = performance.now(); if (t - son < 400) return deger; son = t; deger = false;
+  window.__lefOrtulu = () => { const t = performance.now(); if (t < 4000 || t - son < 600) return deger; son = t; deger = false;   // açılışın ilk saniyelerinde bakılmaz (DOM kuruluyor)
     const W = innerWidth, H = innerHeight;
     for (const [px, py] of [[W / 2, H / 2], [W / 2, H * .3]]) {
       let a = document.elementFromPoint(px, py);

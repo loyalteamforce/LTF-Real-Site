@@ -169,7 +169,7 @@
   "odak": "body.",
   "webgl": 10,
   "ses": {
-   "t": 1.8,
+   "t": 1.7,
    "duraklat": false,
    "ses": 0.25
   },
@@ -256,7 +256,7 @@
   "odak": "body.",
   "webgl": 10,
   "ses": {
-   "t": 3.9,
+   "t": 4.1,
    "duraklat": false,
    "ses": 0.24
   },
@@ -575,7 +575,7 @@
   "odak": "body.",
   "webgl": 10,
   "ses": {
-   "t": 1.6,
+   "t": 1.7,
    "duraklat": false,
    "ses": 0.25
   },
@@ -725,7 +725,7 @@
   "odak": "#agIn",
   "webgl": 10,
   "ses": {
-   "t": 1.7,
+   "t": 1.6,
    "duraklat": false,
    "ses": 0.25
   },
