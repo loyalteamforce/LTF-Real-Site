@@ -1,0 +1,25 @@
+{
+ "ekran": "03-hikayeler",
+ "w": 768,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [
+  "button.mg-cover.bk 7x191",
+  "button.mg-cover.bk 15x199",
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43"
+ ],
+ "kucukSay": 4,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 10,
+ "ses": null
+}

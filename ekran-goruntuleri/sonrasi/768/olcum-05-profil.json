@@ -1,0 +1,25 @@
+{
+ "ekran": "05-profil",
+ "w": 768,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 119,
+ "tasanlar": [
+  "#pfGlow r=887"
+ ],
+ "kucukHedef": [
+  "button.agc-mode 36x26",
+  "button.agc-x 43x43"
+ ],
+ "kucukSay": 2,
+ "kaplama": [
+  {
+   "s": "canvas.kb-gok",
+   "z": "-1"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 10,
+ "ses": null
+}

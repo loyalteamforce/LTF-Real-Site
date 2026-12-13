@@ -439,7 +439,7 @@ try { if (sessionStorage.getItem('lefSesIzin') && document.documentElement.datas
 // üzerine gelme: yalnızca fareyle, oyun butonlarında, en sık 80 ms'de bir (dokunmatikte yok)
 document.addEventListener('pointerover', e => {
   if (e.pointerType !== 'mouse' || !ac) return;
-  const b = e.target.closest && e.target.closest('.ltf-btn,.ltf-uzerine,.dock-btn');
+  const b = e.target.closest && e.target.closest('.ltf-btn,.lk-btn,.lk-btn2,.ltf-uzerine,.dock-btn,.am-ik,.am-kaynak');
   if (!b || b.disabled || (e.relatedTarget && b.contains(e.relatedTarget))) return;
   play('uzerine');
 }, true);
@@ -451,7 +451,7 @@ document.addEventListener('click', e => {
   if (b.closest('.dock')) return;                    // alt menünün kendi sesi var
   if (b.getAttribute('role') === 'switch') { play(b.getAttribute('aria-checked') === 'true' ? 'toggleKapa' : 'toggleAc'); return; }   // tıklamadan önceki durum
   if (b.matches('.st-x,.lb-x,[aria-label="Kapat"],[aria-label="Geri"]')) { play('geri'); return; }
-  play(b.dataset.sesTur || (b.classList.contains('ltf-btn') ? 'anaBtn' : 'tik'));
+  play(b.dataset.sesTur || (b.classList.contains('ltf-btn') || b.classList.contains('lk-btn') ? 'anaBtn' : 'tik'));
 }, true);
 
 // alt menü / sekme geçişi

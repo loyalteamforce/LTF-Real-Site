@@ -1,0 +1,20 @@
+{
+ "ekran": "35-404",
+ "w": 768,
+ "hata": [],
+ "f404": [],
+ "uyari": [],
+ "yatayTasma": 0,
+ "tasanlar": [],
+ "kucukHedef": [],
+ "kucukSay": 0,
+ "kaplama": [
+  {
+   "s": "#gok",
+   "z": "0"
+  }
+ ],
+ "odak": "body.",
+ "webgl": 1,
+ "ses": null
+}

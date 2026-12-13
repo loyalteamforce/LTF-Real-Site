@@ -122,3 +122,8 @@ html.ltf-oyun body{overflow-x:clip}
 /* Dokunma hedefleri: arama kutuları ve kapat düğmeleri en az 44 px */
 html.ltf-oyun #kaQ,html.ltf-oyun #mgQ{min-height:44px}
 html.ltf-oyun button[aria-label="Kapat"]{min-width:44px;min-height:44px}
+
+/* Aşama 8–9: basınca 0,97 küçülme (dönüşüm kullanmayan düğmeler), görünür klavye odağı */
+html.ltf-oyun :is(.x-btn,.fx-open,.pm-ac,.kc-link,.kc-btn,.wp-gb,.dl-b,.am-ik,.am-kaynak,.et-tl,.em-geri,.lb-tab,.st-seg button):not(:disabled):active{ transform:scale(.97); }
+html.ltf-oyun :is(button,a,[role="button"],input,select,textarea):focus-visible{ outline:2px solid var(--yildiz); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){ html.ltf-oyun :is(.x-btn,.fx-open,.pm-ac,.kc-link,.kc-btn,.wp-gb,.dl-b,.am-ik,.am-kaynak,.et-tl,.em-geri,.lb-tab,.st-seg button):active{ transform:none; } }

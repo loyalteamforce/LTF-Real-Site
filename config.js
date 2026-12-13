@@ -4,6 +4,9 @@
 // ============================================================
 export { supabase, FUNCTIONS_URL, SUPABASE_ANON_KEY, usernameToEmail, escapeHtml } from './config-temel.js';
 import './ag-durum.js';
+// Kullanıcı eylemiyle açılan ağır modüller sayfa yüklendikten sonra boşta yüklenir (ilk boyama hızlanır).
+const ertele = f => { const yap = () => { const ri = window.requestIdleCallback || (g => setTimeout(g, 200)); ri(() => { try { f().catch(() => {}); } catch (_) {} }, { timeout: 2500 }); };
+  if (document.readyState === 'complete') yap(); else addEventListener('load', yap, { once: true }); };
 
 // Açılış ekranı: uzayda kırılan yıldız treni ve LTF arması (oturumda bir kez, dokununca geçilir).
 import('./acilis.js').catch(() => {});
@@ -43,11 +46,11 @@ import('./profil-cerceve.js').catch(() => {});
 import('./dolap.js').catch(() => {});
 
 // 3D: kitaplar, dönen öne çıkanlar halkası, kart eğilmesi, altın tozu, mağaza ve podyum.
-import('./uc-boyut.js').catch(() => {});
+ertele(() => import('./uc-boyut.js'));
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.
-import('./hareket-3d.js').catch(() => {});
+ertele(() => import('./hareket-3d.js'));
 // Oyun tarzı animasyonlar: satın almada dilek açılışı, profil açılışı, liderlik ışık sütunu, sekme geçişi, hikâye başlık kartı.
-import('./hoyo-fx.js').catch(() => {});
+ertele(() => import('./hoyo-fx.js'));
 // Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
 import('./kart-resim.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
@@ -63,20 +66,20 @@ import('./guncelle.js').catch(() => {});
 // Ayarlar: bölümler + yeni tercihler (bildirim, sohbet gizliliği, titreşim, animasyon, güncelleme).
 import('./ayarlar.js').catch(() => {});
 // Eğitim Salonu: oyun menüsü tarzı merkez ekran (Keşfet'te kutusu var).
-import('./egitim.js').catch(() => {});
+ertele(() => import('./egitim.js'));
 // Görevler: günlük/haftalık görev ekranı, aktiflik sandıkları.
 import('./gorevler.js').catch(() => {});
 // Ödül alma animasyonu (Görevler'de Al / sandık).
 import('./odul.js').catch(() => {});
-import('./odul-3d.js').catch(() => {});
+ertele(() => import('./odul-3d.js'));
 import('./foto-ayar.js').catch(() => {});
 // Sınırlı etkinlik paneli (Kış Masalları): etkinlik kartı ödülü.
 import('./etkinlik.js').catch(() => {});
-import('./etkinlik-merkezi.js').catch(() => {});
+ertele(() => import('./etkinlik-merkezi.js'));
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 
 // Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
-import('./kapaklar.js').catch(() => {});
+ertele(() => import('./kapaklar.js'));
 
 
