@@ -105,49 +105,66 @@ document.head.appendChild(css);
 
 /* ---------- portal (canvas) ---------- */
 function portal(cv) {
+  // Değişmeyen katmanlar (zemin, bulutsu, ışık sütunları, yıldızlar, yansıma) boyut değişince bir kez çizilir;
+  // her karede yalnız hareket eden kısımlar (halkalar, girdap, çekirdek, çizgiler, toz) çizilir.
   const x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5); let W = 0, H = 0, raf = 0, sonK = 0;   // yumuşak arka plan: 1,5x çözünürlük yeterli
-  const boyut = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  boyut(); addEventListener('resize', boyut);
   const yild = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random() * .7, r: Math.random() * 1.2 + .2, p: Math.random() * 6 }));
   const toz = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.283, r: Math.random(), v: .002 + Math.random() * .004 }));
+  const yeni = () => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * dpr)); c.height = Math.max(1, Math.round(H * dpr)); const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, g]; };
+  let arka = null, on = null, grup = [], G = {};
+  const geo = () => { const mob = W < 760; return { mob, cx: mob ? W / 2 : W * .52, cy: mob ? H * .3 : H * .46, R: Math.min(W, H) * (mob ? .16 : .2), ufuk: mob ? H * .44 : H * .74 }; };
+  function sabit() {
+    G = geo(); const { cx, cy, R, ufuk } = G;
+    // arka: zemin rengi, bulutsu, ışık sütunları
+    const [ac, a] = yeni(); arka = ac;
+    const bg = a.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1c0b2e'); bg.addColorStop(.6, '#3a1550'); bg.addColorStop(1, '#0a0512'); a.fillStyle = bg; a.fillRect(0, 0, W, H);
+    for (let i = 0; i < 4; i++) { const g = a.createRadialGradient(W * (.2 + i * .22), H * (.25 + (i % 2) * .2), 0, W * (.2 + i * .22), H * (.25 + (i % 2) * .2), W * .35); g.addColorStop(0, `rgba(${200 + i * 12},${70 + i * 15},${220 - i * 10},.2)`); g.addColorStop(1, 'rgba(0,0,0,0)'); a.fillStyle = g; a.fillRect(0, 0, W, H); }
+    a.save(); a.globalCompositeOperation = 'lighter';
+    for (const s of [-1, 1]) { a.beginPath(); a.moveTo(cx + s * R * 2.6, 0); a.lineTo(cx + s * R * 1.9, 0); a.lineTo(cx + s * R * 1.3, ufuk); a.lineTo(cx + s * R * 2.2, ufuk); a.closePath();
+      const g = a.createLinearGradient(0, 0, 0, ufuk); g.addColorStop(0, 'rgba(230,150,255,.0)'); g.addColorStop(1, 'rgba(230,150,255,.18)'); a.fillStyle = g; a.fill(); }
+    a.restore();
+    // yıldızlar: üç grup, her grup kendi evresinde parlayıp söner
+    grup = [0, 1, 2].map(k => { const [c, g] = yeni(); g.fillStyle = '#f6e6ff'; yild.forEach((s, i) => { if (i % 3 !== k) return; g.beginPath(); g.arc(s.x * W, s.y * H, s.r, 0, 6.283); g.fill(); }); return c; });
+    // ön: yansımalı zemin
+    const [oc, o] = yeni(); on = oc;
+    const z = o.createLinearGradient(0, ufuk, 0, H); z.addColorStop(0, 'rgba(210,120,230,.35)'); z.addColorStop(.25, 'rgba(70,25,90,.65)'); z.addColorStop(1, '#03050c');
+    o.fillStyle = z; o.fillRect(0, ufuk, W, H - ufuk);
+    { const ry = Math.min(2 * ufuk - cy, H) - ufuk, gy = ufuk + Math.max(ry, 0) * .35; o.save(); o.translate(cx, gy); o.scale(1, .28); const rg = o.createRadialGradient(0, 0, 0, 0, 0, R * 1.6); rg.addColorStop(0, 'rgba(255,215,250,.35)'); rg.addColorStop(.6, 'rgba(235,150,255,.12)'); rg.addColorStop(1, 'rgba(235,150,255,0)'); o.fillStyle = rg; o.beginPath(); o.arc(0, 0, R * 1.6, 0, 6.283); o.fill(); o.restore(); }
+    o.fillStyle = 'rgba(255,225,250,.6)'; o.fillRect(0, ufuk, W, 1);
+  }
+  const boyut = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.max(1, Math.round(W * dpr)); cv.height = Math.max(1, Math.round(H * dpr)); x.setTransform(dpr, 0, 0, dpr, 0, 0); if (W && H) sabit(); };
+  boyut(); addEventListener('resize', boyut);
   function kare(ts) {
     raf = requestAnimationFrame(kare); if (ts - sonK < 30) return; sonK = ts; const t = ts / 1000;   // ~30 kare
-    const mob = W < 760, cx = mob ? W / 2 : W * .52, cy = mob ? H * .3 : H * .46, R = Math.min(W, H) * (mob ? .16 : .2), ufuk = mob ? H * .44 : H * .74;
-    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1c0b2e'); bg.addColorStop(.6, '#3a1550'); bg.addColorStop(1, '#0a0512'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-    // bulutsu
-    for (let i = 0; i < 4; i++) { const g = x.createRadialGradient(W * (.2 + i * .22), H * (.25 + (i % 2) * .2), 0, W * (.2 + i * .22), H * (.25 + (i % 2) * .2), W * .35); g.addColorStop(0, `rgba(${200 + i * 12},${70 + i * 15},${220 - i * 10},.2)`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
-    for (const s of yild) { x.globalAlpha = .35 + .5 * Math.sin(t * 1.5 + s.p); x.fillStyle = '#f6e6ff'; x.beginPath(); x.arc(s.x * W, s.y * H, s.r, 0, 6.283); x.fill(); }
+    if (!W || !H) { boyut(); if (!W || !H) return; }
+    const { cx, cy, R } = G;
+    x.drawImage(arka, 0, 0, W, H);
+    grup.forEach((c, k) => { x.globalAlpha = .35 + .5 * Math.sin(t * 1.5 + k * 2.1); x.drawImage(c, 0, 0, W, H); });
     x.globalAlpha = 1;
-    // salon: iki yanda eğik ışık sütunları
-    x.save(); x.globalCompositeOperation = 'lighter';
-    for (const s of [-1, 1]) { x.beginPath(); x.moveTo(cx + s * R * 2.6, 0); x.lineTo(cx + s * R * 1.9, 0); x.lineTo(cx + s * R * 1.3, ufuk); x.lineTo(cx + s * R * 2.2, ufuk); x.closePath();
-      const g = x.createLinearGradient(0, 0, 0, ufuk); g.addColorStop(0, 'rgba(230,150,255,.0)'); g.addColorStop(1, 'rgba(230,150,255,.18)'); x.fillStyle = g; x.fill(); }
-    x.restore();
     // tünel halkaları (içe doğru akan)
     for (let i = 0; i < 14; i++) { const k = ((i / 14) + t * .08) % 1, rr = R * (2.6 - k * 2.2);
       x.beginPath(); x.arc(cx, cy, rr, 0, 6.283); x.strokeStyle = `rgba(235,170,255,${.06 + k * .12})`; x.lineWidth = 1 + (1 - k) * 2; x.stroke(); }
-    // girdap: dönen ışık kolları
+    // girdap: dönen ışık kolları (ışıma: altta geniş soluk çizgi; shadowBlur çok pahalıydı)
     x.save(); x.translate(cx, cy); x.globalCompositeOperation = 'lighter';
-    for (let j = 0; j < 3; j++) { x.rotate(t * (.6 + j * .25)); for (let i = 0; i < 6; i++) { x.rotate(6.283 / 6); x.beginPath(); x.arc(0, 0, R * (.9 + j * .12), 0, .9); x.strokeStyle = `rgba(255,${210 - j * 30},${250 - j * 10},${.6 - j * .12})`; x.lineWidth = 3 - j * .6; x.shadowColor = '#f0c8ff'; x.shadowBlur = 12; x.stroke(); } }
+    for (let j = 0; j < 3; j++) { x.rotate(t * (.6 + j * .25)); for (let i = 0; i < 6; i++) { x.rotate(6.283 / 6); x.beginPath(); x.arc(0, 0, R * (.9 + j * .12), 0, .9);
+      x.strokeStyle = 'rgba(240,200,255,.16)'; x.lineWidth = 10 - j * 2; x.stroke();
+      x.strokeStyle = `rgba(255,${210 - j * 30},${250 - j * 10},${.6 - j * .12})`; x.lineWidth = 3 - j * .6; x.stroke(); } }
     x.restore();
     const g = x.createRadialGradient(cx, cy, R * .2, cx, cy, R * 1.05); g.addColorStop(0, '#ffffff'); g.addColorStop(.25, 'rgba(255,240,252,.95)'); g.addColorStop(.6, 'rgba(240,170,255,.55)'); g.addColorStop(.92, 'rgba(255,215,250,.85)'); g.addColorStop(1, 'rgba(255,215,250,0)');
     x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * 1.05, 0, 6.283); x.fill();
     // tünelin derinliği: merkeze koşan ışık çizgileri
-    x.save(); x.globalCompositeOperation = 'lighter';
+    x.save(); x.globalCompositeOperation = 'lighter'; x.lineWidth = 1.2;
     for (let i = 0; i < 48; i++) { const an = i / 48 * 6.283 + t * .15, k = (t * .5 + i * .137) % 1, r1 = R * (.25 + k * .7), r2 = r1 + R * .18;
       x.beginPath(); x.moveTo(cx + Math.cos(an) * r1, cy + Math.sin(an) * r1); x.lineTo(cx + Math.cos(an) * r2, cy + Math.sin(an) * r2);
-      x.strokeStyle = `rgba(255,230,255,${(1 - k) * .5})`; x.lineWidth = 1.2; x.stroke(); }
+      x.strokeStyle = `rgba(255,230,255,${(1 - k) * .5})`; x.stroke(); }
     const pl = .85 + .15 * Math.sin(t * 2), ig = x.createRadialGradient(cx, cy, 0, cx, cy, R * .5 * pl); ig.addColorStop(0, 'rgba(255,255,255,1)'); ig.addColorStop(1, 'rgba(255,220,255,0)');
     x.fillStyle = ig; x.beginPath(); x.arc(cx, cy, R * .5 * pl, 0, 6.283); x.fill(); x.restore();
     // içe çekilen toz
+    x.fillStyle = '#ffe9fb';
     for (const p of toz) { p.r -= p.v * 2; p.a += .02; /* 30 karede aynı hız */ if (p.r < .05) { p.r = 1; p.a = Math.random() * 6.283; } const rr = R * (.95 + p.r * 1.6);
-      x.globalAlpha = Math.min(1, p.r * 1.5); x.fillStyle = '#ffe9fb'; x.beginPath(); x.arc(cx + Math.cos(p.a) * rr, cy + Math.sin(p.a) * rr, 1.2, 0, 6.283); x.fill(); }
+      x.globalAlpha = Math.min(1, p.r * 1.5); x.beginPath(); x.arc(cx + Math.cos(p.a) * rr, cy + Math.sin(p.a) * rr, 1.2, 0, 6.283); x.fill(); }
     x.globalAlpha = 1;
-    // yansımalı zemin
-    const z = x.createLinearGradient(0, ufuk, 0, H); z.addColorStop(0, 'rgba(210,120,230,.35)'); z.addColorStop(.25, 'rgba(70,25,90,.65)'); z.addColorStop(1, '#03050c');
-    x.fillStyle = z; x.fillRect(0, ufuk, W, H - ufuk);
-    { const ry = Math.min(2 * ufuk - cy, H) - ufuk, gy = ufuk + Math.max(ry, 0) * .35; x.save(); x.translate(cx, gy); x.scale(1, .28); const rg = x.createRadialGradient(0, 0, 0, 0, 0, R * 1.6); rg.addColorStop(0, 'rgba(255,215,250,.35)'); rg.addColorStop(.6, 'rgba(235,150,255,.12)'); rg.addColorStop(1, 'rgba(235,150,255,0)'); x.fillStyle = rg; x.beginPath(); x.arc(0, 0, R * 1.6, 0, 6.283); x.fill(); x.restore(); }
-    x.fillStyle = 'rgba(255,225,250,.6)'; x.fillRect(0, ufuk, W, 1);
+    x.drawImage(on, 0, 0, W, H);
     if (reduce) cancelAnimationFrame(raf);
   }
   raf = requestAnimationFrame(kare);
