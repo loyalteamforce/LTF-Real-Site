@@ -199,12 +199,15 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
   const urls = await Promise.all(list.map(resim));
   const fl = root.querySelector('.wp-fl'), sk = root.querySelector('.wp-sk');
   const flas = c => { fl.style.setProperty('--r', c); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); };
-  let atla = false, bitti = false, bekleyen = null;
-  const bekle = ms => new Promise(r => { if (atla) return r(); const t = setTimeout(() => { bekleyen = null; r(); }, ms); bekleyen = () => { clearTimeout(t); bekleyen = null; r(); }; });
-  const dokun = () => new Promise(r => { if (atla) return r(); bekleyen = () => { bekleyen = null; r(); }; });
-  root.addEventListener('click', e => { if (e.target.closest('.wp-sk,.wp-ac,.wp-son,.wp-zm')) return; if (bekleyen) bekleyen(); });
+  // hızlı geçiş: art arda basılırsa (700 ms içinde) kartlar çevrilmiş gelir, her dokunuş bir sonrakine geçer;
+  // animasyon arasında gelen dokunuş kaybolmaz, sıradaki adımda sayılır (en fazla 2)
+  let atla = false, bitti = false, bekleyen = null, hizli = false, sonTik = 0, birikmis = 0;
+  const bekle = ms => new Promise(r => { if (atla || hizli) return r(); if (birikmis) { birikmis--; return r(); } const t = setTimeout(() => { bekleyen = null; r(); }, ms); bekleyen = () => { clearTimeout(t); bekleyen = null; r(); }; });
+  const dokun = () => new Promise(r => { if (atla) return r(); if (birikmis) { birikmis--; return r(); } bekleyen = () => { bekleyen = null; r(); }; });
+  const tik = () => { const t = performance.now(); if (t - sonTik < 700) hizli = true; sonTik = t; if (bekleyen) bekleyen(); else birikmis = Math.min(2, birikmis + 1); };
+  root.addEventListener('click', e => { if (e.target.closest('.wp-sk,.wp-ac,.wp-son,.wp-zm')) return; tik(); });
   sk.addEventListener('click', e => { e.stopPropagation(); atla = true; if (bekleyen) bekleyen(); });
-  const key = e => { if (e.key === 'Escape') { const z = root.querySelector('.wp-gc') || root.querySelector('.wp-zm'); if (z) z.remove(); else if (root.querySelector('.wp-son')) kapat(); else { atla = true; if (bekleyen) bekleyen(); } } else if ((e.key === 'Enter' || e.key === ' ') && bekleyen) { e.preventDefault(); bekleyen(); } };
+  const key = e => { if (e.key === 'Escape') { const z = root.querySelector('.wp-gc') || root.querySelector('.wp-zm'); if (z) z.remove(); else if (root.querySelector('.wp-son')) kapat(); else { atla = true; if (bekleyen) bekleyen(); } } else if ((e.key === 'Enter' || e.key === ' ') && !root.querySelector('.wp-son')) { e.preventDefault(); tik(); } };
   addEventListener('keydown', key);
   function kapat() { if (bitti) return; bitti = true; removeEventListener('keydown', key); root.classList.add('out'); setTimeout(() => { root.remove(); document.documentElement.classList.remove('kc-kilit'); }, 260); }
 
@@ -243,8 +246,9 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
     el.classList.add('on'); ses('cekilis.kart');
     if (n >= 4) cs.classList.add('parla');
     await bekle(n === 5 ? 900 : n === 4 ? 650 : 380);
-    cs.classList.remove('parla'); gl.classList.add('don'); ses('kart');
-    setTimeout(() => inn.classList.remove('arka'), atla ? 0 : 220);
+    cs.classList.remove('parla');
+    if (hizli) inn.classList.remove('arka');
+    else { gl.classList.add('don'); ses('kart'); setTimeout(() => inn.classList.remove('arka'), atla ? 0 : 220); }
     await bekle(260);
     inn.classList.remove('arka');
     if (n === 5) flas('var(--altin-0)');

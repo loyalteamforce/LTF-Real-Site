@@ -69,7 +69,9 @@ if (!reduce) (function () {
     }, { rootMargin: '0px 0px -6% 0px' });
     const seen = new WeakSet();
     function scan(root) {
-      (root.querySelectorAll ? root : document).querySelectorAll(REVEAL).forEach(el => {
+      const r0 = root.querySelectorAll ? root : document, liste = [...r0.querySelectorAll(REVEAL)];
+      if (r0.matches && r0.matches(REVEAL)) liste.push(r0);
+      liste.forEach(el => {
         if (seen.has(el)) return; seen.add(el);
         const r = el.getBoundingClientRect();
         if (r.width && r.top < innerHeight * .94 && r.bottom > 0 && !el.closest('.st.on')) return;   // zaten ekrandaysa dokunma (sayfa açılışında titreme olmasın)
@@ -77,7 +79,13 @@ if (!reduce) (function () {
       });
     }
     let t = 0;
-    new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => scan(document), 60); }).observe(document.body, { childList: true, subtree: true });
+    // sadece yeni eklenen düğümler taranır (eskiden her değişimde bütün sayfa taranıyordu)
+    const yeni = new Set();
+    new MutationObserver(ms => {
+      for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) yeni.add(n);
+      if (!yeni.size) return; clearTimeout(t);
+      t = setTimeout(() => { const l = [...yeni]; yeni.clear(); l.forEach(n => { if (n.isConnected) scan(n); }); }, 60);
+    }).observe(document.body, { childList: true, subtree: true });
     window.addEventListener('hashchange', () => setTimeout(() => scan(document), 80));
     scan(document);
     // güvenlik: bir şey açılmadan kalırsa 3 sn sonra görünür yap

@@ -165,7 +165,7 @@ html.kc-kilit,html.kc-kilit body{ overflow:hidden !important; }
 .kc-dt .kc-dl .kc-card{ width:100%; animation:none; }
 .kc-nd.on span{ text-shadow:0 0 4px var(--gece-0),0 1px 3px var(--gece-0); }
 /* koleksiyon: kartın altında seviye şeridi */
-.kc-gi{ display:block; cursor:pointer; border-radius:6px; transition:transform .15s; }
+.kc-gi{ content-visibility:auto; contain-intrinsic-size:auto 104px auto 220px; display:block; cursor:pointer; border-radius:6px; transition:transform .15s; }
 @media (hover:hover){ .kc-gi:hover{ transform:translateY(-3px); } } .kc-gi:focus-visible{ outline:2px solid var(--fildisi-1); outline-offset:3px; }
 .kc-gi .kc-cs{ position:relative; display:block; isolation:isolate; padding:5%; border-radius:4px; border:1px solid rgba(255,255,255,.55); background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 45%,rgba(255,255,255,.12)); }
 .kc-gi .kc-cs::before{ content:""; position:absolute; inset:0; z-index:-1; transform:translate(5%,3%); border-radius:4px; border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.05); }
@@ -348,6 +348,9 @@ const YOLSVG = {
 const yolIkon = k => YOLSVG[yolOf(k)] || YOLSVG.savas;
 
 /* ---------- kart görseli ---------- */
+const resimIste = (art, k) => { try { if (window.__kartResim) window.__kartResim(k).then(u => { if (u) art.style.backgroundImage = `url("${u}")`; }); } catch (_) {} };
+const resimIO = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; resimIO.unobserve(e.target); const k = e.target.__kart; delete e.target.__kart; if (k) resimIste(e.target, k); }), { rootMargin: '300px' }) : null;
+function resimBekle(art, k) { if (!resimIO) return resimIste(art, k); art.__kart = k; resimIO.observe(art); }
 function cardEl(k, o) {
   o = o || {};
   const n = Number(k.nadirlik) || 3, T = TIER[n];
@@ -357,7 +360,8 @@ function cardEl(k, o) {
   const art = document.createElement('div'); art.className = 'kc-art';
   try { const u = window.__kapak && window.__kapak(k.hikaye); if (u) art.style.backgroundImage = `url("${u}")`; } catch (_) {}
   // özgün kart illüstrasyonu (kart-resim.js) hazır olunca sahnenin yerine geçer
-  try { if (window.__kartResim) window.__kartResim(k).then(u => { if (u) art.style.backgroundImage = `url("${u}")`; }); } catch (_) {}
+  // ekrana yaklaşınca istenir: koleksiyonda 130 kartın resmi birden sıraya girmez, görünenler önce gelir
+  resimBekle(art, k);
   el.appendChild(art);
   el.insertAdjacentHTML('beforeend', `<div class="kc-holo"></div><span class="kc-tg">${T.ad}</span><div class="kc-tx"><div class="kc-st"><i class="kc-yi">${yolIkon(k)}</i>${'★'.repeat(n)}</div><b>${esc(k.ad)}</b><small>${esc(k.rol)}</small><em>${esc(k.donem || k.hikaye)}</em></div>`);
   if (o.yeni) el.insertAdjacentHTML('beforeend', '<span class="kc-new">YENİ</span>');
