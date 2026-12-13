@@ -105,13 +105,13 @@ document.head.appendChild(css);
 
 /* ---------- portal (canvas) ---------- */
 function portal(cv) {
-  const x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2); let W = 0, H = 0, raf = 0;
+  const x = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 1.5); let W = 0, H = 0, raf = 0, sonK = 0;   // yumuşak arka plan: 1,5x çözünürlük yeterli
   const boyut = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
   boyut(); addEventListener('resize', boyut);
   const yild = Array.from({ length: 220 }, () => ({ x: Math.random(), y: Math.random() * .7, r: Math.random() * 1.2 + .2, p: Math.random() * 6 }));
   const toz = Array.from({ length: 70 }, () => ({ a: Math.random() * 6.283, r: Math.random(), v: .002 + Math.random() * .004 }));
   function kare(ts) {
-    raf = requestAnimationFrame(kare); const t = ts / 1000;
+    raf = requestAnimationFrame(kare); if (ts - sonK < 30) return; sonK = ts; const t = ts / 1000;   // ~30 kare
     const mob = W < 760, cx = mob ? W / 2 : W * .52, cy = mob ? H * .3 : H * .46, R = Math.min(W, H) * (mob ? .16 : .2), ufuk = mob ? H * .44 : H * .74;
     const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1c0b2e'); bg.addColorStop(.6, '#3a1550'); bg.addColorStop(1, '#0a0512'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
     // bulutsu
@@ -140,7 +140,7 @@ function portal(cv) {
     const pl = .85 + .15 * Math.sin(t * 2), ig = x.createRadialGradient(cx, cy, 0, cx, cy, R * .5 * pl); ig.addColorStop(0, 'rgba(255,255,255,1)'); ig.addColorStop(1, 'rgba(255,220,255,0)');
     x.fillStyle = ig; x.beginPath(); x.arc(cx, cy, R * .5 * pl, 0, 6.283); x.fill(); x.restore();
     // içe çekilen toz
-    for (const p of toz) { p.r -= p.v; p.a += .01; if (p.r < .05) { p.r = 1; p.a = Math.random() * 6.283; } const rr = R * (.95 + p.r * 1.6);
+    for (const p of toz) { p.r -= p.v * 2; p.a += .02; /* 30 karede aynı hız */ if (p.r < .05) { p.r = 1; p.a = Math.random() * 6.283; } const rr = R * (.95 + p.r * 1.6);
       x.globalAlpha = Math.min(1, p.r * 1.5); x.fillStyle = '#ffe9fb'; x.beginPath(); x.arc(cx + Math.cos(p.a) * rr, cy + Math.sin(p.a) * rr, 1.2, 0, 6.283); x.fill(); }
     x.globalAlpha = 1;
     // yansımalı zemin

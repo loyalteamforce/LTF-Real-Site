@@ -8,6 +8,23 @@
      açıksa paralaks ve hareket olmaz.
    - Sekme arka plana geçince döngü durur.
    ====================================================================== */
+// Tam ekran kaplayan bir ekran (eğitim, ödül, sohbet, Ardevyl, koleksiyon...) açıksa arka plan çizilmez.
+// Ekranın ortasındaki öğenin sabit (fixed) ve tüm ekranı kaplayan bir atası var mı diye bakılır; sonuç 400 ms saklanır.
+if (!window.__lefOrtulu) { let son = 0, deger = false;
+  window.__lefOrtulu = () => { const t = performance.now(); if (t - son < 400) return deger; son = t; deger = false;
+    const W = innerWidth, H = innerHeight;
+    for (const [px, py] of [[W / 2, H / 2], [W / 2, H * .3]]) {
+      let a = document.elementFromPoint(px, py);
+      while (a && a !== document.body && a !== document.documentElement) {
+        const cs = getComputedStyle(a);
+        if (cs.position === 'fixed') { const r = a.getBoundingClientRect(), m = cs.backgroundColor.match(/[\d.]+/g) || [], al = m.length > 3 ? +m[3] : (m.length ? 1 : 0);
+          if (r.width >= W * .95 && r.height >= H * .95 && r.top <= 2 && r.left <= 2 && (al >= .5 || (cs.backdropFilter && cs.backdropFilter !== 'none'))) deger = true; break; }   // saydam kapsayıcılar sayılmaz
+        a = a.parentElement;
+      }
+      if (deger) break;
+    }
+    return deger; }; }
+
 (function () {
   function oku(k, v) { try { return localStorage.getItem(k) || v; } catch (_) { return v; } }
   var sistemAzalt = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -195,7 +212,7 @@
     }
 
     var sonKare = 0;
-    function dongu(now) { if (now - sonKare > 30) { sonKare = now; ciz(now); } if (calis) raf = requestAnimationFrame(dongu); }   // ~30 kare: yavaş süzülen arka plan için yeterli, ana iş parçacığı serbest kalır
+    function dongu(now) { if (now - sonKare > 30) { sonKare = now; if (!window.__lefOrtulu || !window.__lefOrtulu()) ciz(now); } if (calis) raf = requestAnimationFrame(dongu); }   // ~30 kare: yavaş süzülen arka plan için yeterli, ana iş parçacığı serbest kalır
     function devam() { if (calis || !hareketli) { if (!hareketli) ciz(performance.now()); return; } calis = true; raf = requestAnimationFrame(dongu); }
     function dur() { calis = false; cancelAnimationFrame(raf); }
 
