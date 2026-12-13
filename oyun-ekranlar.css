@@ -57,3 +57,39 @@ html.ltf-oyun .pf-menu, html.ltf-oyun .pf-res{ background:rgba(16,22,43,.96); bo
 /* ---------- düşük grafik: bulanıklık kapanır ---------- */
 html.ltf-dusuk.ltf-oyun *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 html.ltf-dusuk.ltf-oyun .dock-bar{ background:rgba(16,22,43,.97); }
+
+/* ---------- Profil (karakter ekranı) ---------- */
+/* Satın alınmış profil teması (.tm) yoksa siyah perde yerine gece göğü görünsün */
+html.ltf-oyun #pfBg:not(.tm){ background:linear-gradient(180deg,rgba(16,22,43,0) 0%,rgba(16,22,43,.55) 60%,rgba(16,22,43,.8) 100%); }
+html.ltf-oyun .pz-ana button{ border-radius:999px; border:1px solid rgba(217,188,130,.35); background:rgba(16,22,43,.6); color:var(--fildisi); transition:transform 100ms var(--yay),background .15s; }
+html.ltf-oyun .pz-ana button[data-pz="sohbet"]{ background:rgba(16,22,43,.6); border-color:rgba(217,188,130,.45); color:var(--fildisi); }
+html.ltf-oyun .pz-ana button[data-pz="pri"]{ background:var(--fildisi); color:var(--murekkep); border-color:var(--altin-koyu); }
+html.ltf-oyun .pz-iz button{ border-radius:8px; border:1px solid rgba(217,188,130,.22); background:rgba(16,22,43,.55); color:var(--fildisi); }
+html.ltf-oyun .pz-iz button:hover{ background:rgba(58,55,102,.5); border-color:rgba(217,188,130,.45); }
+html.ltf-oyun .pz-iz button svg, html.ltf-oyun .pz-iz .pz-ik{ color:var(--altin); }
+html.ltf-oyun #v-profil:not([data-tema]) .bio{ background:rgba(16,22,43,.6); border:1px solid rgba(217,188,130,.22); border-radius:8px; }
+html.ltf-oyun #v-profil:not([data-tema]) .bio-top span{ font-family:var(--serif); font-size:17px; font-weight:700; letter-spacing:.02em; color:var(--altin); }
+html.ltf-oyun #pfNick{ font-family:var(--serif); font-weight:700; letter-spacing:.01em; }
+html.ltf-oyun .pf-role{ color:var(--altin) !important; border-color:rgba(217,188,130,.6) !important; background:rgba(217,188,130,.08) !important; }
+html.ltf-oyun .pf-gear, html.ltf-oyun .pf-sh{ border-color:rgba(217,188,130,.3) !important; background:rgba(16,22,43,.6) !important; }
+
+/* ---------- Keşfet ---------- */
+html.ltf-oyun .ka{ background:rgba(16,22,43,.88) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid rgba(217,188,130,.15); }
+html.ltf-oyun .ka-h, html.ltf-oyun .ka-games{ font-family:var(--serif); font-size:16px; font-weight:700; color:var(--altin); letter-spacing:.02em; }
+html.ltf-oyun .ka-empty{ color:rgba(241,235,221,.6); }
+html.ltf-dusuk .ka{ -webkit-backdrop-filter:none; backdrop-filter:none; background:var(--gece) !important; }
+
+/* Uygulamada sessiz düğmesi yok: ses seviyeleri Ayarlar > Ses'te (dock ve ipuçlarıyla çakışıyordu) */
+html.ltf-oyun .ltf-ses{ display:none !important; }
+
+/* Avatar yer tutucuları: siyah yerine gece mavisi, ince altın halka */
+html.ltf-oyun .ka-it img, html.ltf-oyun .ka-it i, html.ltf-oyun .ka-sr .ac img, html.ltf-oyun .ka-sr .ac i{ background:var(--gece-2) !important; color:var(--altin) !important; box-shadow:0 0 0 1px rgba(217,188,130,.35); }
+html.ltf-oyun #v-profil:not([data-tema]) .pf-av{ background:var(--gece-2); border-color:var(--gece) !important; box-shadow:0 0 0 1px rgba(217,188,130,.45); }
+
+/* ---------- Hikâyeler süzgeci ---------- */
+html.ltf-oyun .mg-chips button{ border-color:rgba(217,188,130,.3) !important; background:rgba(16,22,43,.55) !important; color:var(--fildisi) !important; }
+html.ltf-oyun .mg-chips button.on{ background:var(--fildisi) !important; color:var(--murekkep) !important; border-color:var(--altin-koyu) !important; }
+
+/* ---------- Sohbet (Mesajlar) ---------- */
+html.ltf-oyun .sh-l{ background:linear-gradient(180deg,var(--gece) 0%,#161d38 100%) !important; }
+html.ltf-oyun .sh-lh{ font-family:var(--serif); font-size:21px; letter-spacing:.02em; color:var(--fildisi); }
