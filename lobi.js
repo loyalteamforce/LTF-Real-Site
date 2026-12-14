@@ -25,6 +25,7 @@ if (home) {
 .lb-sahne{ flex:1; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; min-height:300px; padding:8px 0 16px; }
 .lb-iz{ width:min(230px,58%); display:flex; flex-direction:column; gap:6px; padding:12px 14px; border:0; border-left:2px solid var(--altin-1,#C9A43A); border-radius:0 12px 12px 0;
   background:color-mix(in srgb,var(--gece-0,#0A0F22) 72%,transparent); color:var(--yazi-1); font:inherit; text-align:left; cursor:pointer; transition:transform 100ms ease-out; }
+.lb-iz[hidden]{ display:none; }
 .lb-iz:active{ transform:scale(.98); }
 .lb-iz small{ display:flex; justify-content:space-between; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--altin-1,#C9A43A); }
 .lb-iz small em{ font-style:normal; color:var(--yazi-2); font-variant-numeric:tabular-nums; letter-spacing:0; }
@@ -66,12 +67,14 @@ if (home) {
   iz.addEventListener('click', () => window.__lefGorevler && window.__lefGorevler.open());
 
   function izle() {
-    const G = window.__lefGorevler; if (!G || !G.GOREV) return;
-    let S; try { S = G.durum(); } catch (_) { return; }
-    const L = G.GOREV.gun, n = g => Math.min(g.n(S), g.h) >= g.h;
-    const bitti = L.filter(n).length, hazir = L.some(g => n(g) && !G.alindi(S, 'gun', g)), sira = L.find(g => !n(g));
+    const G = window.__lefGorevler, D = G && G.gunluk && G.gunluk();
+    if (!D) { sahne.querySelector('.lb-iz').hidden = D === false; return; }   // giriş yoksa izleyici gizli
+    sahne.querySelector('.lb-iz').hidden = false;
+    const L = D.gorevler.map(x => Object.assign({}, x, G.GUN_TANIM[x.id] || { ad: x.id, ac: '' })), n = g => g.bitti;
+    const bitti = L.filter(n).length;
+    const hazir = L.some(g => g.bitti && !g.alindi) || (D.bonus.hazir && !D.bonus.alindi), sira = L.find(g => !n(g));
     iz.querySelector('em').textContent = bitti + '/' + L.length;
-    iz.querySelector('b').textContent = sira ? T(sira.ad) : hazir ? T('Ödüller hazır') : T('Bugünlük tamam');
+    iz.querySelector('b').textContent = sira ? T(sira.ad) : hazir ? T('Ödüller hazır') : D.bonus.alindi ? T('Bugünlük tamam') : T('Ödüller hazır');
     iz.querySelector('span').textContent = sira ? T(sira.ac) : hazir ? T('Görevler ekranından al') : T('Yarın yenilenir');
     iz.querySelector('i').style.setProperty('--o', Math.round(bitti / L.length * 100) + '%');
     const d = sag.querySelector('[data-nokta]'), u = d && d.querySelector('u');
@@ -93,6 +96,7 @@ if (home) {
   home.addEventListener('click', e => { if (e.target.closest('.am-pr')) { e.stopPropagation(); e.preventDefault(); menu(); } }, true);
   new MutationObserver(() => { if (!sahne.isConnected || sahne.previousElementSibling !== home.querySelector('.am-ust')) tak(); }).observe(home, { childList: true });
   window.addEventListener('lef-gorev', izle);
+  window.addEventListener('lef-gunluk', izle);
   window.addEventListener('hashchange', izle);
   tak(); setTimeout(tak, 800);
   // menü modülünü boşta önden yükle ki ilk dokunuş beklemesin
