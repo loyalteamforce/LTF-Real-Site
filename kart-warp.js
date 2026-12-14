@@ -6,25 +6,27 @@
    window.__lefWarp({ list, cardEl, again })
    ============================================================ */
 const RENK = { 3: 'var(--nadir-3)', 4: 'var(--nadir-4)', 5: 'var(--nadir-5)' };
-const GKEY = 'ltfCekGecmis', GMAX = 200;
-const gecmisOku = () => { try { const a = JSON.parse(localStorage.getItem(GKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; } };
-const gecmisYaz = list => { try { const t = Date.now(); const a = list.map(k => ({ t, ad: String(k.ad || ''), n: Number(k.nadirlik) || 3 })).concat(gecmisOku()).slice(0, GMAX); localStorage.setItem(GKEY, JSON.stringify(a)); } catch (_) {} };
 const T = s => (window.__lefT ? window.__lefT(s) : s);
-// Çekiliş geçmişi: yalnız bu cihazda tutulan, sunucu sonuçlarının kaydı; sayfa sayfa (10'ar)
+try { localStorage.removeItem('ltfCekGecmis'); } catch (_) {}   // eski cihaz geçmişi; artık sunucuda (kart_cek_gecmis)
+// Çekiliş geçmişi: sunucudan (cekilis-bilgi.js), sayfa sayfa (10'ar)
 function gecmisAc(kok) {
-  const a = gecmisOku(), SAY = 10, top = Math.max(1, Math.ceil(a.length / SAY)); let s = 0;
+  let s = 0, top = 1;
   const w = document.createElement('div'); w.className = 'wp-gc'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', T('Çekiliş geçmişi'));
   w.innerHTML = `<div class="wp-sh4" style="padding:0"><h4>${T('Çekiliş geçmişi')}</h4><button type="button" class="wp-x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
-    <p>${T('Bu cihazdaki son çekilişler')}</p><ul class="wp-gl2"></ul><div class="wp-sf"><button type="button" class="wp-gb" data-y="-1">${T('Önceki')}</button><span></span><button type="button" class="wp-gb" data-y="1">${T('Sonraki')}</button></div>`;
+    <p>${T('Son 6 ayın çekilişleri')}</p><ul class="wp-gl2"></ul><div class="wp-sf"><button type="button" class="wp-gb" data-y="-1">${T('Önceki')}</button><span></span><button type="button" class="wp-gb" data-y="1">${T('Sonraki')}</button></div>`;
   const ul = w.querySelector('ul'), sy = w.querySelector('.wp-sf span'), [ge, il] = w.querySelectorAll('.wp-sf .wp-gb');
-  const fmt = t => { try { return new Date(t).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; } };
-  const ciz = () => {
-    ul.innerHTML = a.length ? '' : `<li>${T('Henüz çekiliş yok.')}</li>`;
-    a.slice(s * SAY, s * SAY + SAY).forEach(k => {
-      const li = document.createElement('li'); li.style.setProperty('--r', RENK[k.n] || RENK[3]);
-      li.innerHTML = `<em>${'★'.repeat(k.n)}</em><b></b><time>${fmt(k.t)}</time>`; li.querySelector('b').textContent = k.ad; ul.appendChild(li);
-    });
-    sy.textContent = (s + 1) + ' / ' + top; ge.disabled = s === 0; il.disabled = s >= top - 1;
+  const ciz = async () => {
+    ge.disabled = il.disabled = true;
+    try {
+      const m = await import('./cekilis-bilgi.js'), { satir, toplam } = await m.gecmisGetir(s);
+      top = Math.max(1, Math.ceil(toplam / 10));
+      ul.innerHTML = satir.length ? '' : `<li>${T('Henüz çekiliş yok.')}</li>`;
+      satir.forEach(k => {
+        const li = document.createElement('li'); li.style.setProperty('--r', RENK[k.nadirlik] || RENK[3]);
+        li.innerHTML = `<em>${'★'.repeat(k.nadirlik)}</em><b></b><time></time>`; li.querySelector('b').textContent = k.ad; li.querySelector('time').textContent = m.zamanYaz(k.zaman); ul.appendChild(li);
+      });
+      sy.textContent = (s + 1) + ' / ' + top; ge.disabled = s === 0; il.disabled = s >= top - 1;
+    } catch (_) { ul.innerHTML = `<li>${T('Geçmiş şu an yüklenemedi.')}</li>`; }
   };
   w.querySelector('.wp-sf').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (!b || b.disabled) return; s += Number(b.dataset.y); ciz(); ses('sekme'); });
   w.querySelector('.wp-x').addEventListener('click', () => w.remove());
@@ -194,7 +196,6 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
   const top = Math.max(...list.map(k => k.nadirlik));
   root.style.setProperty('--r', RENK[top]);
   root.innerHTML = '<div class="wp-gok"></div><div class="wp-kapi"><i class="wp-kd"></i></div><i class="wp-m"></i><i class="wp-pt"></i><div class="wp-fl"></div><button type="button" class="wp-sk">' + T('Atla') + '</button>';
-  gecmisYaz(list);
   document.body.appendChild(root); document.documentElement.classList.add('kc-kilit');
   const urls = await Promise.all(list.map(resim));
   const fl = root.querySelector('.wp-fl'), sk = root.querySelector('.wp-sk');
