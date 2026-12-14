@@ -85,6 +85,7 @@ async function al(g, b) {
       ses('esya');
       try { window.__lefWallet && window.__lefWallet.refresh(); } catch (_) {}
       if (window.__lefEsya) window.__lefEsya([{ ad: 'Puan', adet: data.puan }]);
+      window.dispatchEvent(new Event('lef-gorev'));   // günlük görev "Günün selamı" tamamlandı
     }
     gostergeler();
   } catch (_) {

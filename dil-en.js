@@ -1,5 +1,12 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"Günün selamı": "Daily greeting",
+"Giriş takviminden bugünün ödülünü al": "Claim today's reward from the check-in calendar",
+"XO ya da Refleks oyna": "Play XO or Reflex",
+"Günlük görevleri görmek için giriş yapmalısın.": "Sign in to see daily quests.",
+"Bu ödül zaten alındı": "This reward was already claimed",
+"Ödül şu an alınamadı": "Couldn't claim the reward right now",
+"Lefi'nin bonusu": "Lefi's bonus",
 "Bu ay #. giriş": "Check-in # this month",
 "Yenilenme": "Resets at",
 "#. gün": "Day #",
