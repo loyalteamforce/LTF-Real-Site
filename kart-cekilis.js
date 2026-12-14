@@ -460,6 +460,7 @@ async function cek(adet, ui) {
     window.dispatchEvent(new CustomEvent('lef-wallet', { detail: { balance: Number(d.bakiye) } }));
     const list = (d.kartlar || []).map(k => Object.assign({}, k, { nadirlik: Number(k.nadirlik) }));
     if (ui) ui.pity(d.pity5, d.pity_ss);
+    if (Number(d.toz) > 0) import('./toz-magaza.js').then(m => m.yenile()).catch(() => {});
     koleksiyonCache = {};
     const top = Math.max(...list.map(k => k.nadirlik));
     const again = n => cek(n, ui);
@@ -518,7 +519,9 @@ async function koleksiyon(userId, ad) {
 /* ---------- Kart ekranı: gezegen ufku üstünde eğik cam kart, sağda bilgi paneli, Güçlendir ---------- */
 const YOL = { ask: 'Aşk', intikam: 'İntikam', savas: 'Savaş' };
 const TABAN = { 3: [38, 14, 12], 4: [43, 19, 15], 5: [48, 24, 21] };
-const deger = (n, lv, yk) => TABAN[n].map(v => Math.round(v * (1 + .16 * (lv - 1)) * (1 + .08 * (yk || 0))));
+// her takımyıldız kristali (kopya) değerlere +%5 ekler
+const deger = (n, lv, yk, c) => TABAN[n].map(v => Math.round(v * (1 + .16 * (lv - 1)) * (1 + .08 * (yk || 0)) * (1 + .05 * (c || 0))));
+const kristal = adet => Math.max(0, Math.min(6, (adet || 0) - 1));
 const sinir = yk => 20 + 10 * (yk || 0);
 const yucret = (n, yk) => 150 * (yk + 1) * (n - 2);
 const ucret = (n, lv) => 5 * lv * (n - 2);
@@ -531,6 +534,7 @@ const IKON = { HP: '<svg viewBox="0 0 16 16"><path d="M8 14S2 10 2 5.8A3 3 0 0 1
 function kartEkran(k, own, mine, onChange) {
   const adet = own[k.id] || 0, lvMap = own.__lv || (own.__lv = {});
   let lv = lvMap[k.id] || 1; const ykMap = own.__yk || (own.__yk = {}); let yk = ykMap[k.id] || 0;
+  k = Object.assign({}, k, { __adet: adet });
   const n = k.nadirlik, T = TIER[n], yol = yolOf(k), Y = YETENEK[yol] || YETENEK.savas;
   const d = document.createElement('div'); d.className = 'kc-zoom kc-ke'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', k.ad + ' kartı');
   d.style.setProperty('--c', T.c);
@@ -553,7 +557,7 @@ function kartEkran(k, own, mine, onChange) {
     d.querySelector('.kc-lvn').textContent = lv; d.querySelector('.kc-cap').textContent = '/' + cap;
     d.querySelector('.kc-dia').innerHTML = Array.from({ length: 6 }, (_, i) => `<i class="${i < yk ? 'on' : ''}"></i>`).join('');
     d.querySelector('.kc-bar i').style.width = (lv / cap * 100) + '%';
-    const v = deger(n, lv, yk);
+    const v = deger(n, lv, yk, kristal(adet));
     d.querySelector('.kc-st3').innerHTML = ['HP', 'ATK', 'DEF'].map((x, i) => `<div><dt>${IKON[x]}${{ HP: 'Can', ATK: 'Saldırı', DEF: 'Savunma' }[x]}</dt><dd>${v[i]}</dd></div>`).join('');
     if (!mine || !adet) { gb.disabled = true; gb.textContent = mine ? 'Sahip değilsin' : 'Güçlendir'; }
     else if (lv >= cap && yk >= 6) { gb.disabled = true; gb.textContent = 'En yüksek seviye'; }
@@ -585,7 +589,7 @@ function kartEkran(k, own, mine, onChange) {
   return d;
 }
 function seviyeAtladi(k, a, b, yk) {
-  const n = k.nadirlik, va = deger(n, a, yk), vb = deger(n, b, yk);
+  const n = k.nadirlik, c = kristal(k.__adet), va = deger(n, a, yk, c), vb = deger(n, b, yk, c);
   const o = document.createElement('div'); o.className = 'kc-lu'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Seviye atladı');
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
       <image class="em" href="crest.webp" x="17" y="17" width="66" height="66"/></svg></div>
@@ -598,7 +602,7 @@ function seviyeAtladi(k, a, b, yk) {
 }
 
 function yukseldi(k, lv, a, b) {   // altın: seviye sınırı yükseldi
-  const n = k.nadirlik, va = deger(n, lv, a), vb = deger(n, lv, b), dia = y => Array.from({ length: 6 }, (_, i) => `<i class="${i < y ? 'on' : ''}"></i>`).join('');
+  const n = k.nadirlik, c = kristal(k.__adet), va = deger(n, lv, a, c), vb = deger(n, lv, b, c), dia = y => Array.from({ length: 6 }, (_, i) => `<i class="${i < y ? 'on' : ''}"></i>`).join('');
   const o = document.createElement('div'); o.className = 'kc-lu kc-asc'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Kart yükseldi');
   o.innerHTML = `<div class="kc-lub"><div class="kc-lua" aria-hidden="true"><i class="kc-beam"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="r1"/><circle cx="50" cy="50" r="38" class="r2"/>
       <image class="em" href="crest.webp" x="17" y="17" width="66" height="66"/></svg></div>
@@ -618,9 +622,9 @@ const PARCA = [
   [[28, 6], [52, 2], [50, 26], [33, 30]], [[55, 4], [78, 10], [70, 30], [52, 26]], [[72, 33], [96, 30], [92, 54], [70, 52]],
   [[50, 36], [68, 40], [64, 60], [46, 58]], [[26, 40], [44, 36], [44, 58], [24, 60]], [[4, 28], [26, 24], [22, 46], [2, 48]]];
 function detay(k, adet) {
-  const acik = Math.max(0, Math.min(6, adet - 1)), T = TIER[k.nadirlik];
+  const acik = Math.max(0, Math.min(6, adet - 1)), TR = TIER[k.nadirlik];
   const d = document.createElement('div'); d.className = 'kc-zoom kc-dt'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', k.ad + ' takımyıldızı');
-  d.style.setProperty('--c', T.c);
+  d.style.setProperty('--c', TR.c);
   const sol = document.createElement('div'); sol.className = 'kc-dl';
   sol.appendChild(cardEl(k, { adet, yok: !adet, cam: true }));
   const sag = document.createElement('div'); sag.className = 'kc-dr';
@@ -629,7 +633,7 @@ function detay(k, adet) {
     ${PARCA.map((pt, i) => `<polygon class="kc-p${i < acik ? ' on' : ''}" style="--i:${i}" points="${pt.map(q => q.join(',')).join(' ')}" fill="url(#kcg)"/>`).join('')}</svg>
     <div class="kc-nodes">${PARCA.map((pt, i) => { const cx = pt.reduce((a, q) => a + q[0], 0) / 4, cy = pt.reduce((a, q) => a + q[1], 0) / 4;
       return `<button type="button" class="kc-nd${i < acik ? ' on' : ''}" style="left:${cx}%;top:${cy / .62}%" aria-label="${i + 1}. kristal: ${KRISTAL[i]}${i < acik ? ', açık' : ', kilitli'}"><i>${i < acik ? '✦' : ''}</i><span><em>${i + 1}</em>${KRISTAL[i]}</span></button>`; }).join('')}</div></div>
-    <p class="kc-dm" role="status">Aynı kart tekrar çıktıkça bir kristal açılır.</p>`;
+    <p class="kc-dm" role="status">${T('Aynı kart tekrar çıktıkça bir kristal açılır. Her kristal kartın değerlerini %5 artırır.')}</p>`;
   const x = document.createElement('button'); x.type = 'button'; x.className = 'kc-x kc-dx'; x.setAttribute('aria-label', 'Kapat'); x.textContent = '✕';
   d.append(sol, sag, x);
   const msg = sag.querySelector('.kc-dm');
@@ -651,6 +655,8 @@ const KW_CSS = `
 .kw-top{ position:relative; z-index:3; display:flex; align-items:center; gap:8px; padding:10px 12px 8px 0; }
 .kw-ic{ flex:none; width:58px; height:22px; color:var(--altin-0); }
 .kw-hd{ flex:1; min-width:0; line-height:1.1; color:var(--yazi-1); } .kw-hd small{ display:none; } .kw-hd b{ display:block; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.kw-toz{ display:flex; align-items:center; gap:5px; height:28px; padding:0 10px 0 8px; border:0; border-radius:14px; background:rgba(40,34,52,.55); color:var(--yazi-1); font:inherit; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; cursor:pointer; }
+.kw-toz[hidden]{ display:none; } .kw-toz svg{ width:16px; height:16px; fill:var(--altin-0); }
 .kw-bal{ display:flex; align-items:center; gap:6px; height:28px; padding:0 4px 0 6px; border-radius:14px; background:rgba(40,34,52,.55); color:var(--yazi-1); font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
 .kw-bal i{ width:18px; height:18px; border-radius:50%; background:var(--altin-2); display:grid; place-items:center; color:var(--murekkep-1); font-style:normal; font-size:10px; font-weight:800; }
 .kw-bal::after{ content:"+"; width:20px; height:20px; border-radius:50%; background:var(--altin-0); color:var(--murekkep-1); display:grid; place-items:center; font-size:15px; font-weight:700; line-height:1; }
@@ -720,7 +726,7 @@ async function hub() {
   const h = document.createElement('section'); h.className = 'kw'; h.setAttribute('aria-label', 'Kart çekilişi');
   const IK = '<svg class="kw-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2.5l2.6 6.9 6.9 2.6-6.9 2.6L12 21.5l-2.6-6.9L2.5 12l6.9-2.6Z"/><path d="M12 8.5l1.1 2.4 2.4 1.1-2.4 1.1L12 15.5l-1.1-2.4L8.5 12l2.4-1.1Z" fill="currentColor"/></svg>';
   h.style.setProperty('--crest', `url("${new URL('./crest.webp', import.meta.url).href}")`);
-  h.innerHTML = `<div class="kw-top">${IK}<div class="kw-hd"><small>Çekiliş</small><b>Çekiliş</b></div><span class="kw-bal"><i>P</i><b class="kw-bv">-</b></span></div>
+  h.innerHTML = `<div class="kw-top">${IK}<div class="kw-hd"><small>Çekiliş</small><b>Çekiliş</b></div><button type="button" class="kw-toz" hidden aria-label="${T('Yıldız Tozu')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/></svg><b>0</b></button><span class="kw-bal"><i>P</i><b class="kw-bv">-</b></span></div>
     <div class="kw-gv"><div class="kw-tabs" role="tablist" aria-label="Afişler">${AFIS.map(a => `<button type="button" class="kw-tab" role="tab" data-k="${a.k}" aria-selected="false" aria-label="${esc(a.ad)}"><span>${esc(a.ad)}</span>${a.kisa ? `<b>${a.kisa}</b>` : ''}</button>`).join('')}</div>
     <div class="kw-st"><div class="kw-art"><img alt=""><img alt=""><img alt=""></div>
       <div class="kw-pn"><span class="kw-tg"></span><h3></h3><div class="kw-pr"><b>Şans arttı!</b><p class="kw-p"></p><p class="kw-sb"></p></div></div>
@@ -739,6 +745,9 @@ async function hub() {
   h.querySelector('[data-a="rates"]').addEventListener('click', () => bilgi('ayrinti'));
   h.querySelector('[data-a="gecmis"]').addEventListener('click', () => bilgi('gecmis'));
   const bal = h.querySelector('.kw-bv');
+  const tozB = h.querySelector('.kw-toz');
+  addEventListener('lef-toz', e => { if (e.detail && e.detail.toz != null) { tozB.hidden = false; tozB.querySelector('b').textContent = fmt(e.detail.toz); } });
+  tozB.addEventListener('click', () => import('./toz-magaza.js').then(m => m.ac()).catch(() => {}));
   addEventListener('lef-wallet', e => { if (e.detail && e.detail.balance != null && !isNaN(e.detail.balance)) bal.textContent = fmt(e.detail.balance); });
   const all = await kartlar(), byId = {}; all.forEach(k => byId[k.id] = k);
   const tarih5 = all.filter(k => k.nadirlik === 5 && !/^ltf--/.test(k.id)).sort(() => Math.random() - .5).slice(0, 3).map(k => k.id);
@@ -771,6 +780,7 @@ async function hub() {
   if (u) {
     const r = await supabase.from('kart_sans').select('pity5,pity_ss').eq('user_id', u).maybeSingle(); if (r.data) ui.pity(r.data.pity5, r.data.pity_ss);
     try { const w = await supabase.from('wallets').select('balance').eq('user_id', u).maybeSingle(); if (w.data) bal.textContent = fmt(w.data.balance); } catch (_) {}
+    import('./toz-magaza.js').then(m => m.yenile()).catch(() => {});
 
   }
 }
@@ -788,7 +798,7 @@ function profileBtn() {
   b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2.5" width="9" height="13" rx="1.5"/><path d="M14 5.5v9.5a1.5 1.5 0 0 1-1.5 1.5H6"/></svg>Kartlar');
 }
 
-window.__lefKart = { cardEl, koleksiyon, kartlar };
+window.__lefKart = { cardEl, koleksiyon, kartlar, temizle: () => { koleksiyonCache = {}; } };
 if (document.getElementById('v-magaza')) hub();
 else new MutationObserver((m, o) => { if (document.getElementById('mg2List')) { o.disconnect(); hub(); } }).observe(document.body, { childList: true, subtree: true });
 window.addEventListener('hashchange', () => { if (location.hash === '#magaza') hub(); });
