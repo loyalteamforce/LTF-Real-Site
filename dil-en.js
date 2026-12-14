@@ -1,5 +1,15 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"Koleksiyon": "Collection",
+"Çekiliş": "Draw",
+"Posta": "Mail",
+"Üye kartı": "Member card",
+"Menü": "Menu",
+"Hızlı giriş": "Quick access",
+"Ödüller hazır": "Rewards ready",
+"Bugünlük tamam": "All done for today",
+"Görevler ekranından al": "Claim them on the Quests screen",
+"Yarın yenilenir": "Resets tomorrow",
 "Mesaj istekleri": "Message requests",
 "Gönderilemedi. Tekrar dene.": "Couldn't send. Try again.",
 "Gönderilemedi. Yanıt gelene kadar en fazla 3 mesaj gönderebilirsin.": "Couldn't send. You can send up to 3 messages until they reply.",
