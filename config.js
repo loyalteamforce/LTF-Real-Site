@@ -34,6 +34,8 @@ import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
 // Hikâye görevleri: bölüm mühürleri ve ilk okuma ödülü (sunucu: hikaye-gorev-kurulum.sql)
 import('./hikaye-gorev.js').catch(() => {});
+// Mühür Kartı (ücretsiz sezon kartı; sunucu: muhur-karti-kurulum.sql) — menüdeki nokta için erken yüklenir
+ertele(() => import('./muhur.js'));
 ertele(() => import('./okuyucu-sahne.js'));
 // Güncelleme notları kartı (sürüm değişince bir kez)
 import('./yenilikler.js').catch(() => {});

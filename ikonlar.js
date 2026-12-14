@@ -22,6 +22,7 @@ const Y = {
   kapat: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   geri: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   ok: '<path d="m9 18 6-6-6-6"/>',
+  nisan: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
   para: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>'
 };
 export const ikon = ad => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (Y[ad] || '') + '</svg>';
