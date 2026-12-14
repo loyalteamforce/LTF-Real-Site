@@ -1,12 +1,14 @@
 /* ============================================================
    GÖREVLER: günlük / haftalık / meydan okuma / sınırlı görevler ekranı
-   - Solda görev türleri, ortada görev satırları (Git / Al / Devam ediyor / Alındı),
-     altta günlük aktiflik çubuğu ve 5 sandık (20-40-60-80-100).
-   - Görev ilerlemesi extras.js'teki window.__lefGorev'den okunur; ödüller "Al" ile verilir.
+   - Solda görev türleri, ortada görev satırları (Git / Al / Devam ediyor / Alındı).
+   - GÜNLÜK görevler sunucuda (gorev_durum / gorev_al, gunluk-gorev-kurulum.sql): 4 görev × 15 puan,
+     4'ü alınınca Lefi'nin bonusu 40 puan. Görevin bittiğine sunucu kendi kayıtlarından karar verir.
+   - Haftalık / meydan okuma / sınırlı görevler şimdilik extras.js'teki window.__lefGorev'den okunur.
    - Keşfet'teki "Görevler" kutusundan, Ana Sayfa'daki görev kartından ve
      Eğitim Salonu'ndan açılır. window.__lefGorevler.open() ile de açılır.
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
+import { supabase } from './config-temel.js';
 const ses = n => { try { if (window.__lefSes) window.__lefSes.play(n); } catch (_) {} };
 const G = () => window.__lefGorev;
 const bekle = (sec, fn, n = 40) => { const e = document.querySelector(sec); if (e) return fn(e); if (n) setTimeout(() => bekle(sec, fn, n - 1), 120); };
@@ -31,13 +33,7 @@ const TUR = [
 ];
 // her görev: ad, açıklama, hedef, ilerleme(S), ödül, git(), alındı mı / al anahtarı
 const GOREV = {
-  gun: [
-    { id: 'checkin', ad: 'Sadık nöbetçi', ac: 'Siteye 1 kez giriş yap', h: 1, n: S => S.d.k.checkin ? 1 : 0, p: 10 },
-    { id: 'spin', ad: 'Şansını dene', ac: 'Günlük çarkı 1 kez çevir', h: 1, n: S => S.d.k.spin ? 1 : 0, p: 10, git: kesfet('wheel') },
-    { id: 'quiz', ad: 'Bilgi yarışı', ac: 'Sınava 1 kez gir', h: 1, n: S => S.d.k.quiz ? 1 : 0, p: 10, git: kesfet('quiz') },
-    { id: 'game', ad: 'Mola zamanı', ac: 'Bir mini oyun oyna', h: 1, n: S => S.d.k.game ? 1 : 0, p: 10, git: kesfet('xo') },
-    { id: 'mesaj', ad: 'Sohbet zamanı', ac: 'Bir arkadaşına mesaj gönder', h: 1, n: S => S.d.k.mesaj ? 1 : 0, p: 10, git: () => window.__lefChat && window.__lefChat.open() }
-  ],
+  gun: [],   // sunucudan gelir (GUN_TANIM + gorev_durum)
   hafta: [
     { id: 'giris5', ad: 'Düzenli öğrenci', ac: 'Bu hafta 5 farklı gün giriş yap', h: 5, n: S => S.w.n.checkin || 0, p: 40 },
     { id: 'quiz3', ad: 'Sınav haftası', ac: 'Bu hafta 3 sınava gir', h: 3, n: S => S.w.n.quiz || 0, p: 40, git: kesfet('quiz') },
@@ -56,10 +52,32 @@ const GOREV = {
     { id: 'ev-magaza', ad: 'Vitrin turu', ac: 'Mağazaya göz at', h: 1, n: S => S.ev.magaza ? 1 : 0, p: 40, git: () => { location.hash = 'magaza'; } }
   ]
 };
-const SANDIK = [[20, 10], [40, 10], [60, 20], [80, 20], [100, 40]];
+// Günlük görevlerin metni ve "Git" hedefi; hangi 4 görevin geleceğine ve bitip bitmediğine sunucu karar verir.
+const GUN_TANIM = {
+  giris: { ad: 'Günün selamı', ac: 'Giriş takviminden bugünün ödülünü al', git: () => import('./giris-takvim.js').then(m => m.ac()) },
+  cark: { ad: 'Şansını dene', ac: 'Günlük çarkı 1 kez çevir', git: kesfet('wheel') },
+  sinav: { ad: 'Bilgi yarışı', ac: 'Sınava 1 kez gir', git: kesfet('quiz') },
+  oyun: { ad: 'Mola zamanı', ac: 'XO ya da Refleks oyna', git: kesfet('xo') },
+  mesaj: { ad: 'Sohbet zamanı', ac: 'Bir arkadaşına mesaj gönder', git: () => window.__lefChat && window.__lefChat.open() }
+};
+let GD = null, gdT = 0;   // sunucudaki günlük durum (null: henüz yok, false: alınamadı / giriş yok)
+async function gunYukle() {
+  try { const { data, error } = await supabase.rpc('gorev_durum'); if (error) throw error; GD = data; }
+  catch (_) { if (!GD) GD = false; }
+  window.dispatchEvent(new Event('lef-gunluk'));
+  if (acik) ciz();
+}
+const gunYenile = (ms = 1200) => { clearTimeout(gdT); gdT = setTimeout(gunYukle, ms); };
+async function gunAl(id, ad) {
+  try {
+    const { data, error } = await supabase.rpc('gorev_al', { p_gorev: id }); if (error) throw error;
+    GD = data; window.dispatchEvent(new Event('lef-gunluk'));
+    try { window.__lefWallet && window.__lefWallet.refresh(); } catch (_) {}
+    ciz(); odul({ ad, alt: '+' + data.puan + ' puan', puan: data.puan });
+  } catch (e) { tost(/zaten/.test(e && e.message || '') ? 'Bu ödül zaten alındı' : 'Ödül şu an alınamadı'); gunYukle(); }
+}
 const alindi = (S, tur, g) => tur === 'gun' ? !!S.d.a[g.id] : tur === 'hafta' ? !!S.w.a[g.id] : !!S.ch[g.id];
 const isaretle = (S, tur, g) => { if (tur === 'gun') S.d.a[g.id] = 1; else if (tur === 'hafta') S.w.a[g.id] = 1; else S.ch[g.id] = 1; };
-const aktiflik = S => Object.keys(S.d.k || {}).filter(k => G().TASKS[k]).length * 20;
 
 // etkinlik işaretleri
 function ev(k) { const g = G(); if (!g) return; const S = durum(); if (S.ev[k]) return; S.ev[k] = 1; g.save(); if (acik) ciz(); }
@@ -68,8 +86,7 @@ const hashBak = () => { const h = location.hash.slice(1); if (h === 'manga') ev(
 window.addEventListener('hashchange', hashBak); setTimeout(hashBak, 1500);
 
 const AMB = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 29 19 45 24 29 29 24 45 19 29 3 24 19 19Z" fill="currentColor"/><path d="M24 12 26.5 21.5 36 24 26.5 26.5 24 36 21.5 26.5 12 24 21.5 21.5Z" fill="#e8e5de"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>';
-// aktiflik simgesi (alev içinde elmas), hediye, saat, ok, indir
-const AKT = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c2 6 9 9 9 18a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 3 4 0-4 0-7 2-11z" fill="#C59A4C"/><path d="M20 17l4.5 5-4.5 5-4.5-5z" fill="#F4E7C6"/><path d="M20 19.6l2.2 2.4-2.2 2.4-2.2-2.4z" fill="#C59A4C"/></svg>';
+// hediye, saat, ok, indir
 const HED = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 7h18v3H3zM12 7v13" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7c-1.5-3.5-5-3.5-5-1.5S10 7 12 7c2 0 5 0 5-1.5S13.5 3.5 12 7z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 const SAAT = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.8V10l2.8 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const OK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h11M10 5.5 14.5 10 10 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
@@ -145,6 +162,7 @@ css.textContent = `
 .gv-yen{ display:flex; align-items:center; justify-content:flex-end; gap:6px; margin-top:6px; font-size:13px; color:var(--murekkep-1); font-variant-numeric:tabular-nums; }
 .gv-yen svg{ width:16px; height:16px; }
 .gv-b:focus-visible,.gv-s:focus-visible,.gv-x:focus-visible,.gv-t:focus-visible{ outline:2px solid var(--altin-2); outline-offset:2px; }
+.gv-bos{ grid-column:1 / -1; margin:24px 0; text-align:center; color:var(--murekkep-2); font-size:14px; }
 .gv-tost{ position:absolute; z-index:4; left:50%; top:30%; transform:translateX(-50%); padding:10px 22px; background:var(--gece-3); color:var(--yazi-1); font-weight:600; border-radius:999px; animation:gvTo 1.6s ease both; pointer-events:none; }
 @keyframes gvTo{ 0%{ opacity:0; } 15%,80%{ opacity:1; } 100%{ opacity:0; } }
 @media (max-width:760px){
@@ -163,13 +181,16 @@ function tost(t) { if (!acik) return; const e = document.createElement('div'); e
 const AD = { gun: 'Günlük eğitim', hafta: 'Haftalık görevler', meydan: 'Meydan okuma', sinirli: 'Sınırlı görevler' };
 function kalanSaat() {
   const now = new Date(); let hedef;
-  if (sekme === 'gun') { hedef = new Date(now); hedef.setUTCHours(24, 0, 0, 0); }
+  if (sekme === 'gun') { hedef = GD && GD.yenilenme ? new Date(GD.yenilenme) : new Date(now); if (!(GD && GD.yenilenme)) hedef.setUTCHours(25, 0, 0, 0); }
   else if (sekme === 'hafta') { hedef = new Date(now); hedef.setHours(0, 0, 0, 0); hedef.setDate(hedef.getDate() + (7 - (hedef.getDay() + 6) % 7)); }
   else return '';
   const m = Math.max(0, Math.round((hedef - now) / 6e4)), g = Math.floor(m / 1440), sa = Math.floor(m % 1440 / 60), dk = m % 60;
   return 'Yenilenme: ' + (g ? g + 'g ' : '') + sa + 'sa ' + dk + 'dk';
 }
-function hazirVar(S, tur) { return GOREV[tur].some(g => Math.min(g.n(S), g.h) >= g.h && !alindi(S, tur, g)); }
+function hazirVar(S, tur) {
+  if (tur === 'gun') return !!GD && (GD.gorevler.some(g => g.bitti && !g.alindi) || (GD.bonus.hazir && !GD.bonus.alindi));
+  return GOREV[tur].some(g => Math.min(g.n(S), g.h) >= g.h && !alindi(S, tur, g));
+}
 
 function ciz() {
   if (!acik || !G()) return;
@@ -180,8 +201,15 @@ function ciz() {
     if (v && !rd) { rd = document.createElement('span'); rd.className = 'rd'; rd.textContent = '!'; t.appendChild(rd); } else if (!v && rd) rd.remove();
   });
   acik.querySelector('.gv-tl b').textContent = AD[sekme];
-  const rows = GOREV[sekme].map(g => { const n = Math.min(g.n(S), g.h), bitti = n >= g.h, al = alindi(S, sekme, g); return { g, n, bitti, al, s: al ? 2 : bitti ? 0 : 1 }; })
-    .sort((a, b) => a.s - b.s);
+  const rows = (sekme === 'gun'
+    ? (GD ? GD.gorevler : []).filter(x => GUN_TANIM[x.id]).map(x => ({ g: Object.assign({ id: x.id, h: 1, p: x.puan, sunucu: 1 }, GUN_TANIM[x.id]), n: x.bitti ? 1 : 0, bitti: x.bitti, al: x.alindi }))
+    : GOREV[sekme].map(g => { const n = Math.min(g.n(S), g.h); return { g, n, bitti: n >= g.h, al: alindi(S, sekme, g) }; }))
+    .map(r => Object.assign(r, { s: r.al ? 2 : r.bitti ? 0 : 1 })).sort((a, b) => a.s - b.s);
+  if (sekme === 'gun' && !GD) {
+    const p = document.createElement('p'); p.className = 'gv-bos';
+    p.textContent = GD === false ? 'Günlük görevleri görmek için giriş yapmalısın.' : 'Yükleniyor…';
+    list.appendChild(p);
+  }
   list.replaceChildren();
   if (sekme === 'sinirli' && window.__lefEtkinlik) {
     const c = document.createElement('div'); c.className = 'gv-c gv-etk'; c.style.setProperty('--d', '0s');
@@ -194,28 +222,29 @@ function ciz() {
     const btn = al ? '<button type="button" class="gv-b ok" disabled><span class="c">' + TIK + '</span>Alındı</button>'
       : bitti ? '<button type="button" class="gv-b al"><span class="c">' + IN + '</span>Al</button>'
       : g.git ? '<button type="button" class="gv-b git"><span class="c">' + OK + '</span>Git</button>' : '<button type="button" class="gv-b dv" disabled>Devam ediyor</button>';
-    const od = sekme === 'gun' ? AKT + '<span><b>+20</b><small>Aktivite</small></span>' : '<span class="pt"></span><span><b>+' + g.p + '</b><small>Puan</small></span>';
+    const od = '<span class="pt"></span><span><b>+' + g.p + '</b><small>Puan</small></span>';
     c.innerHTML = `<span class="gv-pr">İlerleme&nbsp;&nbsp;${n}/${g.h}</span><div class="gv-bd"><b></b><p></p><div class="gv-od">${od}</div></div><div class="gv-ft">${btn}</div>`;
     c.querySelector('b').textContent = g.ac; c.querySelector('p').textContent = g.ad;
     const b = c.querySelector('.gv-b');
-    if (b.classList.contains('al')) b.addEventListener('click', () => { const S2 = durum(); if (alindi(S2, sekme, g)) return; isaretle(S2, sekme, g); G().save(); G().give(g.p, g.ad); ciz(); odul({ ad: g.ad, alt: '+' + g.p + ' puan', puan: g.p }); });
+    if (b.classList.contains('al') && g.sunucu) b.addEventListener('click', () => { b.disabled = true; gunAl(g.id, g.ad); });
+    else if (b.classList.contains('al')) b.addEventListener('click', () => { const S2 = durum(); if (alindi(S2, sekme, g)) return; isaretle(S2, sekme, g); G().save(); G().give(g.p, g.ad); ciz(); odul({ ad: g.ad, alt: '+' + g.p + ' puan', puan: g.p }); });
     if (b.classList.contains('git')) b.addEventListener('click', () => { ses('tik'); kapat(); setTimeout(g.git, 60); });
     list.appendChild(c);
   });
-  // aktiflik (sadece günlükte)
+  // Lefi'nin bonusu (sadece günlükte): 4 görev alınınca +40
   const mil = acik.querySelector('.gv-mil'); mil.hidden = sekme !== 'gun';
-  const ak = aktiflik(S); acik.querySelector('.gv-med b').textContent = ak;
-  const yol = acik.querySelector('.gv-yol'); yol.querySelectorAll('.gv-s').forEach(x => x.remove());
-  const max = SANDIK[SANDIK.length - 1][0];
-  yol.querySelector('.gv-ray i').style.width = Math.min(100, ak / max * 100) + '%';
-  SANDIK.forEach(([esik, od]) => {
-    const s = document.createElement('button'); s.type = 'button'; const acildi = !!S.d.c[esik], hazir = ak >= esik && !acildi;
-    s.className = 'gv-s' + (acildi ? ' acik' : hazir ? ' hazir' : ''); s.style.left = 'calc((100% - 14px) * ' + (esik / max) + ')';
-    s.setAttribute('aria-label', esik + ' aktivite hediyesi, ' + od + ' puan' + (acildi ? ', alındı' : hazir ? ', alınabilir' : ''));
-    s.innerHTML = `<i>${acildi ? TIK : HED}</i><span>${esik}</span>`;
-    if (hazir) s.addEventListener('click', () => { const S2 = durum(); if (S2.d.c[esik]) return; S2.d.c[esik] = 1; G().save(); G().give(od, esik + ' aktivite hediyesi'); ciz(); odul({ ad: esik + ' aktivite hediyesi', alt: '+' + od + ' puan', puan: od }); });
-    yol.appendChild(s);
-  });
+  if (sekme === 'gun') {
+    const L = GD ? GD.gorevler : [], n = L.filter(x => x.alindi).length, B = GD ? GD.bonus : { hazir: false, alindi: false, puan: 40 };
+    acik.querySelector('.gv-med b').textContent = n + '/' + (L.length || 4);
+    const yol = acik.querySelector('.gv-yol'); yol.querySelectorAll('.gv-s').forEach(x => x.remove());
+    yol.querySelector('.gv-ray i').style.width = (L.length ? n / L.length * 100 : 0) + '%';
+    const s2 = document.createElement('button'); s2.type = 'button'; const hazir = B.hazir && !B.alindi;
+    s2.className = 'gv-s' + (B.alindi ? ' acik' : hazir ? ' hazir' : ''); s2.style.left = 'calc(100% - 14px)';
+    s2.setAttribute('aria-label', 'Lefi\'nin bonusu, ' + B.puan + ' puan' + (B.alindi ? ', alındı' : hazir ? ', alınabilir' : ''));
+    s2.innerHTML = `<i>${B.alindi ? TIK : HED}</i><span>+${B.puan}</span>`;
+    if (hazir) s2.addEventListener('click', () => { s2.disabled = true; gunAl('bonus', 'Lefi\'nin bonusu'); });
+    yol.appendChild(s2);
+  }
   const yen = acik.querySelector('.gv-yen'), k = kalanSaat(); yen.hidden = !k; yen.querySelector('span').textContent = k;
 }
 
@@ -227,18 +256,20 @@ function open(tur) {
   e.innerHTML = `<div class="gv-hd"><div class="gv-tl"><span>${AMB.replace('fill="#e8e5de"', 'fill="#2b2b30"')}</span><span><small>Görev rehberi</small><b></b></span></div>
     <button type="button" class="gv-x" aria-label="Kapat"><svg viewBox="0 0 32 32"><path d="M5 5 27 27M27 5 5 27" stroke="currentColor" stroke-width="1.6"/><path d="M16 12.5 19.5 16 16 19.5 12.5 16z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
     <div class="gv-pn"><nav class="gv-tabs" role="tablist" aria-label="Görev türleri">${TUR.map(t => `<button type="button" class="gv-t" role="tab" data-k="${t.k}" aria-label="${t.ad}" title="${t.ad}">${TIC[t.k]}</button>`).join('')}</nav>
-    <div class="gv-in"><div class="gv-mil"><div class="gv-med">${AKT}<b>0</b></div><div class="gv-yol"><div class="gv-ray"><i></i></div></div></div>
+    <div class="gv-in"><div class="gv-mil"><div class="gv-med">${AMB}<b>0/4</b></div><div class="gv-yol"><div class="gv-ray"><i></i></div></div></div>
     <div class="gv-list" role="tabpanel"></div><div class="gv-yen">${SAAT}<span></span></div></div></div>`;
   document.body.appendChild(e); document.body.style.overflow = 'hidden'; acik = e;
   e.querySelector('.gv-tabs').addEventListener('click', ev2 => { const t = ev2.target.closest('.gv-t'); if (!t || t.dataset.k === sekme) return; sekme = t.dataset.k; ses('sekme'); ciz(); });
   e.querySelector('.gv-x').addEventListener('click', kapat);
-  addEventListener('keydown', tus); ses('ac'); ciz();
+  addEventListener('keydown', tus); ses('ac'); ciz(); gunYukle();
   clearInterval(saatT); saatT = setInterval(() => { if (!acik) return; const y = acik.querySelector('.gv-yen span'); if (y) y.textContent = kalanSaat(); }, 30000);
 }
 const tus = ev2 => { if (ev2.key === 'Escape') kapat(); };
 function kapat() { if (!acik) return; acik.remove(); acik = null; clearInterval(saatT); document.body.style.overflow = ''; removeEventListener('keydown', tus); }
-window.addEventListener('lef-gorev', () => { if (acik) ciz(); });
-window.__lefGorevler = { open, durum, GOREV, alindi, isaretle, ciz: () => ciz() };
+window.addEventListener('lef-gorev', () => { if (acik) ciz(); gunYenile(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) gunYenile(300); });
+supabase.auth.getSession().then(r => { if (r && r.data && r.data.session) gunYukle(); else GD = false; }).catch(() => {});
+window.__lefGorevler = { open, durum, GOREV, alindi, isaretle, ciz: () => ciz(), gunluk: () => GD, GUN_TANIM, yenile: gunYukle };
 
 // girişler: Ana Sayfa'daki görev kartı düğmesi ve Keşfet kutusu
 document.addEventListener('click', e2 => { if (e2.target.closest('[data-gorev]')) { e2.preventDefault(); open('gun'); } });
