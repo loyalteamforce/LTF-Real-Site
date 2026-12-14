@@ -213,7 +213,7 @@ function ciz() {
   list.replaceChildren();
   if (sekme === 'sinirli' && window.__lefEtkinlik) {
     const c = document.createElement('div'); c.className = 'gv-c gv-etk'; c.style.setProperty('--d', '0s');
-    c.innerHTML = '<span class="gv-pr">Etkinlik</span><div class="gv-bd"><b>Kış Masalları</b><p>3 görevi bitir, Nefertari kartını al</p><div class="gv-od">' + KAR + '</div></div><div class="gv-ft"><button type="button" class="gv-b git"><span class="c">' + OK + '</span>Aç</button></div>';
+    c.innerHTML = '<span class="gv-pr">Etkinlik</span><div class="gv-bd"><b>Kış Masalları</b><p>Görevleri bitir, Kar Kristali topla</p><div class="gv-od">' + KAR + '</div></div><div class="gv-ft"><button type="button" class="gv-b git"><span class="c">' + OK + '</span>Aç</button></div>';
     c.querySelector('.gv-b').addEventListener('click', () => { kapat(); window.__lefEtkinlik.open(); });
     list.appendChild(c);
   }

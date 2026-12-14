@@ -58,7 +58,7 @@
   /* ---------- gezinti yardımcıları ---------- */
   const goView = v => { if (location.hash.slice(1) !== v) location.hash = v; };
   const SLIDES = [
-    { k: 'ETKİNLİK', t: 'Kış Masalları', d: 'Görevleri bitir, Nefertari kartını al.', a: 'kis', f: () => window.__lefEtkinlik && window.__lefEtkinlik.open() },
+    { k: 'ETKİNLİK', t: 'Kış Masalları', d: 'Görevleri bitir, Kar Kristali topla.', a: 'kis', f: () => window.__lefEtkinlik && window.__lefEtkinlik.open() },
     { k: 'ETKİNLİK MERKEZİ', t: 'Birlikte Nice Yıllara', d: 'Giriş ödülleri, şölen görevleri ve takım ödülleri.', a: 'merkez', f: () => window.__lefEtkMerkez && window.__lefEtkMerkez.open() },
     { k: 'KART ÇEKİLİŞİ', t: 'Yıldız Çekilişi', d: 'Hikâyelerin karakterlerini topla. 5★ en geç 90 çekilişte.', a: 'cekilis', f: () => goView('magaza') },
     { k: 'EĞİTİM SALONU', t: 'Gelişim', d: 'Kartlar, hikâyeler, sınıf ve meydan okumalar.', a: 'egitim', f: () => window.__lefEgitim && window.__lefEgitim.open() }
