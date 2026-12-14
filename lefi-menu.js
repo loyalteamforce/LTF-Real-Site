@@ -60,7 +60,7 @@ const KUTU = [
   { ad: 'Sohbet', ik: 'sohbet', f: () => window.__lefChat && window.__lefChat.open(), nokta: bildirim },
   { ad: 'Posta', ik: 'zarf', f: () => window.__lefPosta && window.__lefPosta.open() },
   { ad: 'Duyurular', ik: 'duyuru', f: () => bolumGoster('.dy-card', 'Duyurular') },
-  { ad: 'Giriş takvimi', ik: 'takvim', f: () => bolumGoster('.av-cal', 'Giriş takvimi') },
+  { ad: 'Giriş takvimi', ik: 'takvim', f: () => import('./giris-takvim.js').then(m => m.ac()), nokta: () => !!window.__lefGirisBekliyor },
   { ad: 'Eğitim Salonu', ik: 'kep', f: () => window.__lefEgitim && window.__lefEgitim.open() },
   { ad: 'Üye kartı', ik: 'kart', f: () => tikla('#v-ana-sayfa [data-kart]') },
   { ad: 'Ardevyl', ik: 'kalkan', f: () => tikla('#v-ana-sayfa .ks-b') },

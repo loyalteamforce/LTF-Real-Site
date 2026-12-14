@@ -1,7 +1,7 @@
 /* ============================================================
    ANA SAYFA VİTRİNİ
    - "Öne çıkanlar": kaydırılabilir etkinlik afişleri (otomatik geçer, dokununca durur).
-   - Giriş takvimi: 7 günlük seri şeridi (günlük giriş ödülü extras.js'te verilir; burada gösterilir).
+   - Giriş takvimi artık giris-takvim.js'te (aylık, ödülü sunucu verir).
    - "Okumaya devam et": son açılan hikâye ve kaldığın yer (localStorage: lefOkuma).
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
@@ -33,17 +33,6 @@
 .av-dots i.on{width:18px;background:var(--altin-2)}
 @media (min-width:900px){.av-car{margin:14px 0 4px}.av-tr{padding:0}.av-sl{width:calc(50% - 5px)}}
 
-.av-cal{margin-top:12px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--fildisi-1) 4%,transparent);border:1px solid color-mix(in srgb,var(--fildisi-1) 8%,transparent)}
-.av-ch{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
-.av-ch h3{font-size:14px;color:var(--yazi-2);font-weight:600;margin:0}.av-ch small{font-size:12px;color:var(--yazi-2)}
-.av-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.av-day{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:12px;background:var(--gece-2);border:1px solid var(--gece-3);font-size:11px;color:var(--yazi-2)}
-.av-day b{font-size:13px;color:var(--yazi-1);font-variant-numeric:tabular-nums}
-.av-day svg{width:16px;height:16px}
-.av-day.ok{background:color-mix(in srgb,var(--altin-2) 10%,transparent);border-color:color-mix(in srgb,var(--altin-2) 35%,transparent)}
-.av-day.now{border-color:var(--altin-2);box-shadow:inset 0 0 0 1px var(--altin-2)}
-.av-day.ok::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--altin-2)}
-.av-day.d7 b{color:var(--altin-2)}
 
 .av-dev{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--fildisi-1) 4%,transparent);border:1px solid color-mix(in srgb,var(--fildisi-1) 8%,transparent);color:var(--yazi-1);font:inherit;text-align:left;cursor:pointer}
 .av-dev:hover{background:color-mix(in srgb,var(--fildisi-1) 7%,transparent)}
@@ -96,17 +85,6 @@
   const basla = () => { clearInterval(auto); if (reduce || durdu) return; auto = setInterval(() => { if (document.hidden || !home.classList.contains('on') || !car.isConnected) return; git((cur + 1) % SLIDES.length); }, 5500); };
   ['pointerdown', 'focusin'].forEach(e => tr.addEventListener(e, () => { durdu = true; clearInterval(auto); }));
   boya(); basla();
-
-  /* ---------- giriş takvimi ---------- */
-  const cal = document.createElement('section'); cal.className = 'av-cal';
-  const GEM = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 14 8l-6 6.5L2 8Z" fill="#C9A43A"/><path d="M8 1.5 14 8H2Z" fill="#fff" opacity=".22"/></svg>';
-  function takvim() {
-    const G = window.__lefGorev, S = G && G.S ? G.S() : null, seri = S ? Math.max(1, S.streak || 1) : 1;
-    const bugun = ((seri - 1) % 7) + 1;
-    cal.innerHTML = `<div class="av-ch"><h3>${T('Giriş takvimi')}</h3><small>${seri} ${T('günlük seri')}</small></div><div class="av-days">` +
-      Array.from({ length: 7 }, (_, i) => { const g = i + 1, puan = 10 + Math.min(seri - bugun + g, 7) * 2;
-        return `<div class="av-day${g <= bugun ? ' ok' : ''}${g === bugun ? ' now' : ''}${g === 7 ? ' d7' : ''}">${GEM}<b>+${puan}</b><span>${g === bugun ? T('Bugün') : T('Gün') + ' ' + g}</span></div>`; }).join('') + '</div>';
-  }
 
   /* ---------- okumaya devam et ---------- */
   const OK = 'lefOkuma';
@@ -170,15 +148,11 @@
     const hero = home.querySelector('.x-hero');
     if (hero && car.previousElementSibling !== hero) hero.after(car);
     const soz = [...home.querySelectorAll('.x-card')].find(c => !c.id);   // "Günün sözü"
-    if (soz) {
-      if (cal.nextElementSibling !== soz) soz.before(cal);
-      if (dv.nextElementSibling !== cal) cal.before(dv);
-    }
-    takvim(); dev();
+    if (soz && dv.nextElementSibling !== soz) soz.before(dv);
+    dev();
   }
   mount();
   let mT = 0;
   new MutationObserver(() => { clearTimeout(mT); mT = setTimeout(mount, 30); }).observe(home, { childList: true });
-  window.addEventListener('lef-gorev', takvim);
   window.addEventListener('hashchange', () => { if (location.hash === '#ana-sayfa' || !location.hash) { dev(); boya(); } });
 })();

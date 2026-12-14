@@ -1,5 +1,15 @@
 /* İngilizce sözlük: Türkçe arayüz yazısı -> English.  "#" = sayı yer tutucu (dil.js sayıları geri koyar). */
 export default {
+"Bu ay #. giriş": "Check-in # this month",
+"Yenilenme": "Resets at",
+"#. gün": "Day #",
+"Bugünkü ödül alındı": "Today's reward claimed",
+"Yarın yeni kutu açılır. Kaçırılan gün sonradan alınamaz.": "A new box opens tomorrow. Missed days can't be claimed later.",
+"Bu ayın bütün ödülleri alındı": "All rewards claimed this month",
+"Bugünü al": "Claim today",
+"Kaçırılan gün sonradan alınamaz. Takvim ay başında sıfırlanır.": "Missed days can't be claimed later. The calendar resets at the start of each month.",
+"Ödül şu an alınamadı, biraz sonra tekrar dene.": "Couldn't claim the reward right now, try again shortly.",
+"Takvimi görmek için giriş yapmalısın.": "Sign in to see the calendar.",
 "Koleksiyon": "Collection",
 "Çekiliş": "Draw",
 "Posta": "Mail",

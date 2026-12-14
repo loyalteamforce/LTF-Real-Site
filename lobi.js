@@ -16,7 +16,7 @@ if (home) {
   const css = document.createElement('style');
   css.textContent = `
 #v-ana-sayfa.lobi.on{ display:flex; flex-direction:column; min-height:calc(100svh - 24px - 112px - env(safe-area-inset-bottom)); }
-#v-ana-sayfa.lobi > :is(.pc-wrap,.ks-row,.dy-card,.x-bar,.av-dev,.av-cal,.x-card,#xtasks){ display:none; }
+#v-ana-sayfa.lobi > :is(.pc-wrap,.ks-row,.dy-card,.x-bar,.av-dev,.x-card,#xtasks){ display:none; }
 #v-ana-sayfa.lobi > .am-ust{ margin-bottom:6px; }
 #v-ana-sayfa.lobi > .av-car{ margin-top:auto; }
 .am-av .lb-mi{ position:absolute; right:-1px; bottom:-1px; width:18px; height:18px; display:grid; place-items:center; border-radius:50%; background:var(--altin-1,#C9A43A); color:var(--murekkep-1,#141414); box-shadow:0 0 0 2px var(--gece-0,#0A0F22); }
@@ -48,7 +48,7 @@ if (home) {
     { ad: 'Çekiliş', ik: 'yildiz', f: () => { location.hash = 'magaza'; scrollTo(0, 0); } },
     { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open(), nokta: 1 },
     { ad: 'Sıralama', ik: 'kupa', f: () => window.__lefLeaderboard && window.__lefLeaderboard.open() },
-    { ad: 'Menü', ik: 'izgara', f: menu }
+    { ad: 'Menü', ik: 'izgara', f: menu, menu: 1 }
   ];
 
   const sahne = document.createElement('div'); sahne.className = 'lb-sahne';
@@ -58,6 +58,7 @@ if (home) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-h'; b.setAttribute('data-ses-tur', 'tik');
     b.innerHTML = `<i>${ikon(h.ik)}</i><span></span>`; b.querySelector('span').textContent = T(h.ad);
     if (h.nokta) b.dataset.nokta = '1';
+    if (h.menu) { b.dataset.menu = '1'; if (window.__lefGirisBekliyor) b.insertAdjacentHTML('beforeend', '<u aria-hidden="true"></u>'); }
     b.addEventListener('click', () => { try { h.f(); } catch (_) {} });
     sag.appendChild(b);
   });

@@ -13,6 +13,7 @@ const css = document.createElement('style');
 css.textContent = `
 .ae{ position:fixed; inset:0; z-index:70; display:flex; flex-direction:column; background:var(--gece-0,#0A0F22); color:var(--yazi-1);
   animation:aeGir 220ms cubic-bezier(.2,.8,.2,1) both; }
+.ae:focus{ outline:none; }
 .ae.cik{ animation:aeCik 160ms ease-in both; }
 @keyframes aeGir{ from{ opacity:0; transform:translateX(24px); } to{ opacity:1; transform:none; } }
 @keyframes aeCik{ to{ opacity:0; transform:translateX(16px); } }
@@ -54,7 +55,7 @@ export function ac({ baslik = '', icerik = '', kapaninca } = {}) {
   el.querySelector('.ae-geri').addEventListener('click', kapat);
   el.querySelector('.ae-kapat').addEventListener('click', kapat);
   document.body.appendChild(el); acik.push(kapat); ses('ac');
-  el.querySelector('.ae-geri').focus({ preventScroll: true });
+  el.tabIndex = -1; el.focus({ preventScroll: true });   // odak pencerede; klavyeyle Tab ilk düğmeye gider
   return { govde, kapat };
 }
 window.__lefEkran = { ac };

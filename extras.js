@@ -65,7 +65,7 @@ function mark(k) {
 window.__lefGorev = { S: () => S, save, give, day, hafta, TASKS, mark, sayac, paint, toast };
 if (S.last !== day()) {
   S.streak = S.last === day(1) ? S.streak + 1 : 1; S.last = day();
-  give(20 + Math.min(S.streak, 7) * 5, 'Günlük giriş'); mark('checkin');
+  mark('checkin');   // giriş ödülü artık aylık giriş takviminden (giris-takvim.js, sunucu verir)
 }
 
 /* ---------- stil ---------- */
