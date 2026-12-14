@@ -1780,5 +1780,10 @@ export default {
 "Şu an açılamadı.": "Could not open right now.",
 "Garanti": "Guarantee",
 "Her <em>10</em> çekilişte en az bir <em>4★</em> kart garanti.": "At least one <em>4★</em> card guaranteed every <em>10</em> draws.",
-"5★ çıktığında %8 ihtimalle Sınırlı Seri kartlarından biri gelir. Hiç çıkmazsa en geç 250. çekilişte kesin gelir.": "When a 5★ appears there is an 8% chance it is a Limited Series card. If none appears, one is guaranteed by draw 250."
+"5★ çıktığında %8 ihtimalle Sınırlı Seri kartlarından biri gelir. Hiç çıkmazsa en geç 250. çekilişte kesin gelir.": "When a 5★ appears there is an 8% chance it is a Limited Series card. If none appears, one is guaranteed by draw 250.",
+"Ad kartları": "Namecards",
+"Ad kartı yok": "No namecard",
+"Henüz takabileceğin bir şey yok.": "Nothing to equip yet.",
+"Çerçeve, tema ve rozetler Mağaza'da; ad kartları çekilişte kazandığın kartlardan gelir.": "Frames, themes and badges are in the Store; namecards come from cards you win in draws.",
+"Bu ad kartı için o karta sahip olmalısın.": "You need to own that card to use this namecard."
 };
