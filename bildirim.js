@@ -35,7 +35,8 @@ css.textContent = `
 @keyframes blSalla{ 0%{ transform:rotate(0) scale(.5); } 40%{ transform:rotate(-14deg) scale(1.1); } 70%{ transform:rotate(10deg); } 100%{ transform:none; } }
 .bl-ik.av{ background:var(--gece-3); overflow:visible; }
 .bl-ik.av > *{ width:100%; height:100%; border-radius:50%; }
-.bl-ik.av img{ object-fit:cover; display:block; }
+.bl-ik.av > span{ overflow:hidden; }
+.bl-ik.av img{ width:100%; height:100%; max-width:none; object-fit:cover; display:block; border-radius:50%; }
 .bl-ik .bl-k{ position:absolute; right:-4px; bottom:-3px; width:18px; height:18px; border-radius:50%; background:var(--r); border:2px solid var(--gece-2); display:grid; place-items:center; font-size:11px; font-weight:900; color:var(--yazi-1); }
 .bl-tx{ flex:1; min-width:0; }
 .bl-et{ display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--r); }
