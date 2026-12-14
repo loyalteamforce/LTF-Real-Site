@@ -49,6 +49,14 @@ function magaza() {
   git('magaza');
   setTimeout(() => { const h = [...document.querySelectorAll('#v-magaza h2, #v-magaza h3, #v-magaza .lbl')].find(x => /Rozet|Badge/i.test(x.textContent)); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 350);
 }
+async function puanKarti() {
+  const P = window.__lefPuanKart;
+  if (!P) { if (window.__lefWalletOpen) window.__lefWalletOpen(); return; }
+  const { ac } = await ekran();
+  const kap = document.createElement('div'); kap.className = 'lm-pk';
+  kap.appendChild(P.al());
+  ac({ baslik: 'Puan kartı', icerik: kap, kapaninca: () => P.birak() });
+}
 const bildirim = () => (window.__lefUnread || 0) > 0;
 
 const KUTU = [
@@ -66,6 +74,7 @@ const KUTU = [
   { ad: 'Duyurular', ik: 'duyuru', f: () => bolumGoster('.dy-card', 'Duyurular') },
   { ad: 'Giriş takvimi', ik: 'takvim', f: () => import('./giris-takvim.js').then(m => m.ac()), nokta: () => !!window.__lefGirisBekliyor },
   { ad: 'Eğitim Salonu', ik: 'kep', f: () => window.__lefEgitim && window.__lefEgitim.open() },
+  { ad: 'Puan kartı', ik: 'para', f: puanKarti },
   { ad: 'Üye kartı', ik: 'kart', f: () => tikla('#v-ana-sayfa [data-kart]') },
   { ad: 'Ardevyl', ik: 'kalkan', f: () => tikla('#v-ana-sayfa .ks-b') },
   { ad: 'Keşfet', ik: 'pusula', f: () => git('kesfet') }

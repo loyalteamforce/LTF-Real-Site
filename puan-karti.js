@@ -272,13 +272,15 @@ html.ltf-dusuk .pc-back::after{ animation:none; opacity:0; }
   // böylece çevrilmiş hali sıfırlanmaz ve animasyon baştan oynamaz.
   let wrapEl = null;
   function mount() {
-    if (!home || home.querySelector('.pc-wrap')) return;
+    if (!home || home.querySelector('.pc-wrap') || window.__pcDisarida) return;   // menüdeki Puan kartı ekranında açıkken geri takma
     const w = wrapEl || (wrapEl = build()), hero = home.querySelector('.x-hero');
     if (hero) hero.after(w); else home.prepend(w);
     const el = $('.pc-num'); if (el) el.textContent = fmt(shown);
     paintOwner(); if (bal !== null) countTo(bal);
   }
   if (home) { new MutationObserver(mount).observe(home, { childList: true }); mount(); }
+  // Menü > Puan kartı: aynı kart alt ekranda gösterilir, kapanınca Ana Sayfa'ya döner
+  window.__lefPuanKart = { al: () => { window.__pcDisarida = true; const w = wrapEl || (wrapEl = build()); paintOwner(); if (bal !== null) countTo(bal); return w; }, birak: () => { window.__pcDisarida = false; mount(); } };
 
   (async () => {
     try { const { data } = await supabase.from('profiles').select('display_name,username').eq('id', uid).maybeSingle(); if (data) owner = data.display_name || data.username || ''; } catch (_) {}
