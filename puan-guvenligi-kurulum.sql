@@ -20,7 +20,7 @@ begin;
 
 create table if not exists public.odul_kaynak (
   anahtar  text primary key,
-  en_fazla int  not null check (en_fazla between 1 and 200),
+  en_fazla int  not null check (en_fazla between 1 and 250),
   donem    text not null check (donem in ('gun', 'hafta', 'tek')),
   grup     text
 );
@@ -41,9 +41,14 @@ insert into public.odul_kaynak (anahtar, en_fazla, donem, grup) values
   -- meydan okumalar ve sınırlı görevler (tek sefer)
   ('Bir hafta durmadan', 60, 'tek', null), ('Yıldırım refleksi', 60, 'tek', null), ('Sohbet ustası', 60, 'tek', null),
   ('Sarsılmaz sadakat', 200, 'tek', null), ('Salona ilk adım', 40, 'tek', null), ('Kış masalları', 40, 'tek', null), ('Vitrin turu', 40, 'tek', null),
-  -- etkinlik merkezi (günlük şölen)
-  ('Bugün siteye giriş yap', 10, 'gun', null), ('Mağazayı ziyaret et', 10, 'gun', null), ('Bugün 3 görev bitir', 30, 'gun', null),
-  ('Şölenin bütün görevlerini bitir', 60, 'gun', null),
+  -- etkinlik merkezi (etkinlik-merkezi.js)
+  ('Işık Şöleni: Bugün siteye giriş yap', 10, 'gun', null), ('Işık Şöleni: Mağazayı ziyaret et', 10, 'gun', null),
+  ('Işık Şöleni: Bugün 3 görev bitir', 30, 'gun', null), ('Işık Şöleni: Şölenin bütün görevlerini bitir', 60, 'gun', null),
+  ('Uzun Yol: 1. gün', 10, 'tek', null), ('Uzun Yol: 2. gün', 15, 'tek', null), ('Uzun Yol: 3. gün', 20, 'tek', null), ('Uzun Yol: 4. gün', 25, 'tek', null), ('Uzun Yol: 5. gün', 30, 'tek', null), ('Uzun Yol: 6. gün', 40, 'tek', null), ('Uzun Yol: 7. gün', 80, 'tek', null),
+  ('Sekiz Gün: 1. gün', 5, 'tek', null), ('Sekiz Gün: 2. gün', 10, 'tek', null), ('Sekiz Gün: 3. gün', 10, 'tek', null), ('Sekiz Gün: 4. gün', 15, 'tek', null), ('Sekiz Gün: 5. gün', 15, 'tek', null), ('Sekiz Gün: 6. gün', 20, 'tek', null), ('Sekiz Gün: 7. gün', 25, 'tek', null), ('Sekiz Gün: 8. gün', 60, 'tek', null),
+  ('Takım ödülü: 250 puan', 10, 'hafta', null), ('Takım ödülü: 500 puan', 20, 'hafta', null), ('Takım ödülü: 1000 puan', 50, 'hafta', null),
+  ('Puan dönüşümü: 1. kademe', 10, 'tek', null), ('Puan dönüşümü: 2. kademe', 30, 'tek', null), ('Puan dönüşümü: 3. kademe', 60, 'tek', null), ('Puan dönüşümü: 4. kademe', 120, 'tek', null), ('Puan dönüşümü: 5. kademe', 250, 'tek', null),
+  ('Kart Vitrini: 1', 15, 'tek', null), ('Kart Vitrini: 2', 25, 'tek', null),
   -- mini oyunlar: tekrar edilebilir, grupça günde 60
   ('Sınav', 30, 'gun', 'oyun'), ('XO', 5, 'gun', 'oyun'), ('Refleks', 10, 'gun', 'oyun')
 on conflict (anahtar) do update set en_fazla = excluded.en_fazla, donem = excluded.donem, grup = excluded.grup;

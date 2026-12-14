@@ -1,6 +1,6 @@
-# Puan güvenliği — tasarım notu (onay bekliyor)
+# Puan güvenliği — tasarım notu
 
-Dosya: `puan-guvenligi-kurulum.sql`. **Uygulanmadı.** Sahibinin onayından sonra Supabase'te çalıştırılır.
+Dosya: `puan-guvenligi-kurulum.sql`. Sahibinin onayıyla uygulandı (migration `puan_guvenligi`).
 
 ## Sorun
 | # | Bulgu | Etkisi |
@@ -29,9 +29,23 @@ Dosya: `puan-guvenligi-kurulum.sql`. **Uygulanmadı.** Sahibinin onayından sonr
 
 ## Kontroller
 - Derleme: SQL geri alınan bir işlem içinde canlı veritabanında derlendi. Gün ve hafta başı 04:00 TR olarak doğru hesaplandı. Hiçbir değişiklik kalmadı.
-- Uygulama sonrası yapılacak testler (test hesabıyla):
+- Davranış testleri: canlı veritabanında, iki geçici sahte kullanıcıyla, sonunda tamamen geri alınan bir işlem içinde yapıldı (gerçek üye verisine dokunulmadı):
+
+| Test | Sonuç |
+|---|---|
+| Günlük giriş ilk kez | +55 |
+| Aynı gün ikinci kez | `zaten_alindi` |
+| Tanımsız açıklama ("hile") | `invalid` |
+| Görev ödülünü 200 olarak iste (tanımlı 10) | yalnız +10 verildi |
+| Sınav 30 + 30, sonra Refleks | 60'tan sonra `limit` |
+| Tek seferlik ödülü ikinci kez | `zaten_alindi` |
+| 501 puan gönder | `invalid` |
+| 400 + 400 gönder, sonra 300 (toplam 1.100) | üçüncü `limit` |
+| 3. gönderim 100, sonra 4. gönderim | 4. `limit` |
+
+- Henüz yapılamayanlar (test hesabı gerekiyor):
   1. Aynı günlük ödülü iki kez iste → ikincisi `zaten_alindi`.
-  2. Aynı ödülü 10 paralel istekle iste → yalnız 1 kayıt.
+  2. Aynı ödülü 10 paralel istekle iste → yalnız 1 kayıt (kilit mantığı kodda var, gerçek paralel istekle denenmedi).
   3. Tanımsız açıklama (`"hile"`) → `invalid`.
   4. Mini oyun toplamı 60'ı geçmeye çalış → `limit`.
   5. 501 puan gönder → `invalid`; günde 4. gönderim → `limit`.

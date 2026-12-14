@@ -52,6 +52,7 @@ export default {
 "Takımdan Kopma": "Never Leave the Team",
 "Puan Dönüşümü": "Point Conversion",
 "Kart Vitrini": "Card Showcase",
+"Kart Vitrini: #": "Card Showcase: #",
 "Birlikte": "Together",
 "nice yıllara": "for many years",
 "1. yıl": "Year 1",
