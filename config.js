@@ -50,14 +50,11 @@ import('./profil-tema.js').catch(() => {});
 import('./profil-cerceve.js').catch(() => {});
 import('./dolap.js').catch(() => {});
 
-// 3D: kitaplar, dönen öne çıkanlar halkası, kart eğilmesi, altın tozu, mağaza ve podyum.
-ertele(() => import('./uc-boyut.js'));
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.
 ertele(() => import('./hareket-3d.js'));
-// Oyun tarzı animasyonlar: satın almada dilek açılışı, profil açılışı, liderlik ışık sütunu, sekme geçişi, hikâye başlık kartı.
-ertele(() => import('./hoyo-fx.js'));
 // Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
-import('./kart-resim.js').catch(() => {});
+// Resimler yalnız dosyadan (assets/manifest.json); dosyası olmayanın yerinde düz yer tutucu kalır.
+import('./varlik.js').catch(() => {});
 import('./kart-cekilis.js').catch(() => {});
 ertele(() => import('./kart-warp.js'));
 // Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
@@ -76,7 +73,6 @@ ertele(() => import('./egitim.js'));
 import('./gorevler.js').catch(() => {});
 // Ödül alma animasyonu (Görevler'de Al / sandık).
 import('./odul.js').catch(() => {});
-ertele(() => import('./odul-3d.js'));
 import('./foto-ayar.js').catch(() => {});
 // Sınırlı etkinlik paneli (Kış Masalları): etkinlik kartı ödülü.
 import('./etkinlik.js').catch(() => {});
@@ -84,7 +80,5 @@ ertele(() => import('./etkinlik-merkezi.js'));
 // Ses efektleri: düğme, sekme, panel, dilek açılışı, kart, satın alma, sohbet (Web Audio ile üretilir).
 import('./ses.js').catch(() => {});
 
-// Hikâye kitaplarının kapak resimleri (kodla çizilir, dosya indirmez).
-ertele(() => import('./kapaklar.js'));
 
 

@@ -10,7 +10,7 @@
      Puan Dönüşümü: toplam kazanılan puan ilerlemesi, kademe ödülleri, kurallar penceresi
      Kart Vitrini: büyük 5★ kart, dikey başlık, alınabilir ödüller
    - Şansa dayalı (kumar benzeri) hiçbir şey yok: her ödül görevle ya da girişle kesin kazanılır.
-   - Ödüller extras.js'teki puan sistemiyle verilir (window.__lefGorev.give), 3D ödül sahnesi (odul-3d.js) oynar; durum localStorage 'lefEtkM'.
+   - Ödüller extras.js'teki puan sistemiyle verilir (window.__lefGorev.give), ödül penceresi (odul.js) açılır; durum localStorage 'lefEtkM'.
    - Keşfet'te "Etkinlik Merkezi" kutusu; window.__lefEtkMerkez.open(sayfa) ile de açılır.
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
@@ -458,7 +458,7 @@ async function vitrin(sec) {
     <div class="ets">${V.map((v, i) => { const al = S.vitrin.includes(i), ok = i === 0 || girisSay() >= 3; return `<div>${es(v[1], v[0], al)}<span>${v[2]}</span>${al ? '<em style="opacity:.6">Alındı</em>' : ok ? `<em role="button" tabindex="0" data-v="${i}">Dokun, al</em>` : `<em style="opacity:.6">${girisSay()}/3 gün</em>`}</div>`; }).join('')}</div>
     <div class="ad"><b>…</b><small></small></div>
     <div class="alt"><button class="em-btn" data-k>Kartlarıma git</button><button class="em-btn" data-c>Yıldız Çekilişi</button></div></div>`;
-  sec.querySelectorAll('[data-v]').forEach(b => { const f = () => { const i = Number(b.dataset.v); if (S.vitrin.includes(i)) return; S.vitrin.push(i); kaydet(); ver(V[i][0], 'Kart Vitrini', V[i][1], b.parentNode.querySelector('.em-es')).then(yenile); }; b.addEventListener('click', f); b.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+  sec.querySelectorAll('[data-v]').forEach(b => { const f = () => { const i = Number(b.dataset.v); if (S.vitrin.includes(i)) return; S.vitrin.push(i); kaydet(); ver(V[i][0], 'Kart Vitrini: ' + (i + 1), V[i][1], b.parentNode.querySelector('.em-es')).then(yenile); }; b.addEventListener('click', f); b.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
   sec.querySelector('[data-k]').addEventListener('click', () => { kapat(); location.hash = 'magaza'; });
   sec.querySelector('[data-c]').addEventListener('click', () => { kapat(); location.hash = 'magaza'; });
   const L = await kartlar(); const B = L.filter(x => Number(x.nadirlik) === 5); const k = B[(hash(hafta()) + 3) % Math.max(1, B.length)] || L[0];

@@ -3,3 +3,6 @@
 ekran-goruntuleri/oncesi/*/
 ekran-goruntuleri/**/*.png
 ekran-goruntuleri/ara/
+
+# Bölüm 2+ düzen referans ekran görüntüleri (yayına çıkmaz, depoya girmez)
+references/

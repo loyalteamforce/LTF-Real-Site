@@ -1,8 +1,7 @@
 /* ============================================================
    EKSTRALAR: Ana Sayfa, Keşfet (eğlence merkezi), Kütüphane
-   - Puan, seri, görevler, sıralama, günlük çark, sınav, 3 mini oyun.
-   - Puanlar önce cihazda saklanır; eglence-kurulum.sql çalıştırılırsa
-     Supabase'e de yazılır ve Sıralama herkes için çalışır.
+   - Puan, seri, görevler, günlük çark, sınav, XO, refleks.
+   - Puan yalnız sunucudaki cüzdanda tutulur (wallet_get / wallet_earn); cihaza puan yazılmaz.
    - app.html'de: <script type="module" src="extras.js"></script>
    ============================================================ */
 import { supabase, escapeHtml as E } from './config.js';
@@ -21,11 +20,7 @@ const KEY = 'lefx1:' + uid, DAILY_CAP = 60;
 let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
 S = Object.assign({ pts: 0, streak: 0, last: '', spun: '', best: 0, d: {}, cap: {}, lib: [] }, S);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
-let synced = null, tm = 0;
-const W = { on: false };   // sunucu cüzdanı (puan-kurulum.sql) çalışıyorsa true
-const sync = () => { if (W.on) return; clearTimeout(tm); tm = setTimeout(async () => {
-  try { const { error } = await supabase.from('lef_points').upsert({ user_id: uid, points: S.pts, streak: S.streak, updated_at: new Date().toISOString() }); synced = !error; } catch (_) { synced = false; }
-}, 1500); };
+const W = { on: false };   // sunucu cüzdanı yanıt verdiyse true
 
 /* ---------- sunucu cüzdanı ---------- */
 function setPts(n) { S.pts = n; save(); paint(); window.dispatchEvent(new CustomEvent('lef-wallet', { detail: { balance: n } })); }
@@ -39,7 +34,7 @@ async function earn(n, why) {
     if (!error) { W.on = true; setPts(Number(data)); return; }
     if (/limit/.test(error.message || '')) { toast('Bugünkü puan kazanma sınırına ulaştın'); return; }
   } catch (_) {}
-  S.pts += n; save(); sync(); paint();   // sunucu cüzdanı kurulmamışsa eski cihaz yöntemi
+  toast('Puan şu an verilemedi, biraz sonra tekrar dene');   // puan yalnız sunucuda tutulur
 }
 
 /* ---------- puan / görev ---------- */
@@ -142,14 +137,14 @@ window.addEventListener('lef-profile', () => { if (window.__lefProfile && window
 /* ---------- KEŞFET: merkez ---------- */
 const HUB = [
   ['rank', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>', 'Sıralama', 'En çok puanlılar'], ['wheel', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/></svg>', 'Günlük çark', 'Günde bir kez çevir'],
-  ['quiz', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>', 'Sınav', '5 soru, doğru başına +4'], ['mem', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="11" height="14" rx="2"/><path d="M9 4h9a2 2 0 0 1 2 2v11"/></svg>', 'Hafıza', 'Eşleri bul'],
+  ['quiz', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>', 'Sınav', '5 soru, doğru başına +4'],
   ['xo', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 7M11 4l-7 7"/><circle cx="16.5" cy="16.5" r="4"/></svg>', 'XO', 'Yapay zekaya karşı'], ['rx', '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 13h6l-1 8 8-10h-6l1-8Z"/></svg>', 'Refleks', 'Ne kadar hızlısın?']
 ];
 const ex = $('#v-kesfet');
 function hub() {
   ex.innerHTML = `<h2>Keşfet</h2>${bar()}<div class="x-grid">${HUB.map(h => `<button class="x-tile-hub" data-f="${h[0]}"><b>${h[1]}</b><span>${h[2]}</span><small>${h[3]}</small></button>`).join('')}</div>`;
 }
-const FEAT = { rank, wheel, quiz, mem, xo, rx };
+const FEAT = { rank, wheel, quiz, xo, rx };
 ex && ex.addEventListener('click', e => {
   const b = e.target.closest('[data-f]'); if (b) { openF(b.dataset.f); return; }
   if (e.target.closest('.x-back')) hub();
@@ -161,24 +156,8 @@ function openF(k) {
 }
 function paint() { document.querySelectorAll('.xp').forEach(n => n.textContent = S.pts); const t = $('#xtasks'); if (t) t.innerHTML = '<h3>Günlük görevler</h3>' + tasksHTML(); }
 
-/* ---------- Sıralama ---------- */
-async function rank(p) {
-  p.innerHTML = '<div class="x-card"><p>Yükleniyor...</p></div>';
-  try {
-    let { data, error } = await supabase.from('wallets').select('user_id,balance').order('balance', { ascending: false }).limit(20);
-    if (!error) data = data.map(r => ({ user_id: r.user_id, points: r.balance }));
-    else ({ data, error } = await supabase.from('lef_points').select('user_id,points,streak').order('points', { ascending: false }).limit(20));
-    if (error) throw error;
-    const ids = data.map(r => r.user_id);
-    const { data: pr } = await supabase.from('profiles').select('id,display_name,username,avatar_url').in('id', ids);
-    const m = {}; (pr || []).forEach(x => m[x.id] = x);
-    const base = supabase.supabaseUrl + '/storage/v1/object/public/';
-    p.innerHTML = '<div class="x-card">' + (data.length ? data.map((r, i) => { const u = m[r.user_id] || {}, a = u.avatar_url && u.avatar_url.indexOf(base) === 0 ? u.avatar_url : '';
-      return `<div class="x-row ${r.user_id === uid ? 'me' : ''}"><em>${i + 1}</em>${a ? `<img src="${E(a)}" alt="">` : '<u></u>'}<b>${E(u.display_name || u.username || 'Üye')}</b><span>${r.points} puan</span></div>`; }).join('') : '<p>Henüz kimse puan toplamadı. İlk sen ol!</p>') + '</div>';
-  } catch (_) {
-    p.innerHTML = '<div class="x-card"><p>Sıralama için sunucu tablosu henüz kurulmamış (<b>eglence-kurulum.sql</b>). O zamana kadar puanın bu cihazda: <b>' + S.pts + '</b> puan.</p></div>';
-  }
-}
+/* ---------- Sıralama: liderlik.js açar (tek liderlik ekranı) ---------- */
+function rank() { if (window.__lefLeaderboard) window.__lefLeaderboard.open(); else hub(); }
 
 /* ---------- Günlük çark ---------- */
 function wheel(p) {
@@ -223,20 +202,6 @@ function quiz(p) {
   show();
 }
 
-/* ---------- Hafıza ---------- */
-function mem(p) {
-  const em = ['α', 'β', 'γ', 'δ', 'ε', 'ζ', 'η', 'θ'], c = shuf([...em, ...em]);
-  let open = [], found = 0, mv = 0, lock = false;
-  p.innerHTML = `<div class="x-bar"><span class="x-chip">Hamle: <b id="xm">0</b></span></div><div class="x-g4">${c.map((v, i) => `<button class="x-t" data-i="${i}" aria-label="Kart ${i + 1}"><span class="k"></span><span class="f">${v}</span></button>`).join('')}</div>`;
-  p.onclick = e => { const b = e.target.closest('.x-t'); if (!b || lock || b.classList.contains('on') || b.classList.contains('ok')) return;
-    b.classList.add('on'); open.push(b);
-    if (open.length < 2) return; mv++; $('#xm').textContent = mv; lock = true;
-    const [a, d] = open; open = [];
-    setTimeout(() => { lock = false;
-      if (c[a.dataset.i] === c[d.dataset.i]) { a.className = d.className = 'x-t ok'; if (++found === 8) { give(mv <= 14 ? 15 : 10, 'Hafıza oyunu', true); mark('game'); } }
-      else { a.classList.remove('on'); d.classList.remove('on'); } }, 750); };
-}
-
 /* ---------- XO ---------- */
 function xo(p) {
   const L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]; let b = Array(9).fill(''), end = false;
@@ -266,18 +231,6 @@ function rx(p) {
   };
 }
 
-/* ---------- KÜTÜPHANE ---------- */
-const ST = ['Okuyorum', 'Bitirdim', 'Sırada'];
-function lib() {
-  const el = $('#v-kutuphane'); if (!el) return;
-  el.innerHTML = `<h2>Kütüphane</h2><div class="x-card"><input class="x-in" id="xl" maxlength="60" placeholder="Hikâye / seri adı"><div class="x-bar"><button class="x-btn pri" id="xla">Ekle</button></div></div>
-  <div class="x-card" id="xll">${S.lib.length ? S.lib.map((x, i) => `<div class="x-row"><b>${E(x.n)}</b><button class="x-btn" data-s="${i}">${ST[x.s]}</button><button class="x-btn" data-d="${i}" aria-label="Sil">✕</button></div>`).join('') : '<p>Listen boş. Okuduğun veya okuyacağın serileri ekle.</p>'}</div>`;
-  const add = () => { const v = $('#xl').value.trim(); if (!v) return; S.lib.unshift({ n: v, s: 0 }); save(); mark('lib'); lib(); };
-  $('#xla').onclick = add; $('#xl').onkeydown = e => { if (e.key === 'Enter') add(); };
-  $('#xll').onclick = e => { const s = e.target.closest('[data-s]'), d = e.target.closest('[data-d]');
-    if (s) { const x = S.lib[s.dataset.s]; x.s = (x.s + 1) % 3; save(); lib(); } else if (d) { S.lib.splice(d.dataset.d, 1); save(); lib(); } };
-}
-
 /* ---------- Ardevyl için küçük API ---------- */
 window.__lefx = {
   get pts() { return S.pts; }, get streak() { return S.streak; },
@@ -286,4 +239,4 @@ window.__lefx = {
 };
 
 /* ---------- başlat ---------- */
-home(); hub(); lib();
+home(); hub();
