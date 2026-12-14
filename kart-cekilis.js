@@ -798,7 +798,9 @@ function profileBtn() {
   b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="2.5" width="9" height="13" rx="1.5"/><path d="M14 5.5v9.5a1.5 1.5 0 0 1-1.5 1.5H6"/></svg>Kartlar');
 }
 
-window.__lefKart = { cardEl, koleksiyon, kartlar, temizle: () => { koleksiyonCache = {}; } };
+window.__lefKart = { cardEl, koleksiyon, kartlar, temizle: () => { koleksiyonCache = {}; },
+  // karakter.js için
+  kartEkran, detay, deger, kristal, sinir, yolOf, TIER, YOL, YETENEK, KRISTAL };
 if (document.getElementById('v-magaza')) hub();
 else new MutationObserver((m, o) => { if (document.getElementById('mg2List')) { o.disconnect(); hub(); } }).observe(document.body, { childList: true, subtree: true });
 window.addEventListener('hashchange', () => { if (location.hash === '#magaza') hub(); });

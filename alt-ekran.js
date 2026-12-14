@@ -31,7 +31,7 @@ html.ltf-azalt .ae, html.ltf-azalt .ae.cik{ animation:none; }
 document.head.appendChild(css);
 
 const acik = [];
-addEventListener('keydown', e => { if (e.key === 'Escape' && acik.length) { e.stopPropagation(); acik[acik.length - 1](); } }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && acik.length && !document.querySelector('body > .kc-zoom, body > .kc-lu, body > .kc-col')) { e.stopPropagation(); acik[acik.length - 1](); } }, true);
 
 export function ac({ baslik = '', icerik = '', kapaninca } = {}) {
   const el = document.createElement('section');

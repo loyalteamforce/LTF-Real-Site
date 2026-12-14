@@ -31,12 +31,15 @@ async function bolumGoster(sec, baslik) {
   const { ac } = await ekran();
   ac({ baslik, icerik: kopya });
 }
-async function koleksiyon() {
-  try {
-    const { supabase } = await import('./config-temel.js');
-    const { data } = await supabase.auth.getUser(); const u = data && data.user;
-    if (u && window.__lefKart) window.__lefKart.koleksiyon(u.id); else git('magaza');
-  } catch (_) { git('magaza'); }
+async function koleksiyon() {   // Karakterler ekranı (karakter.js); yüklenemezse eski kart ızgarası
+  try { const m = await import('./karakter.js'); m.ac(); }
+  catch (_) {
+    try {
+      const { supabase } = await import('./config-temel.js');
+      const { data } = await supabase.auth.getUser(); const u = data && data.user;
+      if (u && window.__lefKart) window.__lefKart.koleksiyon(u.id); else git('magaza');
+    } catch (_) { git('magaza'); }
+  }
 }
 function arkadaslar() {
   git('profil');
