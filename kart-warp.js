@@ -262,8 +262,9 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
   // 3) sonuç
   sk.remove(); root.style.setProperty('--r', RENK[top]);
   const iade = list.reduce((t, k) => t + (Number(k.iade) || 0), 0);
+  const toz = list.reduce((t, k) => t + (Number(k.toz) || 0), 0);
   const son = document.createElement('div'); son.className = 'wp-son';
-  son.innerHTML = `<div class="wp-sh4"><h4>${EM}${T('Çekiliş sonucu')}</h4><div><button type="button" class="wp-gb">${T('Geçmiş')}</button><button type="button" class="wp-x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div>${iade > 0 ? `<p class="wp-iade">Kopya kart iadesi: <b>+${iade} puan</b></p>` : ''}<div class="wp-sa"><div class="wp-g${list.length === 1 ? ' bir' : ''}"></div></div><div class="wp-ac"></div>`;
+  son.innerHTML = `<div class="wp-sh4"><h4>${EM}${T('Çekiliş sonucu')}</h4><div><button type="button" class="wp-gb">${T('Geçmiş')}</button><button type="button" class="wp-x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></div>${iade > 0 ? `<p class="wp-iade">${T('Kopya kart iadesi')}: <b>+${iade} ${T('puan')}</b>${toz > 0 ? ` · <b>+${toz} ${T('Yıldız Tozu')}</b>` : ''}</p>` : ''}<div class="wp-sa"><div class="wp-g${list.length === 1 ? ' bir' : ''}"></div></div><div class="wp-ac"></div>`;
   son.querySelector('.wp-x').addEventListener('click', kapat);
   son.querySelector('.wp-gb').addEventListener('click', () => gecmisAc(root));
   const g = son.querySelector('.wp-g');

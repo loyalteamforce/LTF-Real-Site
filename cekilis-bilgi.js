@@ -87,7 +87,8 @@ async function ayrinti(g) {
     <p style="margin-top:10px">${T('Sayaçlar iki afiş arasında ortaktır.')}</p>
     <h3>${T('Fiyat ve iade')}</h3>
     <ul><li><b>${T('1 çekiliş')}</b><small>${fmt(FIYAT)} ${T('puan')}</small></li><li><b>${T('10 çekiliş')}</b><small>${fmt(FIYAT * 10)} ${T('puan')}</small></li>
-      <li><b>${T('Kopya kart iadesi')}</b><small>3★ 5 · 4★ 40 · 5★ 160</small></li></ul>
+      <li><b>${T('Kopya kart iadesi')}</b><small>3★ 5 · 4★ 40 · 5★ 160</small></li>
+      <li><b>${T('Kopya kart Yıldız Tozu')}</b><small>4★ 2 · 5★ 10</small></li></ul>
     <h3>${T('Sınırlı Seri kartları')}</h3><ul class="cb-ss"></ul>
     <h3>${T('Kalıcı havuz')}</h3><ul class="cb-hv"></ul>
     <p style="margin-top:10px">${T('Gerçek para yok: çekilişler yalnızca oyunda kazanılan puanla yapılır. Sonucu sunucu belirler.')}</p></div>`;
