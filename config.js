@@ -25,6 +25,8 @@ import('./ana-vitrin.js').catch(() => {});
 import('./ana-menu.js').catch(() => {});
 // Lobi: ana sayfa tek ekranlık oyun lobisi (görev izleyici, hızlı giriş sütunu); profil dokunuşu Lefi menüsünü açar.
 import('./lobi.js').catch(() => {});
+// Aylık giriş takvimi: ödül sunucudan (giris_al); günün ilk girişinde lobide bir kez açılır.
+import('./giris-takvim.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
