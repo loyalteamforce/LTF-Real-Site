@@ -32,6 +32,8 @@ import('./rutbe.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
+// Hikâye görevleri: bölüm mühürleri ve ilk okuma ödülü (sunucu: hikaye-gorev-kurulum.sql)
+import('./hikaye-gorev.js').catch(() => {});
 ertele(() => import('./okuyucu-sahne.js'));
 // Güncelleme notları kartı (sürüm değişince bir kez)
 import('./yenilikler.js').catch(() => {});

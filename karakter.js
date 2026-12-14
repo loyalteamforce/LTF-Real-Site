@@ -79,7 +79,7 @@ async function veri() {
 
 function hikayeAc(baslik) {
   document.querySelectorAll('.ae').forEach(e => { const k = e.querySelector('.ae-kapat'); if (k) k.click(); });
-  location.hash = 'hikayeler';
+  location.hash = 'manga';
   let n = 0; const dene = () => {
     const c = [...document.querySelectorAll('#mgGrid .mg-cover')].find(x => (x.querySelector('b') || {}).textContent === baslik);
     if (c) c.click(); else if (++n < 20) setTimeout(dene, 150);
