@@ -10,7 +10,7 @@
      Puan Dönüşümü: toplam kazanılan puan ilerlemesi, kademe ödülleri, kurallar penceresi
      Kart Vitrini: büyük 5★ kart, dikey başlık, alınabilir ödüller
    - Şansa dayalı (kumar benzeri) hiçbir şey yok: her ödül görevle ya da girişle kesin kazanılır.
-   - Ödüller extras.js'teki puan sistemiyle verilir (window.__lefGorev.give), 3D ödül sahnesi (odul-3d.js) oynar; durum localStorage 'lefEtkM'.
+   - Ödüller extras.js'teki puan sistemiyle verilir (window.__lefGorev.give), ödül penceresi (odul.js) açılır; durum localStorage 'lefEtkM'.
    - Keşfet'te "Etkinlik Merkezi" kutusu; window.__lefEtkMerkez.open(sayfa) ile de açılır.
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */

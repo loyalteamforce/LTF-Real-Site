@@ -3,7 +3,6 @@
    - Gece zemini → LTF logosunun çizgilerinden ışık geçer → anahtar deliği parlar → perde dairesel açılır.
    - En fazla 2,5 sn; her dokunuş/tuşla hemen geçilir (dokunuş tarayıcı ses iznini de açar).
    - index.html kendi kapısını gösterdiyse (ltfAcilis işareti) hiç çalışmaz. "Hareketi azalt" açıksa kısa solma.
-   - Eski Kızıl Göz açılışı isteğe bağlı: localStorage 'ltfAcilisTur' = 'goz'.
    - config.js bu dosyayı ilk yükler.
    ============================================================ */
 (function () {
@@ -11,7 +10,6 @@
   try { if (sessionStorage.getItem('ltfAcilis')) goster = false; sessionStorage.setItem('ltfAcilis', '1'); } catch (_) {}
   const ac = () => document.documentElement.classList.remove('ac-bekle');
   if (!goster || !document.body || !document.getElementById('app')) return ac();
-  try { if (localStorage.getItem('ltfAcilisTur') === 'goz') { ac(); import('./acilis-goz.js').catch(() => {}); return; } } catch (_) {}
   const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('ltf-azalt');
   const T = s => (window.__lefT ? window.__lefT(s) : s);
   const logo = new URL('./lef-logo.webp', import.meta.url).href;

@@ -8,7 +8,7 @@
    - Kartlarım: 120 kartlık koleksiyon; sahip olunmayanlar gri. Herkesin profilinde "Kartlar" düğmesi var,
      başkasının koleksiyonu da görülebilir.
    - Kart adları Eski Mısır ve diğer tarihî dönemlerden gerçek kişiler (kartlar.ad / rol / donem).
-   - Kart resmi kart-resim.js ile çizilir (rengi ve arka planı kartın bağlı olduğu hikâyeden gelir).
+   - Kart resmi assets/manifest.json'daki dosyadan gelir (varlik.js); dosyası yoksa düz yer tutucu kalır.
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 import { supabase } from './config.js';
@@ -359,7 +359,7 @@ function cardEl(k, o) {
   el.insertAdjacentHTML('beforeend', '<i class="kc-sp" aria-hidden="true"></i>');   // 2:3 yüksekliği bu verir (içerik mutlak konumlu)
   const art = document.createElement('div'); art.className = 'kc-art';
   try { const u = window.__kapak && window.__kapak(k.hikaye); if (u) art.style.backgroundImage = `url("${u}")`; } catch (_) {}
-  // özgün kart illüstrasyonu (kart-resim.js) hazır olunca sahnenin yerine geçer
+  // kart resmi dosyası (varlik.js) varsa konur
   // ekrana yaklaşınca istenir: koleksiyonda 130 kartın resmi birden sıraya girmez, görünenler önce gelir
   resimBekle(art, k);
   el.appendChild(art);
@@ -465,7 +465,6 @@ async function cek(adet, ui) {
     if (adet === 10) again.fiyat = fmt(FIYAT * 10) + ' puan';
     if (!window.__lefWarp) await import('./kart-warp.js').catch(() => {});
     if (window.__lefWarp) window.__lefWarp({ list, cardEl, again: adet === 10 ? again : null });
-    else if (window.__lefWish && !reduce && !azH) window.__lefWish({ ad: 'Yıldız Çekilişi', tier: top, onShow: (w, close) => reveal(w, list, close, adet === 10 ? again : null) });
     else { const p = plainHost(); reveal(p.w, list, p.close, adet === 10 ? again : null); }
   } catch (e) {
     const m = (e && e.message) || '';
@@ -790,5 +789,5 @@ function profileBtn() {
 window.__lefKart = { cardEl, koleksiyon, kartlar };
 if (document.getElementById('v-magaza')) hub();
 else new MutationObserver((m, o) => { if (document.getElementById('mg2List')) { o.disconnect(); hub(); } }).observe(document.body, { childList: true, subtree: true });
-window.addEventListener('hashchange', () => { if (location.hash === '#magaza') { hub(); if (window.__lefWishPreload) window.__lefWishPreload(); } });
+window.addEventListener('hashchange', () => { if (location.hash === '#magaza') hub(); });
 window.addEventListener('lef-profile', profileBtn); profileBtn();

@@ -1,0 +1,102 @@
+{
+ "version": 1,
+ "note": "Sitedeki her resim/ses dosyası burada kayıtlı olmalı. id: 'tür/ad'. Kayıtlı olmayan resim yerine düz yer tutucu gösterilir.",
+ "assets": [
+  {
+   "id": "kart/ltf--yuzuki",
+   "file": "assets/art/cards/yuzuki.webp",
+   "size": "600x900",
+   "bytes": 87512,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--konoha",
+   "file": "assets/art/cards/konoha.webp",
+   "size": "600x900",
+   "bytes": 50492,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--rin",
+   "file": "assets/art/cards/rin.webp",
+   "size": "600x900",
+   "bytes": 65906,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--kikyou",
+   "file": "assets/art/cards/kikyou.webp",
+   "size": "600x900",
+   "bytes": 89470,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--ruri",
+   "file": "assets/art/cards/ruri.webp",
+   "size": "600x900",
+   "bytes": 75986,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--mamori",
+   "file": "assets/art/cards/mamori.webp",
+   "size": "600x900",
+   "bytes": 66928,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--tsukiyo",
+   "file": "assets/art/cards/tsukiyo.webp",
+   "size": "600x900",
+   "bytes": 129638,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--hoshina",
+   "file": "assets/art/cards/hoshina.webp",
+   "size": "600x900",
+   "bytes": 125298,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--hanami",
+   "file": "assets/art/cards/hanami.webp",
+   "size": "600x900",
+   "bytes": 158724,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--kagari",
+   "file": "assets/art/cards/kagari.webp",
+   "size": "600x900",
+   "bytes": 127122,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--hakari",
+   "file": "assets/art/cards/hakari.webp",
+   "size": "600x900",
+   "bytes": 131706,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ltf--asahi",
+   "file": "assets/art/cards/asahi.webp",
+   "size": "600x900",
+   "bytes": 148214,
+   "license": "Site sahibine ait (sahibinin sağladığı görsel)",
+   "source": "Site sahibi"
+  }
+ ]
+}

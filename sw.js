@@ -6,7 +6,7 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(AD).then(c => c.addAll(['./app.html', './config.js', './crest.webp', './manifest.webmanifest']).catch(() => {})).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== AD && k !== 'ltf-kart-resim').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== AD).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;

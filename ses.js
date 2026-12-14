@@ -7,7 +7,7 @@
      tik (düğme), sekme (alt menü), ac / kapat (panel), satin (satın alma),
      kayan (kayan yıldız, ~1,7 sn), patlama (çarpma), yildiz3 / yildiz4 / yildiz5 (nadirlik çanı),
      kart (kart dönmesi), gonder / mesaj (sohbet), hata,
-     odul / halka / esya (ödül alma animasyonu, odul.js), sut / darbe / belir / uc (3D ödül sahnesi, odul-3d.js).
+     odul / halka / esya (ödül alma animasyonu, odul.js).
    - Düğmelere, alt menüye ve açılır panellere kendiliğinden bağlanır; özel sesler ilgili dosyalardan çağrılır.
    - Ayarlar > "Sesler" düğmesi hepsini açıp kapatır (localStorage: lefChatSnd).
    - Telefonda ses, ilk dokunuşta açılır (tarayıcı kuralı).

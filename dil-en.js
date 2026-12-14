@@ -306,6 +306,7 @@ export default {
 "Bugünkü görevlerin tamam! Aferin, kahraman.": "Today's tasks are done! Well done, hero.",
 "Bugünkü oyun puanı sınırına ulaştın": "You've reached today's game points limit",
 "Bugünkü puan kazanma sınırına ulaştın": "You've reached today's points limit",
+"Puan şu an verilemedi, biraz sonra tekrar dene": "Points couldn't be given right now, try again shortly",
 "Bulamadık, fakat vazgeçmek yok. Başka bir adla dene.": "We couldn't find it, but no giving up. Try another name.",
 "Bunlar senin için seçtiğim hikâyeler. Birini seç, yolculuk başlasın.": "These are the stories I picked for you. Choose one and let the journey begin.",
 "Bunu takmak için önce Mağaza'dan almalısın.": "You need to buy this from the Store before equipping it.",
