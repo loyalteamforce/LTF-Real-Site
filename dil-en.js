@@ -1642,5 +1642,19 @@ export default {
 "Sahne modu": "Scene mode",
 "Otomatik": "Auto",
 "Anlatıcı": "Narrator",
-"Okuma moduna dön": "Back to reading"
+"Okuma moduna dön": "Back to reading",
+"Rütbe #": "Rank #",
+"Macera rütbesi": "Adventure Rank",
+"Ödül hazır": "Reward ready",
+"En yüksek rütbe": "Highest rank",
+"Rütbeni görmek için giriş yap.": "Sign in to see your rank.",
+"Rütbe ödülleri": "Rank rewards",
+"XP kazanma yolları": "Ways to earn XP",
+"XP harcanmaz, rütbe düşmez. Günde en fazla 650 XP.": "XP is never spent and rank never drops. Up to 650 XP a day.",
+"Toplam # XP": "Total # XP",
+"Hepsini al (+#)": "Claim all (+#)",
+"Her günlük görev": "Each daily quest",
+"Günün bonusu": "Daily bonus",
+"Rütbe yükseldi": "Rank up",
+"Ödülün rütbe ekranında": "Your reward is on the rank screen"
 };

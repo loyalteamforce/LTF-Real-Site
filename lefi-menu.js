@@ -117,8 +117,9 @@ export function ac() {
   el.querySelector('.lm-av').innerHTML = avKaynak ? avKaynak.innerHTML : '';
   el.querySelectorAll('.lm-av .lb-mi').forEach(x => x.remove());
   el.querySelector('.lm-kim b').textContent = adKaynak ? adKaynak.textContent : '';
+  if (window.__lefRutbe) el.querySelector('.lm-kim b').after(window.__lefRutbe.satir());
   const bal = window.__lefWallet ? window.__lefWallet.balance : null;
-  el.querySelector('.lm-kim em').textContent = bal != null ? fmt(bal) + ' ' + T('puan') : '';
+  el.querySelector('.lm-kim small em').textContent = bal != null ? fmt(bal) + ' ' + T('puan') : '';
   if (bal == null) el.querySelector('.lm-kim small').remove();
   const iz = el.querySelector('.lm-iz');
   KUTU.forEach((k, i) => {

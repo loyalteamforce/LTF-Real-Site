@@ -27,6 +27,8 @@ import('./ana-menu.js').catch(() => {});
 import('./lobi.js').catch(() => {});
 // Aylık giriş takvimi: ödül sunucudan (giris_al); günün ilk girişinde lobide bir kez açılır.
 import('./giris-takvim.js').catch(() => {});
+// Macera rütbesi: hesap seviyesi; XP ve rütbe ödülleri sunucuda (rutbe_durum / rutbe_odul_al).
+import('./rutbe.js').catch(() => {});
 // Profil istatistik şeridi (puan, sıra, kart, arkadaş)
 import('./profil-istatistik.js').catch(() => {});
 import('./okuyucu.js').catch(() => {});
