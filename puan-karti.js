@@ -281,6 +281,18 @@ html.ltf-dusuk .pc-back::after{ animation:none; opacity:0; }
   if (home) { new MutationObserver(mount).observe(home, { childList: true }); mount(); }
   // Menü > Puan kartı: aynı kart alt ekranda gösterilir, kapanınca Ana Sayfa'ya döner
   window.__lefPuanKart = { al: () => { window.__pcDisarida = true; const w = wrapEl || (wrapEl = build()); paintOwner(); if (bal !== null) countTo(bal); return w; }, birak: () => { window.__pcDisarida = false; mount(); } };
+  // Puan kartı ekranı: menü, lobi kısayolu ve üstteki puan rozeti aynı ekranı açar
+  let pkAcik = false;
+  window.__lefPuanKart.ac = async () => {
+    if (pkAcik) return;
+    pkAcik = true;
+    try {
+      const { ac } = await import('./alt-ekran.js');
+      const kap = document.createElement('div'); kap.className = 'lm-pk';
+      kap.appendChild(window.__lefPuanKart.al());
+      ac({ baslik: 'Puan kartı', icerik: kap, kapaninca: () => { pkAcik = false; window.__lefPuanKart.birak(); } });
+    } catch (_) { pkAcik = false; window.__lefPuanKart.birak(); if (window.__lefWalletOpen) window.__lefWalletOpen(); }
+  };
 
   (async () => {
     try { const { data } = await supabase.from('profiles').select('display_name,username').eq('id', uid).maybeSingle(); if (data) owner = data.display_name || data.username || ''; } catch (_) {}

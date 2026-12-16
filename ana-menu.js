@@ -44,7 +44,7 @@
   const kay = ust.querySelector('.am-kaynak'), kb = kay.querySelector('b');
   pr.setAttribute('aria-label', T('Profil')); kay.setAttribute('aria-label', T('Cüzdan')); ust.querySelector('.am-ayar').setAttribute('aria-label', T('Ayarlar'));
   pr.addEventListener('click', () => { location.hash = 'profil'; });
-  kay.addEventListener('click', () => { if (window.__lefWalletOpen) window.__lefWalletOpen(); });
+  kay.addEventListener('click', () => { if (window.__lefPuanKart && window.__lefPuanKart.ac) window.__lefPuanKart.ac(); else if (window.__lefWalletOpen) window.__lefWalletOpen(); });
   const posta = ust.querySelector('.am-posta'); posta.setAttribute('aria-label', T('Posta kutusu'));
   posta.addEventListener('click', () => { const z = home.querySelector('.x-hero .pm-ac'); if (z) z.click(); });
   ust.querySelector('.am-ayar').addEventListener('click', () => { const g = document.getElementById('pfGear'); if (g) g.click(); });
