@@ -66,7 +66,7 @@ const KUTU = [
   { ad: 'Mağaza', ik: 'canta', f: magaza },
   { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open() },
   { ad: 'Mühür Kartı', ik: 'nisan', f: () => import('./muhur.js').then(m => m.ac()), nokta: () => !!window.__lefMuhurBekliyor },
-  { ad: 'Etkinlikler', ik: 'bayrak', f: () => window.__lefEtkMerkez && window.__lefEtkMerkez.open() },
+  { ad: 'Etkinlikler', ik: 'bayrak', f: () => window.__lefEtkMerkez && window.__lefEtkMerkez.open(), nokta: () => !!window.__lefEtkBekliyor },
   { ad: 'Sıralama', ik: 'kupa', f: () => window.__lefLeaderboard && window.__lefLeaderboard.open() },
   { ad: 'Arkadaşlar', ik: 'kisiler', f: arkadaslar },
   { ad: 'Sohbet', ik: 'sohbet', f: () => window.__lefChat && window.__lefChat.open(), nokta: bildirim },
