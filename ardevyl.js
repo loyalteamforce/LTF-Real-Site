@@ -1531,6 +1531,7 @@
   window.Ardevyl = {
     say: function (line, o) { return say(line, o || { prio: 2 }); },
     open: openChat,
+    ask: function (t) { openChat(); setTimeout(function () { send(t); }, 350); },
     close: closeChat,
     newChat: function () { var b = $('.agc-new', chat); if (b) b.click(); },
     recommend: function () { recommend(); }

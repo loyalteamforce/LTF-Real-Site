@@ -62,6 +62,7 @@ import('./ad-karti.js').catch(() => {});
 import('./arkadas-vitrin.js').catch(() => {});
 import('./basarim.js').catch(() => {});
 import('./kesif.js').catch(() => {});
+import('./lefi-rehber.js').catch(() => {});
 import('./dolap.js').catch(() => {});
 
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.
