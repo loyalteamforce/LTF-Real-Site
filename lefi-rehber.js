@@ -50,7 +50,10 @@ const KONU = [
         '7., 14., 21. ve 28. günlerde daha büyük ödül var. Gün 04:00\'te döner.'] },
   { id: 'arkadas', ad: 'Arkadaşlar', ozet: 'Vitrin ve hediye', tetik: {},
     s: ['Arkadaşlarına günde bir kez hediye gönderebilirsin; puanı onlara Posta ile gider.',
-        'Profilindeki Vitrin\'e en sevdiğin dört kartı koy; arkadaşların profilinde görür.'] }
+        'Profilindeki Vitrin\'e en sevdiğin dört kartı koy; arkadaşların profilinde görür.'] },
+  { id: 'ortak', ad: 'Ortak hedef', ozet: 'Haftalık topluluk hedefi', tetik: { ekran: 'Ortak hedef' },
+    s: ['Ortak hedefte herkesin katkısı tek sayaçta toplanır: giriş günü, günlük görev, keşif ve çekiliş.',
+        'Topluluk bir kademeyi geçince ödül herkese açılır. Almak için senin de bu hafta en az 3 katkın olmalı.'] }
 ];
 
 const SSS = [
