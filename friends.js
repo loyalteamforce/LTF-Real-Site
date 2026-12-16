@@ -347,10 +347,12 @@ import { supabase, FUNCTIONS_URL } from './config.js';
       var um = window.__lefUnreadMap || {};
       fl.sort(function (x, y) { return (um[y.id] ? 1 : 0) - (um[x.id] ? 1 : 0); });   // yeni mesajı olanlar üstte (kendi içinde A-Z)
       fl.forEach(function (x) {
-        list.appendChild(row(x.id, x.p, [
+        var bl = [];
+        if (window.__lefHediye) bl.push(window.__lefHediye.dugme(x.id, nameOf(x.p)));
+        list.appendChild(row(x.id, x.p, bl.concat([
           btn('Mesaj', 'pri', function () { openProfile(x.id); }),
           btn('Çıkar', 'dng', function () { if (confirm('Arkadaşlıktan çıkarılsın mı?')) act('remove_friendship', { other: x.id }); })
-        ], handle(x.p)));
+        ]), handle(x.p)));
       });
     } else {
       var inc = incoming(), out = outgoing();

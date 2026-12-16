@@ -47,6 +47,7 @@ if (home) {
   const HUD = [
     { ad: 'Etkinlikler', ik: 'bayrak', f: () => window.__lefEtkMerkez && window.__lefEtkMerkez.open() },
     { ad: 'Çekiliş', ik: 'yildiz', f: () => { location.hash = 'magaza'; scrollTo(0, 0); } },
+    { ad: 'Puan kartı', ik: 'para', f: () => (window.__lefPuanKart && window.__lefPuanKart.ac ? window.__lefPuanKart.ac() : window.__lefWalletOpen && window.__lefWalletOpen()) },
     { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open(), nokta: 1 },
     { ad: 'Sıralama', ik: 'kupa', f: () => window.__lefLeaderboard && window.__lefLeaderboard.open() },
     { ad: 'Menü', ik: 'izgara', f: menu, menu: 1 }
