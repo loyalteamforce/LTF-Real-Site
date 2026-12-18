@@ -2025,5 +2025,22 @@ export default {
 "Etkinlik görevlerine git": "Go to event tasks",
 "Puan, Yıldız Tozu, etkinlik": "Points, Stardust, event",
 "Mağaza üç sekmedir: Puan ile profil süsleri, Yıldız Tozu ile kart kopyası, Kar Kristali ile etkinlik ürünleri.": "The store has three tabs: profile items for points, card copies for Stardust, event items for Snow Crystals.",
-"Her satın alma iki dokunuşla onaylanır ve sunucuda yapılır. Gerçek para hiçbir yerde yok.": "Every purchase is confirmed with a second tap and handled by the server. There is no real money anywhere."
+"Her satın alma iki dokunuşla onaylanır ve sunucuda yapılır. Gerçek para hiçbir yerde yok.": "Every purchase is confirmed with a second tap and handled by the server. There is no real money anywhere.",
+"Gün her sabah 04:00'te döner; günlük görevler ve giriş takvimi o saatte yenilenir.": "The day turns over at 04:00 every morning; daily tasks and the login calendar reset then.",
+"Dört günlük görevin hepsini alınca Lefi'nin bonusu açılır.": "Claim all four daily tasks to unlock Lefi's bonus.",
+"Keşfe gönderdiğin kart süre dolunca puanla döner. Topla'ya basmayı unutma.": "A card you send on an expedition comes back with points when time is up. Don't forget to press Collect.",
+"Başarımlar sitede yaptıklarını kendiliğinden sayar; ödülünü Başarımlar ekranından alırsın.": "Achievements count what you do on the site by themselves; claim rewards on the Achievements screen.",
+"Kopya kartlar Yıldız Tozu verir. Tozla istediğin kartın bir kopyasını alabilirsin.": "Duplicate cards give Stardust. Use dust to get a copy of any card you choose.",
+"Her 10 çekilişte en az bir 4★ kart garanti.": "Every 10 draws guarantee at least one 4★ card.",
+"Ortak hedefte herkesin katkısı tek sayaçta toplanır; kademe geçilince ödül herkese açılır.": "In the community goal everyone's contribution adds up on one counter; when a tier is passed, the reward opens for everyone.",
+"Mühür Kartı ücretsizdir; görevlerle Mühür XP toplayıp seviye ödüllerini alırsın.": "The Seal Card is free; earn Seal XP from tasks and claim the level rewards.",
+"Posta'daki ödüllerin bir son kullanma tarihi var. Hepsini al ile tek seferde toplayabilirsin.": "Rewards in Mail expire. Claim all collects them at once.",
+"Profilindeki Vitrin'e en sevdiğin dört kartı koyabilirsin.": "You can put your four favourite cards in the Showcase on your profile.",
+"Arkadaşlarına günde bir kez hediye gönderebilirsin.": "You can send your friends a gift once a day.",
+"Rütbe 20'ye ulaşınca üçüncü keşif yuvası açılır.": "The third expedition slot opens when you reach Rank 20.",
+"Lefi rehberinde her ekranın kısa anlatımını tekrar dinleyebilirsin.": "In the Lefi guide you can replay the short explanation of every screen.",
+"Ardevyl'e site hakkında soru sorabilirsin: Lefi rehberi > Sor.": "You can ask Ardevyl about the site: Lefi guide > Ask.",
+"Okuma ayarlarından yazı boyutunu ve satır aralığını değiştirebilirsin.": "In reading settings you can change text size and line spacing.",
+"Sesleri ve müziği Ayarlar'dan ayrı ayrı açıp kısabilirsin.": "You can turn sounds and music on, off or down separately in Settings.",
+"İpucu": "Tip"
 };
