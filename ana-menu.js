@@ -54,10 +54,22 @@
   function boya() {
     const hero = home.querySelector('.x-hero');
     if (hero) { yaz(sm, (hero.querySelector('small') || {}).textContent || ''); yaz(ad, (hero.querySelector('h2') || {}).textContent || ''); }
-    const img = document.getElementById('pfImg');
-    if (img && !img.hidden && img.src) { if (!av.querySelector('img') || av.querySelector('img').src !== img.src) av.innerHTML = `<img alt="" src="${img.src.replace(/"/g, '&quot;')}">`; }
-    else if (!av.querySelector('img')) yaz(av, (ad.textContent || 'L').trim().charAt(0).toUpperCase());
+    // Fotoğraf yalnız KENDİ profilimizden alınır. Profil sayfası başkasını da gösterdiği için #pfImg doğrudan kopyalanmaz.
+    if (benimFoto === null) { fotoGetir(); }
+    if (benimFoto) { const im = av.querySelector('img'); if (!im || im.getAttribute('src') !== benimFoto) av.innerHTML = `<img alt="" src="${benimFoto.replace(/"/g, '&quot;')}">`; }
+    else { const h = (ad.textContent || 'L').trim().charAt(0).toUpperCase(); if (av.querySelector('img') || av.textContent !== h) av.textContent = h; }
     try { if (window.__lefWallet && window.__lefWallet.balance != null) bakiye(window.__lefWallet.balance); } catch (_) {}
+  }
+  let benimFoto = null, getiriliyor = false;   // null: henüz bilinmiyor, '': fotoğraf yok
+  const kendiFoto = () => { const P = window.__lefProfile, img = document.getElementById('pfImg');
+    if (!P || !P.mine || !img) return; benimFoto = (!img.hidden && img.getAttribute('src')) || ''; };
+  function fotoGetir() {
+    if (getiriliyor) return; getiriliyor = true;
+    import('./config.js').then(async ({ supabase }) => {
+      const s = await supabase.auth.getSession(), u = s.data.session && s.data.session.user; if (!u) return;
+      const { data } = await supabase.from('profiles').select('avatar_url').eq('id', u.id).maybeSingle();
+      if (benimFoto === null) { benimFoto = (data && /^https:\/\//.test(data.avatar_url || '')) ? data.avatar_url : ''; boya(); }
+    }).catch(() => {}).finally(() => { getiriliyor = false; });
   }
   function tak() {
     const hero = home.querySelector('.x-hero'); if (!hero) return;
@@ -71,6 +83,8 @@
   }
   let t = 0; const plan = () => { clearTimeout(t); t = setTimeout(tak, 30); };
   tak(); new MutationObserver(plan).observe(home, { childList: true, subtree: true });
-  window.addEventListener('lef-profile', () => setTimeout(boya, 50));
+  window.addEventListener('lef-profile', () => { kendiFoto(); setTimeout(boya, 50); });
+  // kendi fotoğrafımızı değiştirince (yükleme bitince) yenile
+  document.addEventListener('load', e => { if (e.target && e.target.id === 'pfImg') { kendiFoto(); boya(); } }, true);
   window.addEventListener('hashchange', () => { if (!location.hash || location.hash === '#ana-sayfa') boya(); });
 })();
