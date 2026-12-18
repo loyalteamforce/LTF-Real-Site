@@ -30,3 +30,8 @@ $P -c "select 'paralel posta alma: ' || coalesce((select adet from envanter wher
 $P -c "insert into giris_kayit (user_id, gun, sira, puan) values ('$D', _oyun_gunu(), 1, 10) on conflict do nothing" >/dev/null
 for i in $(seq 1 20); do $P -c "$J select etk_gorev_al('dal-deprem', 'giris')" >/dev/null 2>&1 & done; wait
 $P -c "select 'paralel görev alma: ' || coalesce((select adet from envanter where user_id = '$D' and esya_id = 'jeton-deprem'),0) || ' kristal (beklenen 10)'"
+# 7) mesaj ödülünü 20 paralel alma → 1 kez
+$P -c "delete from mesaj_kayit where user_id = '$D'" >/dev/null
+A0=$($P -c "select coalesce((select adet from envanter where user_id = '$D' and esya_id = 'bilet-seyir'),0)")
+for i in $(seq 1 20); do $P -c "$J select mesaj_bitir('nehir-dukkan', array['okudum','son'])" >/dev/null 2>&1 & done; wait
+$P -c "select 'paralel mesaj ödülü: +' || (coalesce((select adet from envanter where user_id = '$D' and esya_id = 'bilet-seyir'),0) - $A0) || ' Seyir Bileti (beklenen +1)'"

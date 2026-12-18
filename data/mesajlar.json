@@ -1,0 +1,87 @@
+{
+  "not": "Gelen mesajlar — LTF için özgün yazılmış kısa yazışmalar. Kenarlar sunucudaki mesaj_kenar tablosuyla aynıdır (migrations/011b, araclar/mesaj-sql.mjs üretir). Her konunun ödülü bir kez verilir. DAL ve LotM kişileri hayran yapımıdır; o kartı sahip olunca açılır.",
+  "konular": [
+    {
+      "id": "lefi-kart", "kisi": ["Lefi", "Lefi"], "durum": ["Salonu yine ben topladım…", "I tidied up the hall again…"], "kart": null,
+      "odul": [{ "t": "esya", "id": "ani", "n": 20 }], "bas": "a",
+      "dugum": {
+        "a": { "m": [["Bir şey soracağım.", "Quick question."], ["Kartlarını en son ne zaman güçlendirdin?", "When did you last power up your cards?"]],
+               "s": [["dun", "Dün, sanırım.", "Yesterday, I think."], ["hangi", "Kart mı? Hangi kart?", "Cards? What cards?"]] },
+        "dun": { "m": [["Sanırım mı? Kayıtlara baktım.", "You think? I checked the records."], ["Neyse. Anı Parçası biriktirdiysen seviye ekranına bir uğra.", "Anyway. If you've saved Memory Shards, stop by the level screen."]],
+                 "s": [["son-tamam", "Tamam, bakarım.", "Okay, I'll look."], ["son-sonra", "Yarın. Kesin yarın.", "Tomorrow. Definitely tomorrow."]] },
+        "hangi": { "m": [["…", "…"], ["Koleksiyonunda duran, sana bakan, bekleyen kartlar.", "The ones sitting in your collection, looking at you, waiting."]],
+                   "s": [["son-tamam", "Peki, gidip bakıyorum.", "Fine, I'm going to check."], ["son-sonra", "Onlar sabırlı.", "They're patient."]] },
+        "son-tamam": { "m": [["Güzel cevap. Küçük bir şey bıraktım, posta kutuna değil, cebine.", "Good answer. I left you something small, not in your mail, in your pocket."]], "son": true },
+        "son-sonra": { "m": [["Bu cevabı kaydettim.", "I've recorded that answer."], ["Yine de bir şey bıraktım. Sabırlı kartlar için.", "Still, I left you something. For the patient cards."]], "son": true }
+      }
+    },
+    {
+      "id": "nehir-dukkan", "kisi": ["Nehir · Dükkân", "Nehir · Shop"], "durum": ["Bugün indirim yok. Sorma.", "No discounts today. Don't ask."], "kart": null,
+      "odul": [{ "t": "esya", "id": "bilet-seyir", "n": 1 }], "bas": "a",
+      "dugum": {
+        "a": { "m": [["Merhaba! Haftanın ürün notlarını yazdım.", "Hi! I wrote up this week's product notes."], { "oku": "dukkan-notlari" }, ["Okudun mu? Dürüst ol.", "Did you read it? Be honest."]],
+               "s": [["okudum", "Okudum. Taşlar neden bu kadar pahalı?", "I did. Why are the stones so expensive?"], ["okumadim", "Uzun görünüyor…", "It looks long…"]] },
+        "okudum": { "m": [["Çünkü kazanılması zor. Ben fiyatı koymadım, sunucu koydu.", "Because they're hard to earn. I didn't set the price, the server did."]],
+                    "s": [["son", "Haklısın, sunucuya kızamam.", "Fair, I can't be mad at a server."]] },
+        "okumadim": { "m": [["Üç paragraf! Üç!", "Three paragraphs! Three!"], ["Peki. Özet: günlük ürünler her gün yenilenir.", "Fine. Summary: daily items refresh every day."]],
+                      "s": [["son", "Bunu hatırlarım.", "I can remember that."]] },
+        "son": { "m": [["Sana bir Seyir Bileti ayırdım. Kimseye söyleme, indirim sayılmaz.", "I set aside a Voyage Ticket for you. Don't tell anyone, it doesn't count as a discount."]], "son": true }
+      }
+    },
+    {
+      "id": "dal-tohka", "kisi": ["Tohka Yatogami", "Tohka Yatogami"], "durum": ["Fırın açılmış mı?", "Is the bakery open yet?"], "kart": "dal--tohka",
+      "odul": [{ "t": "esya", "id": "ani", "n": 30 }], "bas": "a",
+      "dugum": {
+        "a": { "m": [["Bir sorum var ve çok önemli.", "I have a question and it's very important."], ["Ekmek mi daha güzel, çörek mi?", "Which is better, bread or buns?"]],
+               "s": [["ikisi", "İkisi de. Neden seçelim?", "Both. Why choose?"], ["ekmek", "Ekmek. Sade ve dürüst.", "Bread. Simple and honest."]] },
+        "ikisi": { "m": [["…Bu cevabı hiç düşünmemiştim.", "…I never thought of that answer."], ["Sen çok akıllısın!", "You're very smart!"]],
+                   "s": [["son", "Yarın birlikte alalım mı?", "Shall we get some tomorrow?"]] },
+        "ekmek": { "m": [["Dürüst ekmek. Hmm. Saygı duyarım.", "Honest bread. Hmm. I respect that."], ["Ama çörek de dürüst sayılır, değil mi?", "But buns are honest too, right?"]],
+                   "s": [["son", "Sayılır. Yarın ikisini de deneriz.", "They are. We'll try both tomorrow."]] },
+        "son": { "m": [["Söz mü? Bu bir söz!", "Promise? That's a promise!"], ["Ekran görüntüsü alıyorum, unutma diye.", "I'm taking a screenshot so you don't forget."]], "son": true }
+      }
+    },
+    {
+      "id": "lotm-klein", "kisi": ["Klein Moretti", "Klein Moretti"], "durum": ["Kahve yine pahalanmış.", "Coffee went up again."], "kart": "lotm--klein",
+      "odul": [{ "t": "esya", "id": "yardimci", "n": 1 }], "bas": "a",
+      "dugum": {
+        "a": { "m": [["Akşam gazetesinde ilginç bir haber var.", "There's an interesting piece in the evening paper."], { "oku": "tingen-gazete" }, ["Sence tesadüf mü?", "Do you think it's a coincidence?"]],
+               "s": [["tesaduf", "Tesadüf. Gazeteler abartır.", "Coincidence. Papers exaggerate."], ["degil", "Hiçbir şey tesadüf değildir.", "Nothing is a coincidence."]] },
+        "tesaduf": { "m": [["Belki. Ama ben yine de bir bozuk para atacağım.", "Maybe. But I'll flip a coin anyway."]],
+                     "s": [["son", "Yazı gelirse?", "And if it's tails?"]] },
+        "degil": { "m": [["Bunu bir dedektife söyleme. Gece uykusu kaçar.", "Don't tell a detective that. He'll lose sleep."]],
+                   "s": [["son", "Sen zaten uyumuyorsun.", "You don't sleep anyway."]] },
+        "son": { "m": [["Haklısın. Sana küçük bir malzeme bırakıyorum; iksir işine yarar.", "Fair point. I'm leaving you a small ingredient; it'll help with potions."], ["Fiyatını sorma.", "Don't ask the price."]], "son": true }
+      }
+    },
+    {
+      "id": "lotm-audrey", "kisi": ["Audrey Hall", "Audrey Hall"], "durum": ["Bugün çok güzel bir gün!", "What a lovely day!"], "kart": "lotm--audrey",
+      "odul": [{ "t": "esya", "id": "ani", "n": 30 }], "bas": "a",
+      "dugum": {
+        "a": { "m": [["Bir arkadaşımın ne düşündüğünü yüzünden okuyabildiğimi fark ettim.", "I realized I can read what a friend is thinking from her face."], ["Sen şu an ne düşünüyorsun?", "What are you thinking right now?"]],
+               "s": [["hic", "Hiçbir şey. Gerçekten.", "Nothing. Really."], ["merak", "Bunu nasıl yaptığını merak ediyorum.", "I'm wondering how you do it."]] },
+        "hic": { "m": [["Gerçekten mi? Çünkü yazış hızın biraz yavaşladı.", "Really? Because your typing slowed down a little."]],
+                 "s": [["son", "…Tamam, biraz meraklıyım.", "…Okay, I'm a bit curious."]] },
+        "merak": { "m": [["Dikkat ederek. İnsanlar düşündüklerinden çok şey anlatır.", "By paying attention. People say more than they think."]],
+                   "s": [["son", "O zaman dikkatli yazacağım.", "Then I'll type carefully."]] },
+        "son": { "m": [["Fufu. İyi cevap. Bunu aramızda tutalım.", "Hehe. Good answer. Let's keep this between us."]], "son": true }
+      }
+    }
+  ],
+  "belgeler": {
+    "dukkan-notlari": {
+      "baslik": ["Haftanın ürün notları", "This week's product notes"],
+      "metin": [
+        "Haftanın ürünü: 3'lü Işık Bileti\nMüşteri yorumları:\n1. Üçü az geldi. Dördüncüyü bekledim, gelmedi.\n— Okur 12\n2. Fiyat makul. Ama ben yine de Mühür Taşı için ağlıyorum.\n— Okur 4\n3. Günlük bedava ürünü her sabah alıyorum, o yüzden bu dükkânı seviyorum.\n— Okur 9\nDükkân cevabı:\nDördüncü bilet için üzgünüm, paket üçlü. Mühür Taşı pahalı çünkü yükseltmenin son adımı; gerçek para yok, hepsi oyun içi puanla. Günlük ürünler her gün yenilenir, bedava olanı unutmayın.",
+        "Item of the week: Light Ticket ×3\nCustomer comments:\n1. Three wasn't enough. I waited for a fourth, it didn't come.\n— Reader 12\n2. The price is fair. But I'm still crying over Seal Stones.\n— Reader 4\n3. I grab the free daily item every morning, that's why I love this shop.\n— Reader 9\nShop's reply:\nSorry about the fourth ticket, the pack is a trio. Seal Stones are pricey because they're the last step of ascension; there's no real money, it's all in-game points. Daily items refresh every day, don't forget the free one."
+      ]
+    },
+    "tingen-gazete": {
+      "baslik": ["Tingen Akşam Gazetesi", "Tingen Evening Paper"],
+      "metin": [
+        "KAYIP KİTAPÇI HÂLÂ BULUNAMADI\nDemir Köprü yakınındaki kitapçının sahibi dördüncü gündür ortada yok. Komşular gece yarısı dükkândan soluk mavi bir ışık çıktığını söylüyor.\nPolis açıklaması:\n\"Ortada bir suç belirtisi yok. Vitrinde ters çevrilmiş tek bir kart bulunuyor; incelemeye alındı.\"\nOkur mektubu:\nSisin bu kadar erken çökmesi normal mi? Akşam yürüyüşümü kısalttım.\n— Bir okur\nGazetenin notu:\nOkurlarımızdan sisli akşamlarda yalnız dolaşmamalarını rica ederiz.",
+        "MISSING BOOKSELLER STILL NOT FOUND\nThe owner of the bookshop near the Iron Bridge has been gone for a fourth day. Neighbors say a pale blue light came from the shop at midnight.\nPolice statement:\n\"There is no sign of a crime. A single upside-down card was found in the window; it has been taken for examination.\"\nReader's letter:\nIs it normal for the fog to fall this early? I've cut my evening walks short.\n— A reader\nEditor's note:\nWe ask readers not to walk alone on foggy evenings."
+      ]
+    }
+  }
+}

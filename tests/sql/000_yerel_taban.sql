@@ -51,6 +51,9 @@ create policy kart_sans_oku on public.kart_sans for select using (user_id = (sel
 grant select on public.kart_sans to authenticated;
 create table public.kart_cek_gecmis (id bigint generated always as identity primary key, user_id uuid references auth.users(id) on delete cascade, kart_id text,
   nadirlik smallint check (nadirlik between 3 and 5), created_at timestamptz default now());
+alter table public.kart_cek_gecmis enable row level security;
+create policy kcg_oku on public.kart_cek_gecmis for select using (user_id = (select auth.uid()));
+grant select on public.kart_cek_gecmis to anon, authenticated;   -- prod ile aynı
 create table public.toz_bakiye (user_id uuid primary key references auth.users(id) on delete cascade, toz int not null default 0, updated_at timestamptz default now());
 create table public.toz_kayit (id bigint generated always as identity primary key, user_id uuid references auth.users(id) on delete cascade, miktar int, neden text, urun text, kart_id text, created_at timestamptz default now());
 create table public.magaza_urunler (id text primary key, tur text, ad text, fiyat int, aciklama text, sira int, aktif boolean default true);

@@ -67,6 +67,7 @@ const KUTU = [
   { ad: 'Arkadaşlar', ik: 'kisiler', f: arkadaslar },
   { ad: 'Sohbet', ik: 'sohbet', f: () => window.__lefChat && window.__lefChat.open(), nokta: bildirim },
   { ad: 'Posta', ik: 'zarf', f: () => window.__lefPosta && window.__lefPosta.open() },
+  { ad: 'Mesajlar', ik: 'sohbet', f: () => import('./mesaj.js').then(m => m.ac()), nokta: () => !!window.__lefMesajBekliyor },
   { ad: 'Duyurular', ik: 'duyuru', f: () => bolumGoster('.dy-card', 'Duyurular'), nokta: () => !!document.querySelector('#v-ana-sayfa .dy-card .dy-new') },
   { ad: 'Giriş takvimi', ik: 'takvim', f: () => import('./giris-takvim.js').then(m => m.ac()), nokta: () => !!window.__lefGirisBekliyor },
   { ad: 'Eğitim Salonu', ik: 'kep', f: () => window.__lefEgitim && window.__lefEgitim.open() },

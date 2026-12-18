@@ -141,6 +141,20 @@ begin
   r := tingen_bitir(array['vitrin','kehanet','kopru','konus']);
   perform pg_temp.bak('temkinli son → Seer formülü', r->>'son' = 'son-dikkatli' and _esya_adet(A::uuid, 'formul-seer') = 2);
 
+  ------------------------------------------------ gelen mesajlar
+  perform pg_temp.olarak(A);
+  n := _esya_adet(A::uuid, 'ani');
+  perform pg_temp.bak('mesaj: geçersiz yol reddedilir', pg_temp.hata($q$select mesaj_bitir('lefi-kart', array['son-tamam'])$q$) = 'invalid');
+  perform pg_temp.bak('mesaj: yarım yol reddedilir', pg_temp.hata($q$select mesaj_bitir('lefi-kart', array['dun'])$q$) = 'invalid');
+  perform pg_temp.bak('mesaj: başka konunun düğümü reddedilir', pg_temp.hata($q$select mesaj_bitir('lefi-kart', array['okudum','son'])$q$) = 'invalid');
+  r := mesaj_bitir('lefi-kart', array['dun','son-tamam']);
+  perform pg_temp.bak('mesaj: bitince ödül (20 Anı)', (r->>'yeni')::boolean and _esya_adet(A::uuid, 'ani') = n + 20, r::text);
+  r := mesaj_bitir('lefi-kart', array['hangi','son-sonra']);
+  perform pg_temp.bak('mesaj: ikinci kez ödül yok', not (r->>'yeni')::boolean and _esya_adet(A::uuid, 'ani') = n + 20);
+  perform pg_temp.bak('mesaj: durum bitenleri gösterir', mesaj_durum()->'biten' ? 'lefi-kart');
+  delete from kart_sahip where user_id = A::uuid and kart_id = 'lotm--audrey';
+  perform pg_temp.bak('mesaj: kartı olmayan konu kilitli', pg_temp.hata($q$select mesaj_bitir('lotm-audrey', array['hic','son'])$q$) = 'not_found'
+    and not (mesaj_durum()->'acik' ? 'lotm-audrey'));
   ------------------------------------------------ etkinlik görevleri
   r := etk_durum('dal-deprem');
   perform pg_temp.bak('etkinlik durumu: 5 görev', jsonb_array_length(r->'gorevler') = 5);
@@ -253,6 +267,9 @@ insert into sonuc select 'iç (_) fonksiyonlar istemciye kapalı', (select count
 insert into sonuc select 'randevu puanları istemciden gizli', not has_table_privilege('authenticated', 'public.randevu_secim', 'select'), '';
 insert into sonuc select 'tingen grafiği istemciden gizli', not has_table_privilege('authenticated', 'public.tingen_kenar', 'select'), '';
 insert into sonuc select 'envanter yazılamaz (istemci)', not has_table_privilege('authenticated', 'public.envanter', 'update') and not has_table_privilege('authenticated', 'public.envanter', 'insert'), '';
+
+insert into sonuc select 'mesaj grafiği istemciden gizli', not has_table_privilege('authenticated', 'public.mesaj_kenar', 'select'), '';
+insert into sonuc select 'anon mesaj ödülü alamaz', not has_function_privilege('anon', 'public.mesaj_bitir(text, text[])', 'execute'), '';
 
 select case when ok then 'GEÇTİ' else 'KALDI' end durum, ad, ayrinti from sonuc;
 select count(*) filter (where ok) gecti, count(*) filter (where not ok) kaldi from sonuc;
