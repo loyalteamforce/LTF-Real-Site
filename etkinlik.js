@@ -20,7 +20,7 @@ const GOREV = {
   hikaye1: { ad: 'Bir hikâyeyi baştan sona oku', git: () => { location.hash = 'manga'; } },
   hikaye3: { ad: '3 hikâyeyi baştan sona oku', git: () => { location.hash = 'manga'; } },
   bonus3: { ad: 'Günlük görev bonusunu 3 gün al', git: () => window.__lefGorevler && window.__lefGorevler.open() },
-  cekilis10: { ad: '10 kart çek', git: () => { location.hash = 'magaza'; scrollTo(0, 0); } }
+  cekilis10: { ad: '10 kart çek', git: () => import('./afis.js').then(m => m.ac()) }
 };
 
 const css = document.createElement('style');

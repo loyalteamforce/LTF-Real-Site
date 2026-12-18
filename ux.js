@@ -8,7 +8,7 @@
    - Sekme değişirken yeni sayfa geldiği yönden kayarak girer.
    - app.html'de, </body>'den hemen önce şu satır olmalı:
         <script src="ux.js"></script>
-   - Mağaza (magaza.js) en altta buradan otomatik yüklenir.
+   - Mağaza (dukkan.js) en altta buradan otomatik yüklenir.
    Ayarlar: aşağıdaki sabitler.
    ============================================================ */
 (function () {
@@ -152,12 +152,12 @@
   document.addEventListener('touchcancel', end, { passive: true });
 })();
 
-/* ---------- Mağaza sekmesi (magaza.js) otomatik yüklenir ---------- */
+/* ---------- Mağaza sekmesi (dukkan.js) otomatik yüklenir ---------- */
 (function () {
   if (document.querySelector('script[data-magaza]')) return;
   var s = document.createElement('script');
   s.type = 'module';
-  s.src = 'magaza.js';
+  s.src = 'dukkan.js';
   s.setAttribute('data-magaza', '');
   document.body.appendChild(s);
 })();

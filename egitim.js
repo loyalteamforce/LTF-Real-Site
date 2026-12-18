@@ -30,13 +30,13 @@ const IKON = {"sparkles": "<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.5
 const ikon = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKON[n] || '') + '</svg>';
 const BOL = [
   { k: 'gelisim', ad: 'Gelişim', p: [
-    { ad: 'Yıldız Çekilişi', alt: 'Yeni kartlar topla', ik: 'sparkles', ucret: '160', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } },
+    { ad: 'Yıldız Çekilişi', alt: 'Yeni kartlar topla', ik: 'sparkles', ucret: '160', go: () => import('./afis.js').then(m => m.ac()) },
     { ad: 'Kart Güçlendirme', alt: 'Kartlarını seviye atlat', ik: 'trending-up', ucret: '20+', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
-    { ad: 'Mağaza', alt: 'Çerçeve, tema, rozet', ik: 'shopping-bag', ucret: '300+', go: () => git('magaza') } ] },
+    { ad: 'Mağaza', alt: 'Bilet, malzeme, kaplama', ik: 'shopping-bag', ucret: '300+', go: () => git('magaza') } ] },
   { k: 'kart', ad: 'Kartlar', p: [
-    { ad: 'Kartlarım', alt: '120 kartlık koleksiyon', ik: 'layers', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
-    { ad: 'Takımyıldız', alt: 'Kopyalarla kristal aç', ik: 'gem', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
-    { ad: '10\'lu Çekiliş', alt: '4★ ya da üstü kesin', ik: 'sparkles', ucret: '1.600', go: () => { git('magaza'); setTimeout(() => bekle('.kw', h => h.scrollIntoView({ behavior: 'smooth', block: 'center' })), 300); } } ] },
+    { ad: 'Kartlarım', alt: 'Bütün seriler', ik: 'layers', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: 'Rütbe', alt: 'Kopyalarla rütbe aç', ik: 'gem', go: async () => { const u = await uid(); if (u && window.__lefKart) window.__lefKart.koleksiyon(u); } },
+    { ad: '10\'lu Çekiliş', alt: '4★ ya da üstü kesin', ik: 'sparkles', ucret: '1.600', go: () => import('./afis.js').then(m => m.ac()) } ] },
   { k: 'hikaye', ad: 'Hikâyeler', p: [
     { ad: 'Aşk', alt: '10 hikâye', ik: 'heart', go: () => git('manga') },
     { ad: 'İntikam', alt: '10 hikâye', ik: 'flame', go: () => git('manga') },

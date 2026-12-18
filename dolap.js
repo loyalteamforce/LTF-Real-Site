@@ -3,7 +3,7 @@
    - Kendi profilinde "Profil tasarımı" düğmesi çıkar. Panelde sahip olduğun çerçeveler, temalar ve rozetler
      listelenir; dokununca canlı önizlenir, "Kaydet" ile profiline uygulanır.
    - Hiçbir şeyin yoksa Mağaza'ya yönlendirir. Satın almadan takmayı sunucu da engeller.
-   - Çizimler: profil-cerceve.js (window.__lefPcer), profil-tema.js (window.__lefTema), magaza.js (window.__lefRozet).
+   - Çizimler: profil-cerceve.js (window.__lefPcer), profil-tema.js (window.__lefTema), rozet.js (window.__lefRozet).
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */
 import { supabase } from './config.js';

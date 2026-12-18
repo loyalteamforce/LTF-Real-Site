@@ -93,7 +93,7 @@ let VERI = { sahip: {}, kaplama: [], seri: {}, set: {} }, BEN = null, HEDEF = nu
 async function yukle(u) { VERI = await rpc('kart_koleksiyon', { p_user: u || null }).catch(() => ({ sahip: {}, kaplama: [], seri: {}, set: {} })); return VERI; }
 
 /* ---------- koleksiyon ---------- */
-export async function ac(userId, ad) {
+export async function ac(userId, ad, ilk) {
   BEN = await uid(); HEDEF = userId || BEN;
   if (!HEDEF) return;
   const kendi = HEDEF === BEN;
@@ -101,7 +101,7 @@ export async function ac(userId, ad) {
   const e = ekranAc({ baslik: kendi ? T('Kartlarım') : Tn('# · Kartlar', ad || ''), icerik: kok });
   ses('ac');
   const [K, S] = await Promise.all([katalog(), seriler(), yukle(HEDEF)]);
-  const f = { seri: 'hepsi', n: 0, y: '', s: 'hepsi', sira: 'nad' };
+  const f = Object.assign({ seri: 'hepsi', n: 0, y: '', s: 'hepsi', sira: 'nad' }, ilk || {});
   kok.innerHTML = `${kendi ? '<div class="ko-kc"></div>' : ''}<div class="ko-yz"></div>
     <div class="ko-sz" data-f="seri" role="group" aria-label="${T('Seri')}"></div>
     <div class="ko-sz" data-f="n" role="group" aria-label="${T('Nadirlik')}"></div>
@@ -161,7 +161,8 @@ export async function ayrinti(id, o) {
   kok.querySelector('.kd-bas h3').textContent = L(k, 'unvan') || k.rol || '';
   const tri = (await seriler()).find(s => s.id === k.seri);
   const kartKutu = kok.querySelector('.kd-kart'), gv = kok.querySelector('.kd-gv');
-  let sek = 'oz', E = await esyalar();
+  let sek = o.sekme || 'oz', E = await esyalar();
+  kok.querySelectorAll('.kd-sek button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.s === sek)));
   const s = () => VERI.sahip[k.id];
   function sol() {
     kartKutu.textContent = ''; kartKutu.appendChild(kartEl(k, { boyut: 'b', sahip: s(), yok: !s(), hemen: true }));

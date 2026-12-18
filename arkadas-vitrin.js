@@ -111,7 +111,7 @@ function kartKutu(k, m, sv, tag) {
       const k = v[i];
       if (k) {
         const b = kartKutu(k, m[k], sv[k], P.mine ? 'button' : 'div');
-        if (P.mine) b.addEventListener('click', () => import('./karakter.js').then(x => x.ac(k)).catch(() => {}));
+        if (P.mine) b.addEventListener('click', () => import('./koleksiyon.js').then(x => x.ayrinti(k)).catch(() => {}));
         g.appendChild(b);
       } else {
         const b = document.createElement(P.mine ? 'button' : 'div'); b.className = 'vt-k bos';
