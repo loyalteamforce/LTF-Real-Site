@@ -3,7 +3,7 @@
    - Üstte iki büyük düğme: kendi profilinde Sohbet + Arkadaşlar; başkasınınkinde Mesaj + arkadaşlık durumu.
    - Altında eşit boyda kutular: Kartlar, Profil tasarımı, Profil efekti, Puan gönder.
    - "Profilime dön" banner'ın sol üst köşesine geri düğmesi olur.
-   - Düğmeleri ekleyen dosyalar (friends.js, sohbet.js, kart-cekilis.js, dolap.js, puan-karti.js)
+   - Düğmeleri ekleyen dosyalar (friends.js, sohbet.js, kart-uyum.js, dolap.js, puan-karti.js)
      aynen çalışır; bu dosya sadece onları yerleştirir. config.js bu dosyayı kendisi yükler.
    ============================================================ */
 const pv = document.getElementById('v-profil');

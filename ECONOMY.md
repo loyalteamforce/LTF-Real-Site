@@ -1,4 +1,4 @@
-# LTF ekonomisi (taslak — onay bekliyor)
+# LTF ekonomisi
 
 Gerçek para yok. Bütün para birimleri ücretsiz ve yalnız sitede geçerli.
 Her ödül, sayaç, zamanlayıcı ve rastgelelik **sunucuda** belirlenir:
@@ -16,6 +16,21 @@ Tarayıcı hiçbir şey vermez.
 
 Çekiliş fiyatı (160 / 1.600), şanslar ve garanti sayacı (pity) **değişmez**.
 50/50 + garanti sistemi ayrı bir sunucu değişikliği olarak onayına gelecek.
+
+## Yeni birimler (kart sistemi yenilemesi)
+| Birim | Nereden | Nereye |
+|---|---|---|
+| **Anı Parçası** | Günlük görev +10, bonus +30, etkinlik görevi +15, mağaza, mesajlar | Kart seviyesi (`lv·(n−2)`) |
+| **Mühür Kırığı / Taşı / Parlak Mühür** | Bonus (+1 kırık), mağaza, etkinlik | Kart yükselişi |
+| **Seyir Bileti** (standart) | Başarım +1, mağaza (160 puan), mesaj ödülü | Standart afiş, 1 çekiliş |
+| **Işık Bileti** (sınırlı) | Ortak kademe ≥ 4 +1, mağaza, etkinlik mağazaları, geçiş hediyesi 10 | Sınırlı afiş, 1 çekiliş |
+| **Randevu Bileti** | Günde 3'e tamamlanır (birikmez), mağaza | DAL randevusu |
+| **Sarsıntı Kristali / Sis Jetonu** | DAL / LotM etkinlik görevleri | Etkinlik mağazası; bitişte 2 puan / jeton |
+| **Öz, formül, Yardımcı Malzeme** | Tingen Pazarı, Tingen macerası, mesajlar | LotM sekans ilerlemesi |
+| **Yıldız Tozu** | Kopyalar (değişmedi) | Toz sekmesi: seçmeli 4★ (30), 5★ (180), biletler, Anı |
+
+Çekiliş fiyatı 160 / 1.600 değişmedi. Bilet yoksa puan kullanılır.
+Hediye: kabul edilmiş arkadaşa, günde en fazla 3, posta ile.
 
 ## Aktif bir oyuncunun geliri (hedef)
 | Kaynak | Sıklık | Puan | Not |

@@ -31,23 +31,17 @@ async function bolumGoster(sec, baslik) {
   const { ac } = await ekran();
   ac({ baslik, icerik: kopya });
 }
-async function koleksiyon() {   // Karakterler ekranı (karakter.js); yüklenemezse eski kart ızgarası
-  try { const m = await import('./karakter.js'); m.ac(); }
-  catch (_) {
-    try {
-      const { supabase } = await import('./config-temel.js');
-      const { data } = await supabase.auth.getUser(); const u = data && data.user;
-      if (u && window.__lefKart) window.__lefKart.koleksiyon(u.id); else git('magaza');
-    } catch (_) { git('magaza'); }
-  }
+async function koleksiyon() {   // Kartlarım (koleksiyon.js)
+  try {
+    const { supabase } = await import('./config-temel.js');
+    const { data } = await supabase.auth.getUser(); const u = data && data.user;
+    if (!u) { git('profil'); return; }
+    const m = await import('./koleksiyon.js'); m.ac(u.id);
+  } catch (_) {}
 }
 function arkadaslar() {
   git('profil');
   setTimeout(() => { const b = document.querySelector('.fr-acts button') || [...document.querySelectorAll('#v-profil button')].find(x => x.textContent.trim().startsWith(T('Arkadaşlar'))); if (b) b.click(); }, 350);
-}
-function magaza() {
-  git('magaza');
-  setTimeout(() => { const h = [...document.querySelectorAll('#v-magaza h2, #v-magaza h3, #v-magaza .lbl')].find(x => /Rozet|Badge/i.test(x.textContent)); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 350);
 }
 function puanKarti() {
   if (window.__lefPuanKart && window.__lefPuanKart.ac) return window.__lefPuanKart.ac();
@@ -59,8 +53,9 @@ const KUTU = [
   { ad: 'Puan kartı', ik: 'para', f: puanKarti },
   { ad: 'Hikâyeler', ik: 'kitap', f: () => git('manga') },
   { ad: 'Koleksiyon', ik: 'katman', f: koleksiyon },
-  { ad: 'Çekiliş', ik: 'yildiz', f: () => { git('magaza'); scrollTo(0, 0); } },
-  { ad: 'Mağaza', ik: 'canta', f: () => (window.__lefMagazaMerkez ? window.__lefMagazaMerkez.open() : import('./magaza-merkez.js').then(m => m.open()).catch(magaza)) },
+  { ad: 'Çekiliş', ik: 'yildiz', f: () => import('./afis.js').then(m => m.ac()) },
+  { ad: 'Mağaza', ik: 'canta', f: () => import('./dukkan.js').then(m => m.ac()) },
+  { ad: 'Ortak yapım', ik: 'kart', f: () => import('./ortak-yapim.js').then(m => m.ac()), nokta: () => !!window.__lefOYBekliyor },
   { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open() },
   { ad: 'Mühür Kartı', ik: 'nisan', f: () => import('./muhur.js').then(m => m.ac()), nokta: () => !!window.__lefMuhurBekliyor },
   { ad: 'Lefi rehberi', ik: 'soru', f: () => (window.__lefRehber ? window.__lefRehber.open() : import('./lefi-rehber.js').then(m => m.open())) },
@@ -72,6 +67,7 @@ const KUTU = [
   { ad: 'Arkadaşlar', ik: 'kisiler', f: arkadaslar },
   { ad: 'Sohbet', ik: 'sohbet', f: () => window.__lefChat && window.__lefChat.open(), nokta: bildirim },
   { ad: 'Posta', ik: 'zarf', f: () => window.__lefPosta && window.__lefPosta.open() },
+  { ad: 'Mesajlar', ik: 'sohbet', f: () => import('./mesaj.js').then(m => m.ac()), nokta: () => !!window.__lefMesajBekliyor },
   { ad: 'Duyurular', ik: 'duyuru', f: () => bolumGoster('.dy-card', 'Duyurular'), nokta: () => !!document.querySelector('#v-ana-sayfa .dy-card .dy-new') },
   { ad: 'Giriş takvimi', ik: 'takvim', f: () => import('./giris-takvim.js').then(m => m.ac()), nokta: () => !!window.__lefGirisBekliyor },
   { ad: 'Eğitim Salonu', ik: 'kep', f: () => window.__lefEgitim && window.__lefEgitim.open() },

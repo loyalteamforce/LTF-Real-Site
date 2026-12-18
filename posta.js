@@ -177,11 +177,31 @@ import { supabase } from './config.js';
     L = data || []; rozet();
   }
   function rozet() {
-    const n = L.filter(m => !m.okundu || (m.puan > 0 && !m.alindi)).length;
+    const n = L.filter(m => !m.okundu || (odl(m) && !m.alindi)).length;
     document.querySelectorAll('.pm-ac').forEach(b => { let i = b.querySelector('i'); if (n && !i) b.appendChild(document.createElement('i')); if (!n && i) i.remove(); });
   }
   const yas = t => { const g = Math.floor((Date.now() - new Date(t)) / 864e5); return g < 1 ? Math.max(1, Math.floor((Date.now() - new Date(t)) / 36e5)) + T('sa') : g + T('g'); };
   const tarih = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+  // Ek (eşya, bilet, kart…) taşıyan mektuplar da ödüllüdür (posta.ekler)
+  const odl = m => m.puan > 0 || (Array.isArray(m.ekler) && m.ekler.length > 0);
+  async function ekAd(e) {
+    const kv = await import('./kart-veri.js').catch(() => null); const E = kv ? await kv.esyalar().catch(() => ({})) : {};
+    if (e.t === 'puan') return [T('Puan'), e.n]; if (e.t === 'toz') return [T('Yıldız Tozu'), e.n];
+    if (e.t === 'esya') return [kv ? kv.esyaAd(e.id, E) : e.id, e.n || 1];
+    if (e.t === 'kart') { const k = kv ? await kv.kartBul(e.id) : null; return [k ? k.ad : T('Kart'), 1]; }
+    if (e.t === 'kaplama') return [T('Kart kaplaması'), 1]; if (e.t === 'magaza') return [T('Profil süsü'), 1];
+    return [T('Eşya'), 1];
+  }
+  async function odulListe(ms) {
+    const top = {};
+    for (const m of ms) {
+      if (m.puan > 0) top[T('Puan')] = (top[T('Puan')] || 0) + m.puan;
+      for (const e of (m.ekler || [])) { const [a, n] = await ekAd(e); top[a] = (top[a] || 0) + (Number(n) || 1); }
+    }
+    return Object.entries(top).map(([ad, adet]) => ({ ad, adet }));
+  }
+  async function ekMetin(m) { return (await odulListe([Object.assign({}, m, { puan: 0 })])).map(x => (x.adet > 1 ? x.adet + ' × ' : '') + x.ad).join(' · '); }
+  function ekYay(m) { if ((m.ekler || []).length) import('./kart-veri.js').then(kv => kv.envanter(true)).catch(() => {}); }
   async function bakiye(b) { if (b != null) window.dispatchEvent(new CustomEvent('lef-wallet', { detail: { balance: Number(b) } })); }
 
   /* ---------- ekran ---------- */
@@ -192,7 +212,7 @@ import { supabase } from './config.js';
     if (!L.length) ls.innerHTML = '<div class="pm-bos">' + E(T('Posta kutun boş')) + '</div>';
     L.forEach(m => {
       const b = document.createElement('button'); b.type = 'button';
-      b.className = 'pm-it' + (sec && sec.id === m.id ? ' sec' : '') + (m.okundu && (!m.puan || m.alindi) ? ' ok' : '');
+      b.className = 'pm-it' + (sec && sec.id === m.id ? ' sec' : '') + (m.okundu && (!odl(m) || m.alindi) ? ' ok' : '');
       b.innerHTML = '<span class="ic">' + SV.mektup + '</span><span class="tx"><b></b><span class="gn">' + SV.pin + '<span></span></span></span><span class="yas"></span>' +
         (m.onemli ? '<span class="yz">' + SV.yildiz + '</span>' : '') + (!m.okundu ? '<span class="nk"></span>' : '');
       b.querySelector('b').textContent = m.baslik;
@@ -202,7 +222,7 @@ import { supabase } from './config.js';
       ls.appendChild(b);
     });
     detay();
-    const kalan = L.some(m => m.puan > 0 && !m.alindi), okunan = L.some(m => m.okundu && (!m.puan || m.alindi));
+    const kalan = L.some(m => odl(m) && !m.alindi), okunan = L.some(m => m.okundu && (!odl(m) || m.alindi));
     w.querySelector('.pm-hep').disabled = !kalan;
     w.querySelector('.pm-osil').disabled = !okunan;
   }
@@ -218,14 +238,16 @@ import { supabase } from './config.js';
     String(m.govde || '').split('\n').forEach(s => { const p = document.createElement('p'); p.textContent = s; gv.appendChild(p); });
     for (let i = gv.children.length; i < 5; i++) gv.appendChild(document.createElement('p'));
     gv.scrollTop = 0;
-    const ek = dt.querySelector('.pm-ek'); ek.hidden = !(m.puan > 0);
-    if (m.puan > 0) {
+    const ek = dt.querySelector('.pm-ek'); ek.hidden = !odl(m);
+    if (odl(m)) {
       const tl = ek.querySelector('.pm-tile');
-      tl.innerHTML = SV.puan.replace('<svg', '<svg class="ik"') + '<i>' + fmt(m.puan) + '</i>' + (m.alindi ? SV.tik.replace('<svg', '<svg class="tk"') : '');
+      tl.innerHTML = SV.puan.replace('<svg', '<svg class="ik"') + '<i>' + (m.puan > 0 ? fmt(m.puan) : '') + '</i>' + (m.alindi ? SV.tik.replace('<svg', '<svg class="tk"') : '');
+      let ekl = ek.querySelector('.pm-ekl'); if (!ekl) { ekl = document.createElement('p'); ekl.className = 'pm-ekl'; ekl.style.cssText = 'margin:6px 0 0;font-size:12.5px;line-height:1.5;opacity:.85'; ek.appendChild(ekl); }
+      ekl.textContent = ''; ekMetin(m).then(t => { ekl.textContent = t; });
       tl.setAttribute('aria-label', m.alindi ? T('Alındı') : T('Al'));
     }
     const yeni = ds.cloneNode(true); ds.replaceWith(yeni);
-    const al = m.puan > 0 && !m.alindi;
+    const al = odl(m) && !m.alindi;
     yeni.querySelector('span:last-child').textContent = al ? T('Al') : T('Sil');
     yeni.querySelector('.c').innerHTML = al ? SV.al : SV.cop;
     yeni.addEventListener('click', () => al ? tekAl(m) : tekSil(m));
@@ -239,7 +261,7 @@ import { supabase } from './config.js';
     try {
       const { data, error } = await supabase.rpc('posta_al', { p_id: m.id }); if (error) throw error;
       m.alindi = true; ciz(); rozet();
-      if (data && data.puan > 0) { odul([{ ad: 'Puan', adet: data.puan }]); bakiye(data.bakiye); }
+      if (data && data.puan > 0) { odul(await odulListe([m])); bakiye(data.bakiye); ekYay(m); }
     } catch (_) { ses('hata'); }
   }
   async function tekSil(m) {
@@ -248,9 +270,11 @@ import { supabase } from './config.js';
   }
   async function hepsiniAl() {
     try {
+      const once = L.filter(m => odl(m) && !m.alindi);
       const { data, error } = await supabase.rpc('posta_hepsini_al'); if (error) throw error;
       await yukle(); ciz();
-      if (data && data.puan > 0) { odul([{ ad: 'Puan', adet: data.puan }]); bakiye(data.bakiye); }
+      const alinan = once.filter(m => (L.find(x => x.id === m.id) || {}).alindi);
+      if (alinan.length) { odul(await odulListe(alinan)); bakiye(data && data.bakiye); alinan.forEach(ekYay); }
     } catch (_) { ses('hata'); }
   }
   async function okunanSil() {

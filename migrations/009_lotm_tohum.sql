@@ -1,0 +1,127 @@
+-- 009 · Lord of the Mysteries tohumu (araclar/collab-sql.mjs üretir; JSON'u düzenle)
+-- Hayran yapımı saygı içeriği. Resmî görsel / metin yok.
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--klein', 'Klein Moretti', 'Gri Sisin Üstündeki Budala', 'Lord of the Mysteries', 5, 400, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Gri Sisin Üstündeki Budala', 'The Fool Above the Gray Fog', 'Seer Pathway', 'golge', 735, 418, 12360, 106, 'Sıradan bir tarih öğrencisi olarak uyandı; şimdi gri sisin üstünde boş bir tahtın sahibi. Her kararını üç kez tartar.', 'He woke as an ordinary history student; now he owns an empty throne above the gray fog. He weighs every choice three times.', 'Sakin ol. Panik, iyi bir kehanetin en kötü düşmanıdır.', 'Stay calm. Panic is the worst enemy of a good divination.', '[{"tr":"Masasında her zaman bir bozuk para ve bir defter vardır.","en":"There is always a coin and a notebook on his desk."},{"tr":"Gri sisin üstüne ilk çıktığında sessizce oturdu.","en":"The first time he rose above the gray fog, he simply sat down."},{"tr":"Rol yapmayı bir kostüm değil, bir disiplin sayar.","en":"He treats acting not as a costume but as a discipline."},{"tr":"Tingen''in sisli sokaklarını adım adım ezberledi.","en":"He memorized Tingen''s foggy streets step by step."},{"tr":"Kaybettiği insanların adlarını hiç unutmaz.","en":"He never forgets the names of those he lost."},{"tr":"Tahtında otururken bile kendine bir öğrenci gibi bakar.","en":"Even on his throne, he looks at himself as a student."}]'::jsonb, 'seer')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--audrey', 'Audrey Hall', 'Adalet', 'Lord of the Mysteries', 5, 401, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Adalet', 'Justice', 'Spectator Pathway', 'isik', 702, 431, 12820, 109, 'Balo salonlarının en parlak yüzü; insanların söylemediklerini duyan sessiz bir gözlemci.', 'The brightest face in any ballroom, and a quiet observer who hears what people leave unsaid.', 'Bir bakış, bir mektuptan fazlasını anlatır.', 'A glance can say more than a letter.', '[{"tr":"Altın saçlı köpeği her toplantıyı ondan önce bilir.","en":"Her golden dog always knows about a meeting before she does."},{"tr":"Gülümsemesiyle odadaki gerginliği ölçer.","en":"She measures the tension in a room with her smile."},{"tr":"Merakını bir oyun gibi başlattı; sonra sorumluluk oldu.","en":"Her curiosity began as a game, then became a duty."},{"tr":"Gizli toplantılara giderken çayını hiç unutmaz.","en":"She never forgets her tea before a secret gathering."},{"tr":"İnsanların kalbine bakmayı, yargılamadan öğrendi.","en":"She learned to look into hearts without judging them."},{"tr":"Adalet onun için ilk önce dinlemek demek.","en":"To her, justice means listening first."}]'::jsonb, 'spectator')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--alger', 'Alger Wilson', 'Asılan Adam', 'Lord of the Mysteries', 4, 402, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Asılan Adam', 'The Hanged Man', 'Sailor Pathway', 'dalga', 655, 372, 10760, 104, 'Fırtınalı denizlerin temkinli kaptanı. Her anlaşmada bir çıkış yolu hesaplar.', 'A careful captain of stormy seas. He calculates an exit in every bargain.', 'Dalgaya güven, insana iki kez bak.', 'Trust the wave. Look twice at the person.', '[{"tr":"Gemisinin güvertesinde nadiren uyur.","en":"He rarely sleeps on the deck of his ship."},{"tr":"Rüzgârın değişimini herkesten önce sezer.","en":"He senses a change in the wind before anyone."},{"tr":"Sözlerini tuzlu su gibi az ve keskin kullanır.","en":"He uses words like salt water: sparingly and sharp."},{"tr":"Toplantılara hep en temkinli soruyla gelir.","en":"He always arrives at meetings with the most careful question."},{"tr":"Bir gün bir sırrı paylaşmanın da güç olduğunu gördü.","en":"One day he saw that sharing a secret is power too."},{"tr":"Denizin derinliği ona sabrı öğretti.","en":"The depth of the sea taught him patience."}]'::jsonb, 'sailor')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--derrick', 'Derrick Berg', 'Güneş', 'Lord of the Mysteries', 4, 403, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Güneş', 'The Sun', 'Bard Pathway', 'alev', 648, 368, 10900, 102, 'Güneşi hiç görmemiş bir şehirden gelen, ışığa şarkı söyleyen dürüst bir genç.', 'An honest youth from a city that never saw the sun, who sings to the light.', 'Karanlık uzunsa, şarkı da uzun olur.', 'If the dark is long, the song is long too.', '[{"tr":"Şehrinde gün ışığı bir masal gibi anlatılırdı.","en":"In his city, daylight was told like a fairy tale."},{"tr":"Toplantıda her şeyi not etmeye çalışır.","en":"He tries to write everything down at the meetings."},{"tr":"Saf dürüstlüğü bazen en güçlü kalkanıdır.","en":"His plain honesty is sometimes his strongest shield."},{"tr":"Şarkısı, korkuyu biraz daha uzağa iter.","en":"His song pushes fear a little further away."},{"tr":"Yaşlıların sözlerini ezberleyerek büyüdü.","en":"He grew up memorizing the words of his elders."},{"tr":"Bir gün kendi şehrine güneşi götürmek istiyor.","en":"One day he wants to bring the sun to his city."}]'::jsonb, 'bard')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--fors', 'Fors Wall', 'Büyücü', 'Lord of the Mysteries', 4, 404, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Büyücü', 'The Magician', 'Apprentice Pathway', 'ruzgar', 636, 350, 10520, 115, 'Yazar, gezgin ve kapı açıcı. Teslim tarihinden kaçmak için duvarlardan geçebilir.', 'Writer, traveler and door-opener. She can walk through walls to escape a deadline.', 'Her duvarda bir kapı vardır. Sadece aramak gerek.', 'Every wall has a door. You just have to look.', '[{"tr":"Çantasında yarım kalmış üç roman taşır.","en":"She carries three unfinished novels in her bag."},{"tr":"Yolculukları önce bir haritada, sonra bir hikâyede başlar.","en":"Her journeys begin on a map, then in a story."},{"tr":"Kapıları açmayı, kapatmayı öğrenmeden önce öğrendi.","en":"She learned to open doors before learning to close them."},{"tr":"Arkadaşı onu her zaman kahveyle yakalar.","en":"Her friend always catches her with coffee."},{"tr":"Yazdığı karakterler bazen ona yol gösterir.","en":"The characters she writes sometimes show her the way."},{"tr":"En sevdiği kapı, eve dönüşü açan.","en":"Her favorite door is the one that leads home."}]'::jsonb, 'apprentice')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--cattleya', 'Cattleya', 'Münzevi', 'Lord of the Mysteries', 4, 405, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Münzevi', 'The Hermit', 'Mystery Pryer Pathway', 'zaman', 642, 376, 10640, 101, 'Ağır gözlükleriyle yıldız haritası okuyan sakin bir kaptan. Bilgiyi hazineden değerli sayar.', 'A calm captain who reads star charts through heavy spectacles. She values knowledge above treasure.', 'Önce bil, sonra yelken aç.', 'Know first, then set sail.', '[{"tr":"Gözlüklerinin her camı ayrı bir sırrı süzer.","en":"Each lens of her spectacles filters a different secret."},{"tr":"Kamarasında kitaplar halatlardan çoktur.","en":"Her cabin holds more books than ropes."},{"tr":"Sessizliği bir kalkan gibi taşır.","en":"She carries silence like a shield."},{"tr":"Toplantıda konuşmadan önce herkesi dinler.","en":"At meetings she listens to everyone before speaking."},{"tr":"Mürettebatı ona bir aile gibi bağlıdır.","en":"Her crew is bound to her like family."},{"tr":"Bildiğini paylaşmak, onun için cömertliktir.","en":"To her, sharing what she knows is generosity."}]'::jsonb, 'mystery-pryer')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--emlyn', 'Emlyn White', 'Ay', 'Lord of the Mysteries', 4, 406, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Ay', 'The Moon', 'Apothecary Pathway', 'golge', 629, 381, 10820, 105, 'Bitkilerle konuşan, gururunu bir pelerin gibi giyen genç bir eczacı. İnadı kadar sadık.', 'A young apothecary who talks to plants and wears his pride like a cloak. As loyal as he is stubborn.', 'Bu bitki kırıldı diye ağlamıyor. Ben de ağlamam.', 'This plant doesn''t cry because it broke. Neither will I.', '[{"tr":"Pencere önündeki saksılara her sabah isimleriyle seslenir.","en":"Every morning he calls the potted plants by name."},{"tr":"Gururu, onu hem korur hem yorar.","en":"His pride both protects and tires him."},{"tr":"Bir sözü tuttuğunda yüzünü saklar.","en":"When he keeps a promise, he hides his face."},{"tr":"Gece yarısı tarifleri onun en iyi düşünme saatidir.","en":"Midnight recipes are his best hours for thinking."},{"tr":"Ay ışığında ilaç karıştırmayı sever.","en":"He likes mixing remedies under moonlight."},{"tr":"Sadakatini sözle değil, işle gösterir.","en":"He shows his loyalty in deeds, not words."}]'::jsonb, 'apothecary')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--leonard', 'Leonard Mitchell', 'Gece Nöbetinin Şairi', 'Lord of the Mysteries', 4, 407, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Gece Nöbetinin Şairi', 'Poet of the Night Watch', 'Sleepless Pathway', 'golge', 661, 358, 10450, 108, 'Gece nöbetinde şiir yazan genç bir Nighthawk. Rahat görünür; ama dikkati hiç uyumaz.', 'A young Nighthawk who writes poetry on night watch. He looks relaxed, yet his attention never sleeps.', 'Gece uzun, dizeler kısa. Nöbet bende.', 'The night is long, the verses short. I have the watch.', '[{"tr":"Defterinin kenarları yarım dizelerle dolu.","en":"The margins of his notebook are full of half-written verses."},{"tr":"Sokak lambalarını tek tek sayarak devriye gezer.","en":"He patrols counting the street lamps one by one."},{"tr":"Gülüşü kayıtsız, bakışı tetikte.","en":"His laugh is careless, his gaze alert."},{"tr":"Ekip arkadaşlarına hep son kahveyi bırakır.","en":"He always leaves the last coffee for his teammates."},{"tr":"Bir gün yazdığı şiiri birine okumaya cesaret etti.","en":"One day he dared to read a poem to someone."},{"tr":"Nöbet bittiğinde bile gözü kapıdadır.","en":"Even when the watch ends, his eye is on the door."}]'::jsonb, 'sleepless')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+insert into public.kartlar (id, ad, rol, hikaye, nadirlik, sira, aktif, donem, seri, unvan_tr, unvan_en, faksiyon, yakinlik, atk, def, hp, spd, bio_tr, bio_en, soz_tr, soz_en, satirlar, yol)
+values ('lotm--dunn', 'Dunn Smith', 'Nighthawk Kaptanı', 'Lord of the Mysteries', 4, 408, true, 'Lord of the Mysteries · hayran yapımı', 'lotm', 'Nighthawk Kaptanı', 'Captain of the Nighthawks', 'Sleepless Pathway', 'toprak', 633, 402, 11180, 98, 'Unutkan ama güvenilir bir kaptan. Ekibini gece boyunca ayakta tutan sakin ses o.', 'A forgetful but dependable captain. His is the calm voice that keeps the team standing through the night.', 'Şapkamı unuttum. Ama sizi asla.', 'I forgot my hat. But never any of you.', '[{"tr":"Masasında üç farklı şapka bekler; hiçbirini hatırlamaz.","en":"Three different hats wait on his desk; he remembers none."},{"tr":"Gece raporlarını sabah kahvesiyle okur.","en":"He reads the night reports with his morning coffee."},{"tr":"Yeni gelenlere önce dinlenmeyi öğretir.","en":"He teaches newcomers to rest before anything else."},{"tr":"Tehlikede sesi bir ton bile yükselmez.","en":"His voice does not rise a single tone in danger."},{"tr":"Ekibinin adlarını dua gibi tekrar eder.","en":"He repeats his team''s names like a prayer."},{"tr":"Kapıyı en son o kapatır, ışığı en son o söndürür.","en":"He is the last to close the door and turn off the light."}]'::jsonb, 'sleepless')
+on conflict (id) do update set unvan_tr = excluded.unvan_tr, unvan_en = excluded.unvan_en, faksiyon = excluded.faksiyon, yakinlik = excluded.yakinlik,
+  atk = excluded.atk, def = excluded.def, hp = excluded.hp, spd = excluded.spd, bio_tr = excluded.bio_tr, bio_en = excluded.bio_en,
+  soz_tr = excluded.soz_tr, soz_en = excluded.soz_en, satirlar = excluded.satirlar, yol = excluded.yol, seri = excluded.seri;
+
+-- Yol özleri, formüller, yardımcı malzeme, etkinlik parası, unvan
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-seer', 'Kâhin özü', 'Seer essence', 'Seer yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Seer Pathway.', 'oz', 'seer', 40),
+  ('formul-seer', 'Seer yolu formülü', 'Seer Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'seer', 50)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-spectator', 'Seyirci özü', 'Spectator essence', 'Spectator yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Spectator Pathway.', 'oz', 'spectator', 41),
+  ('formul-spectator', 'Spectator yolu formülü', 'Spectator Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'spectator', 51)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-sailor', 'Denizci özü', 'Sailor essence', 'Sailor yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Sailor Pathway.', 'oz', 'sailor', 42),
+  ('formul-sailor', 'Sailor yolu formülü', 'Sailor Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'sailor', 52)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-bard', 'Ozan özü', 'Bard essence', 'Bard yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Bard Pathway.', 'oz', 'bard', 43),
+  ('formul-bard', 'Bard yolu formülü', 'Bard Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'bard', 53)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-apprentice', 'Çırak özü', 'Apprentice essence', 'Apprentice yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Apprentice Pathway.', 'oz', 'apprentice', 44),
+  ('formul-apprentice', 'Apprentice yolu formülü', 'Apprentice Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'apprentice', 54)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-mystery-pryer', 'Sır arayıcı özü', 'Pryer essence', 'Mystery Pryer yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Mystery Pryer Pathway.', 'oz', 'mystery-pryer', 45),
+  ('formul-mystery-pryer', 'Mystery Pryer yolu formülü', 'Mystery Pryer Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'mystery-pryer', 55)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-apothecary', 'Eczacı özü', 'Apothecary essence', 'Apothecary yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Apothecary Pathway.', 'oz', 'apothecary', 46),
+  ('formul-apothecary', 'Apothecary yolu formülü', 'Apothecary Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'apothecary', 56)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, yol, sira) values
+  ('oz-sleepless', 'Uykusuz özü', 'Sleepless essence', 'Sleepless yolu için Beyonder malzemesi.', 'Beyonder ingredient for the Sleepless Pathway.', 'oz', 'sleepless', 47),
+  ('formul-sleepless', 'Sleepless yolu formülü', 'Sleepless Pathway formula', 'İksir tarifi. Harcanmaz.', 'Potion recipe. Not consumed.', 'formul', 'sleepless', 57)
+on conflict (id) do nothing;
+insert into public.esya_tanim (id, ad_tr, ad_en, acik_tr, acik_en, tur, puan_karsilik, sira) values
+  ('yardimci', 'Yardımcı Malzeme', 'Auxiliary Ingredient', 'Her iksirde 2 tane gerekir.', 'Every potion needs 2.', 'malzeme', 0, 39),
+  ('jeton-sis', 'Sis Jetonu', 'Fog Token', 'Tingen Pazarı parası. Etkinlik bitince her biri 2 puana döner.', 'Tingen Market currency. Converts to 2 points each when the event ends.', 'etkinlik', 2, 31),
+  ('unvan-tingen', 'Tingen Gözcüsü', 'Tingen Watcher', 'Tingen Soruşturmasının gerçek sonu.', 'The true ending of the Tingen Investigation.', 'unvan', 0, 71)
+on conflict (id) do nothing;
+-- İlk formül herkese açık olsun diye: Seer formülü Tingen'in "temkinli" sonundan, diğerleri Tingen Pazarı'ndan.
+
+insert into public.afis (id, tur, seri, ad_tr, ad_en, alt_tr, alt_en, one5, one4, bilet, bitis, sira) values
+  ('lotm', 'collab', 'lotm', 'Gri Sisin Çağrısı', 'Call of the Gray Fog', 'Lord of the Mysteries · öne çıkan 5★ kartı sen seç', 'Lord of the Mysteries · pick the featured 5★',
+   array['lotm--klein','lotm--audrey'], array['lotm--alger','lotm--derrick','lotm--fors','lotm--cattleya','lotm--emlyn','lotm--leonard','lotm--dunn'], 'bilet-isik', now() + interval '42 days', 3)
+on conflict (id) do update set one5 = excluded.one5, one4 = excluded.one4;
+
+-- Haftalık Tarot toplantısı: "Gri Sisin Üstünde"
+insert into public.etk (id, ad_tr, ad_en, alt_tr, alt_en, seri, para, bas, bitis, sira) values
+  ('lotm-tarot', 'Gri Sisin Üstünde', 'Above the Gray Fog', 'Haftalık Tarot toplantısı: görevler ve ortak hedef.', 'Weekly Tarot gathering: missions and a shared goal.', 'lotm', 'jeton-sis', now(), now() + interval '42 days', 2)
+on conflict (id) do nothing;
+update public.esya_tanim set bitis = (select bitis from public.etk where id = 'lotm-tarot') where id = 'jeton-sis';
+insert into public.etk_gorev (etk, id, donem, tur, hedef, odul, ad_tr, ad_en, sira) values
+  ('lotm-tarot', 'katil', 'hafta', 'giris', 3, '{"t":"esya","id":"jeton-sis","n":15}', 'Bu hafta 3 gün giriş yap', 'Log in on 3 days this week', 1),
+  ('lotm-tarot', 'cekilis', 'hafta', 'cekilis:lotm', 5, '{"t":"esya","id":"yardimci","n":4}', 'Gri Sisin Çağrısı afişinde 5 çekiliş', '5 pulls on Call of the Gray Fog', 2),
+  ('lotm-tarot', 'seviye', 'hafta', 'seviye', 3, '{"t":"esya","id":"jeton-sis","n":15}', 'Kartlarını 3 kez güçlendir', 'Level up cards 3 times', 3),
+  ('lotm-tarot', 'tingen', 'hafta', 'tingen', 1, '{"t":"esya","id":"yardimci","n":2}', 'Tingen Soruşturmasında bir son bul', 'Reach an ending in the Tingen Investigation', 4)
+on conflict (etk, id) do nothing;
+insert into public.etk_ortak (etk, kademe, hedef, odul) values
+  ('lotm-tarot', 1, 3, '{"t":"esya","id":"jeton-sis","n":10}'),
+  ('lotm-tarot', 2, 6, '{"t":"esya","id":"yardimci","n":4}'),
+  ('lotm-tarot', 3, 10, '{"t":"esya","id":"bilet-isik","n":1}')
+on conflict (etk, kademe) do nothing;
+
+-- Tingen Soruşturması grafiği (data/collabs/lotm-tingen.json)
+insert into public.tingen_kenar (den, secim, hedef) values ('bas', 'vitrin', 'vitrin') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('bas', 'komsu', 'komsu') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('vitrin', 'kopru', 'kopru') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('vitrin', 'kehanet', 'kehanet') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('komsu', 'vitrin', 'vitrin') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('komsu', 'nobet', 'nobet') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('kehanet', 'kopru', 'kopru') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('kehanet', 'nobet', 'nobet') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('nobet', 'kopru-ekip', 'kopru-ekip') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('kopru', 'mum', 'mum') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('kopru', 'konus', 'konus') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('kopru-ekip', 'konus-ekip', 'konus-ekip') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_kenar (den, secim, hedef) values ('kopru-ekip', 'mum', 'mum') on conflict (den, secim) do update set hedef = excluded.hedef;
+insert into public.tingen_son (dugum, son, odul) values ('mum', 'son-sis', '[{"t":"esya","id":"jeton-sis","n":8}]'::jsonb) on conflict (dugum) do update set odul = excluded.odul;
+insert into public.tingen_son (dugum, son, odul) values ('konus', 'son-dikkatli', '[{"t":"esya","id":"jeton-sis","n":15},{"t":"esya","id":"formul-seer","n":1}]'::jsonb) on conflict (dugum) do update set odul = excluded.odul;
+insert into public.tingen_son (dugum, son, odul) values ('konus-ekip', 'son-gercek', '[{"t":"esya","id":"jeton-sis","n":25},{"t":"esya","id":"unvan-tingen","n":1}]'::jsonb) on conflict (dugum) do update set odul = excluded.odul;

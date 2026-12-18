@@ -8,7 +8,7 @@
 const RENK = { 3: 'var(--nadir-3)', 4: 'var(--nadir-4)', 5: 'var(--nadir-5)' };
 const T = s => (window.__lefT ? window.__lefT(s) : s);
 try { localStorage.removeItem('ltfCekGecmis'); } catch (_) {}   // eski cihaz geçmişi; artık sunucuda (kart_cek_gecmis)
-// Çekiliş geçmişi: sunucudan (cekilis-bilgi.js), sayfa sayfa (10'ar)
+// Çekiliş geçmişi: sunucudan (afis.js), sayfa sayfa (10'ar)
 function gecmisAc(kok) {
   let s = 0, top = 1;
   const w = document.createElement('div'); w.className = 'wp-gc'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-label', T('Çekiliş geçmişi'));
@@ -18,7 +18,7 @@ function gecmisAc(kok) {
   const ciz = async () => {
     ge.disabled = il.disabled = true;
     try {
-      const m = await import('./cekilis-bilgi.js'), { satir, toplam } = await m.gecmisGetir(s);
+      const m = await import('./afis.js'), { satir, toplam } = await m.gecmisGetir(s);
       top = Math.max(1, Math.ceil(toplam / 10));
       ul.innerHTML = satir.length ? '' : `<li>${T('Henüz çekiliş yok.')}</li>`;
       satir.forEach(k => {

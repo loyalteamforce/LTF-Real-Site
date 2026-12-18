@@ -64,17 +64,20 @@ import('./basarim.js').catch(() => {});
 import('./kesif.js').catch(() => {});
 import('./lefi-rehber.js').catch(() => {});
 import('./ortak-hedef.js').catch(() => {});
-import('./magaza-merkez.js').catch(() => {});
+import('./rozet.js').catch(() => {});
+import('./dukkan.js').catch(() => {});
 import('./yukleme.js').catch(() => {});
 import('./dolap.js').catch(() => {});
 
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.
 ertele(() => import('./hareket-3d.js'));
-// Kart çekilişi: Mağaza'da Yıldız Çekilişi, kart koleksiyonu, profilde Kartlar düğmesi.
+// Kartlar: koleksiyon + kart ayrıntısı (koleksiyon.js), çekiliş afişleri (afis.js, kart-warp.js sineması),
+// ortak yapım merkezi (ortak-yapim.js), profilde Kartlar düğmesi (kart-uyum.js).
 // Resimler yalnız dosyadan (assets/manifest.json); dosyası olmayanın yerinde düz yer tutucu kalır.
 import('./varlik.js').catch(() => {});
-import('./kart-cekilis.js').catch(() => {});
-ertele(() => import('./kart-warp.js'));
+import('./kart-uyum.js').catch(() => {});
+import('./koleksiyon.js').catch(() => {});
+ertele(() => import('./afis.js'));
 // Sohbet: oyun tarzı mesaj ekranı ve Çıkartmalar (eski chat.js'in yerini aldı).
 import('./sohbet.js').catch(() => {});
 // Bildirimler: üstten gelen kartlar (arkadaşlık isteği, kabul, puan, mesaj); yukarı kaydırınca silinir.

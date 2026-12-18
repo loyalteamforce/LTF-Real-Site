@@ -6,7 +6,7 @@
    4) Dokununca (ya da kendiliğinden) "Elde edilen eşyalar" ekranı: bulanık arka plan, altıgen içinde ödül.
       Boş bir yere dokununca kapanır.
    - show({ ad, alt, yildiz, puan, kart, kaynak }) bir Promise döndürür (kapanınca çözülür).
-     kart: kart-cekilis.js kart nesnesi (varsa gerçek kart çizilir); puan: puan kartı çizilir.
+     kart: kart-veri.js kart nesnesi (varsa gerçek kart çizilir); puan: puan kartı çizilir.
    - Sesler: ses.js'te odul / halka / esya.
    - config.js bu dosyayı kendisi yükler.
    ============================================================ */

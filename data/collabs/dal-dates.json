@@ -1,0 +1,193 @@
+{
+  "not": "Date A Live randevuları — LTF için özgün yazılmış kısa sahneler. Puanlar sunucudaki randevu_secim tablosuyla aynıdır (migrations/005). Mühür: 3 randevu tamam ve en iyi puanların toplamı ≥ 70.",
+  "esik": 70,
+  "randevular": {
+    "dal--tohka": [
+      { "yer": ["Fırın sokağı", "Bakery street"], "giris": ["Bütün vitrinler parlıyor… Hangisinden başlasak?", "Every window is shining… Where do we start?"],
+        "secim": [
+          ["Hepsinden birer tane alalım, paylaşırız.", "Let's get one of each and share.", "Paylaşmak mı? Bu… en güzel plan!", "Share? That's… the best plan!", 34],
+          ["Sadece bir tane seç, akşam yemeği var.", "Pick just one, there's dinner later.", "Bir tane mi? Peki… ama büyük olsun.", "Just one? Fine… a big one, then.", 20],
+          ["Fırınlar sıkıcı, parka gidelim.", "Bakeries are boring, let's go to the park.", "Sıkıcı mı?! Kılıcımı çağırmadığım için şanslısın.", "Boring?! You're lucky I didn't call my sword.", 8] ] },
+      { "yer": ["Yağmurlu durak", "Rainy bus stop"], "giris": ["Islandık. Bu da bir saldırı mı?", "We're soaked. Is this an attack too?"],
+        "secim": [
+          ["Saldırı değil, sadece yağmur. Ceketimi al.", "Not an attack, just rain. Take my jacket.", "Sıcak… Teşekkür ederim. Yağmuru sevebilirim.", "Warm… Thank you. I could like rain.", 34],
+          ["Koşarsak eve çabuk varırız.", "If we run we'll get home fast.", "Yarış mı? Kaybetmem!", "A race? I won't lose!", 20],
+          ["Bekleyelim, durur herhalde.", "Let's wait, it'll probably stop.", "Hmm. Beklemek zor bir savaş.", "Hmm. Waiting is a hard battle.", 8] ] },
+      { "yer": ["Gece tepesi", "Hilltop at night"], "giris": ["Şehir buradan küçük görünüyor. Ben de bir zamanlar onu tehdit sanıyordum.", "The city looks small from here. I used to think it was a threat."],
+        "secim": [
+          ["Artık senin de şehrin. Seni bekleyenler var.", "It's your city now. People are waiting for you.", "Benim… şehrim. Bunu bir daha söyler misin?", "My… city. Would you say that again?", 34],
+          ["Işıklar güzel, değil mi?", "The lights are pretty, aren't they?", "Evet. Hepsi birer ev, değil mi?", "Yes. Each one is a home, isn't it?", 20],
+          ["Geç oldu, dönelim.", "It's late, let's head back.", "Hemen mi? Biraz daha kalsak…", "Already? Let's stay a little longer…", 8] ] }
+    ],
+    "dal--kurumi": [
+      { "yer": ["Saatçi dükkânı", "Clockmaker's shop"], "giris": ["Bu kadar saatin arasında sıkılmadın mı?", "Aren't you bored among all these clocks?"],
+        "secim": [
+          ["Her biri ayrı tıkırdıyor, dinlemesi güzel.", "Each one ticks differently. It's nice to listen.", "Fufu. Kulağın iyiymiş. Bunu not ettim.", "Fufu. You have a good ear. I'll remember that.", 34],
+          ["Senin seçtiğini görmek istiyorum.", "I want to see which one you'd pick.", "Seçmek mi? Ben hepsini zaten biliyorum.", "Pick? I already know them all.", 20],
+          ["Saatler bana hep geç kaldığımı hatırlatıyor.", "Clocks always remind me I'm late.", "Ne yazık. O hâlde zamanını bana bırak.", "A pity. Then leave your time with me.", 8] ] },
+      { "yer": ["Çay salonu", "Tea salon"], "giris": ["Çayı nasıl içersin? Cevabın çok şey anlatır.", "How do you take your tea? Your answer says a lot."],
+        "secim": [
+          ["Senin önerdiğin gibi.", "However you recommend.", "Akıllıca. Bana güvenen birini severim… biraz.", "Clever. I like someone who trusts me… a little.", 34],
+          ["Şekersiz, sade.", "Plain, no sugar.", "Dürüst bir seçim. Sıkıcı ama dürüst.", "An honest choice. Dull, but honest.", 20],
+          ["Bol şekerli, beş küp.", "Lots of sugar, five cubes.", "Beş mi? Zamanının tadını kaçırıyorsun.", "Five? You're spoiling the taste of your time.", 8] ] },
+      { "yer": ["Kule saati", "Tower clock"], "giris": ["Burada zaman herkes için aynı akar. Ne sıkıcı, değil mi?", "Up here time flows the same for everyone. How dull, isn't it?"],
+        "secim": [
+          ["Ama bu dakikayı seninle geçiriyorum, bu farklı.", "But I'm spending this minute with you. That's different.", "…Bu dakikayı saklayacağım. Kimseye söyleme.", "…I'll keep this minute. Don't tell anyone.", 34],
+          ["Saat durursa ne olur?", "What happens if the clock stops?", "Durmaz. Ben buradayken durmaz.", "It won't. Not while I'm here.", 20],
+          ["Aşağı inelim, yükseklik beni korkutuyor.", "Let's go down, heights scare me.", "Korku mu? Ne tatlı. Ama hayır.", "Fear? How cute. But no.", 8] ] }
+    ],
+    "dal--origami": [
+      { "yer": ["Kütüphane", "Library"], "giris": ["Plan: iki saat ders. Sonra dondurma.", "Plan: two hours of study. Then ice cream."],
+        "secim": [
+          ["Plana uyuyorum. Ama dondurmayı ben ısmarlarım.", "I'll follow the plan. But ice cream's on me.", "Kabul. Planın en iyi kısmı bu.", "Accepted. That's the best part of the plan.", 34],
+          ["Bir saat yeter bence.", "One hour is enough, I think.", "Kabul edilemez. Bir buçuk.", "Unacceptable. An hour and a half.", 20],
+          ["Hemen dondurmaya geçelim.", "Let's skip to ice cream.", "Plan dışı. Reddedildi.", "Off plan. Denied.", 8] ] },
+      { "yer": ["Atış alanı", "Practice range"], "giris": ["Nişan almayı göstereyim. Omzunu gevşet.", "Let me show you how to aim. Relax your shoulder."],
+        "secim": [
+          ["Senin gibi sakin olmayı öğrenmek istiyorum.", "I want to learn to be calm like you.", "Sakinlik bir alışkanlık. Birlikte çalışırız.", "Calm is a habit. We'll practice together.", 34],
+          ["Hedefi tutturursam ne kazanırım?", "What do I get if I hit the target?", "Bir sonraki ders. Ödül budur.", "Another lesson. That's the reward.", 20],
+          ["Bu bana göre değil.", "This isn't for me.", "Vazgeçmek bir tercih. Kötü bir tercih.", "Giving up is a choice. A bad one.", 8] ] },
+      { "yer": ["Sabah çatısı", "Rooftop at dawn"], "giris": ["Gün doğarken nöbet tutmayı severim. Bugün yalnız değilim.", "I like keeping watch at sunrise. Today I'm not alone."],
+        "secim": [
+          ["Bundan sonra nöbeti paylaşalım.", "Let's share the watch from now on.", "…Bu bir söz mü? Kaydettim.", "…Is that a promise? Recorded.", 34],
+          ["Güneş çok güzel.", "The sun is beautiful.", "Evet. Korumaya değer.", "Yes. Worth protecting.", 20],
+          ["Çok erken, uykum var.", "It's so early, I'm sleepy.", "Esnemek yasak. Görev başındayız.", "No yawning. We're on duty.", 8] ] }
+    ],
+    "dal--mukuro": [
+      { "yer": ["Gözlemevi", "Observatory"], "giris": ["Bu yıldızların hepsini yakından gördüm. Sen hangisini seversin?", "I've seen all these stars up close. Which do you like?"],
+        "secim": [
+          ["Senin en uzun baktığını.", "The one you looked at the longest.", "O… her gece aynı yerde duran. Sana gösteririm.", "That one… it stays in the same place every night. I'll show you.", 34],
+          ["En parlak olanı.", "The brightest one.", "Parlak olan uzaktır. Ama güzeldir.", "The bright ones are far. But beautiful.", 20],
+          ["Hepsi aynı görünüyor bana.", "They all look the same to me.", "Aynı mı? Hm. Kilitli gibi konuştun.", "The same? Hm. You sound locked up.", 8] ] },
+      { "yer": ["Saç salonu", "Hair salon"], "giris": ["Saçım çok uzun. Kesmeli miyiz?", "My hair is very long. Should we cut it?"],
+        "secim": [
+          ["Sen nasıl istersen. Ben fikrini merak ediyorum.", "Whatever you want. I'm curious what you think.", "Fikrimi soran ilk kişi sensin. Biraz… kısaltalım.", "You're the first to ask me. Let's… trim a little.", 34],
+          ["Örelim, hem güzel hem pratik.", "Let's braid it, pretty and practical.", "Örgü mü? Bir anahtar gibi sıkı olsun.", "A braid? Make it tight as a key.", 20],
+          ["Kısacık keselim.", "Let's cut it really short.", "Kısacık mı? …Hayır.", "Really short? …No.", 8] ] },
+      { "yer": ["Kapı önü", "At the door"], "giris": ["Eve girmeden önce: bu kapıyı birlikte mi açalım?", "Before we go in: shall we open this door together?"],
+        "secim": [
+          ["Evet. Bundan sonra her kapıyı.", "Yes. Every door from now on.", "Anahtarı tut. Ben elini tutayım.", "Hold the key. I'll hold your hand.", 34],
+          ["Sen aç, ben arkandayım.", "You open it, I'm right behind you.", "Arkamda biri olması güzel.", "It's nice to have someone behind me.", 20],
+          ["Kapı zaten açık.", "The door's already open.", "Öyle mi? Hm. Büyüsü kaçtı.", "Is it? Hm. The magic's gone.", 8] ] }
+    ],
+    "dal--kotori": [
+      { "yer": ["Komuta köprüsü", "Command bridge"], "giris": ["Bugün denetim var. Hazır mısın, ağabey?", "Inspection today. Are you ready, brother?"],
+        "secim": [
+          ["Hazırım, komutan. Ama sonra şeker yiyelim.", "Ready, commander. But candy after.", "…Bu talep onaylandı. Sessizce.", "…Request approved. Quietly.", 34],
+          ["Raporu gece yazdım.", "I wrote the report last night.", "Hm. Gece yazılmış rapor kokusu var.", "Hm. It smells like a late-night report.", 20],
+          ["Denetimi erteleyebilir miyiz?", "Can we postpone the inspection?", "Ertelemek mi? Kurdeleyi bağladım bile.", "Postpone? I've already tied the ribbon.", 8] ] },
+      { "yer": ["Şekerci", "Candy shop"], "giris": ["Beyaz kurdele günü! Hepsini deneyebilir miyim?", "White ribbon day! Can I try them all?"],
+        "secim": [
+          ["Bugün senin günün, istediğini seç.", "Today is your day, pick whatever you want.", "Yaşasın! En iyi ağabey sensin!", "Yay! You're the best brother!", 34],
+          ["Üç tane, söz mü?", "Three, promise?", "Üç… büyük boy olsun ama.", "Three… big ones, though.", 20],
+          ["Diş hekimi ne der?", "What would the dentist say?", "Diş hekimini köprüden atarım.", "I'll throw the dentist off the bridge.", 8] ] },
+      { "yer": ["Bahçe", "Backyard"], "giris": ["İki kurdeleyi de bugün çıkardım. Bu ben, sadece ben.", "I took off both ribbons today. This is me, just me."],
+        "secim": [
+          ["İki hâlini de seviyorum; ama en çok bunu.", "I love both sides of you, but this one most.", "…Aptal. Teşekkür ederim.", "…Idiot. Thank you.", 34],
+          ["Kurdelesiz de çok güzelsin.", "You look great without ribbons too.", "Biliyorum. Ama söylemen iyi oldu.", "I know. But it's nice you said it.", 20],
+          ["Kurdeleler nerede?", "Where are the ribbons?", "Önemli olan o değil, ağabey.", "That's not the point, brother.", 8] ] }
+    ],
+    "dal--yoshino": [
+      { "yer": ["Yağmur bahçesi", "Rain garden"], "giris": ["Ş-şemsiyemin altına girmek ister misin?", "W-would you like to come under my umbrella?"],
+        "secim": [
+          ["Çok isterim. Kuklan da sığar mı?", "I'd love to. Does your puppet fit too?", "Kuklam da sevindi! …Ben de.", "My puppet's happy! …Me too.", 34],
+          ["Benim şemsiyem de var.", "I have an umbrella too.", "Ah… o zaman yan yana yürüyelim.", "Oh… then let's walk side by side.", 20],
+          ["Yağmurda ıslanmak eğlencelidir.", "Getting wet in the rain is fun.", "Ama… üşürsün.", "But… you'll get cold.", 8] ] },
+      { "yer": ["Su birikintileri", "Puddles"], "giris": ["Zıplamak… yasak değil mi?", "Jumping… isn't it forbidden?"],
+        "secim": [
+          ["Birlikte zıplarsak değil.", "Not if we jump together.", "Bir, iki… üç! Hihi.", "One, two… three! Hehe.", 34],
+          ["Botların varsa sorun yok.", "It's fine if you have boots.", "Botlarım var! Mavi.", "I have boots! Blue ones.", 20],
+          ["Kıyafetin kirlenir.", "Your clothes will get dirty.", "Ah… haklısın. Özür dilerim.", "Oh… you're right. Sorry.", 8] ] },
+      { "yer": ["Gökkuşağı köprüsü", "Rainbow bridge"], "giris": ["Bugün hiç yağmur yağmadı. Bu… benim sayemde mi?", "It didn't rain at all today. Is that… because of me?"],
+        "secim": [
+          ["Evet. Bugün hep güldün.", "Yes. You smiled all day.", "O zaman… her gün gülmeye çalışacağım.", "Then… I'll try to smile every day.", 34],
+          ["Hava durumu öyle demişti.", "The forecast said so.", "Ah, öyle mi? Yine de güzel.", "Oh, really? Still nice.", 20],
+          ["Biraz yağsa iyiydi, bitkiler susadı.", "A little rain would be good, the plants are thirsty.", "Ö-özür dilerim…", "S-sorry…", 8] ] }
+    ],
+    "dal--kaguya-yuzuru": [
+      { "yer": ["Oyun salonu", "Arcade"], "giris": ["Kaguya: Bugün kim kazanacak, ilan et! — Yuzuru: Hakemlik görevi sende.", "Kaguya: Declare who wins today! — Yuzuru: You're the referee."],
+        "secim": [
+          ["Berabere. İkiniz de harikasınız.", "A tie. You're both amazing.", "Kaguya: Kabul… edilebilir! — Yuzuru: Takdir. Adil hakem.", "Kaguya: That's… acceptable! — Yuzuru: Approval. A fair referee.", 34],
+          ["Bir maç daha, sonra karar.", "One more round, then I'll decide.", "Kaguya: Fırtına hazır! — Yuzuru: Hazır.", "Kaguya: The storm is ready! — Yuzuru: Ready.", 20],
+          ["Kaguya kazandı.", "Kaguya won.", "Yuzuru: İtiraz. Ciddi itiraz.", "Yuzuru: Objection. Serious objection.", 8] ] },
+      { "yer": ["Sahil rüzgârı", "Windy beach"], "giris": ["Kaguya: Uçurtma yarışı! — Yuzuru: Kural: ip kopmayacak.", "Kaguya: Kite race! — Yuzuru: Rule: no snapped strings."],
+        "secim": [
+          ["Üçümüz tek uçurtma uçuralım.", "Let's fly one kite, all three of us.", "Kaguya: Birleşik fırtına! — Yuzuru: Etkileyici fikir.", "Kaguya: A united storm! — Yuzuru: Impressive idea.", 34],
+          ["Ben fotoğraf çekerim.", "I'll take photos.", "Kaguya: En iyi açımdan! — Yuzuru: İki açıdan.", "Kaguya: From my best angle! — Yuzuru: From both angles.", 20],
+          ["Rüzgâr çok sert, vazgeçelim.", "The wind's too strong, let's quit.", "Kaguya: Rüzgâr biziz! — Yuzuru: Hayal kırıklığı.", "Kaguya: We are the wind! — Yuzuru: Disappointment.", 8] ] },
+      { "yer": ["Fener", "Lighthouse"], "giris": ["Yuzuru: Soru. Hangimizi daha iyi tanıyorsun? — Kaguya: Dikkatli cevapla!", "Yuzuru: Question. Which of us do you know better? — Kaguya: Answer carefully!"],
+        "secim": [
+          ["İkinizi birlikte tanıyorum; ayrı düşünemem.", "I know you together; I can't think of you apart.", "Kaguya: …Bu en iyi cevaptı. — Yuzuru: Onay. Tam puan.", "Kaguya: …That was the best answer. — Yuzuru: Agreed. Full marks.", 34],
+          ["Her gün biraz daha öğreniyorum.", "I learn a little more every day.", "Yuzuru: Kabul. Ders devam ediyor.", "Yuzuru: Accepted. The lesson continues.", 20],
+          ["Yuzuru'yu.", "Yuzuru.", "Kaguya: Fırtına seni bulacak!", "Kaguya: The storm will find you!", 8] ] }
+    ],
+    "dal--miku": [
+      { "yer": ["Prova salonu", "Rehearsal hall"], "giris": ["Yeni şarkım hazır. İlk dinleyicim ol, darling.", "My new song is ready. Be my first listener, darling."],
+        "secim": [
+          ["Sonuna kadar dinledim; ikinci kıta çok güzel.", "I listened to the end; the second verse is lovely.", "Gerçekten dinlemişsin! Bu alkıştan değerli.", "You really listened! That's worth more than applause.", 34],
+          ["Harikaydı!", "That was amazing!", "Biliyorum~ ama yine de teşekkürler.", "I know~ but thank you anyway.", 20],
+          ["Biraz uzundu.", "It was a bit long.", "Uzun mu?! Sahneden iniyorum.", "Long?! I'm leaving the stage.", 8] ] },
+      { "yer": ["Kulis", "Backstage"], "giris": ["Sahneye çıkmadan önce hep kalbim hızlanır.", "My heart always races before I go on stage."],
+        "secim": [
+          ["Ben ön sıradayım. Bana bak, yeter.", "I'm in the front row. Just look at me.", "Tamam. Bu gece şarkı sana.", "Okay. Tonight the song is for you.", 34],
+          ["Derin nefes al.", "Take a deep breath.", "Bir… iki… Tamam, daha iyi.", "One… two… Okay, better.", 20],
+          ["Herkes heyecanlanır.", "Everyone gets nervous.", "Ben herkes değilim, darling.", "I'm not everyone, darling.", 8] ] },
+      { "yer": ["Boş sahne", "Empty stage"], "giris": ["Seyirci gitti. Şimdi kimse için değil, kendim için söyleyeceğim.", "The audience is gone. Now I'll sing for myself, not anyone else."],
+        "secim": [
+          ["Ben sessizce dinlerim, alkışlamam.", "I'll listen quietly. No applause.", "Bu… şimdiye kadarki en güzel seyirci.", "That's… the best audience I've ever had.", 34],
+          ["Birlikte söyleyelim.", "Let's sing together.", "Detone olursan affederim. Bu seferlik.", "I'll forgive you if you're off-key. This once.", 20],
+          ["Işıkları kapatayım mı?", "Should I turn off the lights?", "Hayır. Işık kalsın.", "No. Leave the light on.", 8] ] }
+    ],
+    "dal--natsumi": [
+      { "yer": ["Dönüşüm odası", "Changing room"], "giris": ["Bugün kime dönüşeyim? Sen seç.", "Who should I turn into today? You choose."],
+        "secim": [
+          ["Kendine. Bugünkü Natsumi'yi görmek istiyorum.", "Yourself. I want to see today's Natsumi.", "B-ben mi? …Tamam. Sadece bugünlük.", "M-me? …Fine. Just for today.", 34],
+          ["Kedi olsana.", "Be a cat.", "Miyav. …Bunu kimseye anlatma.", "Meow. …Don't tell anyone.", 20],
+          ["Ünlü bir aktris ol.", "Be a famous actress.", "Hah. Demek gerçek beni beğenmiyorsun.", "Hah. So you don't like the real me.", 8] ] },
+      { "yer": ["Kafe", "Café"], "giris": ["Herkes bana bakıyor. Kapüşonumu indirmeli miyim?", "Everyone's looking at me. Should I pull my hood down?"],
+        "secim": [
+          ["Senin rahat ettiğin gibi. Ben yanındayım.", "Whatever feels comfortable. I'm right here.", "…O zaman biraz indiririm. Biraz.", "…Then I'll lower it a little. A little.", 34],
+          ["Kimse bakmıyor aslında.", "Nobody's actually looking.", "Bakıyorlar. Ama belki kötü değil.", "They are. But maybe that's not bad.", 20],
+          ["Şapka da takabilirsin.", "You could wear a hat too.", "Kapüşon şapkadan iyidir. Konu kapandı.", "A hood is better than a hat. Case closed.", 8] ] },
+      { "yer": ["Ayna önü", "In front of a mirror"], "giris": ["Aynadaki kişiye bir şey söyle. Ben… dinlemiyormuş gibi yaparım.", "Say something to the person in the mirror. I'll… pretend not to listen."],
+        "secim": [
+          ["Bugün gerçekten güzel görünüyorsun, Natsumi.", "You look really lovely today, Natsumi.", "…Ayna yalan söylemez, değil mi? Teşekkürler.", "…Mirrors don't lie, right? Thank you.", 34],
+          ["Bu kişi iyi bir arkadaş.", "This person is a good friend.", "Arkadaş… Hm. Hoşuma gitti.", "Friend… Hm. I like that.", 20],
+          ["Saçın dağılmış.", "Your hair is messy.", "Biliyordum! Dönüşüyorum, şimdi.", "I knew it! I'm changing, right now.", 8] ] }
+    ],
+    "dal--nia": [
+      { "yer": ["Çizim masası", "Drawing desk"], "giris": ["Teslim tarihine üç saat var. Yardım eder misin?", "Three hours to the deadline. Will you help?"],
+        "secim": [
+          ["Kahve getirdim, gölgeleri ben boyarım.", "I brought coffee, I'll shade the shadows.", "Asistanım oldun! Adın künyede yazacak.", "You're my assistant now! Your name goes in the credits.", 34],
+          ["Ne yapmam gerek?", "What do I need to do?", "Sessizce otur ve beni yüreklendir.", "Sit quietly and cheer me on.", 20],
+          ["Teslimi ertele.", "Push the deadline back.", "Ertelemek mi? O kelimeyi duymadım.", "Push it back? I didn't hear that word.", 8] ] },
+      { "yer": ["Kitapçı", "Bookstore"], "giris": ["Bu rafta sonunu bildiğim çok kitap var.", "There are many books on this shelf whose endings I know."],
+        "secim": [
+          ["O zaman sonunu bilmediğin birini seçelim.", "Then let's pick one whose ending you don't know.", "Sürpriz mi? …Yıllardır ilk kez heyecanlandım.", "A surprise? …First time I've been excited in years.", 34],
+          ["En sevdiğini öner.", "Recommend your favorite.", "Bu. Ama sonunu söylemeyeceğim.", "This one. But I won't tell you the ending.", 20],
+          ["Bana sonunu söyle.", "Tell me the ending.", "Asla. Spoiler suçtur.", "Never. Spoilers are a crime.", 8] ] },
+      { "yer": ["Gece balkonu", "Night balcony"], "giris": ["Bu hikâyenin sonunu bilmiyorum. Bu beni korkutuyor mu, sevindiriyor mu?", "I don't know how this story ends. Does that scare me or make me happy?"],
+        "secim": [
+          ["İkisi de olabilir. Birlikte öğreniriz.", "Maybe both. We'll find out together.", "Birlikte. Bu kelimeyi kalın harflerle yazacağım.", "Together. I'll write that word in bold.", 34],
+          ["Sevindirmeli. Sürprizler güzeldir.", "It should make you happy. Surprises are nice.", "Belki. Bir sayfa daha çevirelim.", "Maybe. Let's turn one more page.", 20],
+          ["Çiz, sonra öğrenirsin.", "Draw it, then you'll know.", "Hep böyle yapıyorum zaten.", "That's what I always do.", 8] ] }
+    ],
+    "dal--shido": [
+      { "yer": ["Mutfak", "Kitchen"], "giris": ["Bugün yemeği beraber yapalım mı? Sen doğra, ben karıştırırım.", "Shall we cook together today? You chop, I'll stir."],
+        "secim": [
+          ["Olur. Ama tadına ilk sen bak.", "Sure. But you taste it first.", "Anlaştık. Mutfakta iki aşçı iyidir.", "Deal. Two cooks are good in a kitchen.", 34],
+          ["Ben sadece bulaşık yıkarım.", "I'll just do the dishes.", "Bulaşık da bir sanattır.", "Dishes are an art too.", 20],
+          ["Dışarıdan söyleyelim.", "Let's order in.", "Mutfak üzülür ama… peki.", "The kitchen will be sad, but… fine.", 8] ] },
+      { "yer": ["Okul yolu", "Way to school"], "giris": ["Herkes için bir plan yapmam gerekiyor. Sen ne düşünüyorsun?", "I need to make a plan for everyone. What do you think?"],
+        "secim": [
+          ["Önce dinle, plan kendiliğinden çıkar.", "Listen first, the plan will follow.", "Haklısın. Bunu unutuyordum.", "You're right. I keep forgetting that.", 34],
+          ["Liste yap.", "Make a list.", "Liste var. Üç sayfa.", "There is a list. Three pages.", 20],
+          ["Plansız git.", "Go without a plan.", "Bunu Kotori duymasın.", "Don't let Kotori hear that.", 8] ] },
+      { "yer": ["Akşam parkı", "Evening park"], "giris": ["Bazen ben de yoruluyorum. Kimseye söyleme.", "Sometimes I get tired too. Don't tell anyone."],
+        "secim": [
+          ["Bugün ben dinleyeyim. Anlat.", "Today I'll listen. Tell me.", "…Teşekkürler. Bu iyi geldi.", "…Thanks. That helped.", 34],
+          ["Biraz dinlen, hak ettin.", "Rest a bit, you've earned it.", "Belki. Beş dakika.", "Maybe. Five minutes.", 20],
+          ["Yorulmak yok, devam!", "No getting tired, keep going!", "Haha… peki, komutan.", "Haha… okay, commander.", 8] ] }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "not": "Tingen Soruşturması — LTF için özgün kısa metin macerası (hayran yapımı). Kenarlar sunucudaki tingen_kenar tablosuyla aynıdır (migrations/006). Her son bir kez ödül verir.",
+  "bas": "bas",
+  "dugum": {
+    "bas": { "tr": "Tingen'de sis yine erken çöktü. Bir kitapçının sahibi üç gündür kayıp; vitrininde yalnız ters çevrilmiş bir tarot kartı var.", "en": "The fog fell early over Tingen again. A bookseller has been missing for three days; only an upside-down tarot card sits in his window.",
+      "secim": [ ["vitrin", "Kartı incele", "Examine the card"], ["komsu", "Komşu fırıncıyla konuş", "Talk to the neighboring baker"] ] },
+    "vitrin": { "tr": "Kart Ay'ı gösteriyor, ama ters. Arkasında kurşun kalemle bir adres: Demir Köprü, 4. kemer.", "en": "The card shows the Moon, reversed. On the back, an address in pencil: Iron Bridge, fourth arch.",
+      "secim": [ ["kopru", "Hemen köprüye git", "Go to the bridge at once"], ["kehanet", "Önce kısa bir kehanet yap", "Do a quick divination first"] ] },
+    "komsu": { "tr": "Fırıncı fısıldıyor: 'Gece yarısı dükkândan mavi bir ışık çıktı. Sonra kimse görmedi onu.'", "en": "The baker whispers: 'At midnight a blue light came from the shop. Nobody saw him after that.'",
+      "secim": [ ["vitrin", "Vitrine geri dön", "Return to the window"], ["nobet", "Nighthawk nöbetçisine haber ver", "Alert the Nighthawk on watch"] ] },
+    "kehanet": { "tr": "Bozuk parayı atıyorsun. Yazı: tehlike var, ama yol açık. Sis biraz inceliyor.", "en": "You flip the coin. Tails: there is danger, but the way is open. The fog thins a little.",
+      "secim": [ ["kopru", "Köprüye, dikkatle", "To the bridge, carefully"], ["nobet", "Yalnız gitme; nöbetçiyi çağır", "Don't go alone; call the watch"] ] },
+    "nobet": { "tr": "Gece nöbetindeki genç şair defterini kapatıp seninle geliyor. 'Şiir bekleyebilir,' diyor.", "en": "The young poet on night watch closes his notebook and joins you. 'Poetry can wait,' he says.",
+      "secim": [ ["kopru-ekip", "Birlikte köprüye", "To the bridge together"] ] },
+    "kopru": { "tr": "Dördüncü kemerin altında mavi bir mum yanıyor. Kitapçı orada, gözleri açık ama uyuyor gibi.", "en": "Under the fourth arch a blue candle burns. The bookseller is there, eyes open but as if asleep.",
+      "secim": [ ["mum", "Mumu söndür", "Snuff out the candle"], ["konus", "Ona adıyla seslen", "Call him by name"] ] },
+    "kopru-ekip": { "tr": "Mavi mumun ışığı ikinizin gölgesini uzatıyor. Kitapçı kemerin altında, transta.", "en": "The blue candle stretches both your shadows. The bookseller is under the arch, in a trance.",
+      "secim": [ ["konus-ekip", "Sen konuş, nöbetçi mumu izlesin", "You talk, the watchman guards the candle"], ["mum", "Mumu hemen söndür", "Snuff out the candle at once"] ] },
+    "mum": { "tr": "Mum sönüyor; sis bir anda kalınlaşıyor. Kitapçı uyanıyor ama hiçbir şey hatırlamıyor. İz kayboldu.", "en": "The candle dies; the fog thickens at once. The bookseller wakes but remembers nothing. The trail is lost.",
+      "son": "son-sis" },
+    "konus": { "tr": "Adını duyunca titriyor, uyanıyor. 'Bir müşteri bir kart bıraktı…' diyor. Onu güvenle eve götürüyorsun.", "en": "Hearing his name, he shivers and wakes. 'A customer left a card…' he says. You take him home safely.",
+      "son": "son-dikkatli" },
+    "konus-ekip": { "tr": "Sen konuşurken nöbetçi mumu kavanoza alıyor. Kitapçı uyanıyor; mum ise bir sonraki ipucunu taşıyor: bir mühür. Gerçek, sisin altında duruyor.", "en": "While you talk, the watchman traps the candle in a jar. The bookseller wakes; the candle carries the next clue: a seal. The truth lies beneath the fog.",
+      "son": "son-gercek" }
+  },
+  "sonlar": {
+    "son-sis": { "tr": "Sisin İçinde", "en": "Into the Fog", "odul_tr": "8 Sis Jetonu", "odul_en": "8 Fog Tokens" },
+    "son-dikkatli": { "tr": "Temkinli Dönüş", "en": "A Careful Return", "odul_tr": "15 Sis Jetonu + Seer formülü", "odul_en": "15 Fog Tokens + Seer formula" },
+    "son-gercek": { "tr": "Sisin Altındaki Gerçek", "en": "The Truth Beneath the Fog", "odul_tr": "25 Sis Jetonu + unvan: Tingen Gözcüsü", "odul_en": "25 Fog Tokens + title: Tingen Watcher" }
+  }
+}
