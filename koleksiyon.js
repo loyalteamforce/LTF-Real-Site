@@ -166,7 +166,7 @@ export async function ayrinti(id, o) {
   const s = () => VERI.sahip[k.id];
   function sol() {
     kartKutu.textContent = ''; kartKutu.appendChild(kartEl(k, { boyut: 'b', sahip: s(), yok: !s(), hemen: true }));
-    const st = s(); kok.querySelector('.kd-bas p').textContent = st ? `${T('Sv.')} ${st.seviye} / ${sinir(st.yukselis)} · ${rutbeAd(k, st.rutbe)} · ${Tn('# kopya', st.adet)}` : T('Henüz sahip değilsin.');
+    const st = s(); kok.querySelector('.kd-bas p').textContent = st ? `${T('Sv.')} ${st.seviye} / ${sinir(st.yukselis)} · ${rutbeAd(k, st.rutbe)} · ${st.adet === 1 ? T('1 kopya') : Tn('# kopya', st.adet)}` : T('Henüz sahip değilsin.');
     const ek = kok.querySelector('.kd-ek'); ek.textContent = '';
     if (st && kendi) {
       const fav = btn(T('Favori'), async () => { try { await rpc('kart_favori', { p_kart: k.id, p_on: !st.favori }); st.favori = !st.favori; ses('tik'); sol(); } catch (x) { msg(hataMetni(x), 'err'); } });
