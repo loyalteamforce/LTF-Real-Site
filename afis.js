@@ -22,6 +22,7 @@ css.textContent = `
 .af-sek::-webkit-scrollbar{ display:none; }
 .af-sek button{ flex:none; min-height:40px; padding:0 14px; border-radius:6px; border:1px solid var(--cizgi-koyu,rgba(255,255,255,.1)); background:none; color:var(--yazi-2,#B9C0D4); font:600 13px/1 var(--sans,inherit); cursor:pointer; }
 .af-sek button[aria-selected="true"]{ color:var(--yazi-1,#fff); border-color:#C9A43A; background:rgba(201,164,58,.08); }
+.af-sek .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .af-sek button small{ display:block; font-weight:500; font-size:10px; opacity:.7; margin-top:3px; }
 .af-hero{ position:relative; border:1px solid var(--cizgi-koyu,rgba(255,255,255,.1)); border-radius:10px; overflow:hidden; background:#10162c; min-height:210px; display:flex; flex-direction:column; justify-content:flex-end; }
 .af-hero .af-img{ position:absolute; inset:0; background:center/cover no-repeat; opacity:0; transition:opacity .3s; }
@@ -212,7 +213,7 @@ export async function ac(hedef) {
     if (!D || !D.afisler || !D.afisler.length) { ic.innerHTML = `<div class="af-yok">${T('Şu an açık afiş yok.')}</div>`; return; }
     girdi = await uid();
     if (!D.afisler.some(a => a.id === aktif)) aktif = D.afisler[0].id;
-    sek.innerHTML = D.afisler.map(a => `<button type="button" role="tab" data-id="${esc(a.id)}" aria-selected="${a.id === aktif}">${esc(L(a, 'ad'))}<small>${a.tur === 'standart' ? T('Kalıcı') : a.tur === 'collab' ? T('Ortak yapım') : T('Sınırlı')}</small></button>`).join('');
+    sek.innerHTML = D.afisler.map(a => `<button type="button" role="tab" data-id="${esc(a.id)}" aria-selected="${a.id === aktif}"><span>${esc(L(a, 'ad'))}</span><span class="sr-only"> · </span><small>${a.tur === 'standart' ? T('Kalıcı') : a.tur === 'collab' ? T('Ortak yapım') : T('Sınırlı')}</small></button>`).join('');
     ciz();
   };
   sek.addEventListener('click', ev => { const b = ev.target.closest('[data-id]'); if (!b || b.dataset.id === aktif) return; aktif = b.dataset.id; sek.querySelectorAll('[data-id]').forEach(x => x.setAttribute('aria-selected', x === b)); ses('sekme'); ciz(); });

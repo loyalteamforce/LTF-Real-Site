@@ -457,6 +457,7 @@ export default {
 "Bu kartın kristalleri tam; yeni kopya kristal açmaz.": "This card has all its crystals; another copy unlocks none.",
 "# kopyası alındı.": "Got a copy of #.",
 "# kopya": "# copies",
+"1 kopya": "1 copy",
 "#. kopya": "Copy #",
 "Ant": "Oath",
 "Bilgi": "Info",
