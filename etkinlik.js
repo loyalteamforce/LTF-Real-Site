@@ -64,6 +64,7 @@ css.textContent = `
 .ek-ku{ margin:0; padding:0 0 0 18px; font-size:13px; line-height:1.65; color:var(--yazi-2); }
 .ek-msg{ min-height:18px; margin:-10px 0 0; font-size:13px; color:var(--yazi-2); }
 .ek-bos{ font-size:14px; color:var(--yazi-2); }
+.ek-git{ height:44px; border-radius:999px; border:1px solid var(--cizgi-koyu,rgba(255,255,255,.14)); background:transparent; color:var(--yazi-1); font:inherit; font-size:14px; font-weight:600; cursor:pointer; }
 @media (min-width:640px){ .ek-ust{ grid-template-columns:150px 1fr; } }
 `;
 document.head.appendChild(css);
@@ -75,7 +76,7 @@ const kalan = () => {
 };
 const hataMetni = m => /insufficient/.test(m) ? T('Kar Kristali yetmiyor.') : /sinir/.test(m) ? T('Bu ürünün sınırına ulaştın.') : /bitti/.test(m) ? T('Etkinlik bitti') : /hazir_degil/.test(m) ? T('Görev henüz bitmedi.') : T('Bir sorun oldu. Tekrar dene.');
 
-let acik = null, D = null, kartV = null;
+let acik = null, D = null, kartV = null, dukkanBen = null;
 
 async function yukle() {
   const { data, error } = await supabase.rpc('etkinlik_durum', { p_etkinlik: ETK.anahtar });
@@ -88,9 +89,9 @@ function ciz() {
   const g = acik.govde.querySelector('.ek');
   g.querySelector('.ek-kr b').textContent = D.jeton;
   const biten = D.gorevler.filter(x => x.alindi).length;
-  g.querySelector('.ek-gh em').textContent = biten + '/' + D.gorevler.length;
-  const gl = g.querySelector('.ek-gl'); gl.replaceChildren();
-  D.gorevler.forEach(x => {
+  const gh = g.querySelector('.ek-gh em'); if (gh) gh.textContent = biten + '/' + D.gorevler.length;
+  const gl = g.querySelector('.ek-gl'); if (gl) gl.replaceChildren();
+  if (gl) D.gorevler.forEach(x => {
     const tn = GOREV[x.id] || { ad: x.id };
     const s = document.createElement('div'); s.className = 'ek-s' + (x.alindi ? ' bitti' : '');
     const hazir = !x.alindi && x.ilerleme >= x.hedef;
@@ -182,7 +183,30 @@ async function open() {
   ciz();
 }
 function kapat() { if (acik) acik.kapat(); }
-window.__lefEtkinlik = { open, durum: () => D };
+
+// Mağaza merkezi "Etkinlik" sekmesi: yalnız kristal + mağaza listesi, ayrı ekran açmadan
+async function dukkan(hedef) {
+  const kap = document.createElement('div'); kap.className = 'ek';
+  kap.innerHTML = `<div class="ek-bil"><small>${T('Sınırlı etkinlik')}</small><h3></h3><p class="ek-kl"></p>
+      <span class="ek-kr" title="${T('Kar Kristali')}">${KAR}<b>—</b><span>${T('Kar Kristali')}</span></span></div>
+    <p class="ek-msg" role="status"></p>
+    <section><h4 class="ek-h">${T('Etkinlik mağazası')}</h4><div class="ek-ls ek-ul"><p class="ek-bos">${T('Yükleniyor…')}</p></div></section>
+    <button type="button" class="ek-git">${T('Etkinlik görevlerine git')}</button>`;
+  kap.querySelector('h3').textContent = T(ETK.ad);
+  kap.querySelector('.ek-kl').textContent = kalan();
+  hedef.replaceChildren(kap);
+  const ben = { govde: hedef, kapat() {} };
+  acik = dukkanBen = ben;
+  kap.querySelector('.ek-git').addEventListener('click', () => { ses('tik'); birak(); open(); });
+  try { if (!kartV) { const r = await supabase.from('kartlar').select('id,ad,rol,hikaye,nadirlik,donem').eq('id', ETK.kart).maybeSingle(); if (r.data) kartV = r.data; } } catch (_) {}
+  const s = await supabase.auth.getSession().catch(() => null);
+  if (acik !== ben) return;
+  if (!(s && s.data && s.data.session)) { kap.querySelector('.ek-ul').innerHTML = `<p class="ek-bos">${T('Etkinliğe katılmak için giriş yapmalısın.')}</p>`; return; }
+  try { await yukle(); } catch (_) { if (acik === ben) kap.querySelector('.ek-ul').innerHTML = `<p class="ek-bos">${T('Etkinlik şu an yüklenemedi.')}</p>`; return; }
+  if (acik === ben) ciz();
+}
+function birak() { if (acik && acik === dukkanBen) acik = null; dukkanBen = null; }
+window.__lefEtkinlik = { open, dukkan, birak, durum: () => D, bitti: () => Date.now() >= ETK.bitis };
 
 // Keşfet kutusu
 function kutu() {

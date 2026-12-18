@@ -44,7 +44,7 @@ import { supabase } from './config.js';
     '.mg2-bal{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--fildisi-1) 7%,transparent);border:1px solid color-mix(in srgb,var(--fildisi-1) 12%,transparent);font-size:13px}',
     '.mg2-msg{min-height:18px;margin:6px 2px;font-size:13px;color:#ffb3b3}.mg2-msg.ok{color:var(--yazi-2)}',
     '.mg2-h{margin:22px 4px 8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--yazi-2)}',
-    '.mg2-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 6px}',
+    '.mg2-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 6px 12px}',
     '.mg2-row.wide{grid-template-columns:repeat(2,minmax(0,1fr))}',
     '.mg2-shelf{height:14px;margin:-4px 0 22px;border-radius:3px;background:linear-gradient(to bottom,var(--gece-3),var(--gece-2));box-shadow:0 14px 28px -12px color-mix(in srgb,var(--gece-0) 80%,transparent),inset 0 1px 0 color-mix(in srgb,var(--fildisi-1) 18%,transparent)}',
     '.mg2-it{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:none;background:transparent;color:var(--yazi-1);font:inherit;cursor:pointer;min-width:0}',
@@ -268,6 +268,13 @@ import { supabase } from './config.js';
     if (window.__dockShow) window.__dockShow();
     if (window.__dockInd) window.__dockInd(false);
   }
+  // Mağaza merkezi (magaza-merkez.js) "Puan" sekmesinde aynı rafları kullanır: parçaları taşır, kapanınca geri koyar
+  var parcalar = [balEl.parentNode, msgEl, listEl];
+  window.__lefMagaza = {
+    yukle: function () { setMsg(''); return load(); },
+    tasi: function (hedef) { parcalar.forEach(function (x) { hedef.appendChild(x); }); },
+    geri: function () { parcalar.forEach(function (x) { sec.appendChild(x); }); closeSheet(); }
+  };
   window.addEventListener('hashchange', sync);
   if (window.__dockInd) window.__dockInd(true);
   render(); sync();
