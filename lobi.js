@@ -16,14 +16,18 @@ if (home) {
   const css = document.createElement('style');
   css.textContent = `
 #v-ana-sayfa.lobi.on{ display:flex; flex-direction:column; min-height:calc(100svh - 24px - 112px - env(safe-area-inset-bottom)); }
-#v-ana-sayfa.lobi > :is(.pc-wrap,.ks-row,.dy-card,.x-bar,.av-dev,.x-card,#xtasks){ display:none; }
+#v-ana-sayfa.lobi > :is(.ks-row,.dy-card,.x-bar,.av-dev,.x-card,#xtasks){ display:none; }
 #v-ana-sayfa.lobi > .am-ust{ margin-bottom:6px; }
-#v-ana-sayfa.lobi > .av-car{ margin-top:auto; }
+#v-ana-sayfa.lobi > .av-car{ margin-top:auto; width:min(100%,360px); margin-left:auto; }
+.lb-sol{ width:min(260px,calc(100% - 76px)); display:flex; flex-direction:column; gap:14px; min-width:0; }
+.lb-sol .pc-wrap{ margin:0; display:block; }
+.lb-sol .pc-side, .lb-sol > :not(.lb-iz,.pc-wrap){ display:none !important; }
+.lb-sol .pc-acts{ margin-top:8px; }
 .am-av .lb-mi{ position:absolute; right:-1px; bottom:-1px; width:18px; height:18px; display:grid; place-items:center; border-radius:50%; background:var(--altin-1,#C9A43A); color:var(--murekkep-1,#141414); box-shadow:0 0 0 2px var(--gece-0,#0A0F22); }
 .am-av{ overflow:visible !important; } .am-av img{ border-radius:50%; }
 .am-av .lb-mi svg{ width:10px; height:10px; fill:none; stroke:currentColor; stroke-width:2.6; }
 .lb-sahne{ flex:1; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; min-height:300px; padding:8px 0 16px; }
-.lb-iz{ width:min(230px,58%); display:flex; flex-direction:column; gap:6px; padding:12px 14px; border:0; border-left:2px solid var(--altin-1,#C9A43A); border-radius:0 12px 12px 0;
+.lb-iz{ width:100%; display:flex; flex-direction:column; gap:6px; padding:12px 14px; border:0; border-left:2px solid var(--altin-1,#C9A43A); border-radius:0 12px 12px 0;
   background:color-mix(in srgb,var(--gece-0,#0A0F22) 72%,transparent); color:var(--yazi-1); font:inherit; text-align:left; cursor:pointer; transition:transform 100ms ease-out; }
 .lb-iz[hidden]{ display:none; }
 .lb-iz:active{ transform:scale(.98); }
@@ -41,7 +45,7 @@ if (home) {
 .lb-h svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .lb-h span{ font-size:11px; line-height:1.2; text-align:center; text-shadow:0 1px 2px rgba(0,0,0,.7); }
 .lb-h u{ position:absolute; top:0; right:6px; width:9px; height:9px; border-radius:50%; background:var(--tehlike,#D9534F); box-shadow:0 0 0 2px var(--gece-0,#0A0F22); }
-@media (max-width:360px){ .lb-iz{ width:56%; padding:10px 12px; } .lb-h{ width:54px; } .lb-h i{ width:44px; height:44px; } }`;
+@media (max-width:360px){ .lb-sol{ width:calc(100% - 66px); } .lb-iz{ padding:10px 12px; } .lb-h{ width:54px; } .lb-h i{ width:44px; height:44px; } }`;
   document.head.appendChild(css);
 
   const HUD = [
@@ -54,7 +58,7 @@ if (home) {
   ];
 
   const sahne = document.createElement('div'); sahne.className = 'lb-sahne';
-  sahne.innerHTML = `<button type="button" class="lb-iz" data-ses-tur="tik"><small>${T('Günlük görevler')}<em></em></small><b></b><span></span><i></i></button><nav class="lb-sag" aria-label="${T('Hızlı giriş')}"></nav>`;
+  sahne.innerHTML = `<div class="lb-sol"><button type="button" class="lb-iz" data-ses-tur="tik"><small>${T('Günlük görevler')}<em></em></small><b></b><span></span><i></i></button></div><nav class="lb-sag" aria-label="${T('Hızlı giriş')}"></nav>`;
   const sag = sahne.querySelector('.lb-sag');
   HUD.forEach(h => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-h'; b.setAttribute('data-ses-tur', 'tik');
@@ -88,6 +92,9 @@ if (home) {
     if (ust && sahne.previousElementSibling !== ust) ust.after(sahne);
     else if (!ust && !sahne.isConnected) home.prepend(sahne);
     const car = home.querySelector('.av-car'); if (car && sahne.nextElementSibling !== car) sahne.after(car);
+    // puan kartı (puan-karti.js) lobide görev izleyicinin altında durur
+    const pc = home.querySelector(':scope > .pc-wrap'), sol = sahne.querySelector('.lb-sol');
+    if (pc && !window.__pcDisarida) sol.appendChild(pc);
     const av = home.querySelector('.am-av');
     if (av && !av.querySelector('.lb-mi')) av.insertAdjacentHTML('beforeend', `<span class="lb-mi" aria-hidden="true">${ikon('izgara')}</span>`);
     const pr = home.querySelector('.am-pr'); if (pr) pr.setAttribute('aria-label', T('Menü'));
@@ -95,7 +102,7 @@ if (home) {
   }
   // Profil düğmesi artık menüyü açar (profil menünün içinde). Yakalama evresinde durdurulur ki eski "profile git" çalışmasın.
   home.addEventListener('click', e => { if (e.target.closest('.am-pr')) { e.stopPropagation(); e.preventDefault(); menu(); } }, true);
-  new MutationObserver(() => { if (!sahne.isConnected || sahne.previousElementSibling !== home.querySelector('.am-ust')) tak(); }).observe(home, { childList: true });
+  new MutationObserver(() => { if (!sahne.isConnected || sahne.previousElementSibling !== home.querySelector('.am-ust') || home.querySelector(':scope > .pc-wrap')) tak(); }).observe(home, { childList: true });
   window.addEventListener('lef-gorev', izle);
   window.addEventListener('lef-gunluk', izle);
   window.addEventListener('hashchange', izle);
