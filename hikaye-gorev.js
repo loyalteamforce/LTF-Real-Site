@@ -28,6 +28,14 @@ if (rd && rdB && rdT && !window.__lefHikGorev) {
 .hg-perde p{margin:0 auto;font-size:14px;line-height:1.6;color:var(--yazi-2,rgba(243,236,220,.66))}
 .hg-perde p b{color:var(--fildisi-1,#f3ecdc);font-weight:600}
 .hg-perde .hg-bol{display:flex;gap:4px;margin-top:16px}
+.hg-perde > .hg-ip{position:absolute;z-index:1;left:28px;right:96px;bottom:calc(32px + env(safe-area-inset-bottom));width:auto;max-width:520px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.hg-ip b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--yazi-2,rgba(243,236,220,.66));font-weight:600}
+.hg-ip span{display:block;margin-top:6px;font-size:13.5px;line-height:1.55;color:var(--fildisi-1,#f3ecdc)}
+.hg-perde > .hg-r{position:absolute;z-index:-1;top:0;right:-10%;width:76%;max-width:none;height:78%;margin:0;object-fit:cover;object-position:center top;opacity:0;transition:opacity .4s ease;
+  -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 66%),linear-gradient(90deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 35%,transparent 66%),linear-gradient(90deg,transparent,#000 45%);mask-composite:intersect}
+.hg-perde > .hg-r.on{opacity:.55}
+.hg-perde{isolation:isolate}
+@media (min-width:700px){.hg-perde > .hg-ip{left:50%;transform:translateX(-50%);width:calc(100% - 56px)}.hg-perde > .hg-r{width:50%;right:0}}
 .hg-perde .hg-bol span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.12)}
 .hg-perde .hg-bol span.on{background:var(--altin-1,#C9A43A)}
 .mg-rd-body h3.mg-tx-h.hg-ok::after{content:"";display:inline-block;width:16px;height:16px;margin-left:10px;vertical-align:-1px;border-radius:50%;border:1px solid var(--altin-1,#C9A43A);
@@ -108,6 +116,16 @@ if (rd && rdB && rdT && !window.__lefHikGorev) {
     else alt = `<p>${T('Giriş yaparsan ilerlemen ve ödülün kaydedilir.')}</p>`;
     p.innerHTML = `<small>${T('Hikâye görevi')} ${String(i).padStart(2, '0')} · ${tur}</small><h2></h2><i></i>${alt}<div class="hg-bol">${Array.from({ length: H.n }, (_, k) => `<span${k < H.b ? ' class="on"' : ''}></span>`).join('')}</div>`;
     p.querySelector('h2').textContent = T(o.t);
+    // geçiş ipucu + kart görseli (yukleme.js); yoksa perde eskisi gibi
+    const Y = window.__lefYukleme;
+    if (Y) {
+      const ip = document.createElement('div'); ip.className = 'hg-ip';
+      ip.innerHTML = `<b>${T('İpucu')}</b><span></span>`; ip.querySelector('span').textContent = Y.ipucu();
+      p.appendChild(ip);
+      const im = document.createElement('img'); im.className = 'hg-r'; im.alt = '';
+      p.prepend(im);
+      Y.gorsel().then(u => { if (!u || !p.isConnected) return; im.onload = () => im.classList.add('on'); im.src = u; });
+    }
     rd.appendChild(p);
     requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('on')));
     const git = () => { if (!p.isConnected) return; p.classList.remove('on'); setTimeout(() => p.remove(), 300); };
