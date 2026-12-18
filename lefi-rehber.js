@@ -51,6 +51,9 @@ const KONU = [
   { id: 'arkadas', ad: 'Arkadaşlar', ozet: 'Vitrin ve hediye', tetik: {},
     s: ['Arkadaşlarına günde bir kez hediye gönderebilirsin; puanı onlara Posta ile gider.',
         'Profilindeki Vitrin\'e en sevdiğin dört kartı koy; arkadaşların profilinde görür.'] },
+  { id: 'magaza', ad: 'Mağaza', ozet: 'Puan, Yıldız Tozu, etkinlik', tetik: { ekran: 'Mağaza' },
+    s: ['Mağaza üç sekmedir: Puan ile profil süsleri, Yıldız Tozu ile kart kopyası, Kar Kristali ile etkinlik ürünleri.',
+        'Her satın alma iki dokunuşla onaylanır ve sunucuda yapılır. Gerçek para hiçbir yerde yok.'] },
   { id: 'ortak', ad: 'Ortak hedef', ozet: 'Haftalık topluluk hedefi', tetik: { ekran: 'Ortak hedef' },
     s: ['Ortak hedefte herkesin katkısı tek sayaçta toplanır: giriş günü, günlük görev, keşif ve çekiliş.',
         'Topluluk bir kademeyi geçince ödül herkese açılır. Almak için senin de bu hafta en az 3 katkın olmalı.'] }

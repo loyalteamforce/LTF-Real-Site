@@ -2020,5 +2020,10 @@ export default {
 "Ortak hedef yüklenemedi.": "Couldn't load the community goal.",
 "Haftalık topluluk hedefi": "Weekly community goal",
 "Ortak hedefte herkesin katkısı tek sayaçta toplanır: giriş günü, günlük görev, keşif ve çekiliş.": "In the community goal everyone's contribution adds up on one counter: login days, daily tasks, expeditions and draws.",
-"Topluluk bir kademeyi geçince ödül herkese açılır. Almak için senin de bu hafta en az 3 katkın olmalı.": "When the community passes a tier, the reward opens for everyone. To claim it you need at least 3 contribution points this week too."
+"Topluluk bir kademeyi geçince ödül herkese açılır. Almak için senin de bu hafta en az 3 katkın olmalı.": "When the community passes a tier, the reward opens for everyone. To claim it you need at least 3 contribution points this week too.",
+"Bu bölüm şu an yüklenemedi.": "This section couldn't load right now.",
+"Etkinlik görevlerine git": "Go to event tasks",
+"Puan, Yıldız Tozu, etkinlik": "Points, Stardust, event",
+"Mağaza üç sekmedir: Puan ile profil süsleri, Yıldız Tozu ile kart kopyası, Kar Kristali ile etkinlik ürünleri.": "The store has three tabs: profile items for points, card copies for Stardust, event items for Snow Crystals.",
+"Her satın alma iki dokunuşla onaylanır ve sunucuda yapılır. Gerçek para hiçbir yerde yok.": "Every purchase is confirmed with a second tap and handled by the server. There is no real money anywhere."
 };

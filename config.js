@@ -64,6 +64,7 @@ import('./basarim.js').catch(() => {});
 import('./kesif.js').catch(() => {});
 import('./lefi-rehber.js').catch(() => {});
 import('./ortak-hedef.js').catch(() => {});
+import('./magaza-merkez.js').catch(() => {});
 import('./dolap.js').catch(() => {});
 
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.

@@ -30,7 +30,7 @@ css.textContent = `
 .tz-k[aria-pressed="true"]{ border-color:var(--altin-1,#C9A43A); box-shadow:inset 0 0 0 1px var(--altin-1,#C9A43A); }
 .tz-k.tam small{ color:var(--altin-1,#C9A43A); }
 .tz-al{ position:sticky; bottom:calc(8px + env(safe-area-inset-bottom)); width:100%; height:50px; border:0; border-radius:12px; background:var(--altin-1,#C9A43A); color:var(--murekkep-1,#141414); font:inherit; font-weight:700; font-size:15px; cursor:pointer; transition:opacity .2s, transform 100ms ease-out; }
-.tz-al:active{ transform:scale(.98); } .tz-al:disabled{ opacity:.45; cursor:default; }
+.tz-al:active{ transform:scale(.98); } .tz-al:disabled{ background:var(--gece-2,#1a2138); color:var(--yazi-2); box-shadow:inset 0 0 0 1px var(--cizgi-koyu,rgba(255,255,255,.12)); cursor:default; }
 .tz-al.onay{ background:var(--yazi-1); }
 .tz-not{ margin:0; font-size:12px; line-height:1.55; color:var(--yazi-2); }
 .tz-msg{ margin:0; min-height:18px; font-size:13px; color:var(--yazi-2); text-align:center; }`;
@@ -54,10 +54,11 @@ async function sahip() {
   } catch (_) { return {}; }
 }
 
-export async function ac() {
+export async function ac(hedef) {
   const kap = document.createElement('div'); kap.className = 'tz';
   kap.innerHTML = `<p class="tz-msg">${T('Yükleniyor…')}</p>`;
-  const ekran = ekranAc({ baslik: 'Yıldız Tozu', icerik: kap });
+  // hedef verilirse (Mağaza merkezi sekmesi) ayrı ekran açmadan oraya çizilir
+  if (hedef && hedef.nodeType === 1) hedef.replaceChildren(kap); else ekranAc({ baslik: 'Yıldız Tozu', icerik: kap });
   const [d, all, own] = await Promise.all([yenile(), kartlar(), sahip()]);
   if (!kap.isConnected) return;
   if (!d) { kap.innerHTML = `<p class="tz-not">${T('Yıldız Tozu için giriş yap.')}</p>`; return; }

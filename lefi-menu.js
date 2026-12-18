@@ -60,7 +60,7 @@ const KUTU = [
   { ad: 'Hikâyeler', ik: 'kitap', f: () => git('manga') },
   { ad: 'Koleksiyon', ik: 'katman', f: koleksiyon },
   { ad: 'Çekiliş', ik: 'yildiz', f: () => { git('magaza'); scrollTo(0, 0); } },
-  { ad: 'Mağaza', ik: 'canta', f: magaza },
+  { ad: 'Mağaza', ik: 'canta', f: () => (window.__lefMagazaMerkez ? window.__lefMagazaMerkez.open() : import('./magaza-merkez.js').then(m => m.open()).catch(magaza)) },
   { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open() },
   { ad: 'Mühür Kartı', ik: 'nisan', f: () => import('./muhur.js').then(m => m.ac()), nokta: () => !!window.__lefMuhurBekliyor },
   { ad: 'Lefi rehberi', ik: 'soru', f: () => (window.__lefRehber ? window.__lefRehber.open() : import('./lefi-rehber.js').then(m => m.open())) },
