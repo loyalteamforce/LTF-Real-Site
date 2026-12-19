@@ -154,6 +154,8 @@ css.textContent = `
 .wp-tc{ position:relative; flex:none; height:84%; aspect-ratio:2/3; }
 .wp-tc::before{ content:""; position:absolute; inset:0; transform:translate(4px,3px); border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); border-radius:2px; }
 .wp-tc i{ position:absolute; inset:0; padding:3px; border:1px solid rgba(255,255,255,.7); border-radius:2px; background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06)); }
+.wp-tc u{ display:grid; place-items:center; height:100%; text-decoration:none; font-style:normal; font-family:var(--serif,Georgia,serif); font-size:clamp(20px,9vw,44px); line-height:1; color:color-mix(in srgb,var(--r) 55%,#2a3150); background:#111628; }
+.wp-t[data-n="4"] .wp-tc u,.wp-t[data-n="5"] .wp-tc u{ font-size:clamp(36px,16vw,72px); color:color-mix(in srgb,var(--r) 40%,#2a3150); }
 .wp-tc img{ display:block; width:100%; height:100%; object-fit:cover; outline:1px solid rgba(255,255,255,.75); outline-offset:-3px; }
 .wp-t[data-n="4"],.wp-t[data-n="5"]{ padding:0; }
 .wp-t[data-n="4"] .wp-tc,.wp-t[data-n="5"] .wp-tc{ position:absolute; inset:3px; height:auto; aspect-ratio:auto; }
@@ -185,7 +187,7 @@ css.textContent = `
 .wp-sf{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .wp-sf span{ font-size:12px; color:var(--yazi-2); font-variant-numeric:tabular-nums; }
 .wp-gb:disabled{ opacity:.4; cursor:default; }
-.wp-zm .kc-card{ width:min(78vw,320px); }
+.wp-zm .kc-card, .wp-zm .kv{ width:min(78vw,320px); }
 @media (min-width:760px){ .wp-g{ grid-template-columns:repeat(3,minmax(0,1fr)); width:min(100%,calc((100dvh - 200px) * 2.2)); gap:14px 12px; } .wp-g > :nth-child(even){ transform:none; } .wp-g > :nth-child(3n+2){ transform:translateY(40px); } .wp-te span{ font-size:11px; } .wp-cs{ top:14%; width:min(30vw,52vh); margin-left:calc(min(30vw,52vh) / -2); } .wp-tx{ right:auto; width:46%; bottom:auto; top:44%; padding-left:7%; } .wp-ad{ font-size:40px; } }
 @media (prefers-reduced-motion:reduce){ .wp *{ animation-duration:.01s !important; transition-duration:.01s !important; } }
 `;
@@ -273,8 +275,9 @@ window.__lefWarp = async function ({ list, cardEl, again }) {
     const t = document.createElement('button'); t.type = 'button'; t.className = 'wp-t'; t.dataset.n = k.nadirlik;
     t.style.setProperty('--r', RENK[k.nadirlik]);
     t.setAttribute('aria-label', `${k.ad}, ${k.nadirlik} yıldız`);
-    t.innerHTML = `<span class="wp-te">${EM}<em>${'★'.repeat(k.nadirlik)}</em><span></span></span><span class="wp-tc"><i>${urls[i] ? `<img alt="" src="${esc(urls[i])}">` : ''}</i></span>${k.yeni ? '<b>YENİ</b>' : ''}${k.iade > 0 ? `<s>+${Number(k.iade)}</s>` : ''}`;
+    t.innerHTML = `<span class="wp-te">${EM}<em>${'★'.repeat(k.nadirlik)}</em><span></span></span><span class="wp-tc"><i>${urls[i] ? `<img alt="" src="${esc(urls[i])}">` : '<u aria-hidden="true"></u>'}</i></span>${k.yeni ? '<b>YENİ</b>' : ''}${k.iade > 0 ? `<s>+${Number(k.iade)}</s>` : ''}`;
     t.querySelector('.wp-te span').textContent = k.ad || '';
+    const u = t.querySelector('.wp-tc u'); if (u) u.textContent = String(k.ad || '?').replace(/^[IVXLC]+\.\s*/, '').trim().charAt(0).toLocaleUpperCase('tr');
     t.addEventListener('click', () => { if (!cardEl) return; const z = document.createElement('div'); z.className = 'wp-zm'; z.appendChild(cardEl(k, { yeni: k.yeni })); z.addEventListener('click', () => z.remove()); root.appendChild(z); ses('kart'); });
     w.appendChild(t); g.appendChild(w);
   });

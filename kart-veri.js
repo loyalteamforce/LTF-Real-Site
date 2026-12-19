@@ -100,8 +100,12 @@ css.textContent = `
   background:var(--gece-1,#10162B); color:var(--yazi-1,#EEF3FA); font-family:inherit; text-align:left; container-type:inline-size; }
 .kv[data-n="4"]{ --c:var(--nadir-4,#B48CE0); } .kv[data-n="5"]{ --c:var(--nadir-5,#C9A43A); }
 .kv-r{ position:absolute; inset:0; background:center 18% / cover no-repeat; transition:opacity .3s; }
-.kv-y{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:12%; text-align:center;
-  font-size:max(11px,9cqw); font-weight:600; letter-spacing:.02em; color:var(--yazi-2,#9AA6BF); background:linear-gradient(180deg,#151B30,#0D1224); }
+.kv-y{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5em; padding:18% 10% 34%; text-align:center;
+  color:var(--yazi-2,#9AA6BF); background:#111628; }
+.kv-y small{ font-size:max(7px,4.6cqw); font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:color-mix(in srgb,var(--c) 70%,#9AA6BF); }
+.kv-y strong{ font-style:normal; font-family:var(--serif,Georgia,serif); font-size:max(28px,38cqw); font-weight:500; line-height:.9; color:color-mix(in srgb,var(--c) 34%,#1d2440); }
+.kv-y em{ font-style:normal; font-size:max(7px,4.6cqw); letter-spacing:.08em; color:rgba(238,243,250,.5); font-variant-numeric:tabular-nums; }
+.kv[data-b="k"] .kv-y small, .kv[data-b="k"] .kv-y em{ display:none; }
 .kv.has-r .kv-y{ display:none; }
 .kv::before{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(5,7,14,.55) 0,transparent 22%,transparent 50%,rgba(5,7,14,.94) 86%); }
 .kv::after{ content:""; position:absolute; inset:0; z-index:4; border-radius:inherit; pointer-events:none;
@@ -147,6 +151,21 @@ const resim = (el, ids) => {
 };
 const IO = window.IntersectionObserver ? new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; IO.unobserve(e.target); const f = e.target.__yukle; delete e.target.__yukle; if (f) f(); }), { rootMargin: '200px' }) : null;
 
+// Resmi olmayan kart için yazı yüzü: faksiyon · baş harf · dönem (çizim yok)
+const BAS = s => { const w = String(s || '?').replace(/^[IVXLC]+\.\s*/, '').trim(); return (w.charAt(0) || '?').toLocaleUpperCase('tr'); };
+function donemYaz(k) {
+  const p = String(k.donem || '').split(' · '), d = (p.length > 1 ? p[p.length - 1] : '').trim();
+  if (!en()) return d;
+  return d.replace(/^MÖ\s*(\d+)\.\s*yy$/, (_, n) => n + sira(n) + ' c. BC').replace(/^MS\s*(\d+)\.\s*yy$/, (_, n) => n + sira(n) + ' c. AD')
+    .replace(/^(\d+)\.\s*yy$/, (_, n) => n + sira(n) + ' c.');
+}
+const sira = n => { n = Number(n); const s = n % 100 > 10 && n % 100 < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); return s; };
+function yaziYuz(y, k) {
+  y.innerHTML = '<small></small><strong aria-hidden="true"></strong><em></em>';
+  y.querySelector('small').textContent = sozluk(k.faksiyon || '') || '';
+  y.querySelector('strong').textContent = BAS(k.ad);
+  y.querySelector('em').textContent = donemYaz(k);
+}
 export function kartEl(k, o) {
   o = o || {};
   const n = Number(k.nadirlik) || 3, s = o.sahip || null;
@@ -160,7 +179,7 @@ export function kartEl(k, o) {
     <div class="kv-alt"><div class="kv-st">${'★'.repeat(n)}</div><b class="kv-ad"></b><span class="kv-un"></span>
       ${s && !o.yok ? `<div class="kv-sv"><span>${T('Sv.')} ${s.seviye || 1}</span><span class="kv-rp">${Array.from({ length: 6 }, (_, i) => `<i class="${i < (s.rutbe || 0) ? 'on' : ''}"></i>`).join('')}</span></div>` : ''}</div>
     ${o.yeni ? `<span class="kv-yeni">${T('YENİ')}</span>` : ''}`;
-  el.querySelector('.kv-y').textContent = k.ad;
+  yaziYuz(el.querySelector('.kv-y'), k);
   el.querySelector('.kv-ad').textContent = k.ad;
   el.querySelector('.kv-un').textContent = L(k, 'unvan') || k.rol || '';
   const ids = []; if (o.kaplama || (s && s.kaplama)) ids.push('kaplama/' + (o.kaplama || s.kaplama)); if (k.gorsel) ids.push(k.gorsel); ids.push('kart/' + k.id);
