@@ -27,7 +27,7 @@ Make ONE image that is a grid of 4 separate pictures: 1 row × 4 columns, read l
 3. (row 1, column 3) deep violet-navy background; emblem: a simple golden crystal spirit gem with small wings
 4. (row 1, column 4) dark charcoal grey background with faint fog texture at the bottom; emblem: a simple golden pocket watch with no numbers
 
-Style for every cell: perfectly symmetrical card back, flat premium matte surface, thin precise gold (#C9A43A) line work, one centered emblem, generous empty space, no glow, no characters. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: perfectly symmetrical card back, flat premium matte surface, thin precise gold (#C9A43A) line work, one centered emblem, generous empty space, no glow, no characters. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 4 separate pictures in a 1x4 grid, in this exact order.
 ```
@@ -79,7 +79,7 @@ Make ONE image that is a grid of 10 separate pictures: 2 rows × 5 columns, read
 9. (row 2, column 4) a pewter-grey metal coin with an embossed swirling fog pattern
 10. (row 2, column 5) a small corked glass vial next to a tied bundle of dried herbs
 
-Style for every cell: semi-realistic painted premium mobile RPG item icon, one single object centered in three-quarter view, clean silhouette, subtle gold (#C9A43A) accents, plain pure white background, no ground shadow, no glow, no sparkles. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: semi-realistic painted premium mobile RPG item icon, one single object centered in three-quarter view, clean silhouette, subtle gold (#C9A43A) accents, plain pure white background, no ground shadow, no glow, no sparkles. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 10 separate pictures in a 2x5 grid, in this exact order.
 ```
@@ -99,7 +99,7 @@ Make ONE image that is a grid of 8 separate pictures: 2 rows × 4 columns, read 
 7. (row 2, column 3) vial with liquid colored herbal green with a leaf inside
 8. (row 2, column 4) vial with liquid colored deep crimson-black
 
-Style for every cell: semi-realistic painted premium mobile RPG item icon, one single object centered in three-quarter view, clean silhouette, subtle gold (#C9A43A) accents, plain pure white background, no ground shadow, no glow, no sparkles. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: semi-realistic painted premium mobile RPG item icon, one single object centered in three-quarter view, clean silhouette, subtle gold (#C9A43A) accents, plain pure white background, no ground shadow, no glow, no sparkles. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 8 separate pictures in a 2x4 grid, in this exact order.
 ```
@@ -119,7 +119,7 @@ Make ONE image that is a grid of 8 separate pictures: 2 rows × 4 columns, read 
 7. (row 2, column 3) parchment with a herbal green wax seal
 8. (row 2, column 4) parchment with a deep crimson-black wax seal
 
-Style for every cell: semi-realistic painted premium mobile RPG item icon, one single object centered in three-quarter view, clean silhouette, subtle gold (#C9A43A) accents, plain pure white background, no ground shadow, no glow, no sparkles. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: semi-realistic painted premium mobile RPG item icon, one single object centered in three-quarter view, clean silhouette, subtle gold (#C9A43A) accents, plain pure white background, no ground shadow, no glow, no sparkles. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 8 separate pictures in a 2x4 grid, in this exact order.
 ```
@@ -136,7 +136,7 @@ Make ONE image that is a grid of 5 separate pictures: 2 rows × 3 columns, read 
 4. (row 2, column 1) fan art: a calm young man with short black hair, brown eyes, black Victorian suit (Klein Moretti, Lord of the Mysteries)
 5. (row 2, column 2) fan art: a young noble lady with golden blond hair, green eyes, elegant Victorian dress (Audrey Hall, Lord of the Mysteries)
 
-Style for every cell: anime style, clean flat dark navy (#141A33) background. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: anime style, clean flat dark navy (#141A33) background. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 5 separate pictures in a 2x3 grid, in this exact order.
 ```
@@ -155,7 +155,7 @@ Make ONE image that is a grid of 4 separate pictures: 2 rows × 2 columns, read 
 3. (row 2, column 1) fan art of Origami Tobiichi from Date A Live: short white-silver hair, calm blue eyes, white mechanical wing armor, holding a long futuristic rifle; background: sky above clouds
 4. (row 2, column 2) fan art of Mukuro Hoshimiya from Date A Live: extremely long golden hair, golden eyes, star-shaped hair ornaments, golden space-themed robe, holding a large ornate key staff; background: starry deep space
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 4 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -171,7 +171,7 @@ Make ONE image that is a grid of 4 separate pictures: 2 rows × 2 columns, read 
 3. (row 2, column 1) fan art of Kaguya & Yuzuru Yamai from Date A Live: twin girls with orange hair, one with a confident dramatic pose and the other calm with sleepy eyes, matching wind-themed outfits with belts and chains, back to back; background: wild windy sky
 4. (row 2, column 2) fan art of Miku Izayoi from Date A Live: long indigo-blue hair, silver eyes, elegant idol stage dress, holding a microphone, singing; background: concert stage with spotlights
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 4 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -186,7 +186,7 @@ Make ONE image that is a grid of 3 separate pictures: 2 rows × 2 columns, read 
 2. (row 1, column 2) fan art of Nia Honjou from Date A Live: long messy dark hair, glasses, oversized hoodie, holding a sketchbook and pen, playful grin; background: cozy cluttered art desk at night
 3. (row 2, column 1) fan art of Shido Itsuka from Date A Live: teenage boy with short dark blue hair, kind eyes, Japanese high school uniform with an apron over it, holding a bento box, warm smile; background: home kitchen in evening light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 3 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -207,7 +207,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) fan art of Leonard Mitchell from Lord of the Mysteries, Victorian steampunk mood: young man with black hair and green eyes, long black Nighthawk trench coat, holding a small poetry notebook; background: foggy Victorian city at night under a red moon
 9. (row 3, column 3) fan art of Dunn Smith from Lord of the Mysteries, Victorian steampunk mood: calm middle-aged man with grey eyes, black trench coat and hat, Nighthawk captain; background: gas-lit foggy Tingen street at night
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -223,7 +223,7 @@ Make ONE image that is a grid of 4 separate pictures: 2 rows × 2 columns, read 
 3. (row 2, column 1) fan art of Origami Tobiichi from Date A Live in a stylish casual date outfit, relaxed happy expression, keep short white-silver hair; background: a city date spot in soft evening light
 4. (row 2, column 2) fan art of Mukuro Hoshimiya from Date A Live in a stylish casual date outfit, relaxed happy expression, keep extremely long golden hair; background: a city date spot in soft evening light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 4 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -239,7 +239,7 @@ Make ONE image that is a grid of 4 separate pictures: 2 rows × 2 columns, read 
 3. (row 2, column 1) fan art of Kaguya & Yuzuru Yamai from Date A Live in a stylish casual date outfit, relaxed happy expression, keep twin girls with orange hair; background: a city date spot in soft evening light
 4. (row 2, column 2) fan art of Miku Izayoi from Date A Live in a stylish casual date outfit, relaxed happy expression, keep long indigo-blue hair; background: a city date spot in soft evening light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 4 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -254,7 +254,7 @@ Make ONE image that is a grid of 3 separate pictures: 2 rows × 2 columns, read 
 2. (row 1, column 2) fan art of Nia Honjou from Date A Live in a stylish casual date outfit, relaxed happy expression, keep long messy dark hair; background: a city date spot in soft evening light
 3. (row 2, column 1) fan art of Shido Itsuka from Date A Live in a stylish casual date outfit, relaxed happy expression, keep teenage boy with short dark blue hair; background: a city date spot in soft evening light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 3 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -270,7 +270,7 @@ Make ONE image that is a grid of 4 separate pictures: 2 rows × 2 columns, read 
 3. (row 2, column 1) the girl from my uploaded Kagari card, exactly the same character, in an elegant night outfit, city lights at night
 4. (row 2, column 2) the girl from my uploaded Tsukiyo card, exactly the same character, in a warm winter outfit with a scarf, snowy night with a big moon
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 4 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -291,7 +291,7 @@ Make ONE image that is a grid of 6 separate pictures: 3 rows × 2 columns, read 
 5. (row 3, column 1) tea salon, cozy modern Japanese city
 6. (row 3, column 2) tower clock, cozy modern Japanese city
 
-Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 6 separate pictures in a 3x2 grid, in this exact order.
 ```
@@ -309,7 +309,7 @@ Make ONE image that is a grid of 6 separate pictures: 3 rows × 2 columns, read 
 5. (row 3, column 1) hair salon, cozy modern Japanese city
 6. (row 3, column 2) at the door, cozy modern Japanese city
 
-Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 6 separate pictures in a 3x2 grid, in this exact order.
 ```
@@ -327,7 +327,7 @@ Make ONE image that is a grid of 6 separate pictures: 3 rows × 2 columns, read 
 5. (row 3, column 1) puddles, cozy modern Japanese city
 6. (row 3, column 2) rainbow bridge, cozy modern Japanese city
 
-Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 6 separate pictures in a 3x2 grid, in this exact order.
 ```
@@ -345,7 +345,7 @@ Make ONE image that is a grid of 6 separate pictures: 3 rows × 2 columns, read 
 5. (row 3, column 1) backstage, cozy modern Japanese city
 6. (row 3, column 2) empty stage, cozy modern Japanese city
 
-Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 6 separate pictures in a 3x2 grid, in this exact order.
 ```
@@ -363,7 +363,7 @@ Make ONE image that is a grid of 6 separate pictures: 3 rows × 2 columns, read 
 5. (row 3, column 1) bookstore, cozy modern Japanese city
 6. (row 3, column 2) night balcony, cozy modern Japanese city
 
-Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 6 separate pictures in a 3x2 grid, in this exact order.
 ```
@@ -378,7 +378,7 @@ Make ONE image that is a grid of 3 separate pictures: 2 rows × 2 columns, read 
 2. (row 1, column 2) way to school, cozy modern Japanese city
 3. (row 2, column 1) evening park, cozy modern Japanese city
 
-Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: anime visual-novel background art, detailed, painterly, soft natural light, NO people, NO characters, bottom third simple and slightly darker. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 3 separate pictures in a 2x2 grid, in this exact order.
 ```
@@ -402,7 +402,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Hatshepsut (female pharaoh, 15th century BC) as an attractive anime-style woman: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crook and flail, nemes headdress; dramatic heroic pose, strong rim light, rich detailed background; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 9. (row 3, column 3) Tutankhamun (the young pharaoh, 14th century BC) as an attractive anime-style man: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crook and flail, nemes headdress; confident pose, elegant lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -418,12 +418,12 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 3. (row 1, column 3) Thutmose III (warrior pharaoh, 15th century BC) as an attractive anime-style man: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crook and flail, nemes headdress; confident pose, elegant lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 4. (row 2, column 1) Khufu (pharaoh of the Great Pyramid, 26th century BC) as an attractive anime-style man: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crook and flail, nemes headdress; confident pose, elegant lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 5. (row 2, column 2) Nefertari (queen of Ramesses II, 13th century BC) as an attractive anime-style woman: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crown and jewelry; confident pose, elegant lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
-6. (row 2, column 3) Sargon of Akkad (founder of the first empire, 24th century BC) as an attractive anime-style man: Akkadian royal attire: draped wool robe, horned crown, long curled beard for men; crown and sword; confident pose, elegant lighting; background: Mesopotamian city walls and royal palace
-7. (row 3, column 1) Hammurabi (lawgiver king of Babylon, 18th century BC) as an attractive anime-style man: Babylonian royal attire: fringed embroidered robe, tall crown, curled beard for men; crown and scepter; confident pose, elegant lighting; background: blue glazed-brick gate with lion reliefs
-8. (row 3, column 2) Enheduanna (princess of Akkad, first known poet, 23rd century BC) as an attractive anime-style woman: Akkadian royal attire: draped wool robe, horned crown, long curled beard for men; delicate jewelry and diadem; confident pose, elegant lighting; background: Mesopotamian city walls and royal palace
+6. (row 2, column 3) Sargon of Akkad (founder of the first empire, 24th century BC) as an attractive anime-style man: Akkadian royal attire: draped wool robe, simple gold circlet crown, long curled beard for men; crown and sword; confident pose, elegant lighting; background: Mesopotamian city walls and royal palace
+7. (row 3, column 1) Hammurabi (lawgiver king of Babylon, 18th century BC) as an attractive anime-style man: Babylonian royal attire: fringed embroidered robe, tall crown, curled beard for men; crown and scepter; confident pose, elegant lighting; background: Babylon city street with terraced green gardens
+8. (row 3, column 2) Enheduanna (princess of Akkad, first known poet, 23rd century BC) as an attractive anime-style woman: Akkadian royal attire: draped wool robe, simple gold circlet crown, long curled beard for men; delicate jewelry and diadem; confident pose, elegant lighting; background: Mesopotamian city walls and royal palace
 9. (row 3, column 3) Cyrus the Great (Persian emperor, 6th century BC) as an attractive anime-style man: Achaemenid Persian attire: pleated robe, crenellated crown, gold jewelry; imperial regalia; confident pose, elegant lighting; background: Persepolis stone stairways and columns
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -444,7 +444,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Boudica (rebel queen of the Iceni, 1st century) as an attractive anime-style woman: Celtic Iceni attire: plaid cloak, gold torc necklace, long red hair, spear; royal crown and jewelry; confident pose, elegant lighting; background: misty green British hills with a chariot
 9. (row 3, column 3) Zenobia (queen of Palmyra, 3rd century) as an attractive anime-style woman: Palmyrene royal attire: rich silk robes, jeweled headdress, Roman-Syrian style; royal crown and jewelry; confident pose, elegant lighting; background: desert colonnades of Palmyra
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -455,8 +455,8 @@ Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
 Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read left to right, top to bottom. Every cell is the same size (vertical 2:3), separated by thin plain white gutters. Each cell is its own complete picture; nothing crosses between cells. These are separate trading card illustrations of historical figures in anime style, historically inspired clothing.
 
-1. (row 1, column 1) Ashurbanipal (librarian king of Assyria, 7th century BC) as an attractive anime-style man: Assyrian royal attire: fringed robe, tall fez-like crown, long braided beard for men; crown and scepter; confident pose, elegant lighting; background: palace hall with stone reliefs of lion hunts
-2. (row 1, column 2) Nebuchadnezzar II (king of Babylon, 6th century BC) as an attractive anime-style man: Babylonian royal attire: fringed embroidered robe, tall crown, curled beard for men; crown and scepter; confident pose, elegant lighting; background: blue glazed-brick gate with lion reliefs
+1. (row 1, column 1) Ashurbanipal (librarian king of Assyria, 7th century BC) as an attractive anime-style man: Assyrian royal attire: fringed robe, simple tall royal cap, long braided beard for men; crown and scepter; confident pose, elegant lighting; background: palace courtyard with plain stone walls and palm trees
+2. (row 1, column 2) Nebuchadnezzar II (king of Babylon, 6th century BC) as an attractive anime-style man: Babylonian royal attire: fringed embroidered robe, tall crown, curled beard for men; crown and scepter; confident pose, elegant lighting; background: Babylon city street with terraced green gardens
 3. (row 1, column 3) King Midas (king of Phrygia, 8th century BC) as an attractive anime-style man: Phrygian royal attire: Phrygian cap, embroidered robe, gold ornaments; crown and scepter; confident pose, elegant lighting; background: Anatolian highland city with gold-glinting rocks
 4. (row 2, column 1) Ahmose I (pharaoh, 16th century BC) as an attractive anime-style man: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crook and flail, nemes headdress; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 5. (row 2, column 2) Amenhotep III (pharaoh, 14th century BC) as an attractive anime-style man: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crook and flail, nemes headdress; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
@@ -465,7 +465,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Queen Tiye (queen, 14th century BC) as an attractive anime-style woman: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crown and jewelry; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 9. (row 3, column 3) Ankhesenamun (queen, 14th century BC) as an attractive anime-style woman: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crown and jewelry; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -486,7 +486,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Ptahhotep (wise vizier, 25th century BC) as an attractive anime-style man: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; staff of office and scrolls; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 9. (row 3, column 3) Sinuhe (court official, 20th century BC) as an attractive anime-style man: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; scroll and official sash; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -507,7 +507,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Nofret (princess, 26th century BC) as an attractive anime-style woman: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; delicate jewelry and diadem; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 9. (row 3, column 3) Sobekneferu (female pharaoh, 18th century BC) as an attractive anime-style woman: ancient Egyptian royal attire: white linen, broad gold-and-lapis collar necklace, kohl-lined eyes; royal crook and flail, nemes headdress; calm standing pose, soft lighting; background: royal palace courtyard by the Nile with sandstone columns, warm desert light
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -528,7 +528,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Ur-Nammu (king of Ur, 21st century BC) as an attractive anime-style man: Sumerian attire: fleeced kaunakes skirt or robe, gold headdress, curled beard for men; crown and scepter; calm standing pose, soft lighting; background: mud-brick city walls and palace by the Euphrates at golden hour
 9. (row 3, column 3) Gudea (ruler of Lagash, 22nd century BC) as an attractive anime-style man: Sumerian attire: fleeced kaunakes skirt or robe, gold headdress, curled beard for men; crown and scepter; calm standing pose, soft lighting; background: mud-brick city walls and palace by the Euphrates at golden hour
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -540,16 +540,16 @@ Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read left to right, top to bottom. Every cell is the same size (vertical 2:3), separated by thin plain white gutters. Each cell is its own complete picture; nothing crosses between cells. These are separate trading card illustrations of historical figures in anime style, historically inspired clothing.
 
 1. (row 1, column 1) Shulgi (king of Ur, 21st century BC) as an attractive anime-style man: Sumerian attire: fleeced kaunakes skirt or robe, gold headdress, curled beard for men; crown and scepter; calm standing pose, soft lighting; background: mud-brick city walls and palace by the Euphrates at golden hour
-2. (row 1, column 2) Naram-Sin (king of Akkad, 23rd century BC) as an attractive anime-style man: Akkadian royal attire: draped wool robe, horned crown, long curled beard for men; crown and scepter; calm standing pose, soft lighting; background: Mesopotamian city walls and royal palace
+2. (row 1, column 2) Naram-Sin (king of Akkad, 23rd century BC) as an attractive anime-style man: Akkadian royal attire: draped wool robe, simple gold circlet crown, long curled beard for men; crown and scepter; calm standing pose, soft lighting; background: Mesopotamian city walls and royal palace
 3. (row 1, column 3) Ziusudra (legendary king of Shuruppak, legendary age) as an attractive anime-style man: Sumerian attire: fleeced kaunakes skirt or robe, gold headdress, curled beard for men; crown and scepter; calm standing pose, soft lighting; background: mud-brick city walls and palace by the Euphrates at golden hour
 4. (row 2, column 1) Queen Puabi (queen of Ur, 26th century BC) as an attractive anime-style woman: Sumerian attire: fleeced kaunakes skirt or robe, gold headdress, curled beard for men; royal crown and jewelry; calm standing pose, soft lighting; background: mud-brick city walls and palace by the Euphrates at golden hour
 5. (row 2, column 2) Kubaba (queen of Kish, 25th century BC) as an attractive anime-style woman: Sumerian attire: fleeced kaunakes skirt or robe, gold headdress, curled beard for men; royal crown and jewelry; calm standing pose, soft lighting; background: mud-brick city walls and palace by the Euphrates at golden hour
-6. (row 2, column 3) Shammuramat (queen of Assyria, 9th century BC) as an attractive anime-style woman: Assyrian royal attire: fringed robe, tall fez-like crown, long braided beard for men; royal crown and jewelry; calm standing pose, soft lighting; background: palace hall with stone reliefs of lion hunts
-7. (row 3, column 1) Tiglath-Pileser III (king of Assyria, 8th century BC) as an attractive anime-style man: Assyrian royal attire: fringed robe, tall fez-like crown, long braided beard for men; crown and scepter; calm standing pose, soft lighting; background: palace hall with stone reliefs of lion hunts
-8. (row 3, column 2) Sennacherib (king of Assyria, 7th century BC) as an attractive anime-style man: Assyrian royal attire: fringed robe, tall fez-like crown, long braided beard for men; crown and scepter; calm standing pose, soft lighting; background: palace hall with stone reliefs of lion hunts
-9. (row 3, column 3) Hattusili III (Hittite king, 13th century BC) as an attractive anime-style man: Hittite attire: long robe, tall conical crown, curled-toe shoes; crown and scepter; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
+6. (row 2, column 3) Shammuramat (queen of Assyria, 9th century BC) as an attractive anime-style woman: Assyrian royal attire: fringed robe, simple tall royal cap, long braided beard for men; royal crown and jewelry; calm standing pose, soft lighting; background: palace courtyard with plain stone walls and palm trees
+7. (row 3, column 1) Tiglath-Pileser III (king of Assyria, 8th century BC) as an attractive anime-style man: Assyrian royal attire: fringed robe, simple tall royal cap, long braided beard for men; crown and scepter; calm standing pose, soft lighting; background: palace courtyard with plain stone walls and palm trees
+8. (row 3, column 2) Sennacherib (king of Assyria, 7th century BC) as an attractive anime-style man: Assyrian royal attire: fringed robe, simple tall royal cap, long braided beard for men; crown and scepter; calm standing pose, soft lighting; background: palace courtyard with plain stone walls and palm trees
+9. (row 3, column 3) Hattusili III (Hittite king, 13th century BC) as an attractive anime-style man: Hittite attire: long robe, rounded royal cap without horns, curled-toe shoes; crown and scepter; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -560,9 +560,9 @@ Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
 Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read left to right, top to bottom. Every cell is the same size (vertical 2:3), separated by thin plain white gutters. Each cell is its own complete picture; nothing crosses between cells. These are separate trading card illustrations of historical figures in anime style, historically inspired clothing.
 
-1. (row 1, column 1) Puduhepa (Hittite queen, 13th century BC) as an attractive anime-style woman: Hittite attire: long robe, tall conical crown, curled-toe shoes; royal crown and jewelry; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
-2. (row 1, column 2) Suppiluliuma I (Hittite king, 14th century BC) as an attractive anime-style man: Hittite attire: long robe, tall conical crown, curled-toe shoes; crown and scepter; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
-3. (row 1, column 3) Muwatalli II (Hittite king, 13th century BC) as an attractive anime-style man: Hittite attire: long robe, tall conical crown, curled-toe shoes; crown and scepter; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
+1. (row 1, column 1) Puduhepa (Hittite queen, 13th century BC) as an attractive anime-style woman: Hittite attire: long robe, rounded royal cap without horns, curled-toe shoes; royal crown and jewelry; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
+2. (row 1, column 2) Suppiluliuma I (Hittite king, 14th century BC) as an attractive anime-style man: Hittite attire: long robe, rounded royal cap without horns, curled-toe shoes; crown and scepter; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
+3. (row 1, column 3) Muwatalli II (Hittite king, 13th century BC) as an attractive anime-style man: Hittite attire: long robe, rounded royal cap without horns, curled-toe shoes; crown and scepter; calm standing pose, soft lighting; background: Hattusa stone walls and the Lion Gate
 4. (row 2, column 1) Anitta (king of Kussara, 17th century BC) as an attractive anime-style man: Bronze Age Anatolian attire: wool robe, bronze jewelry; crown and scepter; calm standing pose, soft lighting; background: Anatolian highland city walls
 5. (row 2, column 2) Croesus (king of Lydia, 6th century BC) as an attractive anime-style man: Lydian royal attire: embroidered robe, gold jewelry, early electrum coins in hand; crown and scepter; calm standing pose, soft lighting; background: Sardis river with gold sands
 6. (row 2, column 3) Alyattes (king of Lydia, 6th century BC) as an attractive anime-style man: Lydian royal attire: embroidered robe, gold jewelry, early electrum coins in hand; crown and scepter; calm standing pose, soft lighting; background: Sardis river with gold sands
@@ -570,7 +570,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Artemisia (queen of Caria, 4th century BC) as an attractive anime-style woman: Carian royal attire: Greek-Persian style robes, gold diadem; royal crown and jewelry; calm standing pose, soft lighting; background: Halicarnassus harbor and a great marble tomb
 9. (row 3, column 3) Darius I (Persian king, 6th century BC) as an attractive anime-style man: Achaemenid Persian attire: pleated robe, crenellated crown, gold jewelry; crown and scepter; calm standing pose, soft lighting; background: Persepolis stone stairways and columns
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -584,14 +584,14 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 1. (row 1, column 1) Xerxes I (Persian king, 5th century BC) as an attractive anime-style man: Achaemenid Persian attire: pleated robe, crenellated crown, gold jewelry; crown and scepter; calm standing pose, soft lighting; background: Persepolis stone stairways and columns
 2. (row 1, column 2) Cambyses II (Persian king, 6th century BC) as an attractive anime-style man: Achaemenid Persian attire: pleated robe, crenellated crown, gold jewelry; crown and scepter; calm standing pose, soft lighting; background: Persepolis stone stairways and columns
 3. (row 1, column 3) Roxana (Bactrian princess, 4th century BC) as an attractive anime-style woman: Bactrian noble attire: layered silk, gold jewelry, veil; delicate jewelry and diadem; calm standing pose, soft lighting; background: Bactrian mountain fortress
-4. (row 2, column 1) Pericles (Athenian statesman, 5th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; royal regalia; calm standing pose, soft lighting; background: Athenian agora market with marble colonnades
-5. (row 2, column 2) Socrates (philosopher, 5th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; scroll or book, thoughtful look; calm standing pose, soft lighting; background: Athenian agora market with marble colonnades
-6. (row 2, column 3) Plato (philosopher, 4th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; scroll or book, thoughtful look; calm standing pose, soft lighting; background: Athenian agora market with marble colonnades
-7. (row 3, column 1) Aristotle (philosopher, 4th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; scroll or book, thoughtful look; calm standing pose, soft lighting; background: Athenian agora market with marble colonnades
+4. (row 2, column 1) Pericles (Athenian statesman, 5th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; royal regalia; calm standing pose, soft lighting; background: Athenian marketplace with a long stoa and olive trees
+5. (row 2, column 2) Socrates (philosopher, 5th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; scroll or book, thoughtful look; calm standing pose, soft lighting; background: Athenian marketplace with a long stoa and olive trees
+6. (row 2, column 3) Plato (philosopher, 4th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; scroll or book, thoughtful look; calm standing pose, soft lighting; background: Athenian marketplace with a long stoa and olive trees
+7. (row 3, column 1) Aristotle (philosopher, 4th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; scroll or book, thoughtful look; calm standing pose, soft lighting; background: Athenian marketplace with a long stoa and olive trees
 8. (row 3, column 2) Archimedes (mathematician, 3rd century BC) as an attractive anime-style man: Greek attire: simple chiton; compass and wax tablet with geometry; calm standing pose, soft lighting; background: Syracuse harbor with geometric diagrams drawn in sand
 9. (row 3, column 3) Herodotus (historian, 5th century BC) as an attractive anime-style man: Greek traveler attire: himation, travel satchel; stack of scrolls; calm standing pose, soft lighting; background: Aegean harbor town
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -604,7 +604,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 
 1. (row 1, column 1) Sappho (poet, 6th century BC) as an attractive anime-style woman: Archaic Greek attire: flowing chiton, flower crown; lyre or scroll; calm standing pose, soft lighting; background: Lesbos olive groves by the sea
 2. (row 1, column 2) Homer (epic poet, 8th century BC) as an attractive anime-style man: Archaic Greek bard attire: simple robe; lyre or scroll; calm standing pose, soft lighting; background: Ionian seaside ruins at dusk
-3. (row 1, column 3) Themistocles (Athenian general, 5th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; sword and armor; calm standing pose, soft lighting; background: Athenian agora market with marble colonnades
+3. (row 1, column 3) Themistocles (Athenian general, 5th century BC) as an attractive anime-style man: Classical Athenian attire: himation draped cloak, sandals; sword and armor; calm standing pose, soft lighting; background: Athenian marketplace with a long stoa and olive trees
 4. (row 2, column 1) Hippocrates (physician, 5th century BC) as an attractive anime-style man: Greek physician attire: simple chiton; herbs and medical tools; calm standing pose, soft lighting; background: Kos island garden full of medicinal herbs
 5. (row 2, column 2) Pythagoras (mathematician, 6th century BC) as an attractive anime-style man: Greek attire: white robe; compass and wax tablet with geometry; calm standing pose, soft lighting; background: Samos coast with star-filled evening sky
 6. (row 2, column 3) Thales of Miletus (philosopher, 6th century BC) as an attractive anime-style man: Ionian Greek attire: himation; scroll or book, thoughtful look; calm standing pose, soft lighting; background: Miletus harbor
@@ -612,7 +612,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Augustus (Roman emperor, 1st century BC) as an attractive anime-style man: Roman attire: toga with purple border, laurel wreath, or legionary armor for soldiers; imperial regalia; calm standing pose, soft lighting; background: marble Roman forum with columns
 9. (row 3, column 3) Nero (Roman emperor, 1st century) as an attractive anime-style man: Roman attire: toga with purple border, laurel wreath, or legionary armor for soldiers; imperial regalia; calm standing pose, soft lighting; background: marble Roman forum with columns
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -633,7 +633,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Bumin Qaghan (founder of the Göktürk khaganate, 6th century) as an attractive anime-style man: Göktürk attire: long belted kaftan with fur trim, lamellar armor, braided hair, wolf-head standard; crown and sword; calm standing pose, soft lighting; background: Orkhon valley steppe, stone stele with Old Turkic runes in the distance
 9. (row 3, column 3) Istemi Yabghu (Göktürk yabghu, 6th century) as an attractive anime-style man: Göktürk attire: long belted kaftan with fur trim, lamellar armor, braided hair, wolf-head standard; fur-trimmed cap and sword; calm standing pose, soft lighting; background: Orkhon valley steppe, stone stele with Old Turkic runes in the distance
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -654,7 +654,7 @@ Make ONE image that is a grid of 9 separate pictures: 3 rows × 3 columns, read 
 8. (row 3, column 2) Dido (founder queen of Carthage, 9th century BC) as an attractive anime-style woman: Carthaginian attire: purple-dyed robe or bronze armor, gold jewelry; royal crown and jewelry; calm standing pose, soft lighting; background: Mediterranean harbor of Carthage with ships
 9. (row 3, column 3) Mithridates VI (king of Pontus, 1st century BC) as an attractive anime-style man: Hellenistic-Persian royal attire: diadem, rich cloak; crown and scepter; calm standing pose, soft lighting; background: Black Sea coastal fortress
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 9 separate pictures in a 3x3 grid, in this exact order.
 ```
@@ -669,7 +669,7 @@ Make ONE image that is a grid of 3 separate pictures: 1 row × 3 columns, read l
 2. (row 1, column 2) Vercingetorix (Gaulish chieftain, 1st century BC) as an attractive anime-style man: Gaulish chieftain attire: plaid trousers, cloak, torc, winged helmet; spear and shield; calm standing pose, soft lighting; background: oak forest and Gaulish hillfort
 3. (row 1, column 3) Arminius (Germanic chieftain, 1st century) as an attractive anime-style man: Germanic chieftain attire: fur cloak, tunic, spear; spear and shield; calm standing pose, soft lighting; background: dark Teutoburg forest
 
-Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no gods, no idols, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
+Style for every cell: high-quality anime game card illustration, vertical 2:3, detailed painterly rendering, clean line art, soft cinematic lighting, character from the knees up, centered, background matches the character, no frame, no border. No religious symbols, no temples, no ziggurats, no gods, no idols, no ankh, no horned crowns, no winged figures, no crosses, no crescents. No text, no letters, no names, no numbers, no logos, no watermarks, no stars, no UI.
 
 Remember: one image, 3 separate pictures in a 1x3 grid, in this exact order.
 ```
