@@ -119,7 +119,7 @@
    "file": "assets/art/ui/arka-dal.webp",
    "size": "600x900",
    "bytes": 18252,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -127,7 +127,7 @@
    "file": "assets/art/ui/arka-lotm.webp",
    "size": "600x900",
    "bytes": 22114,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -355,283 +355,11 @@
    "source": "Site sahibi"
   },
   {
-   "id": "kisi/dal-tohka",
-   "file": "assets/art/icons/kisi-dal-tohka.webp",
-   "size": "256x256",
-   "bytes": 15570,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kisi/lotm-klein",
-   "file": "assets/art/icons/kisi-lotm-klein.webp",
-   "size": "256x256",
-   "bytes": 9098,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kisi/lotm-audrey",
-   "file": "assets/art/icons/kisi-lotm-audrey.webp",
-   "size": "256x256",
-   "bytes": 16378,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--tohka",
-   "file": "assets/art/cards/dal--tohka.webp",
-   "size": "600x900",
-   "bytes": 113002,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--kurumi",
-   "file": "assets/art/cards/dal--kurumi.webp",
-   "size": "600x900",
-   "bytes": 104134,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--origami",
-   "file": "assets/art/cards/dal--origami.webp",
-   "size": "600x900",
-   "bytes": 103320,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--mukuro",
-   "file": "assets/art/cards/dal--mukuro.webp",
-   "size": "600x900",
-   "bytes": 129310,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--kotori",
-   "file": "assets/art/cards/dal--kotori.webp",
-   "size": "600x900",
-   "bytes": 100538,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--yoshino",
-   "file": "assets/art/cards/dal--yoshino.webp",
-   "size": "600x900",
-   "bytes": 112684,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--kaguya-yuzuru",
-   "file": "assets/art/cards/dal--kaguya-yuzuru.webp",
-   "size": "600x900",
-   "bytes": 116116,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--miku",
-   "file": "assets/art/cards/dal--miku.webp",
-   "size": "600x900",
-   "bytes": 109778,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--natsumi",
-   "file": "assets/art/cards/dal--natsumi.webp",
-   "size": "600x900",
-   "bytes": 103152,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--nia",
-   "file": "assets/art/cards/dal--nia.webp",
-   "size": "600x900",
-   "bytes": 85840,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/dal--shido",
-   "file": "assets/art/cards/dal--shido.webp",
-   "size": "600x900",
-   "bytes": 71872,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--klein",
-   "file": "assets/art/cards/lotm--klein.webp",
-   "size": "600x900",
-   "bytes": 39550,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--audrey",
-   "file": "assets/art/cards/lotm--audrey.webp",
-   "size": "600x900",
-   "bytes": 72242,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--alger",
-   "file": "assets/art/cards/lotm--alger.webp",
-   "size": "600x900",
-   "bytes": 61400,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--derrick",
-   "file": "assets/art/cards/lotm--derrick.webp",
-   "size": "600x900",
-   "bytes": 47738,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--fors",
-   "file": "assets/art/cards/lotm--fors.webp",
-   "size": "600x900",
-   "bytes": 56656,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--cattleya",
-   "file": "assets/art/cards/lotm--cattleya.webp",
-   "size": "600x900",
-   "bytes": 61390,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--emlyn",
-   "file": "assets/art/cards/lotm--emlyn.webp",
-   "size": "600x900",
-   "bytes": 71630,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--leonard",
-   "file": "assets/art/cards/lotm--leonard.webp",
-   "size": "600x900",
-   "bytes": 47610,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kart/lotm--dunn",
-   "file": "assets/art/cards/lotm--dunn.webp",
-   "size": "600x900",
-   "bytes": 41106,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--tohka--randevu",
-   "file": "assets/art/cards/kaplama/dal--tohka--randevu.webp",
-   "size": "600x900",
-   "bytes": 101108,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--kurumi--randevu",
-   "file": "assets/art/cards/kaplama/dal--kurumi--randevu.webp",
-   "size": "600x900",
-   "bytes": 89384,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--origami--randevu",
-   "file": "assets/art/cards/kaplama/dal--origami--randevu.webp",
-   "size": "600x900",
-   "bytes": 81628,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--mukuro--randevu",
-   "file": "assets/art/cards/kaplama/dal--mukuro--randevu.webp",
-   "size": "600x900",
-   "bytes": 89242,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--kotori--randevu",
-   "file": "assets/art/cards/kaplama/dal--kotori--randevu.webp",
-   "size": "600x900",
-   "bytes": 99262,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--yoshino--randevu",
-   "file": "assets/art/cards/kaplama/dal--yoshino--randevu.webp",
-   "size": "600x900",
-   "bytes": 94220,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--kaguya-yuzuru--randevu",
-   "file": "assets/art/cards/kaplama/dal--kaguya-yuzuru--randevu.webp",
-   "size": "600x900",
-   "bytes": 81940,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--miku--randevu",
-   "file": "assets/art/cards/kaplama/dal--miku--randevu.webp",
-   "size": "600x900",
-   "bytes": 98032,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--natsumi--randevu",
-   "file": "assets/art/cards/kaplama/dal--natsumi--randevu.webp",
-   "size": "600x900",
-   "bytes": 90010,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--nia--randevu",
-   "file": "assets/art/cards/kaplama/dal--nia--randevu.webp",
-   "size": "600x900",
-   "bytes": 88762,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
-   "id": "kaplama/dal--shido--randevu",
-   "file": "assets/art/cards/kaplama/dal--shido--randevu.webp",
-   "size": "600x900",
-   "bytes": 82190,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
-   "source": "Site sahibi"
-  },
-  {
    "id": "randevu/dal--tohka-1",
    "file": "assets/art/bg/randevu-dal--tohka-1.webp",
    "size": "1200x800",
    "bytes": 119292,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -639,7 +367,7 @@
    "file": "assets/art/bg/randevu-dal--tohka-2.webp",
    "size": "1200x800",
    "bytes": 100312,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -647,7 +375,7 @@
    "file": "assets/art/bg/randevu-dal--tohka-3.webp",
    "size": "1200x800",
    "bytes": 93244,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -655,7 +383,7 @@
    "file": "assets/art/bg/randevu-dal--kurumi-1.webp",
    "size": "1200x800",
    "bytes": 91610,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -663,7 +391,7 @@
    "file": "assets/art/bg/randevu-dal--kurumi-2.webp",
    "size": "1200x800",
    "bytes": 95436,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -671,7 +399,7 @@
    "file": "assets/art/bg/randevu-dal--kurumi-3.webp",
    "size": "1200x800",
    "bytes": 111686,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -679,7 +407,7 @@
    "file": "assets/art/bg/randevu-dal--origami-1.webp",
    "size": "1200x800",
    "bytes": 95564,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -687,7 +415,7 @@
    "file": "assets/art/bg/randevu-dal--origami-2.webp",
    "size": "1200x800",
    "bytes": 100766,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -695,7 +423,7 @@
    "file": "assets/art/bg/randevu-dal--origami-3.webp",
    "size": "1200x800",
    "bytes": 75706,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -703,7 +431,7 @@
    "file": "assets/art/bg/randevu-dal--mukuro-1.webp",
    "size": "1200x800",
    "bytes": 85644,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -711,7 +439,7 @@
    "file": "assets/art/bg/randevu-dal--mukuro-2.webp",
    "size": "1200x800",
    "bytes": 91732,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -719,7 +447,7 @@
    "file": "assets/art/bg/randevu-dal--mukuro-3.webp",
    "size": "1200x800",
    "bytes": 120590,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -727,7 +455,7 @@
    "file": "assets/art/bg/randevu-dal--kotori-1.webp",
    "size": "1200x800",
    "bytes": 79350,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -735,7 +463,7 @@
    "file": "assets/art/bg/randevu-dal--kotori-2.webp",
    "size": "1200x800",
    "bytes": 113394,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -743,7 +471,7 @@
    "file": "assets/art/bg/randevu-dal--kotori-3.webp",
    "size": "1200x800",
    "bytes": 112792,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -751,7 +479,7 @@
    "file": "assets/art/bg/randevu-dal--yoshino-1.webp",
    "size": "1200x800",
    "bytes": 149312,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -759,7 +487,7 @@
    "file": "assets/art/bg/randevu-dal--yoshino-2.webp",
    "size": "1200x800",
    "bytes": 109030,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -767,7 +495,7 @@
    "file": "assets/art/bg/randevu-dal--yoshino-3.webp",
    "size": "1200x800",
    "bytes": 89408,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -775,7 +503,7 @@
    "file": "assets/art/bg/randevu-dal--kaguya-yuzuru-1.webp",
    "size": "1200x800",
    "bytes": 91252,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -783,7 +511,7 @@
    "file": "assets/art/bg/randevu-dal--kaguya-yuzuru-2.webp",
    "size": "1200x800",
    "bytes": 82210,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -791,7 +519,7 @@
    "file": "assets/art/bg/randevu-dal--kaguya-yuzuru-3.webp",
    "size": "1200x800",
    "bytes": 83332,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -799,7 +527,7 @@
    "file": "assets/art/bg/randevu-dal--miku-1.webp",
    "size": "1200x800",
    "bytes": 65292,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -807,7 +535,7 @@
    "file": "assets/art/bg/randevu-dal--miku-2.webp",
    "size": "1200x800",
    "bytes": 58478,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -815,7 +543,7 @@
    "file": "assets/art/bg/randevu-dal--miku-3.webp",
    "size": "1200x800",
    "bytes": 54864,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -823,7 +551,7 @@
    "file": "assets/art/bg/randevu-dal--natsumi-1.webp",
    "size": "1200x800",
    "bytes": 57332,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -831,7 +559,7 @@
    "file": "assets/art/bg/randevu-dal--natsumi-2.webp",
    "size": "1200x800",
    "bytes": 97976,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -839,7 +567,7 @@
    "file": "assets/art/bg/randevu-dal--natsumi-3.webp",
    "size": "1200x800",
    "bytes": 63098,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -847,7 +575,7 @@
    "file": "assets/art/bg/randevu-dal--nia-1.webp",
    "size": "1200x800",
    "bytes": 76786,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -855,7 +583,7 @@
    "file": "assets/art/bg/randevu-dal--nia-2.webp",
    "size": "1200x800",
    "bytes": 103498,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -863,7 +591,7 @@
    "file": "assets/art/bg/randevu-dal--nia-3.webp",
    "size": "1200x800",
    "bytes": 74528,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -871,7 +599,7 @@
    "file": "assets/art/bg/randevu-dal--shido-1.webp",
    "size": "1200x800",
    "bytes": 66456,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -879,7 +607,7 @@
    "file": "assets/art/bg/randevu-dal--shido-2.webp",
    "size": "1200x800",
    "bytes": 111332,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {
@@ -887,7 +615,7 @@
    "file": "assets/art/bg/randevu-dal--shido-3.webp",
    "size": "1200x800",
    "bytes": 116182,
-   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "license": "Site sahibine ait (karakter içermeyen mekân / sembol, Gemini)",
    "source": "Site sahibi"
   },
   {

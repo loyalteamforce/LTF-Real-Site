@@ -1,5 +1,9 @@
 # Eksik görseller
 
+> **Güncelleme:** Bu listedeki 9 görsel yüklendi ama eklenmedi. Kurallar:
+> dinî öğe (tapınak, din adamı, ilah sembolü) yok; tarihî kişilerin yüzü yok; telifli karakter (Date A Live, Lord of the Mysteries) yok.
+> Bu yüzden E1–E10 iptal. Eski DAL/LotM karakter çizimleri de siteden kaldırıldı; karakter içermeyen randevu mekânları ve kart arkaları duruyor.
+
 Sitede hâlâ resmi olmayanlar ve promptları. Toplam **47 görsel, 10 prompt**.
 
 Gemini'de promptu yapıştır, çıkan resimleri GitHub'a yükle (önceki gibi) ve bana yaz. Parçalayıp eklerim.
