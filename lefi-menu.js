@@ -56,23 +56,23 @@ const KUTU = [
   { ad: 'Çekiliş', ik: 'yildiz', f: () => import('./afis.js').then(m => m.ac()) },
   { ad: 'Mağaza', ik: 'canta', f: () => import('./dukkan.js').then(m => m.ac()) },
   { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open() },
-  { ad: 'Mühür Kartı', ik: 'nisan', f: () => import('./muhur.js').then(m => m.ac()), nokta: () => !!window.__lefMuhurBekliyor },
-  { ad: 'Lefi rehberi', ik: 'soru', f: () => (window.__lefRehber ? window.__lefRehber.open() : import('./lefi-rehber.js').then(m => m.open())) },
-  { ad: 'Keşif', ik: 'harita', f: () => (window.__lefKesif ? window.__lefKesif.open() : import('./kesif.js').then(m => m.open())), nokta: () => !!window.__lefKesifBekliyor },
-  { ad: 'Ortak hedef', ik: 'kisiler', f: () => (window.__lefOrtak ? window.__lefOrtak.open() : import('./ortak-hedef.js').then(m => m.open())), nokta: () => !!window.__lefOrtakBekliyor },
-  { ad: 'Başarımlar', ik: 'madalya', f: () => (window.__lefBasarim ? window.__lefBasarim.open() : import('./basarim.js').then(m => m.open())), nokta: () => !!window.__lefBasBekliyor },
   { ad: 'Etkinlikler', ik: 'bayrak', f: () => window.__lefEtkMerkez && window.__lefEtkMerkez.open(), nokta: () => !!window.__lefEtkBekliyor },
+  { ad: 'Giriş takvimi', ik: 'takvim', f: () => import('./giris-takvim.js').then(m => m.ac()), nokta: () => !!window.__lefGirisBekliyor },
+  { ad: 'Keşif seferi', ik: 'harita', f: () => (window.__lefKesif ? window.__lefKesif.open() : import('./kesif.js').then(m => m.open())), nokta: () => !!window.__lefKesifBekliyor },
+  { ad: 'Ortak hedef', ik: 'hedef', f: () => (window.__lefOrtak ? window.__lefOrtak.open() : import('./ortak-hedef.js').then(m => m.open())), nokta: () => !!window.__lefOrtakBekliyor },
+  { ad: 'Başarımlar', ik: 'madalya', f: () => (window.__lefBasarim ? window.__lefBasarim.open() : import('./basarim.js').then(m => m.open())), nokta: () => !!window.__lefBasBekliyor },
+  { ad: 'Mühür Kartı', ik: 'nisan', f: () => import('./muhur.js').then(m => m.ac()), nokta: () => !!window.__lefMuhurBekliyor },
   { ad: 'Sıralama', ik: 'kupa', f: () => window.__lefLeaderboard && window.__lefLeaderboard.open() },
   { ad: 'Arkadaşlar', ik: 'kisiler', f: arkadaslar },
   { ad: 'Sohbet', ik: 'sohbet', f: () => window.__lefChat && window.__lefChat.open(), nokta: bildirim },
+  { ad: 'Gelen mesajlar', ik: 'yazisma', f: () => import('./mesaj.js').then(m => m.ac()), nokta: () => !!window.__lefMesajBekliyor },
   { ad: 'Posta', ik: 'zarf', f: () => window.__lefPosta && window.__lefPosta.open() },
-  { ad: 'Mesajlar', ik: 'sohbet', f: () => import('./mesaj.js').then(m => m.ac()), nokta: () => !!window.__lefMesajBekliyor },
   { ad: 'Duyurular', ik: 'duyuru', f: () => bolumGoster('.dy-card', 'Duyurular'), nokta: () => !!document.querySelector('#v-ana-sayfa .dy-card .dy-new') },
-  { ad: 'Giriş takvimi', ik: 'takvim', f: () => import('./giris-takvim.js').then(m => m.ac()), nokta: () => !!window.__lefGirisBekliyor },
-  { ad: 'Eğitim Salonu', ik: 'kep', f: () => window.__lefEgitim && window.__lefEgitim.open() },
+  { ad: 'Keşfet', ik: 'pusula', f: () => git('kesfet') },
   { ad: 'Üye kartı', ik: 'kart', f: () => tikla('#v-ana-sayfa [data-kart]') },
   { ad: 'Ardevyl', ik: 'ardevyl', f: () => tikla('#v-ana-sayfa .ks-b') },
-  { ad: 'Keşfet', ik: 'pusula', f: () => git('kesfet') }
+  { ad: 'Lefi rehberi', ik: 'soru', f: () => (window.__lefRehber ? window.__lefRehber.open() : import('./lefi-rehber.js').then(m => m.open())) },
+  { ad: 'Eğitim Salonu', ik: 'kep', f: () => window.__lefEgitim && window.__lefEgitim.open() }
 ];
 
 const css = document.createElement('style');

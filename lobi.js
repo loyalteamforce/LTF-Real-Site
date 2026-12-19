@@ -51,7 +51,7 @@ if (home) {
   const HUD = [
     { ad: 'Etkinlikler', ik: 'bayrak', f: () => window.__lefEtkMerkez && window.__lefEtkMerkez.open() },
     { ad: 'Çekiliş', ik: 'yildiz', f: () => import('./afis.js').then(m => m.ac()) },
-    { ad: 'Mesajlar', ik: 'sohbet', f: () => import('./mesaj.js').then(m => m.ac()), mesaj: 1 },   // puan kartı artık lobide görünür
+    { ad: 'Mesajlar', ik: 'yazisma', f: () => import('./mesaj.js').then(m => m.ac()), mesaj: 1 },   // puan kartı artık lobide görünür
     { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open(), nokta: 1 },
     { ad: 'Sıralama', ik: 'kupa', f: () => window.__lefLeaderboard && window.__lefLeaderboard.open() },
     { ad: 'Menü', ik: 'izgara', f: menu, menu: 1 }
