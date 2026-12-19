@@ -1,5 +1,7 @@
 # Gereken görseller
 
+Her görselin hazır Gemini promptu: [GORSEL-PROMPTLARI.md](GORSEL-PROMPTLARI.md) (227 görsel).
+
 Kural: her görsel `assets/manifest.json`'a kaydedilir (`id`, `file`, `size`, `bytes`, `license`, `source`).
 Kayıtlı değilse sitede düz yer tutucu görünür; hiçbir şey bozulmaz.
 Ortak yapım (DAL / LotM) için **resmi görsel kullanılamaz**: kendi çizimimiz ya da lisanslı / izinli hayran çizimi olmalı.
