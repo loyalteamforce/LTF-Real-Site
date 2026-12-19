@@ -214,7 +214,8 @@ export const LIST = [
   { k: 'okul-9', ad: 'Havalı', m: 'okul', img: 'cikartma/okul-9.webp' }
 ];
 // eski çizgi film paketleri panelde çıkmaz; eski mesajlarda görünmeye devam eder
-LIST.forEach(x => { if (x.m !== 'ltf' && x.m !== 'okul') x.gizli = true; });
+// Panelde yalnız Okul paketi. Diğerleri (LTF dahil) gizli: panelde çıkmaz, eski mesajlarda görünmeye devam eder.
+LIST.forEach(x => { if (x.m !== 'okul') x.gizli = true; });
 const CACHE = {};
 export function url(k) {
   if (CACHE[k]) return CACHE[k];
@@ -222,6 +223,6 @@ export function url(k) {
   if (s.img) return (CACHE[k] = new URL('./' + s.img, import.meta.url).href);   // resim çıkartma
   return (CACHE[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(s)));
 }
-export const PACKS = [{ k: 'okul', ad: 'Okul' }, { k: 'ltf', ad: 'LTF' }];
+export const PACKS = [{ k: 'okul', ad: 'Okul' }];
 export const code = k => '[[c:' + k + ']]';
 export const parse = body => { const m = /^\[\[c:([a-z0-9-]{1,24})\]\]$/.exec(String(body || '').trim()); return m && LIST.some(x => x.k === m[1]) ? m[1] : null; };
