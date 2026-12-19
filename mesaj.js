@@ -234,5 +234,5 @@ export async function ac(hedef) {
   else { akis.innerHTML = `<p class="ms-bos">${T('Bir kişi seç.')}</p>`; const b = ls.querySelector('.ms-k'); if (b) b.focus({ preventScroll: true }); }
 }
 
-function bildir() { bekliyor().then(v => { window.__lefMesajBekliyor = v; }); }
+function bildir() { bekliyor().then(v => { window.__lefMesajBekliyor = v; dispatchEvent(new Event('lef-mesaj-nokta')); }); }
 window.__lefMesaj = { ac, bekliyor };
