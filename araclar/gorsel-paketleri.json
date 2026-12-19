@@ -601,5 +601,223 @@
   "sutun": 3,
   "satir": 1,
   "hucre": "vertical 2:3"
+ },
+ "K1": {
+  "ids": [
+   "kart/kirmizi-iplik--mira",
+   "kart/sakura-yagmuru--hana",
+   "kart/soguk-intikam--ruzgar",
+   "kart/siyah-kugu--asya",
+   "kart/son-raunt--taran",
+   "kart/kunuri--kemal",
+   "kart/kurtulus-vapuru--deniz",
+   "kart/zafer-safagi--yaren",
+   "kart/son-mektup--eren"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K2": {
+  "ids": [
+   "kart/yagmurdan-sonra--selin",
+   "kart/veda-treni--defne",
+   "kart/gumus-yuzuk--zeynep",
+   "kart/yarim-kalan-sarki--deniz",
+   "kart/ay-isiginda-soz--ela",
+   "kart/kalbimin-kapisi--nehir",
+   "kart/gece-yarisi-bulusmasi--su",
+   "kart/golgelerin-hesabi--derya",
+   "kart/kirik-ayna--ipek"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K3": {
+  "ids": [
+   "kart/kullerden-donus--cemre",
+   "kart/pasli-zincir--yusuf",
+   "kart/sessiz-tanik--sedef",
+   "kart/zehirli-miras--elif",
+   "kart/enkaz--lal",
+   "kart/kizil-ufuk--ayla",
+   "kart/sessiz-hendek--hasan",
+   "kart/son-cephe--tegmen-ferda",
+   "kart/kar-altinda--yusuf"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K4": {
+  "ids": [
+   "kart/istiklal-yolu--elif",
+   "kart/sancak-altinda--emre",
+   "kart/dicle-nin-kiyisinda--kamil",
+   "kart/kirmizi-iplik--doruk",
+   "kart/kirmizi-iplik--safiye-nine",
+   "kart/kirmizi-iplik--yuzbasi-aras",
+   "kart/son-mektup--lale",
+   "kart/son-mektup--kemalettin-bey",
+   "kart/son-mektup--yasar-usta"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K5": {
+  "ids": [
+   "kart/yagmurdan-sonra--barkin",
+   "kart/yagmurdan-sonra--nermin-hoca",
+   "kart/yagmurdan-sonra--cem",
+   "kart/veda-treni--kuzey",
+   "kart/veda-treni--ilyas-amca",
+   "kart/veda-treni--ada",
+   "kart/gumus-yuzuk--kaan",
+   "kart/gumus-yuzuk--garbis-usta",
+   "kart/gumus-yuzuk--hulya-hanim"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K6": {
+  "ids": [
+   "kart/yarim-kalan-sarki--arda",
+   "kart/yarim-kalan-sarki--melis",
+   "kart/yarim-kalan-sarki--fikret-bey",
+   "kart/ay-isiginda-soz--kerem",
+   "kart/ay-isiginda-soz--hasan-reis",
+   "kart/ay-isiginda-soz--binbasi-nazmi",
+   "kart/sakura-yagmuru--emir",
+   "kart/sakura-yagmuru--nazmi-dede",
+   "kart/sakura-yagmuru--aiko"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K7": {
+  "ids": [
+   "kart/kalbimin-kapisi--mert",
+   "kart/kalbimin-kapisi--riza-usta",
+   "kart/kalbimin-kapisi--selahattin-bey",
+   "kart/gece-yarisi-bulusmasi--mavi",
+   "kart/gece-yarisi-bulusmasi--tunc",
+   "kart/gece-yarisi-bulusmasi--gulten-teyze",
+   "kart/golgelerin-hesabi--kaan",
+   "kart/golgelerin-hesabi--ferit-bey",
+   "kart/golgelerin-hesabi--nazli"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K8": {
+  "ids": [
+   "kart/soguk-intikam--kaptan-hazar",
+   "kart/soguk-intikam--ayaz",
+   "kart/soguk-intikam--kezban-nine",
+   "kart/kirik-ayna--leyla-sezer",
+   "kart/kirik-ayna--cagan",
+   "kart/kirik-ayna--bora",
+   "kart/kullerden-donus--tolga-arman",
+   "kart/kullerden-donus--sinan",
+   "kart/kullerden-donus--melike"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K9": {
+  "ids": [
+   "kart/siyah-kugu--mira",
+   "kart/siyah-kugu--efe",
+   "kart/siyah-kugu--renan-hanim",
+   "kart/pasli-zincir--savci-nurettin",
+   "kart/pasli-zincir--esra",
+   "kart/pasli-zincir--komiser-haldun",
+   "kart/son-raunt--selma",
+   "kart/son-raunt--ilgaz",
+   "kart/son-raunt--cira"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K10": {
+  "ids": [
+   "kart/sessiz-tanik--orhan-usta",
+   "kart/sessiz-tanik--karahan",
+   "kart/sessiz-tanik--guvercin",
+   "kart/zehirli-miras--sungur-bey",
+   "kart/zehirli-miras--alkan",
+   "kart/zehirli-miras--hatice-hanim",
+   "kart/enkaz--kaya",
+   "kart/enkaz--drago-yapi",
+   "kart/enkaz--doktor-aren"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K11": {
+  "ids": [
+   "kart/kunuri--umut",
+   "kart/kunuri--cavus-berk",
+   "kart/kunuri--min-ji",
+   "kart/kizil-ufuk--yuzbasi-orhan",
+   "kart/kizil-ufuk--doktor-sevim",
+   "kart/kizil-ufuk--poyraz",
+   "kart/sessiz-hendek--tom",
+   "kart/sessiz-hendek--cavus-ates",
+   "kart/sessiz-hendek--bulbul"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K12": {
+  "ids": [
+   "kart/son-cephe--bilal",
+   "kart/son-cephe--onbasi-kerim",
+   "kart/son-cephe--yuzbasi-lorant",
+   "kart/kar-altinda--ismail",
+   "kart/kar-altinda--anna",
+   "kart/kar-altinda--boluk-emini-riza",
+   "kart/istiklal-yolu--alp-efendi",
+   "kart/istiklal-yolu--ozan",
+   "kart/istiklal-yolu--kuzgun"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K13": {
+  "ids": [
+   "kart/sancak-altinda--murat-bey",
+   "kart/sancak-altinda--zara",
+   "kart/sancak-altinda--yuzbasi-vidar",
+   "kart/kurtulus-vapuru--eleni",
+   "kart/kurtulus-vapuru--kaptan-cemal",
+   "kart/kurtulus-vapuru--nikos",
+   "kart/dicle-nin-kiyisinda--doktor-harris",
+   "kart/dicle-nin-kiyisinda--seyh-abbas",
+   "kart/dicle-nin-kiyisinda--nuri"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "600x900"
+ },
+ "K14": {
+  "ids": [
+   "kart/zafer-safagi--kaya",
+   "kart/zafer-safagi--usta-demirhan",
+   "kart/zafer-safagi--doktor-aybike"
+  ],
+  "sutun": 3,
+  "satir": 1,
+  "hucre": "600x900"
  }
 }

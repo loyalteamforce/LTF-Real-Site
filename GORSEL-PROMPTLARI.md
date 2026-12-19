@@ -1,5 +1,7 @@
 # Sitenin gereken görselleri — toplu Gemini promptları
 
+> **Eski liste.** Bu dosyadaki Kronik portre, Date A Live ve Lord of the Mysteries promptları artık kullanılmıyor (yüz, din ve telif kuralları). Güncel eksikler: [EKSIK-GORSELLER.md](EKSIK-GORSELLER.md).
+
 227 görsel **37 promptta**. Her prompt tek resimde birden çok görsel üretir (ızgara); resmi bana atınca ben parçalara bölüp doğru dosya adlarıyla siteye eklerim.
 
 Nasıl:
