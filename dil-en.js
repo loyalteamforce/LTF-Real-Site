@@ -664,6 +664,8 @@ export default {
 "Harflere basınca ASMR tıkı, mesaj gelince ses": "ASMR clicks when typing, a sound when a message arrives",
 "Harika": "Awesome",
 "Havalı": "Cool",
+"Şaşkın": "Surprised",
+"Kendinden emin": "Confident",
 "Havalı yüz": "Cool face",
 "Havalıyım": "I'm cool",
 "Hayat bazen tek bir kararın etrafında dönerdi ve o gün o karardı.": "Sometimes life turns on a single decision, and that day was that decision.",

@@ -1,7 +1,7 @@
 /* ============================================================
    ÇIKARTMALAR: sohbette gönderilen özgün çıkartma seti (kodla çizilen SVG)
    - Maskotlar: Lefi (krem kedi) ve Kuro (kara kedi). Her çıkartmada yüz ifadesi + küçük süs + yazı.
-   - Okul paketi: 7 resim çıkartma (cikartma/okul-1..7.webp). Resim çıkartma eklemek için LIST'e { k, ad, m, img } yaz.
+   - Okul paketi: resim çıkartmalar (cikartma/okul-1..16.webp). Resim çıkartma eklemek için LIST'e { k, ad, m, img } yaz.
      gizli: true olanlar panelde çıkmaz ama eski mesajlarda görünmeye devam eder.
    - Sohbette mesaj olarak "[[c:ANAHTAR]]" diye saklanır; sohbet.js bunu resim olarak gösterir.
    - Pamuk (tavşan) ve Yüzler paketi; an: 'zipla'|'salla'|'titre'|'nefes' çıkartmayı hareketli yapar.
@@ -211,7 +211,14 @@ export const LIST = [
   { k: 'okul-6', ad: 'Zafer', m: 'okul', img: 'cikartma/okul-6.webp' },
   { k: 'okul-7', ad: 'Merhaba', m: 'okul', img: 'cikartma/okul-7.webp', gizli: true },
   { k: 'okul-8', ad: 'Utangaç', m: 'okul', img: 'cikartma/okul-8.webp' },
-  { k: 'okul-9', ad: 'Havalı', m: 'okul', img: 'cikartma/okul-9.webp' }
+  { k: 'okul-9', ad: 'Havalı', m: 'okul', img: 'cikartma/okul-9.webp' },
+  { k: 'okul-10', ad: 'Mutlu', m: 'okul', img: 'cikartma/okul-10.webp' },
+  { k: 'okul-11', ad: 'Ağlıyorum', m: 'okul', img: 'cikartma/okul-11.webp' },
+  { k: 'okul-12', ad: 'Kızgın', m: 'okul', img: 'cikartma/okul-12.webp' },
+  { k: 'okul-13', ad: 'Utandım', m: 'okul', img: 'cikartma/okul-13.webp' },
+  { k: 'okul-14', ad: 'Şaşkın', m: 'okul', img: 'cikartma/okul-14.webp' },
+  { k: 'okul-15', ad: 'Uykulu', m: 'okul', img: 'cikartma/okul-15.webp' },
+  { k: 'okul-16', ad: 'Kendinden emin', m: 'okul', img: 'cikartma/okul-16.webp' }
 ];
 // eski çizgi film paketleri panelde çıkmaz; eski mesajlarda görünmeye devam eder
 // Panelde yalnız Okul paketi. Diğerleri (LTF dahil) gizli: panelde çıkmaz, eski mesajlarda görünmeye devam eder.
