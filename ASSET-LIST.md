@@ -1,6 +1,6 @@
 # Gereken görseller
 
-Her görselin hazır Gemini promptu: [GORSEL-PROMPTLARI.md](GORSEL-PROMPTLARI.md) (227 görsel, 37 toplu prompt).
+Her görselin hazır Gemini promptu: [GORSEL-PROMPTLARI.md](GORSEL-PROMPTLARI.md) (227 görsel, 37 toplu prompt). Hâlâ eksik olanlar: [EKSIK-GORSELLER.md](EKSIK-GORSELLER.md).
 
 Kural: her görsel `assets/manifest.json`'a kaydedilir (`id`, `file`, `size`, `bytes`, `license`, `source`).
 Kayıtlı değilse sitede düz yer tutucu görünür; hiçbir şey bozulmaz.

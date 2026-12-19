@@ -484,5 +484,122 @@
   "sutun": 3,
   "satir": 1,
   "hucre": "vertical 2:3"
+ },
+ "E1": {
+  "ids": [
+   "afis/standart"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "E2": {
+  "ids": [
+   "afis/ltf"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "E3": {
+  "ids": [
+   "afis/dal"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "E4": {
+  "ids": [
+   "afis/lotm"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "E5": {
+  "ids": [
+   "kaplama/dal--tohka--okul",
+   "kaplama/lotm--klein--palto",
+   "kaplama/ltf--kagari--gece",
+   "kaplama/ltf--tsukiyo--kis"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "E6": {
+  "ids": [
+   "kart/kirmizi-iplik--mira",
+   "kart/yagmurdan-sonra--selin",
+   "kart/veda-treni--defne",
+   "kart/gumus-yuzuk--zeynep",
+   "kart/yarim-kalan-sarki--deniz",
+   "kart/ay-isiginda-soz--ela",
+   "kart/kalbimin-kapisi--nehir",
+   "kart/gece-yarisi-bulusmasi--su",
+   "kart/golgelerin-hesabi--derya"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "E7": {
+  "ids": [
+   "kart/kirik-ayna--ipek",
+   "kart/istiklal-yolu--elif",
+   "kart/sancak-altinda--emre",
+   "kart/son-mektup--kemalettin-bey",
+   "kart/golgelerin-hesabi--ferit-bey",
+   "kart/golgelerin-hesabi--nazli",
+   "kart/soguk-intikam--kaptan-hazar",
+   "kart/soguk-intikam--ayaz",
+   "kart/soguk-intikam--kezban-nine"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "E8": {
+  "ids": [
+   "kart/kirik-ayna--leyla-sezer",
+   "kart/kirik-ayna--cagan",
+   "kart/kirik-ayna--bora",
+   "kart/kullerden-donus--tolga-arman",
+   "kart/kullerden-donus--sinan",
+   "kart/kullerden-donus--melike",
+   "kart/siyah-kugu--efe",
+   "kart/siyah-kugu--renan-hanim",
+   "kart/zehirli-miras--sungur-bey"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "E9": {
+  "ids": [
+   "kart/zehirli-miras--alkan",
+   "kart/zehirli-miras--hatice-hanim",
+   "kart/enkaz--kaya",
+   "kart/sancak-altinda--murat-bey",
+   "kart/sancak-altinda--zara",
+   "kart/sancak-altinda--yuzbasi-vidar",
+   "kart/kurtulus-vapuru--eleni",
+   "kart/kurtulus-vapuru--kaptan-cemal",
+   "kart/kurtulus-vapuru--nikos"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "E10": {
+  "ids": [
+   "kart/dicle-nin-kiyisinda--doktor-harris",
+   "kart/dicle-nin-kiyisinda--seyh-abbas",
+   "kart/dicle-nin-kiyisinda--nuri"
+  ],
+  "sutun": 3,
+  "satir": 1,
+  "hucre": "vertical 2:3"
  }
 }
