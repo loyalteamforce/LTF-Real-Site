@@ -1,150 +1,182 @@
 # Okul çıkartma paketleri — Gemini promptları
 
-Her karakter için bir prompt. Gemini bir paket verir: aynı kızın 9 farklı duygusu, 3×3 dizilmiş.
-Kullanım: Gemini'ye o karakterin çıkartmasını (referans PNG) yükle, sonra promptu yapıştır.
-Çıkan resmi bana gönder; 9 çıkartmayı ayırıp arka planını silerim ve siteye eklerim.
+Gemini tek karakter vermesin diye: önce o paketin referans resmini yükle, sonra promptu yapıştır.
+Prompt en başta "tek resimde 9 çıkartma, 3×3" diye başlar ve sonda tekrar eder.
+Yine tek çıkartma verirse aynı sohbete yaz: `Wrong. I need ONE image with 9 stickers in a 3x3 grid, all the same girl from my uploaded image.`
 
-Her pakette 9 duygu var, hiçbiri birbirine benzemiyor (ifade de duruş da farklı).
-Paketler arasında da duygular farklı dağıtıldı; her kızın kişiliğine göre seçildi.
+Gelen paket resmini bana gönder; 9 çıkartmayı ayırıp arka planı silip siteye eklerim.
 
 ---
 
-## Paket 1 — Siyah atkuyruklu (okul-1, ciddi)
+## Paket 1 — Siyah atkuyruklu (okul-1)
 
 ```
-Use the attached sticker as the exact character reference. Create a sticker pack: one square image with a 3×3 grid of 9 separate chibi anime stickers of this SAME girl. Character: dark brown-black hair in a low side ponytail, dark grey eyes, white long-sleeve school shirt with rolled sleeves, green armband with two stripes on her left arm, black pleated skirt, black knee socks, black loafers. Keep hair, face, outfit and art style identical in all 9.
+Make ONE square image that is a STICKER SHEET with 9 stickers arranged in a 3x3 grid (3 rows, 3 columns).
 
-The 9 stickers, each with a completely different expression AND pose:
-1. Proud — rare confident grin, thumbs up toward the viewer.
-2. Sad — eyes looking at the ground, one hand rubbing her arm, small frown.
-3. Cute — light blush, holding a small kitten up to her cheek.
-4. Neutral — standing straight, arms at her sides, calm flat expression.
-5. Furious — shouting with mouth wide open, one fist raised, anger mark on her head.
-6. Disgusted — leaning back, tongue slightly out, hand pushing away.
-7. Determined — tying her hair tighter, fierce focused eyes.
-8. Laughing — bent forward, eyes shut, holding her stomach.
-9. Facepalm — palm over her face, exasperated sigh.
+All 9 stickers show the SAME girl from my uploaded image. Do not create a new character. Do not draw only one sticker. Keep her face, hair, eye color and school uniform exactly like the uploaded image: dark brown-black hair in a low side ponytail, dark grey eyes, white shirt with rolled sleeves, green striped armband on left arm, black pleated skirt, black knee socks.
 
-Style: clean cel shading, crisp dark outlines, full body chibi (about 2.5 heads tall), each sticker has a thick white die-cut border with a thin light-grey edge. Plain pure white background, wide empty gaps so no sticker touches another. No text, no captions, no numbers, no speech bubbles, no frames, no glow, no sparkles.
-```
+Each sticker shows her full body in chibi style with a DIFFERENT emotion and a DIFFERENT pose:
+1. proud grin with thumbs up
+2. sad, looking at the ground, rubbing her arm
+3. cute, blushing, holding a kitten to her cheek
+4. neutral, standing straight, arms down
+5. furious, shouting, fist raised
+6. disgusted, leaning back, pushing away with one hand
+7. determined, tightening her ponytail
+8. laughing hard, bent forward holding her stomach
+9. facepalm, hand over her face
 
-## Paket 2 — Turuncu fiyonklu (okul-2, huysuz)
+Style: same anime chibi style as the uploaded image, clean cel shading, dark outlines, each sticker cut out with a thick white border. Pure white background, clear space between the 9 stickers. No text, no numbers, no speech bubbles.
 
-```
-Use the attached sticker as the exact character reference. Create a sticker pack: one square image with a 3×3 grid of 9 separate chibi anime stickers of this SAME girl. Character: very long voluminous wavy orange hair with a big red bow on top, amber eyes, navy school blazer, white shirt, red bow tie, grey plaid pleated skirt, black socks, brown loafers. Keep hair, face, outfit and art style identical in all 9.
-
-The 9 stickers, each with a completely different expression AND pose:
-1. Pouting — cheeks puffed, arms crossed, head turned away.
-2. Flustered — bright red face, waving both hands "no no".
-3. Happy — beaming smile, hugging a big pillow.
-4. Crying — big comic tears, sitting on the floor with legs out.
-5. Smug — hand covering a sly smirk, half-closed eyes.
-6. Shocked — hair standing up, mouth open, frozen stiff.
-7. Sleepy — yawning, rubbing one eye, bow slightly crooked.
-8. Excited — jumping in the air with both fists up.
-9. Thinking — finger on her lip, eyes looking up, one leg bent.
-
-Style: clean cel shading, crisp dark outlines, full body chibi (about 2.5 heads tall), each sticker has a thick white die-cut border with a thin light-grey edge. Plain pure white background, wide empty gaps so no sticker touches another. No text, no captions, no numbers, no speech bubbles, no frames, no glow, no sparkles.
-```
-
-## Paket 3 — Kızıl ikiz kuyruklu (okul-3, enerjik)
-
-```
-Use the attached sticker as the exact character reference. Create a sticker pack: one square image with a 3×3 grid of 9 separate chibi anime stickers of this SAME girl. Character: long bright red twin tails with small red ribbons, red-orange eyes, white short-sleeve school shirt with a red ribbon tie, black pleated skirt, white socks, red sneakers. Keep hair, face, outfit and art style identical in all 9.
-
-The 9 stickers, each with a completely different expression AND pose:
-1. Cheering — mid-jump, both arms up, huge open smile.
-2. Heartbroken — kneeling, head down, twin tails drooping.
-3. Love — eyes closed, both hands making a heart over her head.
-4. Calm — simple wave with one hand, soft small smile.
-5. Angry — stomping one foot, cheeks red, steam puffs from her head.
-6. Scared — trembling, hugging herself, wide teary eyes.
-7. Hungry — drooling slightly, holding an empty bowl and chopsticks.
-8. Running late — sprinting sideways, bread in her mouth.
-9. Victory — winking, peace sign next to her eye.
-
-Style: clean cel shading, crisp dark outlines, full body chibi (about 2.5 heads tall), each sticker has a thick white die-cut border with a thin light-grey edge. Plain pure white background, wide empty gaps so no sticker touches another. No text, no captions, no numbers, no speech bubbles, no frames, no glow, no sparkles.
-```
-
-## Paket 4 — Mor çiçekli (okul-5, oyuncu)
-
-```
-Use the attached sticker as the exact character reference. Create a sticker pack: one square image with a 3×3 grid of 9 separate chibi anime stickers of this SAME girl. Character: very long straight dark purple hair with a violet flower hair ornament on one side, purple eyes, black sailor school uniform with a purple scarf, black pleated skirt, black thigh-high socks, black shoes. Keep hair, face, outfit and art style identical in all 9.
-
-The 9 stickers, each with a completely different expression AND pose:
-1. Playful — tongue out, pulling down one eyelid.
-2. Gloomy — dark lines over her head, sitting hugging her knees.
-3. Charming — blowing a kiss with one hand, other hand on her hip.
-4. Polite — small bow, hands folded in front, gentle closed-eye smile.
-5. Annoyed — eye twitch, forced smile, fist hidden behind her back.
-6. Mysterious — finger on her lips "shh", one eye closed.
-7. Surprised — hands up beside her face, mouth in an "O".
-8. Relaxed — sipping a juice box through a straw, content face.
-9. Sneaky — peeking out from behind a wall edge, only half visible.
-
-Style: clean cel shading, crisp dark outlines, full body chibi (about 2.5 heads tall), each sticker has a thick white die-cut border with a thin light-grey edge. Plain pure white background, wide empty gaps so no sticker touches another. No text, no captions, no numbers, no speech bubbles, no frames, no glow, no sparkles.
-```
-
-## Paket 5 — Kahverengi örgülü (okul-6, samimi)
-
-```
-Use the attached sticker as the exact character reference. Create a sticker pack: one square image with a 3×3 grid of 9 separate chibi anime stickers of this SAME girl. Character: medium-length brown hair with a side braid tied with a pink ribbon, brown eyes, beige school blazer over a white shirt, navy pleated skirt, grey-and-black striped thigh-high socks, brown shoes. Keep hair, face, outfit and art style identical in all 9.
-
-The 9 stickers, each with a completely different expression AND pose:
-1. Thankful — bowing deeply, hands together.
-2. Worried — biting her nail, eyebrows up, sweat drop.
-3. Sweet — offering a wrapped gift box with both hands, warm smile.
-4. Okay — making an OK hand sign, relaxed face.
-5. Grumpy — hands on hips, frowning, leaning forward.
-6. Bored — chin resting on her hand, half-lidded eyes, slouching.
-7. Celebrating — throwing confetti up with both hands.
-8. Apologizing — hands pressed together, one eye shut, sheepish smile.
-9. Goodnight — holding a pillow, eyes closed, tiny "z" shape floating.
-
-Style: clean cel shading, crisp dark outlines, full body chibi (about 2.5 heads tall), each sticker has a thick white die-cut border with a thin light-grey edge. Plain pure white background, wide empty gaps so no sticker touches another. No text, no captions, no numbers, no speech bubbles, no frames, no glow, no sparkles.
-```
-
-## Paket 6 — Lacivert kısa saçlı (okul-8, utangaç)
-
-```
-Use the attached sticker as the exact character reference. Create a sticker pack: one square image with a 3×3 grid of 9 separate chibi anime stickers of this SAME girl. Character: short navy-blue bob hair, dark blue eyes, black sailor school uniform with a white scarf, navy pleated skirt, black thigh-high socks, black shoes. Keep hair, face, outfit and art style identical in all 9.
-
-The 9 stickers, each with a completely different expression AND pose:
-1. Shy — hiding her face behind an open book, only eyes visible.
-2. Teary — holding back tears, lips pressed, hands gripping her skirt.
-3. Happy — gentle closed-eye smile, holding a cup of warm tea.
-4. Neutral — standing quietly, hands clasped behind her back.
-5. Upset — cheeks puffed, small fists down, looking up with a frown.
-6. Panicked — spinning eyes, arms flailing, sweat drops.
-7. Curious — head tilted, one finger raised, question mark above her head.
-8. Proud — small smug smile, holding up a test paper with a perfect score (no readable text).
-9. Hug — arms open wide toward the viewer, warm smile.
-
-Style: clean cel shading, crisp dark outlines, full body chibi (about 2.5 heads tall), each sticker has a thick white die-cut border with a thin light-grey edge. Plain pure white background, wide empty gaps so no sticker touches another. No text, no captions, no numbers, no speech bubbles, no frames, no glow, no sparkles.
-```
-
-## Paket 7 — Siyah-kırmızı perçemli (okul-9, havalı)
-
-```
-Use the attached sticker as the exact character reference. Create a sticker pack: one square image with a 3×3 grid of 9 separate chibi anime stickers of this SAME girl. Character: long straight black hair with blunt bangs, thin red streaks framing her face, turquoise-cyan inner layer at the ends, cyan eyes, white long-sleeve school shirt with a black tie, black pleated skirt, black tights, brown loafers. Keep hair, face, outfit and art style identical in all 9.
-
-The 9 stickers, each with a completely different expression AND pose:
-1. Cool — sunglasses on, arms crossed, slight smirk.
-2. Unimpressed — flat stare, one eyebrow raised, hand on hip.
-3. Soft — rare small smile, blushing, petting a black cat in her arms.
-4. Normal — hands in her skirt pockets, calm neutral face.
-5. Rage — anger mark on her head, clenched teeth, cracking her knuckles.
-6. Sad — sitting with her back turned, looking over her shoulder with teary eyes.
-7. Laughing — covering her mouth, eyes squeezed shut, shoulders shaking.
-8. Sleepy — leaning on a desk edge, head nodding, eyes half closed.
-9. Pointing — pointing straight at the viewer, confident challenging grin.
-
-Style: clean cel shading, crisp dark outlines, full body chibi (about 2.5 heads tall), each sticker has a thick white die-cut border with a thin light-grey edge. Plain pure white background, wide empty gaps so no sticker touches another. No text, no captions, no numbers, no speech bubbles, no frames, no glow, no sparkles.
+Remember: one image, 9 stickers, 3x3 grid, same girl in all 9.
 ```
 
 ---
 
-## İpuçları
-- Karakter bozulursa aynı sohbette yaz: `Keep the character exactly like the reference, regenerate.`
-- Kare dışı oran gelirse: `Square 1:1 image, 3 rows and 3 columns.`
-- Yazı çıkarsa: `Remove all text and numbers.`
+## Paket 2 — Turuncu fiyonklu (okul-2)
+
+```
+Make ONE square image that is a STICKER SHEET with 9 stickers arranged in a 3x3 grid (3 rows, 3 columns).
+
+All 9 stickers show the SAME girl from my uploaded image. Do not create a new character. Do not draw only one sticker. Keep her face, hair, eye color and school uniform exactly like the uploaded image: very long wavy orange hair with a big red bow on top, amber eyes, navy blazer, red bow tie, grey plaid skirt, black socks, brown loafers.
+
+Each sticker shows her full body in chibi style with a DIFFERENT emotion and a DIFFERENT pose:
+1. pouting, cheeks puffed, arms crossed, head turned away
+2. flustered, red face, waving both hands no
+3. happy, hugging a big pillow
+4. crying with big comic tears, sitting on the floor
+5. smug, hand covering a sly smirk
+6. shocked, frozen stiff, mouth open
+7. sleepy, yawning, rubbing one eye
+8. excited, jumping with both fists up
+9. thinking, finger on lip, looking up
+
+Style: same anime chibi style as the uploaded image, clean cel shading, dark outlines, each sticker cut out with a thick white border. Pure white background, clear space between the 9 stickers. No text, no numbers, no speech bubbles.
+
+Remember: one image, 9 stickers, 3x3 grid, same girl in all 9.
+```
+
+---
+
+## Paket 3 — Kızıl ikiz kuyruklu (okul-3)
+
+```
+Make ONE square image that is a STICKER SHEET with 9 stickers arranged in a 3x3 grid (3 rows, 3 columns).
+
+All 9 stickers show the SAME girl from my uploaded image. Do not create a new character. Do not draw only one sticker. Keep her face, hair, eye color and school uniform exactly like the uploaded image: long bright red twin tails with small red ribbons, red-orange eyes, white short-sleeve shirt with red ribbon tie, black pleated skirt, white socks, red sneakers.
+
+Each sticker shows her full body in chibi style with a DIFFERENT emotion and a DIFFERENT pose:
+1. cheering mid-jump, arms up
+2. heartbroken, kneeling, head down
+3. in love, hands making a heart over her head
+4. calm, simple wave, soft smile
+5. angry, stomping, steam puffs from her head
+6. scared, trembling, hugging herself
+7. hungry, holding an empty bowl and chopsticks
+8. running late, sprinting with bread in her mouth
+9. winking, peace sign next to her eye
+
+Style: same anime chibi style as the uploaded image, clean cel shading, dark outlines, each sticker cut out with a thick white border. Pure white background, clear space between the 9 stickers. No text, no numbers, no speech bubbles.
+
+Remember: one image, 9 stickers, 3x3 grid, same girl in all 9.
+```
+
+---
+
+## Paket 4 — Mor çiçekli (okul-5)
+
+```
+Make ONE square image that is a STICKER SHEET with 9 stickers arranged in a 3x3 grid (3 rows, 3 columns).
+
+All 9 stickers show the SAME girl from my uploaded image. Do not create a new character. Do not draw only one sticker. Keep her face, hair, eye color and school uniform exactly like the uploaded image: very long straight dark purple hair with a violet flower hair ornament, purple eyes, black sailor uniform with purple scarf, black pleated skirt, black thigh-high socks.
+
+Each sticker shows her full body in chibi style with a DIFFERENT emotion and a DIFFERENT pose:
+1. playful, tongue out, pulling down one eyelid
+2. gloomy, sitting hugging her knees, dark lines above head
+3. charming, blowing a kiss
+4. polite, small bow, hands folded
+5. annoyed, eye twitch, forced smile
+6. mysterious, finger on lips shh, one eye closed
+7. surprised, hands beside face, mouth O
+8. relaxed, sipping a juice box
+9. sneaky, peeking from behind a wall edge
+
+Style: same anime chibi style as the uploaded image, clean cel shading, dark outlines, each sticker cut out with a thick white border. Pure white background, clear space between the 9 stickers. No text, no numbers, no speech bubbles.
+
+Remember: one image, 9 stickers, 3x3 grid, same girl in all 9.
+```
+
+---
+
+## Paket 5 — Kahverengi örgülü (okul-6)
+
+```
+Make ONE square image that is a STICKER SHEET with 9 stickers arranged in a 3x3 grid (3 rows, 3 columns).
+
+All 9 stickers show the SAME girl from my uploaded image. Do not create a new character. Do not draw only one sticker. Keep her face, hair, eye color and school uniform exactly like the uploaded image: medium brown hair with a side braid and pink ribbon, brown eyes, beige blazer over white shirt, navy pleated skirt, grey-black striped thigh-high socks.
+
+Each sticker shows her full body in chibi style with a DIFFERENT emotion and a DIFFERENT pose:
+1. thankful, deep bow, hands together
+2. worried, biting her nail, sweat drop
+3. sweet, offering a gift box with both hands
+4. okay, OK hand sign, relaxed face
+5. grumpy, hands on hips, frowning
+6. bored, chin on hand, slouching
+7. celebrating, throwing confetti
+8. apologizing, hands pressed together, sheepish smile
+9. goodnight, holding a pillow, eyes closed
+
+Style: same anime chibi style as the uploaded image, clean cel shading, dark outlines, each sticker cut out with a thick white border. Pure white background, clear space between the 9 stickers. No text, no numbers, no speech bubbles.
+
+Remember: one image, 9 stickers, 3x3 grid, same girl in all 9.
+```
+
+---
+
+## Paket 6 — Lacivert kısa saçlı (okul-8)
+
+```
+Make ONE square image that is a STICKER SHEET with 9 stickers arranged in a 3x3 grid (3 rows, 3 columns).
+
+All 9 stickers show the SAME girl from my uploaded image. Do not create a new character. Do not draw only one sticker. Keep her face, hair, eye color and school uniform exactly like the uploaded image: short navy-blue bob hair, dark blue eyes, black sailor uniform with white scarf, navy pleated skirt, black thigh-high socks.
+
+Each sticker shows her full body in chibi style with a DIFFERENT emotion and a DIFFERENT pose:
+1. shy, hiding her face behind a book, only eyes visible
+2. teary, holding back tears, gripping her skirt
+3. happy, holding a cup of tea, eyes closed smile
+4. neutral, hands behind her back
+5. upset, cheeks puffed, small fists down
+6. panicked, spinning eyes, arms flailing
+7. curious, head tilted, question mark above head
+8. proud, holding up a test paper
+9. hug, arms open wide toward the viewer
+
+Style: same anime chibi style as the uploaded image, clean cel shading, dark outlines, each sticker cut out with a thick white border. Pure white background, clear space between the 9 stickers. No text, no numbers, no speech bubbles.
+
+Remember: one image, 9 stickers, 3x3 grid, same girl in all 9.
+```
+
+---
+
+## Paket 7 — Siyah-kırmızı perçemli (okul-9)
+
+```
+Make ONE square image that is a STICKER SHEET with 9 stickers arranged in a 3x3 grid (3 rows, 3 columns).
+
+All 9 stickers show the SAME girl from my uploaded image. Do not create a new character. Do not draw only one sticker. Keep her face, hair, eye color and school uniform exactly like the uploaded image: long straight black hair with blunt bangs, red streaks framing the face, turquoise inner layer at the ends, cyan eyes, white shirt with black tie, black pleated skirt, black tights, brown loafers.
+
+Each sticker shows her full body in chibi style with a DIFFERENT emotion and a DIFFERENT pose:
+1. cool, sunglasses, arms crossed, smirk
+2. unimpressed, flat stare, hand on hip
+3. soft, rare smile, holding a black cat
+4. normal, hands in pockets
+5. rage, clenched teeth, cracking knuckles
+6. sad, back turned, teary look over shoulder
+7. laughing, covering her mouth
+8. sleepy, head nodding, eyes half closed
+9. pointing at the viewer, challenging grin
+
+Style: same anime chibi style as the uploaded image, clean cel shading, dark outlines, each sticker cut out with a thick white border. Pure white background, clear space between the 9 stickers. No text, no numbers, no speech bubbles.
+
+Remember: one image, 9 stickers, 3x3 grid, same girl in all 9.
+```
