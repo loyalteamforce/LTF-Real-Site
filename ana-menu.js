@@ -73,7 +73,8 @@
   }
   function tak() {
     const hero = home.querySelector('.x-hero'); if (!hero) return;
-    if (ust.parentNode !== home || ust.nextElementSibling !== hero) hero.before(ust);
+    // yalnız yerinde değilse taşı (lobi araya kendi bölümünü koyar; her seferinde taşımak odağı düşürürdü)
+    if (ust.parentNode !== home || !(ust.compareDocumentPosition(hero) & Node.DOCUMENT_POSITION_FOLLOWING)) hero.before(ust);
     hero.classList.add('am-gizli');
     // posta.js'in zarfı gizli başlıkta kalır; buradaki düğme onu tetikler ve okunmamış noktasını yansıtır
     const zarf = hero.querySelector('.pm-ac'); posta.hidden = !zarf;
