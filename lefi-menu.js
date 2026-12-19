@@ -72,7 +72,7 @@ const KUTU = [
   { ad: 'Giriş takvimi', ik: 'takvim', f: () => import('./giris-takvim.js').then(m => m.ac()), nokta: () => !!window.__lefGirisBekliyor },
   { ad: 'Eğitim Salonu', ik: 'kep', f: () => window.__lefEgitim && window.__lefEgitim.open() },
   { ad: 'Üye kartı', ik: 'kart', f: () => tikla('#v-ana-sayfa [data-kart]') },
-  { ad: 'Ardevyl', ik: 'kalkan', f: () => tikla('#v-ana-sayfa .ks-b') },
+  { ad: 'Ardevyl', ik: 'ardevyl', f: () => tikla('#v-ana-sayfa .ks-b') },
   { ad: 'Keşfet', ik: 'pusula', f: () => git('kesfet') }
 ];
 

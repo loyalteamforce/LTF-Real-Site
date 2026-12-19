@@ -23,7 +23,7 @@ Bu dosya her oturumda okunur. Site sahibinin zevkine ve çalışma biçimine gö
   kuru ve yumuşak olmalı; uzun yankı ve arpej sadece çekiliş/ödül gibi büyük anlarda.
 
 ## Ardevyl (yapay zekâ)
-- Logo: tek parça düz altın kalkan, içinde A oyuğu. Faset, parlama, gölge yok.
+- Logo: iç içe iki halka (sahibin verdiği logo, `ardevyl.js` içinde vektör). Tek düz altın renk (#C9A43A); faset, parlama, gölge, etrafında halka süsü yok. Menü simgesi `ikonlar.js` → `ardevyl`.
 - Sohbet ekranı sade: başlıkta sadece "Ardevyl", açılışta sadece nefes alan logo, yazıyor göstergesi üç nokta.
 - Sunucu: Supabase Edge Function `ardevyl`.
 

@@ -531,12 +531,12 @@
   document.body.appendChild(chat);
 
   /* ---------- Ardevyl'e özel ekran: logo, açılış (büyüyüp küçülen) animasyonu, tam ekran ---------- */
-  // Ardevyl logosu: 4 tonlu altın faset kalkan, içinde negatif alanla "A" (düz renk, gradyan yok)
-  var LOGO = function (id) {
-    return '<svg viewBox="0 0 100 112" class="adl" aria-hidden="true"><defs><mask id="' + id + 'm"><rect width="100" height="112" fill="#fff"/>' +
-      '<path d="M30 92 L50 34 L70 92" fill="none" stroke="#000" stroke-width="9" stroke-miterlimit="10"/><rect x="41" y="70" width="18" height="6" fill="#000"/></mask></defs>' +
-      '<path mask="url(#' + id + 'm)" d="M50 3 L93 15 V52 C93 81 75 99 50 109 C25 99 7 81 7 52 V15Z" fill="#C9A43A"/></svg>';
+  // Ardevyl logosu: iç içe iki halka (sahibin verdiği logo, vektöre çevrildi). Tek düz renk, gölge / parlama yok.
+  var ARD_YOL = 'M58.5 0.5 58.5 0.9 59.8 2.7 60.5 4.6 60.9 6.2 60.9 8.1 63.5 7.8 68.7 8.1 72.7 9.0 76.1 10.2 79.7 12.2 82.6 14.3 85.7 17.4 88.8 22.0 90.2 24.9 91.2 27.9 91.2 28.5 91.4 28.8 92.0 32.6 92.0 37.1 91.7 40.1 90.5 44.2 89.9 45.8 87.4 50.4 86.9 50.8 85.4 52.9 83.1 55.3 79.3 58.2 74.6 60.5 71.9 61.4 68.7 62.0 63.5 62.3 61.0 62.0 57.5 61.3 54.5 60.3 51.6 58.8 47.7 56.2 43.8 52.3 40.8 47.8 39.2 44.2 38.0 39.2 37.7 37.2 37.7 32.8 38.6 27.9 40.0 24.0 41.1 21.8 44.3 17.3 44.3 17.1 43.6 16.7 41.5 14.6 40.2 12.7 39.6 11.1 39.2 11.1 38.0 12.5 34.6 17.2 32.8 20.8 31.4 24.4 30.5 27.6 29.9 31.6 29.8 36.5 30.1 40.5 31.6 46.5 32.6 49.1 34.6 52.9 36.2 55.4 38.6 58.4 41.6 61.4 43.6 63.0 47.6 65.6 51.1 67.4 53.5 68.4 57.2 69.4 62.3 70.1 67.4 70.1 69.9 69.9 73.6 69.1 77.5 67.9 81.6 66.0 84.3 64.4 87.0 62.4 89.3 60.4 91.3 58.3 94.3 54.4 96.5 50.4 97.8 47.6 99.3 42.5 100.0 36.7 100.0 32.9 99.5 28.8 99.3 28.4 98.9 26.0 97.6 22.3 96.5 19.7 94.3 15.7 90.3 10.7 88.2 8.7 84.3 5.7 79.3 3.0 76.2 1.7 72.6 0.7 67.5 0.0 62.3 0.0ZM32.6 0.0 28.6 0.5 25.4 1.2 19.2 3.7 15.7 5.7 10.7 9.7 8.0 12.7 5.7 15.7 3.7 19.2 1.5 24.8 0.5 28.8 0.1 31.5 0.1 38.5 0.5 41.2 1.4 45.0 2.2 47.6 3.5 50.4 3.7 50.6 3.7 50.9 6.7 55.8 9.7 59.4 12.5 61.9 16.7 65.0 19.7 66.6 23.8 68.4 27.4 69.4 32.6 70.1 37.5 70.1 41.5 69.6 41.5 69.2 40.2 67.4 39.6 65.9 39.1 63.8 39.1 62.0 33.7 62.3 29.9 61.8 25.2 60.4 21.3 58.5 17.9 56.2 14.6 52.9 12.3 49.9 10.1 45.8 8.8 42.3 8.1 38.5 8.0 32.6 9.1 27.0 10.2 24.0 12.1 20.5 14.8 16.9 17.2 14.6 19.7 12.6 23.2 10.6 28.6 8.6 33.7 7.8 39.0 8.1 44.8 9.6 49.9 12.2 53.4 14.9 56.5 18.3 59.2 22.3 60.9 26.3 62.0 30.9 62.3 33.0 62.1 38.4 60.9 43.8 59.5 47.1 58.3 49.3 55.7 52.8 55.7 53.1 56.7 53.7 59.2 56.3 60.1 58.2 60.4 59.2 60.6 59.2 62.0 57.7 65.4 52.9 66.7 50.4 68.4 46.5 69.5 42.5 70.1 38.5 70.1 31.6 69.5 27.6 68.6 24.4 67.4 21.0 66.0 18.3 63.0 13.7 61.4 11.7 58.4 8.7 52.9 4.7 48.4 2.5 43.5 0.9 40.1 0.2 37.6 0.0Z';
+  var LOGO = function () {
+    return '<svg viewBox="-2 -2 104 74.1" class="adl" aria-hidden="true"><path fill="#C9A43A" fill-rule="evenodd" d="' + ARD_YOL + '"/></svg>';
   };
+  window.__lefArdevylLogo = LOGO;
   var st2 = document.createElement('style');
   st2.textContent =
     /* tam ekran Ardevyl ekranı */
@@ -552,14 +552,14 @@
     '.agc.agc .agc-chips{display:none}.agc.agc .agc-ad small{display:none}' +
     '@media (min-width:900px){.agc.agc{left:72px;width:calc(100% - 72px)}.agc.agc .agc-msgs,.agc.agc .agc-comp,.agc.agc .agc-reco{width:100%;max-width:820px;margin:0 auto}}' +
     '.agc.agc .agc-h{padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--altin-2) 18%,transparent)}' +
-    '.agc-av2{width:30px;height:34px;flex:none}.agc-ad{display:flex;flex-direction:column;line-height:1.15;margin-right:6px}.agc-ad b{font-size:16px;letter-spacing:.02em}.agc-ad small{font-size:11.5px;opacity:.65;display:flex;align-items:center;gap:5px}' +
+    '.agc-av2{width:36px;height:26px;flex:none}.agc-ad{display:flex;flex-direction:column;line-height:1.15;margin-right:6px}.agc-ad b{font-size:16px;letter-spacing:.02em}.agc-ad small{font-size:11.5px;opacity:.65;display:flex;align-items:center;gap:5px}' +
     '.agc-ad small i{width:7px;height:7px;border-radius:50%;background:#53e08a;box-shadow:0 0 8px #53e08a}' +
     '.agc.agc .agc-id .agc-av{display:none}' +
     '@media (max-width:520px){.agc.agc .agc-tabs{display:none}}' +
     /* açılış */
     '.adl{display:block;width:100%;height:100%;overflow:visible}' +
     '.agc-spl{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--gece-1);transition:opacity .45s ease}' +
-    '.agc-spl .lgw{position:relative;width:112px;height:126px;display:grid;place-items:center}' +
+    '.agc-spl .lgw{position:relative;width:132px;height:94px;display:grid;place-items:center}.agc-spl .lgw i{display:none}' +
     '.agc-spl .lgw .adl{animation:adNefes 1.05s cubic-bezier(.45,0,.55,1) infinite;filter:none}' +
     '.agc-spl .lgw i{position:absolute;left:50%;top:52%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid color-mix(in srgb,var(--altin-2) 55%,transparent);animation:adHalka 1.6s ease-out infinite}' +
     '.agc-spl .lgw i+i{animation-delay:.8s;border-color:color-mix(in srgb,var(--altin-2) 30%,transparent)}' +
@@ -572,7 +572,7 @@
     '@keyframes adYuk{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}' +
     /* hoş geldin */
     '.agc-hos{margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 6px}' +
-    '.agc-hos .lgw{width:84px;height:100px;animation:adNefes 3.2s ease-in-out infinite;filter:none}' +
+    '.agc-hos .lgw{width:100px;height:72px;animation:adNefes 3.2s ease-in-out infinite;filter:none}' +
     '.agc-hos h3{margin:6px 0 0;font-size:22px;font-weight:700}.agc-hos p{margin:0;opacity:.7;font-size:14px;max-width:340px}' +
     '.agc-hos .kt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:480px;margin-top:12px}' +
     '.agc-hos .kt button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--yazi-1);font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}' +
@@ -580,7 +580,7 @@
     /* yazıyor: küçük nefes alan logo */
     '.agc-b.w{display:flex;align-items:center;gap:10px;font-style:normal;opacity:1}.agc-b.w .nk{display:flex;gap:4px;flex:none}.agc-b.w .nk i{width:6px;height:6px;border-radius:50%;background:var(--yazi-2);animation:adNk 1.2s ease-in-out infinite}.agc-b.w .nk i:nth-child(2){animation-delay:.15s}.agc-b.w .nk i:nth-child(3){animation-delay:.3s}@keyframes adNk{0%,60%,100%{opacity:.35}30%{opacity:1}}.agc-b.w span{opacity:.7;font-style:italic}' +
     /* maskot: düz logo, koyu kart balon, sağ alt köşe */
-    '.ag .ag-body{width:44px;height:50px;animation:none;rotate:none!important;margin:0!important}.ag .ag-body .adl{width:100%;height:100%;display:block}' +
+    '.ag .ag-body{width:50px;height:36px;animation:none;rotate:none!important;margin:0!important}.ag .ag-body .adl{width:100%;height:100%;display:block}' +
     '.ag.ag[data-pos]{left:auto;top:auto;right:14px;bottom:calc(96px + env(safe-area-inset-bottom));flex-direction:row;align-items:flex-end;transform:translateY(16px)}.ag.on{transform:none}' +
     '@media (min-width:900px){.ag.ag[data-pos]{bottom:24px;right:24px}}' +
     '.ag .ag-bub{background:var(--gece-2);border:1px solid var(--gece-3);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);border-radius:14px;margin:0 10px 6px 0;font-weight:450}' +
