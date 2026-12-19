@@ -14,7 +14,9 @@ import { supabase } from './config-temel.js';
 export const en = () => window.__lefDil === 'en';
 export const T = s => (window.__lefT ? window.__lefT(s) : s);
 export const Tn = (s, ...n) => { let i = 0; return T(s).replace(/#/g, () => n[i++]); };
-export const L = (o, a) => (o ? (en() ? o[a + '_en'] || o[a + '_tr'] || o[a] : o[a + '_tr'] || o[a]) : '') || '';
+// İngilizce alanı olmayan kayıtlarda (Kronik / LTF lakapları) Türkçe metin dil sözlüğünden çevrilir.
+const sozluk = s => (s && window.__lefT ? window.__lefT(s) : s);
+export const L = (o, a) => (o ? (en() ? o[a + '_en'] || sozluk(o[a + '_tr'] || o[a]) : o[a + '_tr'] || o[a]) : '') || '';
 export const fmt = n => Number(n || 0).toLocaleString(en() ? 'en-US' : 'tr-TR');
 export const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const ses = (a, g) => { try { window.__lefSes && window.__lefSes.play(a, g); } catch (_) {} };

@@ -10,7 +10,7 @@
 import { supabase } from './config-temel.js';
 import { ac as ekranAc } from './alt-ekran.js';
 import { T, Tn, L, fmt, esc, ses, rpc, uid, hataMetni, katalog, seriler, kaplamalar, esyalar, esyaAd, kartEl, kaynakCubugu,
-  envanter, envanterGuncelle, degerler, rutbeAd, sinir, yakinlikAd, YAKINLIK, tribute, azalt } from './kart-veri.js';
+  envanter, envanterGuncelle, degerler, rutbeAd, sinir, yakinlikAd, YAKINLIK, tribute, azalt, en } from './kart-veri.js';
 
 const css = document.createElement('style');
 css.textContent = `
@@ -115,7 +115,7 @@ export async function ac(userId, ad, ilk) {
   const top = Object.values(VERI.seri || {}).reduce((a, x) => [a[0] + x.sahip, a[1] + x.toplam], [0, 0]);
   yz.innerHTML = `<div style="--p:${top[1] ? Math.round(top[0] / top[1] * 100) : 0}%"><small>${T('Toplam')}</small><b>${top[0]} / ${top[1]}</b><i></i></div>` +
     S.map(s => { const x = (VERI.seri || {})[s.id] || { sahip: 0, toplam: K.filter(k => k.seri === s.id).length }; const p = x.toplam ? Math.round(x.sahip / x.toplam * 100) : 0;
-      return `<div style="--p:${p}%"><small>${esc(SERI_AD(s))}</small><b>%${p}</b><i></i></div>`; }).join('');
+      return `<div style="--p:${p}%"><small>${esc(SERI_AD(s))}</small><b>${en() ? p + "%" : "%" + p}</b><i></i></div>`; }).join('');
   const chip = (grp, v, t) => `<button type="button" data-v="${v}" aria-pressed="${String(f[grp] == v)}">${esc(t)}</button>`;
   kok.querySelector('[data-f="seri"]').innerHTML = chip('seri', 'hepsi', T('Bütün seriler')) + S.map(s => chip('seri', s.id, SERI_AD(s))).join('');
   kok.querySelector('[data-f="n"]').innerHTML = chip('n', 0, T('Bütün yıldızlar')) + [5, 4, 3].map(n => chip('n', n, n + '★')).join('');
