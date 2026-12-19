@@ -161,3 +161,21 @@
   s.setAttribute('data-magaza', '');
   document.body.appendChild(s);
 })();
+
+/* ---------- Klavye: açık pencerede odak tuzağı ----------
+   aria-modal="true" olan en üstteki pencere açıkken Tab / Shift+Tab pencerenin içinde döner;
+   odak arkadaki sayfaya kaçmaz. Odak pencerenin dışındaysa ilk Tab onu içeri alır. */
+(function () {
+  const SEC = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const gorunur = el => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length) && !el.closest('[hidden],[inert],[aria-hidden="true"]');
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+    const ds = [...document.querySelectorAll('[aria-modal="true"]')].filter(gorunur);
+    const d = ds[ds.length - 1]; if (!d) return;
+    const L = [...d.querySelectorAll(SEC)].filter(gorunur); if (!L.length) return;
+    const a = document.activeElement, ilk = L[0], son = L[L.length - 1];
+    if (!d.contains(a)) { e.preventDefault(); (e.shiftKey ? son : ilk).focus(); return; }
+    if (!e.shiftKey && a === son) { e.preventDefault(); ilk.focus(); }
+    else if (e.shiftKey && (a === ilk || a === d)) { e.preventDefault(); son.focus(); }
+  }, true);
+})();
