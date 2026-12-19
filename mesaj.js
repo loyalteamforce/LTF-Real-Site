@@ -7,7 +7,7 @@
    - Telefonda liste → yazışma (geri okuyla); geniş ekranda iki sütun.
    ac(konuId?)
    ============================================================ */
-import { T, esc, ses, azalt, tribute, rpc, uid, envanter, esyalar, esyaAd, hataMetni } from './kart-veri.js';
+import { T, esc, ses, azalt, rpc, uid, envanter, esyalar, esyaAd, hataMetni } from './kart-veri.js';
 import { oku } from './okuma.js';
 
 const css = document.createElement('style');
@@ -181,7 +181,6 @@ export async function ac(hedef) {
     p.classList.add('yz');
     bas.querySelector('h3').textContent = tx(k.kisi); bas.querySelector('p').textContent = tx(k.durum);
     akis.innerHTML = ''; sc.innerHTML = '';
-    if (k.kart && /^(dal|lotm)--/.test(k.kart)) { const t = document.createElement('p'); t.className = 'ms-tri'; t.textContent = tribute(); akis.appendChild(t); }
     const biten = (D.biten || {})[k.id], eski = yolOku()[k.id];
     if (biten) {   // bitmiş yazışma: kayıtlı yol varsa aynen, yoksa baş ve son; "Yeniden oku" etkileşimli tekrar (ödül yok)
       const yol = Array.isArray(eski) && eski[eski.length - 1] === biten ? eski : null;

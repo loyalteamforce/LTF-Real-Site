@@ -2,7 +2,7 @@
    KOLEKSİYON + KART AYRINTISI (yeni kart sistemi)
    - Koleksiyon: seri / nadirlik / yakınlık / sahiplik süzgeçleri, eksikler gölge, seri tamamlanma yüzdesi.
    - Ayrıntı sekmeleri: Özellikler · Seviye · Yükseliş · Rütbe · Kaplama · Hikâye.
-     Bütün değişiklikler sunucu RPC'leriyle (kart_seviye, kart_yuksel, lotm_ilerle, kart_kaplama_sec, kart_favori).
+     Bütün değişiklikler sunucu RPC'leriyle (kart_seviye, kart_yuksel, kart_kaplama_sec, kart_favori).
    - Vitrin (profilde 4 kart), lobide göster, favori, unvan seçimi.
    - Başkasının koleksiyonu salt okunur açılır.
    ac(userId?, ad?) · ayrinti(kartId) — window.__lefKoleksiyon
@@ -10,7 +10,7 @@
 import { supabase } from './config-temel.js';
 import { ac as ekranAc } from './alt-ekran.js';
 import { T, Tn, L, fmt, esc, ses, rpc, uid, hataMetni, katalog, seriler, kaplamalar, esyalar, esyaAd, kartEl, kaynakCubugu,
-  envanter, envanterGuncelle, degerler, rutbeAd, sinir, yakinlikAd, YAKINLIK, tribute, azalt, en } from './kart-veri.js';
+  envanter, envanterGuncelle, degerler, rutbeAd, sinir, yakinlikAd, YAKINLIK, azalt, en } from './kart-veri.js';
 
 const css = document.createElement('style');
 css.textContent = `
@@ -173,9 +173,7 @@ export async function ayrinti(id, o) {
       fav.setAttribute('aria-pressed', String(!!st.favori)); ek.appendChild(fav);
       ek.appendChild(btn(T('Vitrine koy'), () => vitrin(k.id)));
       ek.appendChild(btn(T('Lobide göster'), () => { try { localStorage.setItem('lefLobiKart', JSON.stringify({ id: k.id, kaplama: st.kaplama || null })); } catch (_) {} lobiKart(); msg(T('Lobide gösteriliyor.'), 'ok'); ses('tik'); }));
-      if (k.seri === 'dal') ek.appendChild(btn(T('Randevu'), () => import('./randevu.js').then(m => m.ac(k.id))));
     }
-    if (tri && tri.tribute && !kok.querySelector('.tri')) kok.querySelector('.kd-bas').insertAdjacentHTML('beforeend', `<p class="tri">${esc(tribute())}</p>`);
   }
   const btn = (t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', f); return b; };
   let msgEl = null;
@@ -250,12 +248,8 @@ export async function ayrinti(id, o) {
     if (sek === 'rt') {
       const r = st.rutbe || 0;
       gv.innerHTML = `<div class="kd-sv">${esc(rutbeAd(k, r))}</div><div class="kd-ely">${Array.from({ length: 6 }, (_, i) => `<i class="${i < r ? 'on' : ''}"></i>`).join('')}</div>`;
-      if (k.seri === 'lotm') return lotmPanel(gv, k, st);
-      gv.insertAdjacentHTML('beforeend', `<p class="kd-m">${k.seri === 'dal'
-        ? T('Mühür Seviyesi kopyalarla ve randevuyu mühürleyince artar. 3 randevuyu bitir, toplam yakınlık 70\'e ulaşınca ruh mühürlenir.')
-        : T('Her kopya rütbeyi 1 artırır (en çok R6). R6\'dan sonraki kopyalar Yıldız Tozu verir.')}</p>
+      gv.insertAdjacentHTML('beforeend', `<p class="kd-m">${T('Her kopya rütbeyi 1 artırır (en çok R6). R6\'dan sonraki kopyalar Yıldız Tozu verir.')}</p>
         <p class="kd-m">${Tn('Her rütbe değerlere %3 ekler. Şu an: %#.', r * 3)}</p>`);
-      if (k.seri === 'dal') { const b = btn(T('Randevuya çık'), () => import('./randevu.js').then(m => m.ac(k.id))); b.className = 'kd-btn'; gv.appendChild(b); }
       return;
     }
     if (sek === 'kp') {
@@ -293,37 +287,6 @@ const sablon = k => [
   { tr: 'Bir karar anında geri çekilmedi.', en: 'At the moment of decision, they did not step back.' },
   { tr: 'Adı, kendisinden uzun yaşadı.', en: 'Their name outlived them.' }];
 
-/* LotM: Sekans ilerletme (iksir) */
-async function lotmPanel(gv, k, st) {
-  const [d, E] = await Promise.all([rpc('lotm_durum').catch(() => ({ esya: {} })), esyalar()]);
-  const ozler = Object.values(E).filter(x => x.tur === 'oz'), r = st.rutbe || 0, kopya = Math.max(0, st.adet - 1 - r), esya = d.esya || {};
-  gv.insertAdjacentHTML('beforeend', r >= 6 ? `<p class="kd-m">${T('En yüksek sekansa ulaştın.')}</p>` : `
-    <p class="kd-m">${Tn('İksir: # formülü (harcanmaz) + doğru yolun özü × # + 2 yardımcı malzeme + 1 kullanılmamış kopya ya da Yıldız Tozu.', esc(k.faksiyon || ''), r + 1)}</p>
-    <div class="kd-mal"><span>${esc(esyaAd('formul-' + k.yol, E))}</span><b class="${esya['formul-' + k.yol] ? '' : 'az'}">${esya['formul-' + k.yol] ? T('Var') : T('Yok')}</b></div>
-    <div class="kd-mal"><label for="lmOz">${T('Öz')}</label><select id="lmOz" class="ko-sel">${ozler.map(o => `<option value="${o.id}">${esc(L(o, 'ad'))} (${fmt(esya[o.id] || 0)})</option>`).join('')}</select></div>
-    <div class="kd-mal"><span>${esc(esyaAd('yardimci', E))}</span><b class="${(esya.yardimci || 0) < 2 ? 'az' : ''}">${fmt(esya.yardimci || 0)} / 2</b></div>
-    <div class="kd-ode" role="group" aria-label="${T('Kaynak')}"><button type="button" data-o="kopya" aria-pressed="${kopya > 0}">${Tn('Kopya (#)', kopya)}</button><button type="button" data-o="toz" aria-pressed="${kopya < 1}">${Tn('Yıldız Tozu (#)', k.nadirlik === 5 ? 90 : 40)}</button></div>
-    <button type="button" class="kd-btn">${T('İksiri iç')}</button>`);
-  gv.insertAdjacentHTML('beforeend', '<p class="kd-msg" role="status"></p>');
-  const m = gv.querySelector('.kd-msg'), b = gv.querySelector('.kd-btn'); if (!b) return;
-  const sel = gv.querySelector('#lmOz'); sel.value = 'oz-' + k.yol;
-  let kay = kopya > 0 ? 'kopya' : 'toz';
-  gv.querySelector('.kd-ode').addEventListener('click', ev => { const x = ev.target.closest('button'); if (!x) return; kay = x.dataset.o; gv.querySelectorAll('.kd-ode button').forEach(y => y.setAttribute('aria-pressed', String(y === x))); });
-  b.addEventListener('click', async () => {
-    b.disabled = true; m.textContent = '';
-    try { const r2 = await rpc('lotm_ilerle', { p_kart: k.id, p_oz: sel.value, p_kaynak: kay }); st.rutbe = r2.rutbe; if (kay === 'toz') st.adet++;
-      await iksir(Tn('Sekans #', r2.sekans)); ses('yildiz5'); envanter(true); const kd = gv.closest('.kd'); if (kd) kd.querySelector('.kd-sek button[data-s="rt"]').click(); }
-    catch (x) { m.textContent = hataMetni(x); m.className = 'kd-msg err'; ses('hata'); b.disabled = false; }
-  });
-}
-// iksir sineması: kısa, sade — koyu perde, gri sis, tek satır
-function iksir(t) {
-  return new Promise(res => {
-    const d = document.createElement('div'); d.className = 'kd-sin'; d.style.background = 'radial-gradient(ellipse at 50% 60%,rgba(150,160,180,.35),rgba(5,7,14,.9) 70%)';
-    d.innerHTML = `<div><small>${T('İksir')}</small><b></b></div>`; d.querySelector('b').textContent = t; document.body.appendChild(d);
-    setTimeout(() => { d.remove(); res(); }, azalt() ? 900 : 1400);
-  });
-}
 function sinema(baslik, deger) {
   const d = document.createElement('div'); d.className = 'kd-sin'; d.innerHTML = `<div><small></small><b></b></div>`;
   d.querySelector('small').textContent = baslik; d.querySelector('b').textContent = deger; document.body.appendChild(d);
@@ -349,7 +312,7 @@ async function unvanSec() {
   const list = Object.values(E).filter(x => x.tur === 'unvan' && (env.esya || {})[x.id] > 0);
   const kok = document.createElement('div'); kok.className = 'kd';
   const e = ekranAc({ baslik: T('Unvan'), icerik: kok });
-  kok.innerHTML = list.length ? `<ul class="kd-st"></ul><p class="kd-msg" role="status"></p>` : `<p class="kd-m">${T('Henüz unvanın yok. Randevuyu mühürle ya da Tingen Soruşturmasının gerçek sonunu bul.')}</p>`;
+  kok.innerHTML = list.length ? `<ul class="kd-st"></ul><p class="kd-msg" role="status"></p>` : `<p class="kd-m">${T('Henüz unvanın yok.')}</p>`;
   const ul = kok.querySelector('ul'); if (!ul) return;
   const cur = p.data && p.data.unvan;
   [{ id: null, ad_tr: 'Unvan yok', ad_en: 'No title' }].concat(list).forEach(x => {

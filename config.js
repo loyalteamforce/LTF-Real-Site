@@ -72,7 +72,7 @@ import('./dolap.js').catch(() => {});
 // Ek 3D: eğilen kartlar, görünürken 3D açılma, podyum yükselişi, dönen menü simgesi, profil banner derinliği.
 ertele(() => import('./hareket-3d.js'));
 // Kartlar: koleksiyon + kart ayrıntısı (koleksiyon.js), çekiliş afişleri (afis.js, kart-warp.js sineması),
-// ortak yapım merkezi (ortak-yapim.js), profilde Kartlar düğmesi (kart-uyum.js).
+// profilde Kartlar düğmesi (kart-uyum.js).
 // Resimler yalnız dosyadan (assets/manifest.json); dosyası olmayanın yerinde düz yer tutucu kalır.
 import('./varlik.js').catch(() => {});
 import('./kart-uyum.js').catch(() => {});

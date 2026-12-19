@@ -55,7 +55,6 @@ const KUTU = [
   { ad: 'Koleksiyon', ik: 'katman', f: koleksiyon },
   { ad: 'Çekiliş', ik: 'yildiz', f: () => import('./afis.js').then(m => m.ac()) },
   { ad: 'Mağaza', ik: 'canta', f: () => import('./dukkan.js').then(m => m.ac()) },
-  { ad: 'Ortak yapım', ik: 'kart', f: () => import('./ortak-yapim.js').then(m => m.ac()), nokta: () => !!window.__lefOYBekliyor },
   { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open() },
   { ad: 'Mühür Kartı', ik: 'nisan', f: () => import('./muhur.js').then(m => m.ac()), nokta: () => !!window.__lefMuhurBekliyor },
   { ad: 'Lefi rehberi', ik: 'soru', f: () => (window.__lefRehber ? window.__lefRehber.open() : import('./lefi-rehber.js').then(m => m.open())) },

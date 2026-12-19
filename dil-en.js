@@ -2104,6 +2104,7 @@ export default {
 "Vitrine kondu.": "Added to showcase.",
 "Vitrinden çıkarıldı.": "Removed from showcase.",
 "Henüz unvanın yok. Randevuyu mühürle ya da Tingen Soruşturmasının gerçek sonunu bul.": "No titles yet. Seal a date or find the true ending of the Tingen Investigation.",
+"Henüz unvanın yok.": "No titles yet.",
 "Unvan güncellendi.": "Title updated.",
 "Koleksiyon %#": "Collection #%",
 "Sis aralanıyor": "The fog parts",
