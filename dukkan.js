@@ -1,14 +1,14 @@
 /* ============================================================
    MAĞAZA (yeni): sekmeli dükkân — tek satın alma kapısı sunucuda: shop_buy
    - Sekmeler: Öne çıkan · Çekiliş · Günlük · Paketler · Malzeme · Yıldız Tozu · Kaplamalar ·
-     Date A Live (etkinlik) · Tingen Pazarı · Kış etkinliği (açıkken) · İstek listesi · Geçmiş
+     Kış etkinliği (açıkken) · İstek listesi · Geçmiş
    - Ürün: deneme önizlemesi, adet seçici, onay, başarı ekranı, istek listesi, arkadaşa hediye.
    - Fiyat, sınır, sahiplik, rotasyon ve hediye kuralları sunucuda; tarayıcı yalnız gösterir.
    - Alt menüdeki "Mağaza" sekmesi (#magaza) ve ayrı ekran olarak: ac(sekme)
    ============================================================ */
 import { supabase } from './config-temel.js';
 import { ac as ekranAc } from './alt-ekran.js';
-import { T, Tn, L, fmt, esc, ses, azalt, tribute, rpc, uid, istekId, katalog, kartEl, kaynakCubugu, envanterGuncelle, esyalar, esyaAd, hataMetni } from './kart-veri.js';
+import { T, Tn, L, fmt, esc, ses, azalt, rpc, uid, istekId, katalog, kartEl, kaynakCubugu, envanterGuncelle, esyalar, esyaAd, hataMetni } from './kart-veri.js';
 import './rozet.js';
 
 const css = document.createElement('style');
@@ -88,7 +88,7 @@ document.head.appendChild(css);
 
 const SEKMELER = [
   ['one', 'Öne çıkan'], ['cekilis', 'Çekiliş'], ['gunluk', 'Günlük'], ['paket', 'Paketler'], ['malzeme', 'Malzeme'],
-  ['toz', 'Yıldız Tozu'], ['kaplama', 'Kaplamalar'], ['dal', 'Date A Live'], ['tingen', 'Tingen Pazarı'],
+  ['toz', 'Yıldız Tozu'], ['kaplama', 'Kaplamalar'],
   ['etkinlik', 'Kış etkinliği'], ['istek', 'İstek listesi'], ['gecmis', 'Geçmiş']
 ];
 const ETIKET = { yeni: 'Yeni', sinirli: 'Sınırlı', indirim: 'İndirim', populer: 'Popüler' };
@@ -313,7 +313,6 @@ function kur(kok, ilk) {
   async function ciz() {
     birak(); clearInterval(saat);
     ic.innerHTML = '';
-    if (aktif === 'dal' || aktif === 'tingen') { const p = document.createElement('p'); p.className = 'tri'; p.textContent = tribute(); ic.appendChild(p); }
     if (aktif === 'etkinlik') { const h = document.createElement('div'); ic.appendChild(h); etkBen = true; window.__lefEtkinlik.dukkan(h); return; }
     if (aktif === 'gecmis') {
       const ul = document.createElement('ul'); ul.className = 'dk-gl'; ul.innerHTML = `<li>${T('Yükleniyor…')}</li>`; ic.appendChild(ul);

@@ -68,6 +68,7 @@ export async function katalog() {
     KAT = (e.data || []).map(x => Object.assign({ seri: /^ltf--/.test(x.id) ? 'ltf' : 'kronik', unvan_tr: x.rol }, x));
   } else KAT = k.data || [];
   SERI = s.error ? [{ id: 'kronik', ad_tr: 'Kronik', ad_en: 'Chronicle' }, { id: 'ltf', ad_tr: 'LTF Sınırlı', ad_en: 'LTF Limited' }] : s.data;
+  SERI = SERI.filter(x => KAT.some(k => k.seri === x.id));   // kartı kalmayan seri (kapatılan ortak yapımlar) gösterilmez
   return KAT;
 }
 export const seriler = async () => { await katalog(); return SERI; };

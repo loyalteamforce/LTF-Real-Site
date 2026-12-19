@@ -28,7 +28,5 @@ function rota() {
 }
 addEventListener('hashchange', rota); rota();
 
-// Menüdeki "Ortak yapım" kırmızı noktası: alınabilir etkinlik ödülü var mı (girişten birkaç saniye sonra, 10 dakikada bir)
-const nokta = () => import('./ortak-yapim.js').then(m => m.herhangiNokta()).then(v => { window.__lefOYBekliyor = !!v; }).catch(() => {});
 const mNokta = () => import('./mesaj.js').then(m => m.bekliyor()).then(v => { window.__lefMesajBekliyor = !!v; dispatchEvent(new Event('lef-mesaj-nokta')); }).catch(() => {});
-setTimeout(() => { nokta(); mNokta(); }, 5000); setInterval(() => { if (!document.hidden) nokta(); }, 600000);
+setTimeout(mNokta, 5000);

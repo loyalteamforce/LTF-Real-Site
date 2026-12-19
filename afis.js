@@ -1,15 +1,14 @@
 /* ============================================================
-   ÇEKİLİŞ (afişler): Kalıcı · Sınırlı Seri · ortak yapım afişleri
+   ÇEKİLİŞ (afişler): Kalıcı · Sınırlı Seri
    - Afiş listesi, sayaçlar ve şanslar sunucudan (afis_durum). Çekiliş sunucuda (afis_cek):
      her basış tek istek kimliği taşır; çift dokunuş / tekrar aynı sonucu döndürür.
-   - Açılış sineması kart-warp.js (tek sinema). Ortak yapım afişlerinde önce kısa giriş:
-     DAL: uzay sarsıntısı (sarsıntı + ışık yarığı) · LotM: gri sis + tarot kartı çevrilir.
+   - Açılış sineması kart-warp.js (tek sinema).
    - Ayrıntılar: oranlar, sayaçlar, 50/50 ve havuzlar açıkça yazılır.
    ac(afisId?) · gecmisGetir(sayfa, {afis, nad}) · zamanYaz(t)
    ============================================================ */
 import { supabase } from './config-temel.js';
 import { ac as ekranAc } from './alt-ekran.js';
-import { T, Tn, L, fmt, esc, ses, azalt, tribute, rpc, uid, istekId, katalog, kartEl, arkaEl, cardEl, kaynakCubugu, envanter, envanterGuncelle, hataMetni } from './kart-veri.js';
+import { T, Tn, L, fmt, esc, ses, azalt, rpc, uid, istekId, katalog, kartEl, cardEl, kaynakCubugu, envanter, envanterGuncelle, hataMetni } from './kart-veri.js';
 import './kart-warp.js';
 
 const FIYAT = 160, SAY = 10;
@@ -77,23 +76,6 @@ css.textContent = `
 .af-sf{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; }
 .af-sf button{ min-height:40px; padding:0 14px; border-radius:6px; border:1px solid var(--cizgi-koyu,rgba(255,255,255,.12)); background:none; color:var(--yazi-1,#fff); font:inherit; font-size:13px; cursor:pointer; }
 .af-sf button:disabled{ opacity:.4; }
-/* ortak yapım girişleri */
-.afg{ position:fixed; inset:0; z-index:90; background:#05070f; display:grid; place-items:center; overflow:hidden; }
-.afg.dal{ animation:afgSars 620ms steps(1) both; }
-.afg.dal::before{ content:""; position:absolute; left:50%; top:-10%; width:2px; height:120%; background:#E9E2FF; transform:translateX(-50%) rotate(14deg) scaleY(0); transform-origin:top; animation:afgYarik 480ms 120ms cubic-bezier(.2,.8,.2,1) forwards; }
-.afg.dal::after{ content:""; position:absolute; inset:0; background:#E9E2FF; opacity:0; animation:afgFlas 260ms 560ms ease-out both; }
-@keyframes afgYarik{ to{ transform:translateX(-50%) rotate(14deg) scaleY(1); } }
-@keyframes afgFlas{ 0%{ opacity:0; } 30%{ opacity:.85; } 100%{ opacity:0; } }
-@keyframes afgSars{ 0%{ transform:none; } 15%{ transform:translate(-6px,3px); } 30%{ transform:translate(5px,-4px); } 45%{ transform:translate(-4px,-2px); } 60%{ transform:translate(3px,4px); } 75%{ transform:translate(-2px,1px); } 90%,100%{ transform:none; } }
-.afg.lotm{ background:#0b0c10; }
-.afg.lotm .afg-sis{ position:absolute; inset:-20%; background:radial-gradient(60% 40% at 30% 60%, rgba(170,176,190,.22), transparent 70%), radial-gradient(50% 35% at 70% 40%, rgba(150,156,170,.18), transparent 70%); animation:afgSis 1400ms ease-out both; }
-@keyframes afgSis{ from{ opacity:0; transform:translateX(-4%); } to{ opacity:1; transform:none; } }
-.afg .afg-k{ position:relative; width:132px; aspect-ratio:2/3; perspective:800px; }
-.afg .afg-k > div{ position:absolute; inset:0; transform-style:preserve-3d; animation:afgCevir 700ms 520ms cubic-bezier(.3,.7,.2,1) both; }
-.afg .afg-k .kva, .afg .afg-k .afg-on{ position:absolute; inset:0; backface-visibility:hidden; border-radius:8px; }
-.afg .afg-k .afg-on{ transform:rotateY(180deg); background:#141821; border:1px solid #C9A43A; display:grid; place-items:center; font:700 13px/1.3 var(--serif,inherit); color:#E6CF86; text-align:center; padding:10px; }
-@keyframes afgCevir{ from{ transform:rotateY(0); } to{ transform:rotateY(180deg); } }
-html.ltf-azalt .afg, html.ltf-azalt .afg *, html.ltf-azalt .afg::before, html.ltf-azalt .afg::after{ animation-duration:.01s !important; animation-delay:0s !important; }
 `;
 document.head.appendChild(css);
 
@@ -109,25 +91,6 @@ export async function gecmisGetir(sayfa = 0, f = {}) {
   return { satir, toplam: r.count != null ? r.count : satir.length };
 }
 export const zamanYaz = t => { try { return new Date(t).toLocaleString(window.__lefDil === 'en' ? 'en-GB' : 'tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; } };
-
-/* ---------- ortak yapım girişi ---------- */
-function giris(seri) {
-  if (seri !== 'dal' && seri !== 'lotm') return Promise.resolve();
-  return new Promise(r => {
-    const g = document.createElement('div'); g.className = 'afg ' + seri; g.setAttribute('aria-hidden', 'true');
-    if (seri === 'lotm') {
-      g.innerHTML = '<i class="afg-sis"></i><div class="afg-k"><div><span class="afg-on"></span></div></div>';
-      const d = g.querySelector('.afg-k > div'); d.prepend(arkaEl('lotm', 'LotM'));
-      g.querySelector('.afg-on').textContent = T('Sis aralanıyor');
-      ses('cekilis.kapi');
-    } else ses('cekilis.patlama');
-    document.body.appendChild(g);
-    let bitti = false;
-    const son = () => { if (bitti) return; bitti = true; g.remove(); r(); };
-    g.addEventListener('click', son);
-    setTimeout(son, azalt() ? 60 : seri === 'lotm' ? 1450 : 900);
-  });
-}
 
 /* ---------- ayrıntılar ---------- */
 async function ayrinti(a, D) {
@@ -162,7 +125,6 @@ async function ayrinti(a, D) {
     ${lim && a.one4.length ? `<p>${T('Öne çıkan 4★')}</p><ul class="af-hv">${a.one4.map(id => `<li>${esc(ad(id))}</li>`).join('')}</ul>` : ''}
     <p>${Tn('Kalıcı havuz: # adet 5★, # adet 4★, # adet 3★ Kronik kartı.', h5.length, h4, h3)}</p>
     <ul class="af-hv">${h5.map(k => `<li>${esc(k.ad)}</li>`).join('')}</ul>`;
-  if (a.seri === 'dal' || a.seri === 'lotm') { const p = document.createElement('p'); p.className = 'tri'; p.textContent = tribute(); el.appendChild(p); }
   ekranAc({ baslik: 'Ayrıntılar', icerik: el });
 }
 
@@ -229,7 +191,6 @@ export async function ac(hedef) {
     const bilet = (D.bilet || {})[a.bilet] || 0, puan = Number(D.puan) || 0;
     ic.innerHTML = `<div class="af">
       <div class="af-hero"><div class="af-img"></div><span class="af-yer">${esc(L(a, 'ad'))}</span><div class="af-ht"><em>${a.tur === 'standart' ? T('Kalıcı afiş') : a.tur === 'collab' ? T('Ortak yapım afişi') : T('Sınırlı afiş')}</em><h3></h3><p></p>${a.bitis ? `<time></time>` : ''}</div></div>
-      ${a.tur === 'collab' ? `<p class="tri">${esc(tribute())}</p>` : ''}
       <div class="kc2-yer"></div>
       ${lim && a.one5.length ? `<p class="af-bl">${a.one5.length > 1 ? T('Öne çıkan 5★ — birini seç') : T('Öne çıkan 5★')}</p><div class="af-one" role="group"></div>` : ''}
       <div class="af-say"><div><b>${say.pity5}<small style="font-size:12px;opacity:.6"> / 90</small></b><span>${T('5★ sayacı')}</span></div><div><b>${say.pity4}<small style="font-size:12px;opacity:.6"> / 10</small></b><span>${T('4★ sayacı')}</span></div>
@@ -292,7 +253,6 @@ export async function ac(hedef) {
     envanterGuncelle({ puan: r.bakiye, esya: Object.assign({}, (await envanter()).esya, { [a.bilet]: r.bilet }) });
     envanter(true);
     try { dispatchEvent(new CustomEvent('lef-kart-degisti')); } catch (_) {}
-    await giris(a.seri);
     const list = (r.kartlar || []).map(k => Object.assign({}, k, { donem: k.donem || (k.seri === 'dal' ? 'DAL' : k.seri === 'lotm' ? 'LotM' : k.seri === 'ltf' ? 'LTF' : '') }));
     mesgul = false;
     ciz();
