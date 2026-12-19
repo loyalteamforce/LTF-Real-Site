@@ -5,7 +5,7 @@
    - Ekran: üstte günlük hak, (harita resmi varsa) haritada yer iğneleri, yuvalar (kalan süre + Topla),
      yerler listesi. "Keşfe gönder": yer → süre (4 / 8 / 20 saat) → kart.
    - Harita resmi yalnız dosyadan gelir: manifestte 'harita/kesif' kayıtlı değilse harita bölümü gösterilmez.
-   - Menü > Keşif; window.__lefKesif.open().  Toplanacak keşif varsa window.__lefKesifBekliyor (menü noktası).
+   - Menü > Keşif seferi; window.__lefKesif.open().  Toplanacak keşif varsa window.__lefKesifBekliyor (menü noktası).
    ============================================================ */
 import { supabase } from './config-temel.js';
 
