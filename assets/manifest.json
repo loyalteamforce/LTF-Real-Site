@@ -97,6 +97,1446 @@
    "bytes": 148214,
    "license": "Site sahibine ait (sahibinin sağladığı görsel)",
    "source": "Site sahibi"
+  },
+  {
+   "id": "arka/kronik",
+   "file": "assets/art/ui/arka-kronik.webp",
+   "size": "600x900",
+   "bytes": 17536,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "arka/ltf",
+   "file": "assets/art/ui/arka-ltf.webp",
+   "size": "600x900",
+   "bytes": 22678,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "arka/dal",
+   "file": "assets/art/ui/arka-dal.webp",
+   "size": "600x900",
+   "bytes": 18252,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "arka/lotm",
+   "file": "assets/art/ui/arka-lotm.webp",
+   "size": "600x900",
+   "bytes": 22114,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/ani",
+   "file": "assets/art/icons/ani.webp",
+   "size": "256x256",
+   "bytes": 11592,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/tas-1",
+   "file": "assets/art/icons/tas-1.webp",
+   "size": "256x256",
+   "bytes": 17094,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/tas-2",
+   "file": "assets/art/icons/tas-2.webp",
+   "size": "256x256",
+   "bytes": 18522,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/tas-3",
+   "file": "assets/art/icons/tas-3.webp",
+   "size": "256x256",
+   "bytes": 20392,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/bilet-seyir",
+   "file": "assets/art/icons/bilet-seyir.webp",
+   "size": "256x256",
+   "bytes": 11718,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/bilet-isik",
+   "file": "assets/art/icons/bilet-isik.webp",
+   "size": "256x256",
+   "bytes": 10432,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/randevu",
+   "file": "assets/art/icons/randevu.webp",
+   "size": "256x256",
+   "bytes": 10690,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/jeton-deprem",
+   "file": "assets/art/icons/jeton-deprem.webp",
+   "size": "256x256",
+   "bytes": 13090,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/jeton-sis",
+   "file": "assets/art/icons/jeton-sis.webp",
+   "size": "256x256",
+   "bytes": 20938,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/yardimci",
+   "file": "assets/art/icons/yardimci.webp",
+   "size": "256x256",
+   "bytes": 22184,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-seer",
+   "file": "assets/art/icons/oz-seer.webp",
+   "size": "256x256",
+   "bytes": 11908,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-spectator",
+   "file": "assets/art/icons/oz-spectator.webp",
+   "size": "256x256",
+   "bytes": 12300,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-sailor",
+   "file": "assets/art/icons/oz-sailor.webp",
+   "size": "256x256",
+   "bytes": 12910,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-bard",
+   "file": "assets/art/icons/oz-bard.webp",
+   "size": "256x256",
+   "bytes": 12558,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-apprentice",
+   "file": "assets/art/icons/oz-apprentice.webp",
+   "size": "256x256",
+   "bytes": 12704,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-mystery-pryer",
+   "file": "assets/art/icons/oz-mystery-pryer.webp",
+   "size": "256x256",
+   "bytes": 11940,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-apothecary",
+   "file": "assets/art/icons/oz-apothecary.webp",
+   "size": "256x256",
+   "bytes": 12162,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/oz-sleepless",
+   "file": "assets/art/icons/oz-sleepless.webp",
+   "size": "256x256",
+   "bytes": 11888,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-seer",
+   "file": "assets/art/icons/formul-seer.webp",
+   "size": "256x256",
+   "bytes": 13756,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-spectator",
+   "file": "assets/art/icons/formul-spectator.webp",
+   "size": "256x256",
+   "bytes": 13660,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-sailor",
+   "file": "assets/art/icons/formul-sailor.webp",
+   "size": "256x256",
+   "bytes": 13910,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-bard",
+   "file": "assets/art/icons/formul-bard.webp",
+   "size": "256x256",
+   "bytes": 13752,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-apprentice",
+   "file": "assets/art/icons/formul-apprentice.webp",
+   "size": "256x256",
+   "bytes": 13484,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-mystery-pryer",
+   "file": "assets/art/icons/formul-mystery-pryer.webp",
+   "size": "256x256",
+   "bytes": 13454,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-apothecary",
+   "file": "assets/art/icons/formul-apothecary.webp",
+   "size": "256x256",
+   "bytes": 13428,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "esya/formul-sleepless",
+   "file": "assets/art/icons/formul-sleepless.webp",
+   "size": "256x256",
+   "bytes": 13730,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kisi/lefi-kart",
+   "file": "assets/art/icons/kisi-lefi-kart.webp",
+   "size": "256x256",
+   "bytes": 9350,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kisi/nehir-dukkan",
+   "file": "assets/art/icons/kisi-nehir-dukkan.webp",
+   "size": "256x256",
+   "bytes": 12634,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kisi/dal-tohka",
+   "file": "assets/art/icons/kisi-dal-tohka.webp",
+   "size": "256x256",
+   "bytes": 15570,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kisi/lotm-klein",
+   "file": "assets/art/icons/kisi-lotm-klein.webp",
+   "size": "256x256",
+   "bytes": 9098,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kisi/lotm-audrey",
+   "file": "assets/art/icons/kisi-lotm-audrey.webp",
+   "size": "256x256",
+   "bytes": 16378,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--tohka",
+   "file": "assets/art/cards/dal--tohka.webp",
+   "size": "600x900",
+   "bytes": 113002,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--kurumi",
+   "file": "assets/art/cards/dal--kurumi.webp",
+   "size": "600x900",
+   "bytes": 104134,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--origami",
+   "file": "assets/art/cards/dal--origami.webp",
+   "size": "600x900",
+   "bytes": 103320,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--mukuro",
+   "file": "assets/art/cards/dal--mukuro.webp",
+   "size": "600x900",
+   "bytes": 129310,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--kotori",
+   "file": "assets/art/cards/dal--kotori.webp",
+   "size": "600x900",
+   "bytes": 100538,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--yoshino",
+   "file": "assets/art/cards/dal--yoshino.webp",
+   "size": "600x900",
+   "bytes": 112684,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--kaguya-yuzuru",
+   "file": "assets/art/cards/dal--kaguya-yuzuru.webp",
+   "size": "600x900",
+   "bytes": 116116,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--miku",
+   "file": "assets/art/cards/dal--miku.webp",
+   "size": "600x900",
+   "bytes": 109778,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--natsumi",
+   "file": "assets/art/cards/dal--natsumi.webp",
+   "size": "600x900",
+   "bytes": 103152,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--nia",
+   "file": "assets/art/cards/dal--nia.webp",
+   "size": "600x900",
+   "bytes": 85840,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dal--shido",
+   "file": "assets/art/cards/dal--shido.webp",
+   "size": "600x900",
+   "bytes": 71872,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--klein",
+   "file": "assets/art/cards/lotm--klein.webp",
+   "size": "600x900",
+   "bytes": 39550,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--audrey",
+   "file": "assets/art/cards/lotm--audrey.webp",
+   "size": "600x900",
+   "bytes": 72242,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--alger",
+   "file": "assets/art/cards/lotm--alger.webp",
+   "size": "600x900",
+   "bytes": 61400,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--derrick",
+   "file": "assets/art/cards/lotm--derrick.webp",
+   "size": "600x900",
+   "bytes": 47738,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--fors",
+   "file": "assets/art/cards/lotm--fors.webp",
+   "size": "600x900",
+   "bytes": 56656,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--cattleya",
+   "file": "assets/art/cards/lotm--cattleya.webp",
+   "size": "600x900",
+   "bytes": 61390,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--emlyn",
+   "file": "assets/art/cards/lotm--emlyn.webp",
+   "size": "600x900",
+   "bytes": 71630,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--leonard",
+   "file": "assets/art/cards/lotm--leonard.webp",
+   "size": "600x900",
+   "bytes": 47610,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/lotm--dunn",
+   "file": "assets/art/cards/lotm--dunn.webp",
+   "size": "600x900",
+   "bytes": 41106,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--tohka--randevu",
+   "file": "assets/art/cards/kaplama/dal--tohka--randevu.webp",
+   "size": "600x900",
+   "bytes": 101108,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--kurumi--randevu",
+   "file": "assets/art/cards/kaplama/dal--kurumi--randevu.webp",
+   "size": "600x900",
+   "bytes": 89384,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--origami--randevu",
+   "file": "assets/art/cards/kaplama/dal--origami--randevu.webp",
+   "size": "600x900",
+   "bytes": 81628,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--mukuro--randevu",
+   "file": "assets/art/cards/kaplama/dal--mukuro--randevu.webp",
+   "size": "600x900",
+   "bytes": 89242,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--kotori--randevu",
+   "file": "assets/art/cards/kaplama/dal--kotori--randevu.webp",
+   "size": "600x900",
+   "bytes": 99262,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--yoshino--randevu",
+   "file": "assets/art/cards/kaplama/dal--yoshino--randevu.webp",
+   "size": "600x900",
+   "bytes": 94220,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--kaguya-yuzuru--randevu",
+   "file": "assets/art/cards/kaplama/dal--kaguya-yuzuru--randevu.webp",
+   "size": "600x900",
+   "bytes": 81940,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--miku--randevu",
+   "file": "assets/art/cards/kaplama/dal--miku--randevu.webp",
+   "size": "600x900",
+   "bytes": 98032,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--natsumi--randevu",
+   "file": "assets/art/cards/kaplama/dal--natsumi--randevu.webp",
+   "size": "600x900",
+   "bytes": 90010,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--nia--randevu",
+   "file": "assets/art/cards/kaplama/dal--nia--randevu.webp",
+   "size": "600x900",
+   "bytes": 88762,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kaplama/dal--shido--randevu",
+   "file": "assets/art/cards/kaplama/dal--shido--randevu.webp",
+   "size": "600x900",
+   "bytes": 82190,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--tohka-1",
+   "file": "assets/art/bg/randevu-dal--tohka-1.webp",
+   "size": "1200x800",
+   "bytes": 119292,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--tohka-2",
+   "file": "assets/art/bg/randevu-dal--tohka-2.webp",
+   "size": "1200x800",
+   "bytes": 100312,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--tohka-3",
+   "file": "assets/art/bg/randevu-dal--tohka-3.webp",
+   "size": "1200x800",
+   "bytes": 93244,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kurumi-1",
+   "file": "assets/art/bg/randevu-dal--kurumi-1.webp",
+   "size": "1200x800",
+   "bytes": 91610,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kurumi-2",
+   "file": "assets/art/bg/randevu-dal--kurumi-2.webp",
+   "size": "1200x800",
+   "bytes": 95436,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kurumi-3",
+   "file": "assets/art/bg/randevu-dal--kurumi-3.webp",
+   "size": "1200x800",
+   "bytes": 111686,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--origami-1",
+   "file": "assets/art/bg/randevu-dal--origami-1.webp",
+   "size": "1200x800",
+   "bytes": 95564,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--origami-2",
+   "file": "assets/art/bg/randevu-dal--origami-2.webp",
+   "size": "1200x800",
+   "bytes": 100766,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--origami-3",
+   "file": "assets/art/bg/randevu-dal--origami-3.webp",
+   "size": "1200x800",
+   "bytes": 75706,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--mukuro-1",
+   "file": "assets/art/bg/randevu-dal--mukuro-1.webp",
+   "size": "1200x800",
+   "bytes": 85644,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--mukuro-2",
+   "file": "assets/art/bg/randevu-dal--mukuro-2.webp",
+   "size": "1200x800",
+   "bytes": 91732,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--mukuro-3",
+   "file": "assets/art/bg/randevu-dal--mukuro-3.webp",
+   "size": "1200x800",
+   "bytes": 120590,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kotori-1",
+   "file": "assets/art/bg/randevu-dal--kotori-1.webp",
+   "size": "1200x800",
+   "bytes": 79350,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kotori-2",
+   "file": "assets/art/bg/randevu-dal--kotori-2.webp",
+   "size": "1200x800",
+   "bytes": 113394,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kotori-3",
+   "file": "assets/art/bg/randevu-dal--kotori-3.webp",
+   "size": "1200x800",
+   "bytes": 112792,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--yoshino-1",
+   "file": "assets/art/bg/randevu-dal--yoshino-1.webp",
+   "size": "1200x800",
+   "bytes": 149312,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--yoshino-2",
+   "file": "assets/art/bg/randevu-dal--yoshino-2.webp",
+   "size": "1200x800",
+   "bytes": 109030,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--yoshino-3",
+   "file": "assets/art/bg/randevu-dal--yoshino-3.webp",
+   "size": "1200x800",
+   "bytes": 89408,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kaguya-yuzuru-1",
+   "file": "assets/art/bg/randevu-dal--kaguya-yuzuru-1.webp",
+   "size": "1200x800",
+   "bytes": 91252,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kaguya-yuzuru-2",
+   "file": "assets/art/bg/randevu-dal--kaguya-yuzuru-2.webp",
+   "size": "1200x800",
+   "bytes": 82210,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--kaguya-yuzuru-3",
+   "file": "assets/art/bg/randevu-dal--kaguya-yuzuru-3.webp",
+   "size": "1200x800",
+   "bytes": 83332,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--miku-1",
+   "file": "assets/art/bg/randevu-dal--miku-1.webp",
+   "size": "1200x800",
+   "bytes": 65292,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--miku-2",
+   "file": "assets/art/bg/randevu-dal--miku-2.webp",
+   "size": "1200x800",
+   "bytes": 58478,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--miku-3",
+   "file": "assets/art/bg/randevu-dal--miku-3.webp",
+   "size": "1200x800",
+   "bytes": 54864,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--natsumi-1",
+   "file": "assets/art/bg/randevu-dal--natsumi-1.webp",
+   "size": "1200x800",
+   "bytes": 57332,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--natsumi-2",
+   "file": "assets/art/bg/randevu-dal--natsumi-2.webp",
+   "size": "1200x800",
+   "bytes": 97976,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--natsumi-3",
+   "file": "assets/art/bg/randevu-dal--natsumi-3.webp",
+   "size": "1200x800",
+   "bytes": 63098,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--nia-1",
+   "file": "assets/art/bg/randevu-dal--nia-1.webp",
+   "size": "1200x800",
+   "bytes": 76786,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--nia-2",
+   "file": "assets/art/bg/randevu-dal--nia-2.webp",
+   "size": "1200x800",
+   "bytes": 103498,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--nia-3",
+   "file": "assets/art/bg/randevu-dal--nia-3.webp",
+   "size": "1200x800",
+   "bytes": 74528,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--shido-1",
+   "file": "assets/art/bg/randevu-dal--shido-1.webp",
+   "size": "1200x800",
+   "bytes": 66456,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--shido-2",
+   "file": "assets/art/bg/randevu-dal--shido-2.webp",
+   "size": "1200x800",
+   "bytes": 111332,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "randevu/dal--shido-3",
+   "file": "assets/art/bg/randevu-dal--shido-3.webp",
+   "size": "1200x800",
+   "bytes": 116182,
+   "license": "Hayran çizimi; site sahibi üretti (Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sakura-yagmuru--hana",
+   "file": "assets/art/cards/sakura-yagmuru--hana.webp",
+   "size": "600x900",
+   "bytes": 73510,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/soguk-intikam--ruzgar",
+   "file": "assets/art/cards/soguk-intikam--ruzgar.webp",
+   "size": "600x900",
+   "bytes": 67510,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/siyah-kugu--asya",
+   "file": "assets/art/cards/siyah-kugu--asya.webp",
+   "size": "600x900",
+   "bytes": 65886,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-raunt--taran",
+   "file": "assets/art/cards/son-raunt--taran.webp",
+   "size": "600x900",
+   "bytes": 67472,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kunuri--kemal",
+   "file": "assets/art/cards/kunuri--kemal.webp",
+   "size": "600x900",
+   "bytes": 61938,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kurtulus-vapuru--deniz",
+   "file": "assets/art/cards/kurtulus-vapuru--deniz.webp",
+   "size": "600x900",
+   "bytes": 67482,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/zafer-safagi--yaren",
+   "file": "assets/art/cards/zafer-safagi--yaren.webp",
+   "size": "600x900",
+   "bytes": 72476,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-mektup--eren",
+   "file": "assets/art/cards/son-mektup--eren.webp",
+   "size": "600x900",
+   "bytes": 74582,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kullerden-donus--cemre",
+   "file": "assets/art/cards/kullerden-donus--cemre.webp",
+   "size": "600x900",
+   "bytes": 54648,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/pasli-zincir--yusuf",
+   "file": "assets/art/cards/pasli-zincir--yusuf.webp",
+   "size": "600x900",
+   "bytes": 60836,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-tanik--sedef",
+   "file": "assets/art/cards/sessiz-tanik--sedef.webp",
+   "size": "600x900",
+   "bytes": 56656,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/zehirli-miras--elif",
+   "file": "assets/art/cards/zehirli-miras--elif.webp",
+   "size": "600x900",
+   "bytes": 65470,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/enkaz--lal",
+   "file": "assets/art/cards/enkaz--lal.webp",
+   "size": "600x900",
+   "bytes": 65928,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kizil-ufuk--ayla",
+   "file": "assets/art/cards/kizil-ufuk--ayla.webp",
+   "size": "600x900",
+   "bytes": 61046,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-hendek--hasan",
+   "file": "assets/art/cards/sessiz-hendek--hasan.webp",
+   "size": "600x900",
+   "bytes": 56262,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-cephe--tegmen-ferda",
+   "file": "assets/art/cards/son-cephe--tegmen-ferda.webp",
+   "size": "600x900",
+   "bytes": 60430,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kar-altinda--yusuf",
+   "file": "assets/art/cards/kar-altinda--yusuf.webp",
+   "size": "600x900",
+   "bytes": 63878,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/dicle-nin-kiyisinda--kamil",
+   "file": "assets/art/cards/dicle-nin-kiyisinda--kamil.webp",
+   "size": "600x900",
+   "bytes": 68208,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kirmizi-iplik--doruk",
+   "file": "assets/art/cards/kirmizi-iplik--doruk.webp",
+   "size": "600x900",
+   "bytes": 67498,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kirmizi-iplik--safiye-nine",
+   "file": "assets/art/cards/kirmizi-iplik--safiye-nine.webp",
+   "size": "600x900",
+   "bytes": 73858,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kirmizi-iplik--yuzbasi-aras",
+   "file": "assets/art/cards/kirmizi-iplik--yuzbasi-aras.webp",
+   "size": "600x900",
+   "bytes": 72952,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-mektup--lale",
+   "file": "assets/art/cards/son-mektup--lale.webp",
+   "size": "600x900",
+   "bytes": 71944,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-mektup--yasar-usta",
+   "file": "assets/art/cards/son-mektup--yasar-usta.webp",
+   "size": "600x900",
+   "bytes": 67376,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/yagmurdan-sonra--barkin",
+   "file": "assets/art/cards/yagmurdan-sonra--barkin.webp",
+   "size": "600x900",
+   "bytes": 66376,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/yagmurdan-sonra--nermin-hoca",
+   "file": "assets/art/cards/yagmurdan-sonra--nermin-hoca.webp",
+   "size": "600x900",
+   "bytes": 69634,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/yagmurdan-sonra--cem",
+   "file": "assets/art/cards/yagmurdan-sonra--cem.webp",
+   "size": "600x900",
+   "bytes": 69052,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/veda-treni--kuzey",
+   "file": "assets/art/cards/veda-treni--kuzey.webp",
+   "size": "600x900",
+   "bytes": 70280,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/veda-treni--ilyas-amca",
+   "file": "assets/art/cards/veda-treni--ilyas-amca.webp",
+   "size": "600x900",
+   "bytes": 65020,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/veda-treni--ada",
+   "file": "assets/art/cards/veda-treni--ada.webp",
+   "size": "600x900",
+   "bytes": 64164,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/gumus-yuzuk--kaan",
+   "file": "assets/art/cards/gumus-yuzuk--kaan.webp",
+   "size": "600x900",
+   "bytes": 64312,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/gumus-yuzuk--garbis-usta",
+   "file": "assets/art/cards/gumus-yuzuk--garbis-usta.webp",
+   "size": "600x900",
+   "bytes": 58808,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/gumus-yuzuk--hulya-hanim",
+   "file": "assets/art/cards/gumus-yuzuk--hulya-hanim.webp",
+   "size": "600x900",
+   "bytes": 64422,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/yarim-kalan-sarki--arda",
+   "file": "assets/art/cards/yarim-kalan-sarki--arda.webp",
+   "size": "600x900",
+   "bytes": 65028,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/yarim-kalan-sarki--melis",
+   "file": "assets/art/cards/yarim-kalan-sarki--melis.webp",
+   "size": "600x900",
+   "bytes": 61200,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/yarim-kalan-sarki--fikret-bey",
+   "file": "assets/art/cards/yarim-kalan-sarki--fikret-bey.webp",
+   "size": "600x900",
+   "bytes": 60522,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ay-isiginda-soz--kerem",
+   "file": "assets/art/cards/ay-isiginda-soz--kerem.webp",
+   "size": "600x900",
+   "bytes": 53920,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ay-isiginda-soz--hasan-reis",
+   "file": "assets/art/cards/ay-isiginda-soz--hasan-reis.webp",
+   "size": "600x900",
+   "bytes": 67316,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/ay-isiginda-soz--binbasi-nazmi",
+   "file": "assets/art/cards/ay-isiginda-soz--binbasi-nazmi.webp",
+   "size": "600x900",
+   "bytes": 56052,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sakura-yagmuru--emir",
+   "file": "assets/art/cards/sakura-yagmuru--emir.webp",
+   "size": "600x900",
+   "bytes": 56136,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sakura-yagmuru--nazmi-dede",
+   "file": "assets/art/cards/sakura-yagmuru--nazmi-dede.webp",
+   "size": "600x900",
+   "bytes": 63236,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sakura-yagmuru--aiko",
+   "file": "assets/art/cards/sakura-yagmuru--aiko.webp",
+   "size": "600x900",
+   "bytes": 68862,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kalbimin-kapisi--mert",
+   "file": "assets/art/cards/kalbimin-kapisi--mert.webp",
+   "size": "600x900",
+   "bytes": 71428,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kalbimin-kapisi--riza-usta",
+   "file": "assets/art/cards/kalbimin-kapisi--riza-usta.webp",
+   "size": "600x900",
+   "bytes": 68302,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kalbimin-kapisi--selahattin-bey",
+   "file": "assets/art/cards/kalbimin-kapisi--selahattin-bey.webp",
+   "size": "600x900",
+   "bytes": 65834,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/gece-yarisi-bulusmasi--mavi",
+   "file": "assets/art/cards/gece-yarisi-bulusmasi--mavi.webp",
+   "size": "600x900",
+   "bytes": 68858,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/gece-yarisi-bulusmasi--tunc",
+   "file": "assets/art/cards/gece-yarisi-bulusmasi--tunc.webp",
+   "size": "600x900",
+   "bytes": 75378,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/gece-yarisi-bulusmasi--gulten-teyze",
+   "file": "assets/art/cards/gece-yarisi-bulusmasi--gulten-teyze.webp",
+   "size": "600x900",
+   "bytes": 73822,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/golgelerin-hesabi--kaan",
+   "file": "assets/art/cards/golgelerin-hesabi--kaan.webp",
+   "size": "600x900",
+   "bytes": 62598,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/siyah-kugu--mira",
+   "file": "assets/art/cards/siyah-kugu--mira.webp",
+   "size": "600x900",
+   "bytes": 61070,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/pasli-zincir--savci-nurettin",
+   "file": "assets/art/cards/pasli-zincir--savci-nurettin.webp",
+   "size": "600x900",
+   "bytes": 57816,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/pasli-zincir--esra",
+   "file": "assets/art/cards/pasli-zincir--esra.webp",
+   "size": "600x900",
+   "bytes": 66550,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/pasli-zincir--komiser-haldun",
+   "file": "assets/art/cards/pasli-zincir--komiser-haldun.webp",
+   "size": "600x900",
+   "bytes": 61074,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-raunt--selma",
+   "file": "assets/art/cards/son-raunt--selma.webp",
+   "size": "600x900",
+   "bytes": 57220,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-raunt--ilgaz",
+   "file": "assets/art/cards/son-raunt--ilgaz.webp",
+   "size": "600x900",
+   "bytes": 60730,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-raunt--cira",
+   "file": "assets/art/cards/son-raunt--cira.webp",
+   "size": "600x900",
+   "bytes": 60694,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-tanik--orhan-usta",
+   "file": "assets/art/cards/sessiz-tanik--orhan-usta.webp",
+   "size": "600x900",
+   "bytes": 65712,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-tanik--karahan",
+   "file": "assets/art/cards/sessiz-tanik--karahan.webp",
+   "size": "600x900",
+   "bytes": 66926,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-tanik--guvercin",
+   "file": "assets/art/cards/sessiz-tanik--guvercin.webp",
+   "size": "600x900",
+   "bytes": 63094,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/enkaz--drago-yapi",
+   "file": "assets/art/cards/enkaz--drago-yapi.webp",
+   "size": "600x900",
+   "bytes": 56996,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/enkaz--doktor-aren",
+   "file": "assets/art/cards/enkaz--doktor-aren.webp",
+   "size": "600x900",
+   "bytes": 62222,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kunuri--umut",
+   "file": "assets/art/cards/kunuri--umut.webp",
+   "size": "600x900",
+   "bytes": 79588,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kunuri--cavus-berk",
+   "file": "assets/art/cards/kunuri--cavus-berk.webp",
+   "size": "600x900",
+   "bytes": 57842,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kunuri--min-ji",
+   "file": "assets/art/cards/kunuri--min-ji.webp",
+   "size": "600x900",
+   "bytes": 59510,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kizil-ufuk--yuzbasi-orhan",
+   "file": "assets/art/cards/kizil-ufuk--yuzbasi-orhan.webp",
+   "size": "600x900",
+   "bytes": 66468,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kizil-ufuk--doktor-sevim",
+   "file": "assets/art/cards/kizil-ufuk--doktor-sevim.webp",
+   "size": "600x900",
+   "bytes": 56804,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kizil-ufuk--poyraz",
+   "file": "assets/art/cards/kizil-ufuk--poyraz.webp",
+   "size": "600x900",
+   "bytes": 48550,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-hendek--tom",
+   "file": "assets/art/cards/sessiz-hendek--tom.webp",
+   "size": "600x900",
+   "bytes": 46300,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-hendek--cavus-ates",
+   "file": "assets/art/cards/sessiz-hendek--cavus-ates.webp",
+   "size": "600x900",
+   "bytes": 70024,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/sessiz-hendek--bulbul",
+   "file": "assets/art/cards/sessiz-hendek--bulbul.webp",
+   "size": "600x900",
+   "bytes": 70276,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-cephe--bilal",
+   "file": "assets/art/cards/son-cephe--bilal.webp",
+   "size": "600x900",
+   "bytes": 70356,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-cephe--onbasi-kerim",
+   "file": "assets/art/cards/son-cephe--onbasi-kerim.webp",
+   "size": "600x900",
+   "bytes": 75862,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/son-cephe--yuzbasi-lorant",
+   "file": "assets/art/cards/son-cephe--yuzbasi-lorant.webp",
+   "size": "600x900",
+   "bytes": 73876,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kar-altinda--ismail",
+   "file": "assets/art/cards/kar-altinda--ismail.webp",
+   "size": "600x900",
+   "bytes": 72020,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kar-altinda--anna",
+   "file": "assets/art/cards/kar-altinda--anna.webp",
+   "size": "600x900",
+   "bytes": 77368,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/kar-altinda--boluk-emini-riza",
+   "file": "assets/art/cards/kar-altinda--boluk-emini-riza.webp",
+   "size": "600x900",
+   "bytes": 86274,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/istiklal-yolu--alp-efendi",
+   "file": "assets/art/cards/istiklal-yolu--alp-efendi.webp",
+   "size": "600x900",
+   "bytes": 68854,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/istiklal-yolu--ozan",
+   "file": "assets/art/cards/istiklal-yolu--ozan.webp",
+   "size": "600x900",
+   "bytes": 72084,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/istiklal-yolu--kuzgun",
+   "file": "assets/art/cards/istiklal-yolu--kuzgun.webp",
+   "size": "600x900",
+   "bytes": 68914,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/zafer-safagi--kaya",
+   "file": "assets/art/cards/zafer-safagi--kaya.webp",
+   "size": "600x900",
+   "bytes": 81230,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/zafer-safagi--usta-demirhan",
+   "file": "assets/art/cards/zafer-safagi--usta-demirhan.webp",
+   "size": "600x900",
+   "bytes": 88230,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
+  },
+  {
+   "id": "kart/zafer-safagi--doktor-aybike",
+   "file": "assets/art/cards/zafer-safagi--doktor-aybike.webp",
+   "size": "600x900",
+   "bytes": 78350,
+   "license": "Site sahibine ait (sahibinin ürettiği görsel, Gemini)",
+   "source": "Site sahibi"
   }
  ]
 }
