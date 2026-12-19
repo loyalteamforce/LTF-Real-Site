@@ -1,0 +1,488 @@
+{
+ "P1": {
+  "ids": [
+   "arka/kronik",
+   "arka/ltf",
+   "arka/dal",
+   "arka/lotm"
+  ],
+  "sutun": 4,
+  "satir": 1,
+  "hucre": "vertical 2:3"
+ },
+ "P2": {
+  "ids": [
+   "afis/standart"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "P3": {
+  "ids": [
+   "afis/ltf"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "P4": {
+  "ids": [
+   "afis/dal"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "P5": {
+  "ids": [
+   "afis/lotm"
+  ],
+  "sutun": 1,
+  "satir": 1,
+  "hucre": "wide 16:9"
+ },
+ "P6": {
+  "ids": [
+   "esya/ani",
+   "esya/tas-1",
+   "esya/tas-2",
+   "esya/tas-3",
+   "esya/bilet-seyir",
+   "esya/bilet-isik",
+   "esya/randevu",
+   "esya/jeton-deprem",
+   "esya/jeton-sis",
+   "esya/yardimci"
+  ],
+  "sutun": 5,
+  "satir": 2,
+  "hucre": "square"
+ },
+ "P7": {
+  "ids": [
+   "esya/oz-seer",
+   "esya/oz-spectator",
+   "esya/oz-sailor",
+   "esya/oz-bard",
+   "esya/oz-apprentice",
+   "esya/oz-mystery-pryer",
+   "esya/oz-apothecary",
+   "esya/oz-sleepless"
+  ],
+  "sutun": 4,
+  "satir": 2,
+  "hucre": "square"
+ },
+ "P8": {
+  "ids": [
+   "esya/formul-seer",
+   "esya/formul-spectator",
+   "esya/formul-sailor",
+   "esya/formul-bard",
+   "esya/formul-apprentice",
+   "esya/formul-mystery-pryer",
+   "esya/formul-apothecary",
+   "esya/formul-sleepless"
+  ],
+  "sutun": 4,
+  "satir": 2,
+  "hucre": "square"
+ },
+ "P9": {
+  "ids": [
+   "kisi/lefi-kart",
+   "kisi/nehir-dukkan",
+   "kisi/dal-tohka",
+   "kisi/lotm-klein",
+   "kisi/lotm-audrey"
+  ],
+  "sutun": 3,
+  "satir": 2,
+  "hucre": "square"
+ },
+ "P10": {
+  "ids": [
+   "kart/dal--tohka",
+   "kart/dal--kurumi",
+   "kart/dal--origami",
+   "kart/dal--mukuro"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "P11": {
+  "ids": [
+   "kart/dal--kotori",
+   "kart/dal--yoshino",
+   "kart/dal--kaguya-yuzuru",
+   "kart/dal--miku"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "P12": {
+  "ids": [
+   "kart/dal--natsumi",
+   "kart/dal--nia",
+   "kart/dal--shido"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "P13": {
+  "ids": [
+   "kart/lotm--klein",
+   "kart/lotm--audrey",
+   "kart/lotm--alger",
+   "kart/lotm--derrick",
+   "kart/lotm--fors",
+   "kart/lotm--cattleya",
+   "kart/lotm--emlyn",
+   "kart/lotm--leonard",
+   "kart/lotm--dunn"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P14": {
+  "ids": [
+   "kaplama/dal--tohka--randevu",
+   "kaplama/dal--kurumi--randevu",
+   "kaplama/dal--origami--randevu",
+   "kaplama/dal--mukuro--randevu"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "P15": {
+  "ids": [
+   "kaplama/dal--kotori--randevu",
+   "kaplama/dal--yoshino--randevu",
+   "kaplama/dal--kaguya-yuzuru--randevu",
+   "kaplama/dal--miku--randevu"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "P16": {
+  "ids": [
+   "kaplama/dal--natsumi--randevu",
+   "kaplama/dal--nia--randevu",
+   "kaplama/dal--shido--randevu"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "P17": {
+  "ids": [
+   "kaplama/dal--tohka--okul",
+   "kaplama/lotm--klein--palto",
+   "kaplama/ltf--kagari--gece",
+   "kaplama/ltf--tsukiyo--kis"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "vertical 2:3"
+ },
+ "P18": {
+  "ids": [
+   "randevu/dal--tohka-1",
+   "randevu/dal--tohka-2",
+   "randevu/dal--tohka-3",
+   "randevu/dal--kurumi-1",
+   "randevu/dal--kurumi-2",
+   "randevu/dal--kurumi-3"
+  ],
+  "sutun": 2,
+  "satir": 3,
+  "hucre": "wide 3:2"
+ },
+ "P19": {
+  "ids": [
+   "randevu/dal--origami-1",
+   "randevu/dal--origami-2",
+   "randevu/dal--origami-3",
+   "randevu/dal--mukuro-1",
+   "randevu/dal--mukuro-2",
+   "randevu/dal--mukuro-3"
+  ],
+  "sutun": 2,
+  "satir": 3,
+  "hucre": "wide 3:2"
+ },
+ "P20": {
+  "ids": [
+   "randevu/dal--kotori-1",
+   "randevu/dal--kotori-2",
+   "randevu/dal--kotori-3",
+   "randevu/dal--yoshino-1",
+   "randevu/dal--yoshino-2",
+   "randevu/dal--yoshino-3"
+  ],
+  "sutun": 2,
+  "satir": 3,
+  "hucre": "wide 3:2"
+ },
+ "P21": {
+  "ids": [
+   "randevu/dal--kaguya-yuzuru-1",
+   "randevu/dal--kaguya-yuzuru-2",
+   "randevu/dal--kaguya-yuzuru-3",
+   "randevu/dal--miku-1",
+   "randevu/dal--miku-2",
+   "randevu/dal--miku-3"
+  ],
+  "sutun": 2,
+  "satir": 3,
+  "hucre": "wide 3:2"
+ },
+ "P22": {
+  "ids": [
+   "randevu/dal--natsumi-1",
+   "randevu/dal--natsumi-2",
+   "randevu/dal--natsumi-3",
+   "randevu/dal--nia-1",
+   "randevu/dal--nia-2",
+   "randevu/dal--nia-3"
+  ],
+  "sutun": 2,
+  "satir": 3,
+  "hucre": "wide 3:2"
+ },
+ "P23": {
+  "ids": [
+   "randevu/dal--shido-1",
+   "randevu/dal--shido-2",
+   "randevu/dal--shido-3"
+  ],
+  "sutun": 2,
+  "satir": 2,
+  "hucre": "wide 3:2"
+ },
+ "P24": {
+  "ids": [
+   "kart/kirmizi-iplik--mira",
+   "kart/sakura-yagmuru--hana",
+   "kart/soguk-intikam--ruzgar",
+   "kart/siyah-kugu--asya",
+   "kart/son-raunt--taran",
+   "kart/kunuri--kemal",
+   "kart/kurtulus-vapuru--deniz",
+   "kart/zafer-safagi--yaren",
+   "kart/son-mektup--eren"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P25": {
+  "ids": [
+   "kart/yagmurdan-sonra--selin",
+   "kart/veda-treni--defne",
+   "kart/gumus-yuzuk--zeynep",
+   "kart/yarim-kalan-sarki--deniz",
+   "kart/ay-isiginda-soz--ela",
+   "kart/kalbimin-kapisi--nehir",
+   "kart/gece-yarisi-bulusmasi--su",
+   "kart/golgelerin-hesabi--derya",
+   "kart/kirik-ayna--ipek"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P26": {
+  "ids": [
+   "kart/kullerden-donus--cemre",
+   "kart/pasli-zincir--yusuf",
+   "kart/sessiz-tanik--sedef",
+   "kart/zehirli-miras--elif",
+   "kart/enkaz--lal",
+   "kart/kizil-ufuk--ayla",
+   "kart/sessiz-hendek--hasan",
+   "kart/son-cephe--tegmen-ferda",
+   "kart/kar-altinda--yusuf"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P27": {
+  "ids": [
+   "kart/istiklal-yolu--elif",
+   "kart/sancak-altinda--emre",
+   "kart/dicle-nin-kiyisinda--kamil",
+   "kart/kirmizi-iplik--doruk",
+   "kart/kirmizi-iplik--safiye-nine",
+   "kart/kirmizi-iplik--yuzbasi-aras",
+   "kart/son-mektup--lale",
+   "kart/son-mektup--kemalettin-bey",
+   "kart/son-mektup--yasar-usta"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P28": {
+  "ids": [
+   "kart/yagmurdan-sonra--barkin",
+   "kart/yagmurdan-sonra--nermin-hoca",
+   "kart/yagmurdan-sonra--cem",
+   "kart/veda-treni--kuzey",
+   "kart/veda-treni--ilyas-amca",
+   "kart/veda-treni--ada",
+   "kart/gumus-yuzuk--kaan",
+   "kart/gumus-yuzuk--garbis-usta",
+   "kart/gumus-yuzuk--hulya-hanim"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P29": {
+  "ids": [
+   "kart/yarim-kalan-sarki--arda",
+   "kart/yarim-kalan-sarki--melis",
+   "kart/yarim-kalan-sarki--fikret-bey",
+   "kart/ay-isiginda-soz--kerem",
+   "kart/ay-isiginda-soz--hasan-reis",
+   "kart/ay-isiginda-soz--binbasi-nazmi",
+   "kart/sakura-yagmuru--emir",
+   "kart/sakura-yagmuru--nazmi-dede",
+   "kart/sakura-yagmuru--aiko"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P30": {
+  "ids": [
+   "kart/kalbimin-kapisi--mert",
+   "kart/kalbimin-kapisi--riza-usta",
+   "kart/kalbimin-kapisi--selahattin-bey",
+   "kart/gece-yarisi-bulusmasi--mavi",
+   "kart/gece-yarisi-bulusmasi--tunc",
+   "kart/gece-yarisi-bulusmasi--gulten-teyze",
+   "kart/golgelerin-hesabi--kaan",
+   "kart/golgelerin-hesabi--ferit-bey",
+   "kart/golgelerin-hesabi--nazli"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P31": {
+  "ids": [
+   "kart/soguk-intikam--kaptan-hazar",
+   "kart/soguk-intikam--ayaz",
+   "kart/soguk-intikam--kezban-nine",
+   "kart/kirik-ayna--leyla-sezer",
+   "kart/kirik-ayna--cagan",
+   "kart/kirik-ayna--bora",
+   "kart/kullerden-donus--tolga-arman",
+   "kart/kullerden-donus--sinan",
+   "kart/kullerden-donus--melike"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P32": {
+  "ids": [
+   "kart/siyah-kugu--mira",
+   "kart/siyah-kugu--efe",
+   "kart/siyah-kugu--renan-hanim",
+   "kart/pasli-zincir--savci-nurettin",
+   "kart/pasli-zincir--esra",
+   "kart/pasli-zincir--komiser-haldun",
+   "kart/son-raunt--selma",
+   "kart/son-raunt--ilgaz",
+   "kart/son-raunt--cira"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P33": {
+  "ids": [
+   "kart/sessiz-tanik--orhan-usta",
+   "kart/sessiz-tanik--karahan",
+   "kart/sessiz-tanik--guvercin",
+   "kart/zehirli-miras--sungur-bey",
+   "kart/zehirli-miras--alkan",
+   "kart/zehirli-miras--hatice-hanim",
+   "kart/enkaz--kaya",
+   "kart/enkaz--drago-yapi",
+   "kart/enkaz--doktor-aren"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P34": {
+  "ids": [
+   "kart/kunuri--umut",
+   "kart/kunuri--cavus-berk",
+   "kart/kunuri--min-ji",
+   "kart/kizil-ufuk--yuzbasi-orhan",
+   "kart/kizil-ufuk--doktor-sevim",
+   "kart/kizil-ufuk--poyraz",
+   "kart/sessiz-hendek--tom",
+   "kart/sessiz-hendek--cavus-ates",
+   "kart/sessiz-hendek--bulbul"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P35": {
+  "ids": [
+   "kart/son-cephe--bilal",
+   "kart/son-cephe--onbasi-kerim",
+   "kart/son-cephe--yuzbasi-lorant",
+   "kart/kar-altinda--ismail",
+   "kart/kar-altinda--anna",
+   "kart/kar-altinda--boluk-emini-riza",
+   "kart/istiklal-yolu--alp-efendi",
+   "kart/istiklal-yolu--ozan",
+   "kart/istiklal-yolu--kuzgun"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P36": {
+  "ids": [
+   "kart/sancak-altinda--murat-bey",
+   "kart/sancak-altinda--zara",
+   "kart/sancak-altinda--yuzbasi-vidar",
+   "kart/kurtulus-vapuru--eleni",
+   "kart/kurtulus-vapuru--kaptan-cemal",
+   "kart/kurtulus-vapuru--nikos",
+   "kart/dicle-nin-kiyisinda--doktor-harris",
+   "kart/dicle-nin-kiyisinda--seyh-abbas",
+   "kart/dicle-nin-kiyisinda--nuri"
+  ],
+  "sutun": 3,
+  "satir": 3,
+  "hucre": "vertical 2:3"
+ },
+ "P37": {
+  "ids": [
+   "kart/zafer-safagi--kaya",
+   "kart/zafer-safagi--usta-demirhan",
+   "kart/zafer-safagi--doktor-aybike"
+  ],
+  "sutun": 3,
+  "satir": 1,
+  "hucre": "vertical 2:3"
+ }
+}
