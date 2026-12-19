@@ -222,7 +222,7 @@ html.ltf-dusuk .pc-back::after{ animation:none; opacity:0; }
         <div class="pc-inner">
           <div class="pc-face pc-back" aria-hidden="true"><i class="pc-y y1"></i><i class="pc-y y2"></i><i class="pc-y y3"></i><i class="pc-y y4"></i></div>
           <div class="pc-face pc-front" role="group" aria-label="Puan kartı ön yüzü">
-            <div class="pc-top"><span class="pc-brand">POINTS</span></div>
+            <div class="pc-top"><span class="pc-brand">PUAN</span></div>
             <div class="pc-mid"><span class="pc-num">0</span><span class="pc-pt">pt</span></div>
             <div><div class="pc-lbl">KART SAHİBİ</div><div class="pc-name"></div></div>
           </div>
