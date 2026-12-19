@@ -211,7 +211,7 @@ export const LIST = [
   { k: 'okul-6', ad: 'Zafer', m: 'okul', img: 'cikartma/okul-6.webp' },
   { k: 'okul-7', ad: 'Merhaba', m: 'okul', img: 'cikartma/okul-7.webp', gizli: true },
   { k: 'okul-8', ad: 'Utangaç', m: 'okul', img: 'cikartma/okul-8.webp' },
-  { k: 'okul-9', ad: 'Havalı', m: 'okul', img: 'cikartma/okul-9.webp', gizli: true }
+  { k: 'okul-9', ad: 'Havalı', m: 'okul', img: 'cikartma/okul-9.webp' }
 ];
 // eski çizgi film paketleri panelde çıkmaz; eski mesajlarda görünmeye devam eder
 // Panelde yalnız Okul paketi. Diğerleri (LTF dahil) gizli: panelde çıkmaz, eski mesajlarda görünmeye devam eder.
