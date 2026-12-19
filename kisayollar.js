@@ -38,15 +38,15 @@
     '.ks-b{display:flex;align-items:center;justify-content:center;gap:9px;height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--yazi-1);font:inherit;font-size:14px;font-weight:600;cursor:pointer}' +
     '.ks-b:hover{background:rgba(255,255,255,.12)}' +
     '.ks-b svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}' +
-    '.ks-b .ks-dot{fill:currentColor;stroke:none}.ks-b svg.ks-lg{width:20px;height:22px;stroke:none}';
+    '.ks-b .ks-dot{fill:currentColor;stroke:none}.ks-b svg.ks-lg{width:26px;height:19px;stroke:none}';
   document.head.appendChild(css);
 
-  var ARD = '<svg class="ks-lg" viewBox="0 0 100 112" aria-hidden="true"><defs><mask id="ksM"><rect width="100" height="112" fill="#fff"/><path d="M30 92 L50 34 L70 92" fill="none" stroke="#000" stroke-width="9" stroke-linejoin="miter"/><rect x="41" y="70" width="18" height="6" fill="#000"/></mask></defs><path mask="url(#ksM)" d="M50 3 L93 15 V52 C93 81 75 99 50 109 C25 99 7 81 7 52 V15Z" fill="#C9A43A"/></svg>';
+  var ARD = function () { return window.__lefArdevylLogo ? window.__lefArdevylLogo().replace('class="adl"', 'class="ks-lg"') : ''; };   // ardevyl.js tanımlar
 
   var row = document.createElement('div');
   row.className = 'ks-row';
   row.innerHTML =
-    '<button type="button" class="ks-b" data-k="ardevyl">' + ARD + '<span>Ardevyl</span></button>';
+    '<button type="button" class="ks-b" data-k="ardevyl">' + ARD() + '<span>Ardevyl</span></button>';
   row.addEventListener('click', function (e) {
     var b = e.target.closest('[data-k]'); if (!b) return;
     if (window.Ardevyl && window.Ardevyl.open) window.Ardevyl.open();
