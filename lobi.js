@@ -51,7 +51,7 @@ if (home) {
   const HUD = [
     { ad: 'Etkinlikler', ik: 'bayrak', f: () => window.__lefEtkMerkez && window.__lefEtkMerkez.open() },
     { ad: 'Çekiliş', ik: 'yildiz', f: () => import('./afis.js').then(m => m.ac()) },
-    { ad: 'Puan kartı', ik: 'para', f: () => (window.__lefPuanKart && window.__lefPuanKart.ac ? window.__lefPuanKart.ac() : window.__lefWalletOpen && window.__lefWalletOpen()) },
+    { ad: 'Mesajlar', ik: 'sohbet', f: () => import('./mesaj.js').then(m => m.ac()), mesaj: 1 },   // puan kartı artık lobide görünür
     { ad: 'Görevler', ik: 'parsomen', f: () => window.__lefGorevler && window.__lefGorevler.open(), nokta: 1 },
     { ad: 'Sıralama', ik: 'kupa', f: () => window.__lefLeaderboard && window.__lefLeaderboard.open() },
     { ad: 'Menü', ik: 'izgara', f: menu, menu: 1 }
@@ -64,6 +64,7 @@ if (home) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lb-h'; b.setAttribute('data-ses-tur', 'tik');
     b.innerHTML = `<i>${ikon(h.ik)}</i><span></span>`; b.querySelector('span').textContent = T(h.ad);
     if (h.nokta) b.dataset.nokta = '1';
+    if (h.mesaj) b.dataset.mesaj = '1';
     if (h.menu) { b.dataset.menu = '1'; if (window.__lefGirisBekliyor) b.insertAdjacentHTML('beforeend', '<u aria-hidden="true"></u>'); }
     b.addEventListener('click', () => { try { h.f(); } catch (_) {} });
     sag.appendChild(b);
@@ -103,6 +104,10 @@ if (home) {
   // Profil düğmesi artık menüyü açar (profil menünün içinde). Yakalama evresinde durdurulur ki eski "profile git" çalışmasın.
   home.addEventListener('click', e => { if (e.target.closest('.am-pr')) { e.stopPropagation(); e.preventDefault(); menu(); } }, true);
   new MutationObserver(() => { if (!sahne.isConnected || sahne.previousElementSibling !== home.querySelector('.am-ust') || home.querySelector(':scope > .pc-wrap')) tak(); }).observe(home, { childList: true });
+  // Mesajlar düğmesindeki okunmamış noktası (kart-uyum.js / mesaj.js bildirir)
+  const mesajNokta = () => { const d = sag.querySelector('[data-mesaj]'), u = d && d.querySelector('u'); if (!d) return;
+    if (window.__lefMesajBekliyor && !u) d.insertAdjacentHTML('beforeend', '<u aria-hidden="true"></u>'); else if (!window.__lefMesajBekliyor && u) u.remove(); };
+  window.addEventListener('lef-mesaj-nokta', mesajNokta); mesajNokta();
   window.addEventListener('lef-gorev', izle);
   window.addEventListener('lef-gunluk', izle);
   window.addEventListener('hashchange', izle);

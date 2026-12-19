@@ -218,7 +218,7 @@ html.ltf-dusuk .pc-back::after{ animation:none; opacity:0; }
   function build() {
     const w = document.createElement('div'); w.className = 'pc-wrap';
     w.innerHTML = `<div class="pc-left">
-      <div class="pc-flip" role="button" tabindex="0" aria-pressed="false" aria-label="Puan kartı. Çevirmek için dokun">
+      <div class="pc-flip flipped" role="button" tabindex="0" aria-pressed="true" aria-label="Puan kartı. Çevirmek için dokun">
         <div class="pc-inner">
           <div class="pc-face pc-back" aria-hidden="true"><i class="pc-y y1"></i><i class="pc-y y2"></i><i class="pc-y y3"></i><i class="pc-y y4"></i></div>
           <div class="pc-face pc-front" role="group" aria-label="Puan kartı ön yüzü">
